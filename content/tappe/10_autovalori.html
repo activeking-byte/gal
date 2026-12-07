@@ -1,4 +1,4 @@
-<!--meta {"id":"autovalori","n":10,"t":"Autovalori, autovettori, autospazi","fonte":"Lezione 11 · ALG pp. 296-301, 305-312","req":["determinanti"]}-->
+<!--meta {"id": "autovalori", "n": 10, "t": "Autovalori, autovettori, autospazi", "fonte": "Lezione 11 · ALG pp. 296-301, 305-312", "req": ["determinanti"]}-->
 <section data-tappa="capire">
 <h2>Il problema della diagonalizzazione</h2>
 <p>Dato un endomorfismo \(L:V\to V\) di uno spazio vettoriale \(V\) su \(\K\) con \(\dim V&lt;\infty\), si cerca una base \(\mathcal B\) di \(V\)
@@ -175,6 +175,7 @@ con autospazio \(\span\{{{autovalori.c_Jk}}\}\). L'autovalore è doppio e irrego
 
 <div class="qq" data-id="q10-mgma"><div class="d">\(A\) è \(5\times5\) e \(\rk(A-2I)=3\). Che cosa si può dire di \(m_g(2)\) e di \(m_a(2)\)?</div>
 <div class="r">\(m_g(2)=5-3=2\). Allora \(2\le m_a(2)\): la molteplicità algebrica è almeno \(2\), ma da questi dati non si può dire di più.</div></div>
+
 </section>
 
 <section data-tappa="vedere">
@@ -203,6 +204,7 @@ Autovalori: \(3\) con \(m_a=2\) e \(5\) con \(m_a=1\).</div></div>
 <div class="qq tuo"><div class="d">Passo 4: quali autovalori sono regolari? Quanti autovettori indipendenti si sono trovati in tutto?</div>
 <div class="r">Entrambi sono regolari: \(m_g(3)=m_a(3)=2\) e \(m_g(5)=m_a(5)=1\). In tutto \(2+1=3\) autovettori indipendenti: una base di \(\R^3\) (se ne riparla nella tappa 11).</div></div>
 <p class="sympy">Verificato con SymPy.</p>
+
 </section>
 
 <section data-tappa="allenarsi">
@@ -298,19 +300,15 @@ L'autovalore \(3\) è semplice, quindi \(m_g(3)=1\) per ogni \(k\). Tutti regola
 <div class="mc" data-id="10.c.1" data-ans="C" data-sim><div class="q">Sia \(A\) una matrice quadrata. \(0\) è un autovalore di \(A\) se e solo se</div>
 <ol><li>\(A\) è la matrice nulla</li><li>\(A\) ha una colonna nulla e nient'altro</li><li>\(\ker(A)\neq\{\vv0\}\), cioè \(A\) non è invertibile</li><li>\(\det(A)=1\)</li></ol>
 <div class="spieg">\(A\vv x=0\vv x=\vv0\) con \(\vv x\neq\vv0\) significa \(\ker(A)\neq\{\vv0\}\), cioè \(\det A=0\). La matrice nulla (A) è solo un caso; una colonna nulla (B) è condizione sufficiente, non necessaria.</div></div>
-
 <div class="mc" data-id="10.c.2" data-ans="D" data-sim><div class="q">\(\lambda\) è un autovalore di una matrice \(4\times4\) con \(m_a(\lambda)=2\). I valori possibili di \(m_g(\lambda)\) sono</div>
 <ol><li>solo \(2\)</li><li>\(0,1,2\)</li><li>\(2,3,4\)</li><li>\(1,2\)</li></ol>
 <div class="spieg">\(1\le m_g\le m_a=2\): non può essere \(0\) (l'autospazio non è banale) né maggiore di \(2\).</div></div>
-
 <div class="mc" data-id="10.c.3" data-ans="A" data-sim><div class="q">Si riduce \(A\) a scala per righe con il MEG, ottenendo \(R\). Allora</div>
 <ol><li>gli autovalori di \(R\) in generale sono diversi da quelli di \(A\)</li><li>\(A\) e \(R\) hanno gli stessi autovalori</li><li>gli autovalori di \(A\) sono i pivot di \(R\)</li><li>\(A\) e \(R\) hanno lo stesso polinomio caratteristico</li></ol>
 <div class="spieg">Gli autovalori non sono invarianti per MEG: per \(\begin{bmatrix}1&1\\1&1\end{bmatrix}\) sono \(0,2\), per la ridotta \(\begin{bmatrix}1&1\\0&0\end{bmatrix}\) sono \(0,1\).</div></div>
-
 <div class="mc" data-id="10.c.4" data-ans="B" data-sim><div class="q">\(A\) è \(5\times5\), \(\lambda\) è un autovalore e \(\rk(A-\lambda I)=3\). Allora \(\dim\ker(A-\lambda I)\) è</div>
 <ol><li>\(3\)</li><li>\(2\)</li><li>\(5\)</li><li>\(1\)</li></ol>
 <div class="spieg">Rango e nullità: \(\dim\ker(A-\lambda I)=n-\rk(A-\lambda I)=5-3=2\).</div></div>
-
 <div class="mc" data-id="10.c.5" data-ans="C" data-sim><div class="q">\(\vv v\) è un autovettore di \(A\) relativo a \(3\). Quale affermazione è vera?</div>
 <ol><li>\(\vv v\) può essere il vettore nullo</li><li>\(2\vv v\) è un autovettore relativo a \(6\)</li><li>\(2\vv v\) è un autovettore relativo a \(3\)</li><li>\(\vv v\) non sta in \(\ker(A-3I)\)</li></ol>
 <div class="spieg">\(A(2\vv v)=2A\vv v=2\cdot3\vv v=3(2\vv v)\), e \(2\vv v\neq\vv0\). Gli autovettori di \(3\) sono gli elementi non nulli di \(\ker(A-3I)\).</div></div>
@@ -319,10 +317,8 @@ L'autovalore \(3\) è semplice, quindi \(m_g(3)=1\) per ogni \(k\). Tutti regola
 <div class="esc" data-id="10.e.1"><div class="testo">Si dia un esempio di matrice \(2\times2\) con un autovalore irregolare. Si giustifichi.</div>
 <div class="hint">Serve un autovalore multiplo con \(m_g&lt;m_a\).</div>
 <div class="sol">\(A={{autovalori.c_J}}\). \(p(\lambda)=(1-\lambda)^2\), quindi \(m_a(1)=2\). \(A-I={{autovalori.c_JI}}\) ha rango \(1\), per rango e nullità \(m_g(1)=2-1=1&lt;2\): l'autovalore \(1\) è irregolare (e, per la proposizione \(1\le m_g\le m_a\), è compatibile).</div></div>
-
 <div class="esc" data-id="10.e.2"><div class="testo">Si dia un esempio di matrice reale \(2\times2\) senza autovalori reali, ma con autovalori complessi. Si giustifichi.</div>
 <div class="sol">\(A={{autovalori.c_Rot}}\). \(p(\lambda)=\lambda^2+1\) non ha radici reali, quindi per la proposizione sugli autovettori (\(\lambda\) è autovalore se e solo se \(\det(A-\lambda I)=0\)) \(A\) non ha autovalori reali. Su \(\C\) le radici sono \(\pm i\); ad esempio \(A{{autovalori.c_Rot_x}}={{autovalori.c_Rot_Ax}}=i{{autovalori.c_Rot_x}}\) con \({{autovalori.c_Rot_x}}\neq\vv0\).</div></div>
-
 <div class="esc" data-id="10.e.3"><div class="testo">Si dia un esempio di matrice \(2\times2\) non nulla, con \(0\) tra gli autovalori e un altro autovalore diverso da \(0\). Si giustifichi.</div>
 <div class="sol">\(A={{autovalori.e3_A}}\), non nulla. \(\det A=0\), quindi \(\ker(A)\neq\{\vv0\}\): \(0\) è un autovalore (autovettore \({{autovalori.e3_k0}}\)). \(p(\lambda)=\lambda^2-5\lambda=\lambda(\lambda-5)\): l'altro autovalore è \(5\), con autovettore \({{autovalori.e3_k5}}\).</div></div>
 </section>

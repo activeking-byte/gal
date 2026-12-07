@@ -1,4 +1,4 @@
-<!--meta {"id":"forme-quadratiche","n":14,"t":"Forme quadratiche, criterio di Sylvester, segnatura","fonte":"Lezioni 12bis, 12tres · segnatura e forma canonica di Sylvester","req":["spettrale"]}-->
+<!--meta {"id": "forme-quadratiche", "n": 15, "t": "Forme quadratiche, criterio di Sylvester, segnatura", "fonte": "Lezioni 12bis, 12tres · segnatura e forma canonica di Sylvester", "req": ["spettrale"]}-->
 <section data-tappa="capire">
 <h2>Forma quadratica e matrice simmetrica</h2>
 <div class="def" id="d-forma-quadratica" data-req="d-prodotto-scalare d-trasposta"><span class="nome">Forma quadratica</span>
@@ -173,6 +173,7 @@ il numero di autovalori nulli è la molteplicità di \(\lambda=0\) (cioè la pi�
 
 <div class="qq" data-id="q14-esistenza"><div class="d">La forma canonica di Sylvester si ottiene con la stessa base della forma canonica metrica?</div>
 <div class="r">No: la metrica usa una base ortonormale (autovettori di norma 1), e \(\vv x\mapsto\vv y\) è un'isometria; la forma di Sylvester riscala i vettori per \(1/\sqrt{|\lambda_j|}\), perdendo l'ortonormalità, ma ha coefficienti solo \(\pm1\) (e \(0\)).</div></div>
+
 </section>
 
 <section data-tappa="vedere">
@@ -200,40 +201,41 @@ il criterio dice solo che \(Q\) non è definita. Bisogna passare agli autovalori
 <div class="qq tuo"><div class="d">Passo 4: controllo con gli autovalori (Teorema 4) e con Cartesio.</div>
 <div class="r">\(p(\lambda)={{forme_quadratiche.t_p}}\): segni \(-,+,-,+\), tre cambi, quindi tre autovalori positivi (\({{forme_quadratiche.t_ev}}\)), segnatura \((3,0,0)\): definita positiva.</div></div>
 <p class="sympy">Verificato con SymPy.</p>
+
 </section>
 
 <section data-tappa="allenarsi">
 <h2>Esercizi</h2>
 
-<div class="ex" data-id="14.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Matrice di una forma</div>
+<div class="ex" data-id="15.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Matrice di una forma</div>
 <div class="testo">Scrivi la matrice simmetrica della forma quadratica \(Q(x,y,z)={{forme_quadratiche.e01_Q}}\).</div>
 <div class="auto" data-chiede="elemento (1,2) della matrice:" data-val="-2"></div>
 <div class="hint">Il coefficiente di \(x_jx_k\) è \(2a_{jk}\).</div>
 <div class="sol">Diagonale: \(3,\,5,\,-1\). Termini misti: \(-4xy\Rightarrow a_{12}=-2\), \(6xz\Rightarrow a_{13}=3\), \(2yz\Rightarrow a_{23}=1\): \(A={{forme_quadratiche.e01_A}}\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
-<div class="ex" data-id="14.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Il caso \(2\times2\)</div>
+<div class="ex" data-id="15.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Il caso \(2\times2\)</div>
 <div class="testo">Classifica \(Q(x,y)={{forme_quadratiche.e11_Q}}\) usando il determinante.</div>
 <div class="auto" data-chiede="det della matrice associata:" data-val="-7"></div>
 <div class="hint">La matrice è \(\begin{bmatrix}a&c/2\\c/2&b\end{bmatrix}\): attenzione al \(6xy\).</div>
 <div class="sol">\(A={{forme_quadratiche.e11_A}}\), \(\det(A)={{forme_quadratiche.e11_det}}&lt;0\): \(Q\) è indefinita (autovalori \({{forme_quadratiche.e11_ev}}\), uno positivo e uno negativo). Controllo: \(Q(1,0)=2&gt;0\) e \(Q(1,-1)=-3&lt;0\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
-<div class="ex" data-id="14.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Criterio di Sylvester</div>
+<div class="ex" data-id="15.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Criterio di Sylvester</div>
 <div class="testo">Classifica \(Q(x,y,z)={{forme_quadratiche.e12_Q}}\) con il criterio di Sylvester.</div>
 <div class="auto" data-chiede="\(\Delta_3\) =" data-val="8"></div>
 <div class="hint">Matrice \(A={{forme_quadratiche.e12_A}}\): calcola i tre minori di testa.</div>
 <div class="sol">\(\Delta_1={{forme_quadratiche.e12_D1}}\); \(\Delta_2={{forme_quadratiche.e12_D2calc}}={{forme_quadratiche.e12_D2}}\); \(\Delta_3={{forme_quadratiche.e12_D3calc}}={{forme_quadratiche.e12_D3}}\). Tutti positivi: per (a) \(Q\) è definita positiva.</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
-<div class="ex" data-id="14.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Definita negativa</div>
+<div class="ex" data-id="15.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Definita negativa</div>
 <div class="testo">Mostra che \(Q(x,y)={{forme_quadratiche.e13_Q}}\) è definita negativa in due modi: con Sylvester e studiando \(-Q\).</div>
 <div class="hint">\(Q\) è definita negativa se e solo se \(-Q\) è definita positiva.</div>
 <div class="sol">\(A={{forme_quadratiche.e13_A}}\): \(\Delta_1=-1&lt;0\), \(\Delta_2=\det(A)={{forme_quadratiche.e13_det}}&gt;0\), cioè \((-1)^k\Delta_k&gt;0\): per (b) definita negativa.
 Altrimenti: \(-Q={{forme_quadratiche.e13_mQ}}\) vale \(0\) solo se \(y=0\) e \(x+y=0\), cioè in \((0,0)\), ed è \(\ge0\): definita positiva, quindi \(Q\) è definita negativa.</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
-<div class="ex" data-id="14.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Un parametro, due variabili</div>
+<div class="ex" data-id="15.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Un parametro, due variabili</div>
 <div class="testo">Al variare di \(k\in\R\), classifica \(Q_k(x,y)={{forme_quadratiche.e21_Q}}\).</div>
 <div class="auto" data-chiede="\(Q_k\) semidefinita positiva non definita per k =" data-val="2"></div>
 <div class="hint">\(A_k={{forme_quadratiche.e21_A}}\): \(\det(A_k)\) e segno di \(k\).</div>
@@ -241,7 +243,7 @@ Altrimenti: \(-Q={{forme_quadratiche.e13_mQ}}\) vale \(0\) solo se \(y=0\) e \(x
 Se \(k=2\): \(\det=0\), gli autovalori sono \(k+2=4\) e \(k-2=0\): semidefinita positiva non definita. Se \(k=-2\): autovalori \(0\) e \(-4\): semidefinita negativa non definita.</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
-<div class="ex" data-id="14.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Un parametro, tre variabili</div>
+<div class="ex" data-id="15.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Un parametro, tre variabili</div>
 <div class="testo">Al variare di \(k\in\R\), classifica \(Q_k(x,y,z)={{forme_quadratiche.e22_Q}}\).</div>
 <div class="auto" data-chiede="\(Q_k\) semidefinita non definita per k =" data-val="1"></div>
 <div class="hint">Matrice \(A_k={{forme_quadratiche.e22_A}}\). Quando un minore si annulla, passa a Cartesio.</div>
@@ -249,7 +251,7 @@ Se \(k=2\): \(\det=0\), gli autovalori sono \(k+2=4\) e \(k-2=0\): semidefinita 
 Se \(k=1\): \(\Delta_3=0\) e \(A_1={{forme_quadratiche.e22_A1}}\) ha \(p(\lambda)={{forme_quadratiche.e22_p1}}\), cioè autovalori \({{forme_quadratiche.e22_ev1}}\) (Cartesio: segni \(-,+,-\), due positivi; \(p(-\lambda)\) senza cambi di segno, nessuno negativo; uno nullo): segnatura \((2,0,1)\), semidefinita positiva non definita.</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
-<div class="ex" data-id="14.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Segnatura con autovalore nullo</div>
+<div class="ex" data-id="15.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Segnatura con autovalore nullo</div>
 <div class="testo">Sia \(Q(x,y,z)={{forme_quadratiche.e31_Q}}\). Trova la segnatura con la regola di Cartesio, scrivi la forma canonica di Sylvester e un vettore non nullo \(\vv v\) con \(Q(\vv v)=0\) che sia anche nel nucleo di \(A\).</div>
 <div class="auto" data-chiede="segnatura (n₊, n₋, n₀):" data-val="1.1.1|(1.1.1)|1;1;1"></div>
 <div class="hint">\(A={{forme_quadratiche.e31_A}}\). Il polinomio caratteristico ha \(\lambda\) come fattore.</div>
@@ -257,7 +259,7 @@ Se \(k=1\): \(\Delta_3=0\) e \(A_1={{forme_quadratiche.e22_A1}}\) ha \(p(\lambda
 Un vettore del nucleo di \(A\): \(\ker(A)=\span\{{{forme_quadratiche.e31_ker}}\}\), e per ogni \(\vv v\) del nucleo \(Q(\vv v)=\langle A\vv v,\vv v\rangle=0\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
-<div class="ex" data-id="14.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema finale</div>
+<div class="ex" data-id="15.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema finale</div>
 <div class="testo">Sia \(Q_k(x,y,z)={{forme_quadratiche.eF_Q}}\), con \(k\in\R\).
 (a) Scrivere la matrice \(A_k\) di \(Q_k\) e stabilire, al variare di \(k\), se \(Q_k\) è definita, semidefinita o indefinita.
 (b) Per \(k=3\) determinare la segnatura di \(Q_3\) e la sua forma canonica di Sylvester.
@@ -271,43 +273,37 @@ Se \(|k|=1\): \(\Delta_2=\Delta_3=0\), non definita; gli autovalori sono \(2,\,1
 <p class="fonte">Esercizio nello stile delle Parti B, costruito per il sito.</p>
 <p class="sympy">Verificato con SymPy.</p></div>
 
-<div class="ex" data-id="14.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso (tappa 13)</div>
+<div class="ex" data-id="15.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso (tappa 14)</div>
 <div class="testo">Diagonalizza ortogonalmente \(A={{forme_quadratiche.eR_A}}\), cioè trova \(S\) ortogonale e \(D\) diagonale con \(S^TAS=D\), e deduci il segno della forma \(Q={{forme_quadratiche.eR_Q}}\).</div>
 <div class="hint">Polinomio caratteristico, autovettori, poi normalizzali: gli autovettori di autovalori distinti sono già ortogonali (teorema spettrale).</div>
 <div class="sol">\(p(\lambda)={{forme_quadratiche.eR_p}}\): autovalori \(6\) e \(1\). \(\ker(A-6I)=\span\{(2,1)\}\), \(\ker(A-I)=\span\{(1,-2)\}\), ortogonali tra loro. Normalizzando, \(S={{forme_quadratiche.eR_S}}\), \(D={{forme_quadratiche.eR_D}}\), e \(Q={{forme_quadratiche.eR_Qy}}\): definita positiva.</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <h2>Crocette</h2>
-<div class="mc" data-id="14.c.1" data-ans="B" data-sim><div class="q">La matrice simmetrica associata a \(Q(x,y)={{forme_quadratiche.m1_Q}}\) è</div>
+<div class="mc" data-id="15.c.1" data-ans="B" data-sim><div class="q">La matrice simmetrica associata a \(Q(x,y)={{forme_quadratiche.m1_Q}}\) è</div>
 <ol><li>\({{forme_quadratiche.m1_a}}\)</li><li>\({{forme_quadratiche.m1_b}}\)</li><li>\({{forme_quadratiche.m1_c}}\)</li><li>\({{forme_quadratiche.m1_d}}\)</li></ol>
 <div class="spieg">Il coefficiente \(6\) di \(xy\) vale \(2a_{12}\), quindi \(a_{12}=a_{21}=3\); la matrice deve essere simmetrica.</div></div>
-
-<div class="mc" data-id="14.c.2" data-ans="C" data-sim><div class="q">\(A\) è simmetrica \(3\times3\) con \(\Delta_1=1\), \(\Delta_2=0\), \(\Delta_3=0\). Allora la forma \(Q\)</div>
+<div class="mc" data-id="15.c.2" data-ans="C" data-sim><div class="q">\(A\) è simmetrica \(3\times3\) con \(\Delta_1=1\), \(\Delta_2=0\), \(\Delta_3=0\). Allora la forma \(Q\)</div>
 <ol><li>è definita positiva</li><li>è semidefinita positiva ma non definita</li><li>non è definita né positiva né negativa</li><li>è indefinita</li></ol>
 <div class="spieg">Se fosse definita, per Sylvester (a) o (b) tutti i minori sarebbero non nulli. Con minori nulli può essere semidefinita oppure indefinita: servono gli autovalori.</div></div>
-
-<div class="mc" data-id="14.c.3" data-ans="A" data-sim><div class="q">Il polinomio caratteristico di una matrice simmetrica \(3\times3\) è \(p(\lambda)={{forme_quadratiche.m3_p}}\). La segnatura è</div>
+<div class="mc" data-id="15.c.3" data-ans="A" data-sim><div class="q">Il polinomio caratteristico di una matrice simmetrica \(3\times3\) è \(p(\lambda)={{forme_quadratiche.m3_p}}\). La segnatura è</div>
 <ol><li>\((2,1,0)\)</li><li>\((1,2,0)\)</li><li>\((1,1,1)\)</li><li>\((3,0,0)\)</li></ol>
 <div class="spieg">Segni \(-,+,-\): due cambi, due autovalori positivi. \(p(-\lambda)={{forme_quadratiche.m3_pm}}\): segni \(+,-,-\), un cambio, un autovalore negativo. Termine noto non nullo: \(n_0=0\).</div></div>
-
-<div class="mc" data-id="14.c.4" data-ans="D" data-sim><div class="q">Per una matrice simmetrica \(A\), la forma \(Q\) è definita negativa se e solo se</div>
+<div class="mc" data-id="15.c.4" data-ans="D" data-sim><div class="q">Per una matrice simmetrica \(A\), la forma \(Q\) è definita negativa se e solo se</div>
 <ol><li>\(\Delta_k&gt;0\) per ogni \(k\)</li><li>\(\Delta_1&lt;0\) e \(\Delta_2&lt;0\)</li><li>tutti gli autovalori sono \(\ge0\)</li><li>\((-1)^k\Delta_k&gt;0\) per ogni \(k\)</li></ol>
 <div class="spieg">È il punto (b) del criterio di Sylvester: i minori di \(-A\) sono \((-1)^k\Delta_k\) e devono essere positivi.</div></div>
-
-<div class="mc" data-id="14.c.5" data-ans="B" data-sim><div class="q">La forma con matrice \(A={{forme_quadratiche.m5_A}}\) è</div>
+<div class="mc" data-id="15.c.5" data-ans="B" data-sim><div class="q">La forma con matrice \(A={{forme_quadratiche.m5_A}}\) è</div>
 <ol><li>definita positiva, perché gli elementi diagonali sono positivi</li><li>indefinita</li><li>semidefinita positiva</li><li>definita negativa</li></ol>
 <div class="spieg">\(\det(A)=1-4&lt;0\): per il caso \(2\times2\) è indefinita (\(Q(1,-1)=-2&lt;0\), \(Q(1,1)=6&gt;0\)).</div></div>
 
 <h2>Esempi (Parte C)</h2>
-<div class="esc" data-id="14.e.1"><div class="testo">Si dia un esempio di matrice simmetrica \(2\times2\) con tutti gli elementi diagonali positivi la cui forma quadratica non sia definita positiva. Si giustifichi.</div>
+<div class="esc" data-id="15.e.1"><div class="testo">Si dia un esempio di matrice simmetrica \(2\times2\) con tutti gli elementi diagonali positivi la cui forma quadratica non sia definita positiva. Si giustifichi.</div>
 <div class="sol">\(A={{forme_quadratiche.m5_A}}\). Gli elementi diagonali sono \(1&gt;0\), ma \(\det(A)=-3&lt;0\): per il caso \(2\times2\) la forma è indefinita; direttamente \(Q(1,-1)=1-4+1=-2&lt;0\).
 Il Teorema 4 spiega perché: il segno è determinato dagli autovalori (\(3\) e \(-1\)), non dagli elementi diagonali.</div></div>
-
-<div class="esc" data-id="14.e.2"><div class="testo">Si dia un esempio di forma quadratica \(Q\) su \(\R^3\) semidefinita positiva e non definita, con tutti i coefficienti non nulli (in modo che non sia diagonale). Si giustifichi.</div>
+<div class="esc" data-id="15.e.2"><div class="testo">Si dia un esempio di forma quadratica \(Q\) su \(\R^3\) semidefinita positiva e non definita, con tutti i coefficienti non nulli (in modo che non sia diagonale). Si giustifichi.</div>
 <div class="sol">\(Q(x,y,z)=(x+y+z)^2\), con matrice \(A={{forme_quadratiche.e2_A}}\) (autovalori \(3,0,0\)). \(Q\ge0\) perché è un quadrato, quindi è semidefinita positiva; \(Q(1,-1,0)=0\) con \((1,-1,0)\neq\vv0\): non è definita.
 Per il Teorema 4 gli autovalori sono tutti \(\ge0\) e uno è nullo.</div></div>
-
-<div class="esc" data-id="14.e.3"><div class="testo">Si dia un esempio di matrice simmetrica \(3\times3\) con \(\Delta_1&gt;0\) e \(\Delta_2&gt;0\) ma non definita positiva. Si giustifichi.</div>
+<div class="esc" data-id="15.e.3"><div class="testo">Si dia un esempio di matrice simmetrica \(3\times3\) con \(\Delta_1&gt;0\) e \(\Delta_2&gt;0\) ma non definita positiva. Si giustifichi.</div>
 <div class="sol">\(A={{forme_quadratiche.e3_A}}\): \(\Delta_1=1\), \(\Delta_2=1\), \(\Delta_3=-1&lt;0\). Non vale (a), non vale (b) (\(\Delta_1&gt;0\)), tutti i minori sono non nulli: per (c) è indefinita. Direttamente \(Q(0,0,1)=-1&lt;0\).
 Questo mostra che servono tutti i minori, non solo i primi due.</div></div>
 </section>

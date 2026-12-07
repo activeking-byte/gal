@@ -1,4 +1,4 @@
-<!--meta {"id":"sistemi","n":1,"t":"Sistemi lineari e metodo di eliminazione di Gauss","fonte":"Lezione 1 · ALG cap. 2","req":[]}-->
+<!--meta {"id": "sistemi", "n": 1, "t": "Sistemi lineari e metodo di eliminazione di Gauss", "fonte": "Lezione 1 · ALG cap. 2", "req": []}-->
 <section data-tappa="capire">
 <h2>Sistemi lineari</h2>
 <p>In tutto il corso \(\K\) indica il campo degli scalari: \(\K=\R\) oppure \(\K=\C\). Il simbolo \(:=\) si legge
@@ -74,7 +74,7 @@ Il rango \(\rk(U)\) di una matrice a scala \(U\) è il numero delle sue righe no
 Il rango \(\rk(A)\) di una matrice qualsiasi è il rango di una matrice a scala \(U\) ottenuta da \(A\) con il MEG.</div>
 
 <div class="note">La forma a scala ottenuta con il MEG non è unica, ma il suo numero di pivot sì: per questo
-\(\rk(A)\) è ben definito. Gli appunti lo usano qui senza dimostrarlo; lo si giustifica nella tappa 6
+\(\rk(A)\) è ben definito. Gli appunti lo usano qui senza dimostrarlo; lo si giustifica nella tappa 5
 (rango per righe e per colonne).</div>
 
 <div class="qq" data-id="q01-rango-max"><div class="d">Una matrice \(m\times n\) può avere rango maggiore di \(m\)? E di \(n\)?</div>
@@ -103,6 +103,7 @@ nelle colonne \(1,2,4\) e nessuno nell'ultima. Quante soluzioni? Quali variabili
 <div class="pq"><b>PERCHÉ funziona la sostituzione all'indietro?</b> In una matrice a scala l'ultima riga non nulla
 contiene una sola variabile dipendente (quella del suo pivot) più variabili libere; risolta quella, la riga sopra
 contiene una sola dipendente nuova, e così via.</div>
+
 </section>
 
 <section data-tappa="vedere">
@@ -135,6 +136,7 @@ omogeneo, e i parametri sono \(4-\rk(A)=2\).</p>
 <p class="sympy">Verificato con SymPy.</p>
 <div class="pq"><b>PERCHÉ due parametri?</b> Ci sono \(4\) incognite e \(2\) pivot: ogni colonna senza pivot dà una
 variabile libera. Nella tappa 2 questo diventa il teorema di Rouché-Capelli: \(n-\rk(A)\) parametri.</div>
+
 </section>
 
 <section data-tappa="allenarsi">
@@ -224,15 +226,12 @@ esistono, ci sono almeno due variabili libere e quindi infinite soluzioni.</div>
 <li>può avere una sola soluzione</li><li>ha sempre infinite soluzioni</li></ol>
 <div class="spieg">Il rango è al più \(3\): se \(\rk(A)=\rk([A|\vv b])=3\) la soluzione è unica. Può anche non averne (pivot
 nell'ultima colonna) o averne infinite.</div></div>
-
 <div class="mc" data-id="01.c.2" data-ans="B" data-sim><div class="q">Il rango di \({{sistemi.mc2_Q}}\) è</div>
 <ol><li>\(1\)</li><li>\(2\)</li><li>\(3\)</li><li>\(0\)</li></ol>
 <div class="spieg">La seconda riga è il doppio della prima, la terza no: dopo il MEG restano due righe non nulle.</div></div>
-
 <div class="mc" data-id="01.c.3" data-ans="D" data-sim><div class="q">Quale operazione <b>non</b> conserva l'insieme delle soluzioni?</div>
 <ol><li>\(R_2\to R_2-5R_1\)</li><li>\(R_1\leftrightarrow R_3\)</li><li>\(R_2\to -3R_2\)</li><li>\(R_2\to 0\cdot R_2\)</li></ol>
 <div class="spieg">Moltiplicare per \(0\) non è invertibile: l'equazione diventa \(0=0\) e le soluzioni possono aumentare.</div></div>
-
 <div class="mc" data-id="01.c.4" data-ans="A" data-sim><div class="q">Una matrice completa a scala ha i pivot nelle colonne \(1\), \(3\) e nell'ultima colonna (termini noti). Il sistema</div>
 <ol><li>non ha soluzioni</li><li>ha una sola soluzione</li><li>ha infinite soluzioni</li><li>ha soluzioni solo se è omogeneo</li></ol>
 <div class="spieg">Un pivot nella colonna dei termini noti corrisponde a una riga \(0=c\) con \(c\neq0\).</div></div>
@@ -243,7 +242,6 @@ con i pivot nella seconda e nella quarta colonna. Si giustifichi.</div>
 <div class="hint">Le colonne prima del primo pivot sono nulle; la riga di rango mancante è nulla e sta in fondo.</div>
 <div class="sol">\(\begin{bmatrix}0&1&5&2\\0&0&0&3\\0&0&0&0\end{bmatrix}\). Zeri iniziali \(l=1,3,4\) con \(l_3=n=4\): è a scala.
 I pivot sono \(1\) (colonna 2) e \(3\) (colonna 4); le righe non nulle sono due, quindi il rango è \(2\).</div></div>
-
 <div class="esc" data-id="01.e.2"><div class="testo">Si dia un esempio di sistema di \(2\) equazioni in \(3\) incognite
 senza soluzioni. Si giustifichi.</div>
 <div class="sol">\(\begin{cases}x+y+z=1\\ x+y+z=2\end{cases}\). Con \(R_2\to R_2-R_1\) la seconda riga diventa \(0=1\): un pivot

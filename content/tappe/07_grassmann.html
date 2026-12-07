@@ -1,4 +1,4 @@
-<!--meta {"id":"grassmann","n":8,"t":"Somma e intersezione di sottospazi, formula di Grassmann","fonte":"Lezione 8 · ALG pp. 180-184, p. 197 (prop. 8.5-8.7), pp. 239-242","req":["posizione"]}-->
+<!--meta {"id": "grassmann", "n": 7, "t": "Somma e intersezione di sottospazi, formula di Grassmann", "fonte": "Lezione 8 · ALG pp. 180-184, p. 197 (prop. 8.5-8.7), pp. 239-242", "req": ["cambio-base"]}-->
 <section data-tappa="capire">
 <h2>Completamento a base</h2>
 <p><b>Problema.</b> Sia \(V\) uno spazio vettoriale con \(n:=\dim V&lt;\infty\) e siano \(\vv v_1,\dots,\vv v_k\in V\), \(k&lt;n\), linearmente indipendenti.
@@ -8,7 +8,7 @@ Trovare una base di \(V\) che contenga questi \(k\) vettori.</p>
 <div class="enunciato">Siano \(\vv v_1,\dots,\vv v_k\in\K^n\) linearmente indipendenti. Si scriva la matrice \([\vv v_1|\dots|\vv v_k|\vv e_1|\dots|\vv e_n]\) e la si riduca con il MEG.
 Le colonne della matrice di partenza che corrispondono ai pivot formano una base di \(\K^n\) che contiene \(\vv v_1,\dots,\vv v_k\).
 In uno spazio \(V\) qualsiasi di dimensione \(n\) si fissa una base e si lavora nelle coordinate, tramite l'isomorfismo \(V\cong\K^n\).</div>
-<p class="senza">Senza dimostrazione negli appunti: la ricetta si appoggia sul fatto che le colonne pivot di una matrice sono una base dello span delle sue colonne (tappa 6).</p></div>
+<p class="senza">Senza dimostrazione negli appunti: la ricetta si appoggia sul fatto che le colonne pivot di una matrice sono una base dello span delle sue colonne (tappa 4).</p></div>
 
 <div class="pq"><b>PERCHÉ i vettori dati vanno messi per primi?</b> Le colonne pivot si scelgono da sinistra a destra: una colonna è pivot se non è combinazione delle precedenti.
 I vettori \(\vv v_1,\dots,\vv v_k\) sono indipendenti, quindi sono tutti pivot, e le colonne \(\vv e_j\) vengono aggiunte solo se servono. Mettendo prima i \(\vv e_j\) si otterrebbe
@@ -200,7 +200,7 @@ Ad esempio, ogni retta per l'origine non contenuta in un piano \(W\) è un compl
 <div class="r">No. \(U=\span\{\vv e_2\}\) e \(U'=\span\{(1,1)\}\): \(W\cap U=W\cap U'=\{\vv0\}\) e \(\dim W+\dim U=2\), quindi \(W\oplus U=W\oplus U'=\R^2\) (Grassmann), ma \(U\neq U'\).</div></div>
 
 <p><b>Complemento ortogonale.</b> In \(\R^n\) esiste un complemento privilegiato \(W^\perp:=\{\vv u\in\R^n:\forall\vv w\in W\ \ \vv u\perp\vv w\}\), con \(W\oplus W^\perp=\R^n\);
-se \(W=\span\{\vv w_1,\dots,\vv w_k\}\), allora \(W^\perp=\ker([\vv w_1|\dots|\vv w_k]^T)\). Se ne riparla nella tappa 15.</p>
+se \(W=\span\{\vv w_1,\dots,\vv w_k\}\), allora \(W^\perp=\ker([\vv w_1|\dots|\vv w_k]^T)\). Se ne riparla nella tappa 13.</p>
 
 <h2>Somma diretta di \(m\) spazi</h2>
 <div class="def" id="d-somma-m" data-req="d-somma-interna"><span class="nome">Somma diretta di \(m\) sottospazi</span>
@@ -210,6 +210,7 @@ Esempio: \(\R^m=\span\{\vv e_1\}\oplus\dots\oplus\span\{\vv e_m\}\).</div>
 
 <div class="qq" data-id="q08-m"><div class="d">Perché per \(m\ge3\) non basta chiedere che le intersezioni a coppie siano \(\{\vv0\}\)?</div>
 <div class="r">Tre rette distinte per l'origine in \(\R^2\) hanno intersezioni a coppie \(\{\vv0\}\), ma \(\dim\R^2=2&lt;1+1+1\): la scrittura non è unica. Serve l'unicità della scrittura (equivalentemente, che \(L\) sia iniettiva).</div></div>
+
 </section>
 
 <section data-tappa="vedere">
@@ -238,26 +239,27 @@ Il nucleo di \(A\) è generato da \({{grassmann.v_n}}\): \(\vv a_1+\vv a_2-\vv b
 <div class="qq tuo"><div class="d">Passo 4: calcola \(\dim(W_1+W_2)\) con Grassmann e trova una base.</div>
 <div class="r">\(2+2-1=3\). Le colonne pivot di \([\vv g_1|\vv g_2|\vv c_1|\vv c_2]\) sono la 1, la 2 e la 4 (\(\vv c_1\in W_1\) è combinazione di \(\vv g_1,\vv g_2\)): base \(\{\vv g_1,\vv g_2,\vv c_2\}\).</div></div>
 <p class="sympy">Verificato con SymPy.</p>
+
 </section>
 
 <section data-tappa="allenarsi">
 <h2>Esercizi</h2>
 
-<div class="ex" data-id="08.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Completamento a base</div>
+<div class="ex" data-id="07.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Completamento a base</div>
 <div class="testo">In \(\R^3\), \(\vv v_1={{grassmann.e01_v1}}\) e \(\vv v_2={{grassmann.e01_v2}}\) sono indipendenti. Applicando la ricetta con la matrice \([\vv v_1|\vv v_2|\vv e_1|\vv e_2|\vv e_3]\), quale vettore \(\vv e_i\) va aggiunto per ottenere una base di \(\R^3\)?</div>
 <div class="auto" data-chiede="indice i del vettore e_i aggiunto:" data-val="1|e1|e_1"></div>
 <div class="hint">Le colonne pivot sono le prime non combinazione delle precedenti: \(\vv v_1,\vv v_2\) lo sono, e \(\vv e_1\) non sta in \(\span\{\vv v_1,\vv v_2\}\)?</div>
 <div class="sol">La forma ridotta di \({{grassmann.e01_C}}\) è \({{grassmann.e01_Cr}}\): pivot nelle colonne \(1,2,3\), cioè \(\vv v_1,\vv v_2,\vv e_1\). Si aggiunge \(\vv e_1\), e \(\{\vv v_1,\vv v_2,\vv e_1\}\) è una base di \(\R^3\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
-<div class="ex" data-id="08.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Formula di Grassmann</div>
+<div class="ex" data-id="07.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Formula di Grassmann</div>
 <div class="testo">In \(\R^5\), \(W_1\) ha dimensione \(3\), \(W_2\) ha dimensione \(4\) e \(\dim(W_1+W_2)=5\). Quanto vale \(\dim(W_1\cap W_2)\)?</div>
 <div class="auto" data-chiede="dim(W₁∩W₂):" data-val="2"></div>
 <div class="hint">Risolvi la formula di Grassmann rispetto a \(\dim(W_1\cap W_2)\).</div>
 <div class="sol">\(\dim(W_1\cap W_2)=\dim W_1+\dim W_2-\dim(W_1+W_2)=3+4-5=2\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
-<div class="ex" data-id="08.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Intersezione di due piani</div>
+<div class="ex" data-id="07.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Intersezione di due piani</div>
 <div class="testo">In \(\R^3\) siano \(W_1:x+2y-z=0\) e \(W_2:2x-y+z=0\). Trova una base di \(W_1\cap W_2\) e dai la terza coordinata del suo vettore con prima coordinata \(1\).</div>
 <div class="auto" data-chiede="terza coordinata:" data-val="-5"></div>
 <div class="hint">\(W_1\cap W_2\) è l'insieme delle soluzioni del sistema delle due equazioni.</div>
@@ -265,7 +267,7 @@ Il nucleo di \(A\) è generato da \({{grassmann.v_n}}\): \(\vv a_1+\vv a_2-\vv b
 Base: \(\{{{grassmann.e12_d}}\}\), e \(\dim(W_1\cap W_2)=1\). Controllo: \(1-6+5=0\), \(2+3-5=0\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
-<div class="ex" data-id="08.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Somma diretta in \(\R^3\)</div>
+<div class="ex" data-id="07.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Somma diretta in \(\R^3\)</div>
 <div class="testo">Sia \(W_1=\span\{{{grassmann.e13_h1}},{{grassmann.e13_h2}}\}\subset\R^3\). Per \(W_2=\span\{{{grassmann.e13_k1}}\}\) e per \(W_2'=\span\{{{grassmann.e13_k2}}\}\), dire se \(\R^3=W_1\oplus W_2\) e se \(\R^3=W_1\oplus W_2'\). Quanto vale \(\dim(W_1\cap W_2)\)?</div>
 <div class="auto" data-chiede="dim(W₁∩W₂):" data-val="1"></div>
 <div class="hint">Controlla se il vettore di \(W_2\) sta in \(W_1\). Per \(W_2'\) basta che \(\vv h_1,\vv h_2,\vv k_2\) siano indipendenti.</div>
@@ -273,7 +275,7 @@ Base: \(\{{{grassmann.e12_d}}\}\), e \(\dim(W_1\cap W_2)=1\). Controllo: \(1-6+5
 Per \(W_2'\): \(\det[\vv h_1|\vv h_2|\vv k_2]\neq0\), quindi i tre vettori sono una base di \(\R^3\), \(W_1\cap W_2'=\{\vv0\}\) e \(\R^3=W_1\oplus W_2'\) (Grassmann: \(2+1-0=3\)).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
-<div class="ex" data-id="08.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Somma e intersezione di polinomi</div>
+<div class="ex" data-id="07.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Somma e intersezione di polinomi</div>
 <div class="testo">In \(\mathcal P_3\) (polinomi di grado \(\le3\)) siano \(W_1=\span\{x^2+x,\ x+1\}\) e \(W_2=\span\{x^2-1,\ x^3+x\}\). Determina una base di \(W_1+W_2\) e una di \(W_1\cap W_2\). Quanto vale \(\dim(W_1+W_2)\)?</div>
 <div class="auto" data-chiede="dim(W₁+W₂):" data-val="3"></div>
 <div class="hint">Passa alle coordinate \((a_0,a_1,a_2,a_3)\) tramite l'isomorfismo \(\mathcal P_3\cong\R^4\) e usa il MEG sulle quattro colonne.</div>
@@ -283,7 +285,7 @@ base di \(W_1+W_2\) è \(\{x^2+x,\ x+1,\ x^3+x\}\), \(\dim=3\). Per Grassmann \(
 base di \(W_1\cap W_2\) è \(\{x^2-1\}\). Non è somma diretta.</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
-<div class="ex" data-id="08.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Matrici simmetriche e triangolari</div>
+<div class="ex" data-id="07.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Matrici simmetriche e triangolari</div>
 <div class="testo">In \(\M_\R(3,3)\) siano \(S\) il sottospazio delle matrici simmetriche e \(T\) quello delle triangolari alte. Determina \(S\cap T\), \(\dim(S\cap T)\) e \(\dim(S+T)\). Che cosa è \(S+T\)?</div>
 <div class="auto" data-chiede="dim(S∩T):" data-val="3"></div>
 <div class="hint">Una matrice simmetrica e triangolare alta ha gli elementi sotto la diagonale nulli e, per simmetria, anche quelli sopra.</div>
@@ -291,13 +293,13 @@ base di \(W_1\cap W_2\) è \(\{x^2-1\}\). Non è somma diretta.</div>
 quindi \(S+T=\M_\R(3,3)\) (un sottospazio di dimensione massima è tutto lo spazio). La somma non è diretta.</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
-<div class="ex" data-id="08.2.3" data-g="2"><div class="titolo"><span class="g">2</span>Complemento</div>
+<div class="ex" data-id="07.2.3" data-g="2"><div class="titolo"><span class="g">2</span>Complemento</div>
 <div class="testo">In \(\R^3\), \(W\) è il piano \(z=3y\). Trova un complemento di \(W\) e uno diverso.</div>
 <div class="hint">Base di \(W\) (\(x\) e \(y\) libere), poi completa a base di \(\R^3\).</div>
 <div class="sol">\(W=\span\{(1,0,0),(0,1,3)\}\). Con la ricetta su \([(1,0,0)|(0,1,3)|\vv e_1|\vv e_2|\vv e_3]\) il terzo pivot è \(\vv e_2\) (\(\vv e_1\) è già in \(W\)): \(U=\span\{\vv e_2\}\) è un complemento.
 Anche \(U'=\span\{\vv e_3\}\) lo è: \((0,0,1)\notin W\) perché \(1\neq3\cdot0\), quindi \(W\cap U'=\{\vv0\}\) e \(2+1=3\).</div></div>
 
-<div class="ex" data-id="08.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Somma diretta con parametro</div>
+<div class="ex" data-id="07.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Somma diretta con parametro</div>
 <div class="testo">In \(\R^4\) sia \(W_k=\span\{(1,k,0,1),(0,1,k,0)\}\) e \(W=\ker(E)\), con \(E={{grassmann.e31_E}}\). Per quale \(k\in\R\) la somma \(W_k+W\) <i>non</i> è diretta? Per tale \(k\) trova una base di \(W_k\cap W\).</div>
 <div class="auto" data-chiede="valore di k:" data-val="1"></div>
 <div class="hint">\(\dim W_k=2\) per ogni \(k\) e \(\dim W=2\): la somma è diretta se e solo se \(W_k\cap W=\{\vv0\}\), cioè se un vettore \(s_1(1,k,0,1)+s_2(0,1,k,0)\) soddisfa \(E\vv x=\vv0\) solo con \(s_1=s_2=0\).</div>
@@ -307,7 +309,7 @@ Il determinante dei coefficienti è \({{grassmann.e31_dt}}\): il sistema ha solo
 Inoltre \(W=\span\{{{grassmann.e31_wb1}},{{grassmann.e31_wb2}}\}\) e \(\dim(W_1+W)=2+2-1=3\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
-<div class="ex" data-id="08.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema finale</div>
+<div class="ex" data-id="07.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema finale</div>
 <div class="testo">In \(\R^4\) siano \(W_1=\span\{{{grassmann.eF_u1}},{{grassmann.eF_u2}}\}\) e, al variare di \(k\in\R\), \(W_2=\span\{{{grassmann.eF_w1}},{{grassmann.eF_w2}}\}\).
 (a) Determinare i valori di \(k\) per cui \(W_1\cap W_2\neq\{\vv0\}\).
 (b) Per tale valore di \(k\), determinare una base di \(W_1\cap W_2\) e una base di \(W_1+W_2\).
@@ -324,45 +326,39 @@ Il nucleo di \(D\) è generato da \({{grassmann.eF_N}}\): \(-\vv u_1+\vv u_2+\vv
 <p class="fonte">Esercizio nello stile delle Parti B, costruito per il sito.</p>
 <p class="sympy">Verificato con SymPy.</p></div>
 
-<div class="ex" data-id="08.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso (tappa 6)</div>
+<div class="ex" data-id="07.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso (tappa 5)</div>
 <div class="testo">Con \(W_1,W_2\) del problema finale e \(k=-1\), sia \(L:W_1\oplus W_2\to\R^4\), \(L(\vv w_1,\vv w_2):=\vv w_1+\vv w_2\). Usa il teorema di rango più nullità per calcolare \(\dim\ker(L)\).</div>
 <div class="auto" data-chiede="dim ker(L):" data-val="1"></div>
 <div class="sol">\(\dim(W_1\oplus W_2)=2+2=4\) e \(\im(L)=W_1+W_2\) ha dimensione \(3\): \(\dim\ker(L)=4-3=1\). È \(\dim(W_1\cap W_2)\), come nella dimostrazione di Grassmann.</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <h2>Crocette</h2>
-<div class="mc" data-id="08.c.1" data-ans="C" data-sim><div class="q">\(W_1,W_2\subset\R^5\) hanno dimensione \(3\) e \(3\), e \(\dim(W_1\cap W_2)=1\). Allora \(\dim(W_1+W_2)\) vale</div>
+<div class="mc" data-id="07.c.1" data-ans="C" data-sim><div class="q">\(W_1,W_2\subset\R^5\) hanno dimensione \(3\) e \(3\), e \(\dim(W_1\cap W_2)=1\). Allora \(\dim(W_1+W_2)\) vale</div>
 <ol><li>\(7\)</li><li>\(6\)</li><li>\(5\)</li><li>\(4\)</li></ol>
 <div class="spieg">\(3+3-1=5\), e \(5=\dim\R^5\): \(W_1+W_2=\R^5\).</div></div>
-
-<div class="mc" data-id="08.c.2" data-ans="A" data-sim><div class="q">Per sottospazi \(W_1,W_2\) di \(V\), quale affermazione è sempre vera?</div>
+<div class="mc" data-id="07.c.2" data-ans="A" data-sim><div class="q">Per sottospazi \(W_1,W_2\) di \(V\), quale affermazione è sempre vera?</div>
 <ol><li>\(W_1\cap W_2\) è un sottospazio</li><li>\(W_1\cup W_2\) è un sottospazio</li><li>\(\dim(W_1+W_2)=\dim W_1+\dim W_2\)</li><li>\(W_1+W_2=W_1\cup W_2\)</li></ol>
 <div class="spieg">Proposizione 1. L'unione non è in generale un sottospazio, la dimensione della somma richiede \(-\dim(W_1\cap W_2)\) e la somma contiene anche vettori fuori dall'unione.</div></div>
-
-<div class="mc" data-id="08.c.3" data-ans="D" data-sim><div class="q">\(W_1,W_2\) sono due piani distinti di \(\R^3\) passanti per l'origine. Allora</div>
+<div class="mc" data-id="07.c.3" data-ans="D" data-sim><div class="q">\(W_1,W_2\) sono due piani distinti di \(\R^3\) passanti per l'origine. Allora</div>
 <ol><li>\(W_1\cap W_2=\{\vv0\}\)</li><li>\(\dim(W_1+W_2)=4\)</li><li>\(\R^3=W_1\oplus W_2\)</li><li>\(W_1+W_2=\R^3\) e \(W_1\cap W_2\) è una retta</li></ol>
 <div class="spieg">\(W_1\neq W_2\) implica \(W_1+W_2\supsetneq W_1\), quindi \(\dim(W_1+W_2)=3\) e \(\dim(W_1\cap W_2)=2+2-3=1\). La somma non è diretta.</div></div>
-
-<div class="mc" data-id="08.c.4" data-ans="B" data-sim><div class="q">Sia \(W\) una retta per l'origine in \(\R^3\). I suoi complementi sono</div>
+<div class="mc" data-id="07.c.4" data-ans="B" data-sim><div class="q">Sia \(W\) una retta per l'origine in \(\R^3\). I suoi complementi sono</div>
 <ol><li>uno solo</li><li>i piani per l'origine che non contengono \(W\)</li><li>le rette per l'origine diverse da \(W\)</li><li>non esistono</li></ol>
 <div class="spieg">Un complemento \(U\) deve avere dimensione \(2\) e \(W\cap U=\{\vv0\}\), cioè \(W\not\subset U\). Ce ne sono infiniti.</div></div>
-
-<div class="mc" data-id="08.c.5" data-ans="C"><div class="q">\(U\) ha dimensione \(2\) e \(V\) ha dimensione \(3\). Allora \(\dim(U\oplus V)\) vale</div>
+<div class="mc" data-id="07.c.5" data-ans="C"><div class="q">\(U\) ha dimensione \(2\) e \(V\) ha dimensione \(3\). Allora \(\dim(U\oplus V)\) vale</div>
 <ol><li>\(6\)</li><li>\(1\)</li><li>\(5\)</li><li>\(3\)</li></ol>
 <div class="spieg">Proposizione 3: la base \(\{(\vv u_i,\vv0),(\vv0,\vv v_j)\}\) ha \(2+3\) elementi.</div></div>
 
 <h2>Esempi (Parte C)</h2>
-<div class="esc" data-id="08.e.1"><div class="testo">Si dia un esempio di due sottospazi \(W_1,W_2\) di \(\R^2\) tali che \(W_1\cup W_2\) non sia un sottospazio di \(\R^2\). Si giustifichi.</div>
+<div class="esc" data-id="07.e.1"><div class="testo">Si dia un esempio di due sottospazi \(W_1,W_2\) di \(\R^2\) tali che \(W_1\cup W_2\) non sia un sottospazio di \(\R^2\). Si giustifichi.</div>
 <div class="hint">Due rette distinte per l'origine.</div>
 <div class="sol">\(W_1=\span\{\vv e_1\}\) e \(W_2=\span\{\vv e_2\}\) sono sottospazi. \(\vv e_1,\vv e_2\in W_1\cup W_2\), ma \(\vv e_1+\vv e_2=(1,1)\notin W_1\cup W_2\) (non ha una coordinata nulla):
 l'unione non è chiusa rispetto alla somma. Si noti che \(W_1+W_2=\R^2\) è invece un sottospazio (Proposizione 2).</div></div>
-
-<div class="esc" data-id="08.e.2"><div class="testo">Si dia un esempio di due sottospazi di \(\R^4\), entrambi di dimensione \(2\), la cui somma ha dimensione \(3\). Si giustifichi.</div>
+<div class="esc" data-id="07.e.2"><div class="testo">Si dia un esempio di due sottospazi di \(\R^4\), entrambi di dimensione \(2\), la cui somma ha dimensione \(3\). Si giustifichi.</div>
 <div class="hint">Serve \(\dim(W_1\cap W_2)=1\): prendi due sottospazi che condividono un solo vettore della base.</div>
 <div class="sol">\(W_1=\span\{\vv e_1,\vv e_2\}\), \(W_2=\span\{\vv e_2,\vv e_3\}\). Per la Proposizione 2, \(W_1+W_2=\span\{\vv e_1,\vv e_2,\vv e_3\}\), di dimensione \(3\). Coerentemente, \(W_1\cap W_2=\span\{\vv e_2\}\)
 e per Grassmann \(2+2-1=3\). La somma non è diretta.</div></div>
-
-<div class="esc" data-id="08.e.3"><div class="testo">Si dia un esempio di un sottospazio \(W\) di \(\R^3\) con due complementi diversi. Si giustifichi.</div>
+<div class="esc" data-id="07.e.3"><div class="testo">Si dia un esempio di un sottospazio \(W\) di \(\R^3\) con due complementi diversi. Si giustifichi.</div>
 <div class="hint">Prendi \(W\) una retta e due piani per l'origine che non la contengono.</div>
 <div class="sol">\(W=\span\{\vv e_1\}\), \(U=\span\{\vv e_2,\vv e_3\}\), \(U'=\span\{(1,1,0),\vv e_3\}\). \(W\cap U=\{\vv0\}\): un vettore \(a\vv e_2+b\vv e_3\) è multiplo di \(\vv e_1\) solo se \(a=b=0\).
 \(W\cap U'=\{\vv0\}\): \(a(1,1,0)+b\vv e_3=(a,a,b)\) è multiplo di \(\vv e_1\) solo se \(a=0\) (seconda coordinata) e quindi \(b=0\).

@@ -1,4 +1,4 @@
-<!--meta {"id":"diagonalizzazione","n":11,"t":"Criterio di diagonalizzabilità","fonte":"Lezione 11, parte 2 · ALG cap. 6 §§6.1-6.3","req":["autovalori"]}-->
+<!--meta {"id": "diagonalizzazione", "n": 11, "t": "Criterio di diagonalizzabilità", "fonte": "Lezione 11, parte 2 · ALG cap. 6 §§6.1-6.3", "req": ["autovalori"]}-->
 <section data-tappa="capire">
 <h2>Il problema</h2>
 <p>Ricordiamo (tappa 10): per ogni autovalore \(\lambda_0\) di una matrice quadrata \(A\) si ha \(1\le m_g(\lambda_0)\le m_a(\lambda_0)\), con
@@ -194,13 +194,14 @@ Per \(n=2\): \(p(\lambda)=\lambda^2-\tr(A)\lambda+\det(A)\).</div>
 
 <div class="note"><b>Osservazione A.</b> Matrici simili hanno gli stessi autovalori, con le stesse molteplicità algebriche (e quindi stessa traccia e stesso determinante). Inoltre, se \(B=S^{-1}AS\) e \(\vv v\) è un autovettore di
 \(B\) relativo a \(\lambda\), allora \(A(S\vv v)=SB\vv v=S(\lambda\vv v)=\lambda S\vv v\): \(\vv u:=S\vv v\) è un autovettore di \(A\) relativo a \(\lambda\).<br>
-<b>Osservazione B.</b> Se \(L:V\to V\) è un endomorfismo con \(\dim V&lt;\infty\), le matrici rappresentative di \(L\) rispetto a basi diverse sono simili (tappa 5). Quindi \(p_A\) non dipende dalla base: si chiama
+<b>Osservazione B.</b> Se \(L:V\to V\) è un endomorfismo con \(\dim V&lt;\infty\), le matrici rappresentative di \(L\) rispetto a basi diverse sono simili (tappa 6). Quindi \(p_A\) non dipende dalla base: si chiama
 <i>polinomio caratteristico di \(L\)</i>.<br>
 <b>Osservazione C.</b> Il viceversa del Teorema 2 <u>non</u> è vero: \(p_A=p_B\) non implica che \(A\) e \(B\) siano simili. Controesempio: \(I={{diagonalizzazione.c_I2}}\) e \(J={{diagonalizzazione.c_J}}\) hanno entrambe \(p(\lambda)=(1-\lambda)^2\), ma \(S^{-1}IS=I\neq J\)
 per ogni \(S\) invertibile (e infatti \(I\) è diagonalizzabile, \(J\) no: \(\rk(J-I)=1\), \(m_g(1)=1&lt;2\)).</div>
 
 <div class="qq" data-id="q11-viceversa-simili"><div class="d">Due matrici hanno lo stesso polinomio caratteristico. Puoi concludere che sono simili? E se hanno anche lo stesso rango?</div>
 <div class="r">No (Osservazione C). Anche con lo stesso rango non basta in generale; per matrici diagonalizzabili con lo stesso \(p\) invece sì: sono entrambe simili a una stessa \(D\).</div></div>
+
 </section>
 
 <section data-tappa="vedere">
@@ -232,6 +233,7 @@ quanti autovettori indipendenti ci sono davvero (\(m_g=n-\rk\)).</div>
 <div class="qq tuo"><div class="d">Passo 4: controllo. Quanto valgono \(\tr A\) e \(\det A\) e che cosa concordano?</div>
 <div class="r">\(\tr A=2+2+3=7\), \(\det A=2\cdot2\cdot3=12\), come la somma e il prodotto degli autovalori con molteplicità.</div></div>
 <p class="sympy">Verificato con SymPy.</p>
+
 </section>
 
 <section data-tappa="allenarsi">
@@ -293,7 +295,7 @@ Se \(k&gt;0\): due radici non reali distinte (\(1\pm i\sqrt k\)): diagonalizzabi
 <div class="testo">\(A={{diagonalizzazione.e31_A}}\). (a) Diagonalizza \(A\). (b) Dimostra che se \(A=SDS^{-1}\) è invertibile, allora \(A^{-1}=SD^{-1}S^{-1}\), e deduci gli autovalori di \(A^{-1}\).
 (c) Calcola \(A^{-1}\). Quale è l'autovalore minore di \(A^{-1}\)?</div>
 <div class="auto" data-chiede="autovalore minore di \(A^{-1}\):" data-val="1/5|0.2"></div>
-<div class="hint">\((XYZ)^{-1}=Z^{-1}Y^{-1}X^{-1}\) (tappa 3). \(D\) è invertibile perché nessun autovalore è \(0\) (\(\det A\neq0\)).</div>
+<div class="hint">\((XYZ)^{-1}=Z^{-1}Y^{-1}X^{-1}\) (tappa 2). \(D\) è invertibile perché nessun autovalore è \(0\) (\(\det A\neq0\)).</div>
 <div class="sol">(a) \(\tr A=7\), \(\det A={{diagonalizzazione.e31_det}}\): \(p_A(\lambda)={{diagonalizzazione.e31_p}}=(\lambda-2)(\lambda-5)\). Autovettori: \((1,-2)\) per \(2\), \((1,1)\) per \(5\). \(S={{diagonalizzazione.e31_S}}\), \(D={{diagonalizzazione.e31_D}}\).
 (b) \(\det A=\prod\lambda_i\neq0\), quindi nessun \(\lambda_i\) è nullo e \(D\) è invertibile con \(D^{-1}=\diag(\lambda_i^{-1})\). Allora \((SDS^{-1})^{-1}=(S^{-1})^{-1}D^{-1}S^{-1}=SD^{-1}S^{-1}\):
 \(A^{-1}\) è diagonalizzabile con gli stessi autovettori e autovalori \(1/\lambda_i\).
@@ -331,19 +333,15 @@ Controllo con \(A^{10}={{diagonalizzazione.e13_A10}}\): \(2047\cdot(-1022)-(-102
 <div class="mc" data-id="11.c.1" data-ans="B" data-sim><div class="q">Una matrice reale \(4\times4\) ha \(4\) autovalori reali distinti. Allora</div>
 <ol><li>non è diagonalizzabile</li><li>è diagonalizzabile su \(\R\)</li><li>è diagonalizzabile su \(\C\) ma non su \(\R\)</li><li>dipende dalle molteplicità geometriche</li></ol>
 <div class="spieg">Corollario (II): \(n\) autovalori reali distinti sono tutti semplici, quindi regolari e reali. Le molteplicità geometriche sono automaticamente \(1\).</div></div>
-
 <div class="mc" data-id="11.c.2" data-ans="D" data-sim><div class="q">\(A\) è \(5\times5\) e \(\lambda\) è un autovalore con \(m_a(\lambda)=3\) e \(\rk(A-\lambda I)=3\). Allora</div>
 <ol><li>\(\lambda\) è regolare</li><li>\(\dim\ker(A-\lambda I)=3\)</li><li>non si può stabilire se \(A\) è diagonalizzabile</li><li>\(A\) non è diagonalizzabile</li></ol>
 <div class="spieg">\(m_g(\lambda)=5-3=2&lt;3=m_a(\lambda)\): \(\lambda\) è irregolare e per il Teorema 1 \(A\) non è diagonalizzabile.</div></div>
-
 <div class="mc" data-id="11.c.3" data-ans="A" data-sim><div class="q">Una matrice \(2\times2\) ha \(\tr A=5\) e \(\det A=6\). I suoi autovalori sono</div>
 <ol><li>\(2\) e \(3\)</li><li>\(1\) e \(6\)</li><li>\(5\) e \(6\)</li><li>\(-2\) e \(-3\)</li></ol>
 <div class="spieg">\(p(\lambda)=\lambda^2-5\lambda+6=(\lambda-2)(\lambda-3)\): somma \(5\), prodotto \(6\).</div></div>
-
 <div class="mc" data-id="11.c.4" data-ans="C" data-sim><div class="q">Quale affermazione è <u>falsa</u>?</div>
 <ol><li>Matrici simili hanno lo stesso determinante</li><li>Matrici simili hanno la stessa traccia</li><li>Matrici con lo stesso polinomio caratteristico sono simili</li><li>Matrici simili hanno gli stessi autovalori</li></ol>
 <div class="spieg">Teorema 2: simili \(\Rightarrow\) stesso \(p\) (quindi stessi autovalori, traccia, determinante). Il viceversa è falso: \(I\) e \(\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}\) hanno lo stesso \(p\) ma non sono simili.</div></div>
-
 <div class="mc" data-id="11.c.5" data-ans="B" data-sim><div class="q">Se \(A=SDS^{-1}\) con \(D\) diagonale, allora \(A^k\) vale</div>
 <ol><li>\(D^k\)</li><li>\(SD^kS^{-1}\)</li><li>\(S^{-1}D^kS\)</li><li>\(S^kDS^{-k}\)</li></ol>
 <div class="spieg">I fattori \(S^{-1}S\) intermedi si semplificano: \(A^k=SD^kS^{-1}\). Con \(S^{-1}D^kS\) l'ordine sarebbe sbagliato (con \(A=SDS^{-1}\)).</div></div>
@@ -353,12 +351,10 @@ Controllo con \(A^{10}={{diagonalizzazione.e13_A10}}\): \(2047\cdot(-1022)-(-102
 <div class="hint">Cerca un polinomio caratteristico senza radici reali: la rotazione di \(90^\circ\).</div>
 <div class="sol">\(A=\begin{bmatrix}0&amp;-1\\1&amp;0\end{bmatrix}\). \(p_A(\lambda)=\lambda^2+1\) ha le radici distinte \(\pm i\), quindi due autovalori semplici (regolari). Per il Corollario (I) \(A\) è diagonalizzabile su \(\C\);
 poiché gli autovalori non sono reali, per il Teorema 1a non lo è su \(\R\).</div></div>
-
 <div class="esc" data-id="11.e.2"><div class="testo">Si diano due matrici \(2\times2\) con lo stesso polinomio caratteristico che non sono simili. Si giustifichi.</div>
 <div class="hint">Una delle due deve essere diagonalizzabile, l'altra no.</div>
 <div class="sol">\(I=\begin{bmatrix}1&amp;0\\0&amp;1\end{bmatrix}\) e \(J=\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}\): \(p_I(\lambda)=p_J(\lambda)=(1-\lambda)^2\). Non sono simili: \(S^{-1}IS=S^{-1}S=I\neq J\) per ogni \(S\) invertibile.
 (Oppure: \(J-I\) ha rango \(1\), \(m_g(1)=1&lt;2\), \(J\) non è diagonalizzabile, mentre \(I\) sì.) Il viceversa del Teorema 2 è falso.</div></div>
-
 <div class="esc" data-id="11.e.3"><div class="testo">Si dia un esempio di matrice \(3\times3\) diagonalizzabile, non diagonale, con un autovalore di molteplicità algebrica \(2\). Si giustifichi.</div>
 <div class="hint">Triangolare inferiore con diagonale \((2,1,1)\) e \(\rk(A-I)=1\).</div>
 <div class="sol">\(A={{diagonalizzazione.ec_A}}\) (non diagonale). \(p_A(\lambda)=(2-\lambda)(1-\lambda)^2\): \(m_a(1)=2\), \(m_a(2)=1\). \(A-I={{diagonalizzazione.ec_AmI}}\) ha rango \(1\), quindi \(m_g(1)=2=m_a(1)\); \(2\) è semplice. Tutti

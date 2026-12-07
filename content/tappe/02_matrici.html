@@ -1,4 +1,4 @@
-<!--meta {"id":"matrici","n":2,"t":"Matrici, Rouché-Capelli, Cramer, inversa","fonte":"Lezioni 2, 2bis, 2tres · ALG cap. 2-3","req":["sistemi"]}-->
+<!--meta {"id": "matrici", "n": 2, "t": "Matrici, Rouché-Capelli, Cramer, inversa, invertibilità del prodotto", "fonte": "Lezioni 2, 2bis, 2tres e 3 · ALG cap. 2-3, §1.3", "req": ["sistemi"]}-->
 <section data-tappa="capire">
 <h2>Operazioni sulle matrici</h2>
 <p>\(\M_\K(m,n)\) indica l'insieme delle matrici \(m\times n\) a elementi in \(\K\). Un vettore di \(\K^n\) si scrive
@@ -169,6 +169,35 @@ sola \([A\,|\,B]\).</p>
 
 <div class="qq" data-id="q02-lato"><div class="d">\(A\) invertibile. La soluzione di \(XA=B\) è \(A^{-1}B\)?</div>
 <div class="r">No: è \(X=BA^{-1}\). Si moltiplica a destra per \(A^{-1}\): \(XAA^{-1}=X\). In generale \(A^{-1}B\neq BA^{-1}\).</div></div>
+
+<h2>Invertibilità del prodotto</h2>
+<div class="thm" id="t-inv-prodotto" data-tipo="teo" data-star data-req="t-invertibilita t-prop-prodotto"><span class="nome">Invertibilità del prodotto</span>
+<div class="enunciato">Siano \(A\) e \(B\) matrici quadrate dello stesso ordine. Allora \(AB\) è invertibile se e solo se sia \(A\) che \(B\)
+sono invertibili, e in tal caso \((AB)^{-1}=B^{-1}A^{-1}\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Necessità. Supponiamo \(AB\) invertibile e poniamo \(C:=(AB)^{-1}\). Allora \(I=(AB)C=A(BC)\).
+<span class="why">Definizione di inversa, poi proprietà associativa.</span></li>
+<li>Quindi \(A\) è invertibile e \(A^{-1}=BC\).
+<span class="why">Condizioni di invertibilità, (ii)⇒(i): basta un'inversa destra.</span></li>
+<li>Similmente \(I=C(AB)=(CA)B\), quindi anche \(B\) è invertibile e \(B^{-1}=CA\).
+<span class="why">Stesso teorema, (iii)⇒(i): basta un'inversa sinistra.</span></li>
+<li>Formula: \(B^{-1}A^{-1}=(CA)A^{-1}=C(AA^{-1})=CI=C=(AB)^{-1}\).
+<span class="why">Si moltiplica a destra per \(A^{-1}\) l'uguaglianza \(B^{-1}=CA\) e si usa l'associatività.</span></li>
+<li>Sufficienza. Se \(A\) e \(B\) sono invertibili, \((B^{-1}A^{-1})(AB)=B^{-1}(A^{-1}A)B=B^{-1}IB=B^{-1}B=I\).
+<span class="why">Associatività; \(A^{-1}A=I\) e \(I\) neutro.</span></li>
+<li>Per le condizioni di invertibilità \(AB\) è invertibile (con inversa \(B^{-1}A^{-1}\)).
+<span class="why">(iii)⇒(i): \(B^{-1}A^{-1}\) è un'inversa sinistra di \(AB\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="L'ordine si inverte: (AB)⁻¹ = B⁻¹A⁻¹, e il prodotto non è commutativo.">Se \(A\), \(B\) sono invertibili, \((A^{-1}B^{-1})(AB)=I\).</li></ul></div>
+
+<div class="pq"><b>PERCHÉ l'ordine si inverte?</b> Per annullare \(AB\) bisogna togliere prima la matrice più vicina:
+\(B^{-1}\) si appoggia a \(B\) solo se \(A^{-1}\) ha già annullato \(A\). Come togliersi calze e scarpe: in ordine inverso.</div>
+
+<div class="qq" data-id="q03-inv-prod"><div class="d">Nella necessità, quale teorema serve per dire che \(A\) è invertibile sapendo solo che \(A(BC)=I\)?</div>
+<div class="r">Le condizioni di invertibilità, (ii)⇒(i): per una matrice quadrata basta un'inversa destra. Senza quel teorema
+si saprebbe solo \(A(BC)=I\), non \((BC)A=I\).</div></div>
+
 </section>
 
 <section data-tappa="vedere">
@@ -190,6 +219,7 @@ sola \([A\,|\,B]\).</p>
 <div class="qq tuo"><div class="d">Passo 3: leggi \(A^{-1}\) e controlla un elemento di \(AA^{-1}\).</div>
 <div class="r">\(A^{-1}={{matrici.v2_inv}}\). Per esempio la riga 1 di \(A\), \((1,2,0)\), per la colonna 1 di \(A^{-1}\), \((-1,1,-1)\), dà \(-1+2+0=1\).</div></div>
 <p class="sympy">Verificato con SymPy.</p>
+
 </section>
 
 <section data-tappa="allenarsi">
@@ -221,6 +251,12 @@ sola \([A\,|\,B]\).</p>
 <div class="testo">Calcola l'inversa di \(M={{matrici.e13_M}}\) con la formula e verifica \(MM^{-1}=I_2\).</div>
 <div class="auto" data-chiede="ad − bc =" data-val="1"></div>
 <div class="sol">\(ad-bc=6-5=1\neq0\): \(M^{-1}={{matrici.e13_Mi}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="02.1.4" data-g="1"><div class="titolo"><span class="g">1</span>Inversa del prodotto</div>
+<div class="testo">Con \(A={{spazi.e12_A}}\) e \(B={{spazi.e12_B}}\) calcola \((AB)^{-1}\) senza calcolare \(AB\). Confronta con \(A^{-1}B^{-1}\).</div>
+<div class="sol">\(A^{-1}={{spazi.e12_Ai}}\), \(B^{-1}={{spazi.e12_Bi}}\). \((AB)^{-1}=B^{-1}A^{-1}={{spazi.e12_ABi}}\), mentre
+\(A^{-1}B^{-1}={{spazi.e12_sbagliata}}\) è diversa.</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="02.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Inversa \(3\times3\) con MEG-J</div>
@@ -272,34 +308,34 @@ dopo \(R_3\to R_3-2R_2\) il rango è \(2\). Quindi \(A_k\) è invertibile se e s
 <ol><li>non ha soluzioni per qualche \(\vv b\)</li><li>ha infinite soluzioni per ogni \(\vv b\)</li>
 <li>ha un'unica soluzione per ogni \(\vv b\)</li><li>ha infinite soluzioni solo se \(\vv b=\vv0\)</li></ol>
 <div class="spieg">\([A|\vv b]\) ha \(3\) righe, quindi rango \(\le3=\rk(A)\): sempre compatibile. Le soluzioni dipendono da \(5-3=2\) parametri.</div></div>
-
 <div class="mc" data-id="02.c.2" data-ans="A" data-sim><div class="q">La matrice \({{matrici.mc_C}}\):</div>
 <ol><li>è singolare</li><li>ha inversa \(\tfrac12\begin{bmatrix}2&-4\\-1&2\end{bmatrix}\)</li><li>ha rango \(2\)</li><li>è invertibile perché non ha righe nulle</li></ol>
 <div class="spieg">\(ad-bc=4-4=0\): singolare. La seconda riga è metà della prima, rango \(1\).</div></div>
-
 <div class="mc" data-id="02.c.3" data-ans="D" data-sim><div class="q">\(A\), \(B\) invertibili di ordine \(n\). Quale uguaglianza è vera <b>sempre</b>?</div>
 <ol><li>\(AB=BA\)</li><li>\((A+B)^{-1}=A^{-1}+B^{-1}\)</li><li>\((AB)^T=A^TB^T\)</li><li>\((A^T)^T=A\)</li></ol>
 <div class="spieg">(A) il prodotto non è commutativo; (B) falso già per \(A=B=I\); (C) l'ordine si inverte: \((AB)^T=B^TA^T\).</div></div>
-
 <div class="mc" data-id="02.c.4" data-ans="C" data-sim><div class="q">Sia \(D={{matrici.mc_D}}\). Allora \(D^2\) è</div>
 <ol><li>\(I_2\)</li><li>\(\begin{bmatrix}1&1\\0&1\end{bmatrix}\)</li><li>\({{matrici.mc_D2}}\)</li><li>\(\begin{bmatrix}1&1\\0&2\end{bmatrix}\)</li></ol>
 <div class="spieg">Riga per colonna: l'elemento \((1,2)\) è \(1\cdot1+1\cdot1=2\).</div></div>
-
 <div class="mc" data-id="02.c.5" data-ans="A" data-sim><div class="q">\(A\) quadrata di ordine \(n\), e il sistema \(A\vv x=\vv 0\) ha una soluzione non nulla. Allora</div>
 <ol><li>\(A\vv x=\vv b\) non ha un'unica soluzione per nessun \(\vv b\)</li><li>\(A\) è invertibile</li><li>\(\rk(A)=n\)</li><li>\(A\vv x=\vv b\) ha soluzioni per ogni \(\vv b\)</li></ol>
 <div class="spieg">Non vale (vi), quindi non vale nessuna delle condizioni di invertibilità, in particolare (vii). (D) è (v) senza unicità ed è falsa, per esempio, per \(A=0\).</div></div>
+<div class="mc" data-id="02.c.6" data-ans="B" data-sim><div class="q">Sia \(C={{spazi.mc_C}}\) e \(D={{spazi.mc_D}}\). Allora \(CD\)</div>
+<ol><li>è invertibile perché \(D\) lo è</li><li>è singolare</li><li>ha inversa \(D^{-1}C^{-1}\)</li><li>è uguale a \(DC\)</li></ol>
+<div class="spieg">\(C\) è singolare (\(ad-bc=0\)); per l'invertibilità del prodotto, \(CD\) è invertibile solo se lo sono entrambe.</div></div>
 
 <h2>Esempi (Parte C)</h2>
 <div class="esc" data-id="02.e.1"><div class="testo">Si diano due matrici \(A,B\in\M_\R(2,2)\) non nulle con \(AB=0\). Si giustifichi, e si spieghi perché nessuna delle due può essere invertibile.</div>
 <div class="hint">Se \(A\) fosse invertibile, moltiplica \(AB=0\) a sinistra per \(A^{-1}\).</div>
 <div class="sol">\(A={{matrici.c_N1}}\), \(B={{matrici.c_N2}}\): il prodotto riga per colonna dà \(0\) in ogni posto. Se \(A\) fosse invertibile,
 \(B=A^{-1}(AB)=A^{-1}0=0\), assurdo; analogamente per \(B\) moltiplicando a destra per \(B^{-1}\).</div></div>
-
 <div class="esc" data-id="02.e.2"><div class="testo">Si dia un esempio di matrice \(3\times3\) singolare senza elementi nulli. Si giustifichi.</div>
 <div class="sol">\(\begin{bmatrix}1&2&3\\2&4&6\\1&1&1\end{bmatrix}\): \(R_2\to R_2-2R_1\) dà una riga nulla, quindi il rango è al più \(2&lt;3\)
 e per le condizioni di invertibilità ((iv)) la matrice è singolare.</div></div>
-
 <div class="esc" data-id="02.e.3"><div class="testo">Si dia un esempio di sistema \(3\times3\) che ha un'unica soluzione e si giustifichi usando il teorema di Cramer.</div>
 <div class="sol">\(x+y=1,\ y+z=0,\ z=2\). La matrice dei coefficienti \(\begin{bmatrix}1&1&0\\0&1&1\\0&0&1\end{bmatrix}\) è a scala con \(3\) pivot:
 rango \(3=n\), quindi per Cramer la soluzione esiste ed è unica (\(z=2\), \(y=-2\), \(x=3\)).</div></div>
+<div class="esc" data-id="02.e.4"><div class="testo">Si dia un esempio di due matrici \(A,B\in\M_\R(2,2)\) singolari con \(A+B\) invertibile. Si giustifichi.</div>
+<div class="sol">\(A=\begin{bmatrix}1&0\\0&0\end{bmatrix}\), \(B=\begin{bmatrix}0&0\\0&1\end{bmatrix}\): entrambe hanno rango \(1&lt;2\), quindi sono
+singolari; \(A+B=I_2\) è invertibile. L'insieme delle matrici singolari non è chiuso per la somma (non è un sottospazio).</div></div>
 </section>

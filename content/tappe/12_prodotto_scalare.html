@@ -1,4 +1,4 @@
-<!--meta {"id":"prodotto-scalare","n":12,"t":"Prodotti scalari, spazi euclidei, basi ortogonali","fonte":"Lezione 11bis · ALG cap. 7 §§2-3 pp. 348-362, §4 pp. 363-367","req":["diagonalizzazione"]}-->
+<!--meta {"id": "prodotto-scalare", "n": 12, "t": "Prodotti scalari, spazi euclidei, basi ortogonali", "fonte": "Lezione 11bis · ALG cap. 7 §§2-3 pp. 348-362, §4 pp. 363-367", "req": ["diagonalizzazione"]}-->
 <section data-tappa="capire">
 <h2>Forme bilineari e prodotti scalari</h2>
 <div class="def" id="d-prodotto-cartesiano"><span class="nome">Prodotto cartesiano</span>
@@ -19,7 +19,7 @@ Non è simmetrica: \(\det[\vv y\,|\,\vv x]=-\det[\vv x\,|\,\vv y]\).</div>
 Sia \(V\) uno spazio vettoriale su \(\R\) (non necessariamente \(\R^n\)). Un <i>prodotto scalare</i> (o <i>prodotto interno</i>) in \(V\) è una forma
 bilineare \(\langle\cdot,\cdot\rangle:V\times V\to\R\) che soddisfa: (i) simmetria, \(\langle\vv u,\vv v\rangle=\langle\vv v,\vv u\rangle\);
 (ii) definita positività, \(\langle\vv v,\vv v\rangle\ge0\), e \(\langle\vv v,\vv v\rangle=0\) solo se \(\vv v=\vv0\).
-Il <i>prodotto scalare standard</i> di \(\R^n\) è \(\langle\vv x,\vv y\rangle:=\sum_{i=1}^nx_iy_i=\vv x^T\vv y\) (tappa 7).</div>
+Il <i>prodotto scalare standard</i> di \(\R^n\) è \(\langle\vv x,\vv y\rangle:=\sum_{i=1}^nx_iy_i=\vv x^T\vv y\) (tappa 8).</div>
 
 <div class="note"><b>Cinque forme bilineari su \(\R^2\)</b>, scritte come \(\mathcal L(\vv x,\vv y)=\vv x^TG\vv y\):
 <ul>
@@ -246,6 +246,7 @@ Se \(\mathcal B\) è ortonormale, \(c_i=\langle\vv v,\vv v_i\rangle\).</div>
 
 <div class="pq"><b>PERCHÉ funziona?</b> Prendere il prodotto scalare con \(\vv v_j\) "isola" la componente di \(\vv v\) lungo \(\vv v_j\): le altre componenti sono ortogonali a \(\vv v_j\) e spariscono.
 Ogni \(c_j\vv v_j\) è proprio la proiezione ortogonale di \(\vv v\) sulla retta \(\span\{\vv v_j\}\): \(c_j\) è il coefficiente di Fourier del teorema sulla proiezione.</div>
+
 </section>
 
 <section data-tappa="vedere">
@@ -273,6 +274,7 @@ Ogni \(c_j\vv v_j\) è proprio la proiezione ortogonale di \(\vv v\) sulla retta
 <div class="qq tuo"><div class="d">Passo 4: controlla il risultato.</div>
 <div class="r">\({{prodotto_scalare.v2_c0}}\cdot1+{{prodotto_scalare.v2_c1}}\cdot x+{{prodotto_scalare.v2_c2}}\left({{prodotto_scalare.v2_p2}}\right)=3x^2+2x+1=q\).</div></div>
 <p class="sympy">Verificato con SymPy.</p>
+
 </section>
 
 <section data-tappa="allenarsi">
@@ -359,26 +361,22 @@ Quindi \(\vv c={{prodotto_scalare.eF_c}}\). Controllo: \(\tfrac32\vv e_1-\tfrac1
 <div class="hint">Autovalori: \(\det(A-\lambda I)=0\). Poi Teorema 4 per le coordinate.</div>
 <div class="sol">\(\det(A-\lambda I)=(2-\lambda)^2-1=0\): \(\lambda=3,1\). Autovettori \(\vv r_1=(1,1)\) per \(3\) e \(\vv r_2=(1,-1)\) per \(1\) (\(A\vv r_1=3\vv r_1\), \(A\vv r_2=\vv r_2\)).
 \(\langle\vv r_1,\vv r_2\rangle=1-1=0\): base ortogonale di \(\R^2\). Coordinate: \(c_1=\dfrac{3+1}{2}=2\), \(c_2=\dfrac{3-1}{2}=1\), \(\vv c={{prodotto_scalare.eR_c}}\); controllo \(2(1,1)+(1,-1)=(3,1)\).
-Questa ortogonalità non è un caso: la matrice è simmetrica (tappa 13).</div>
+Questa ortogonalità non è un caso: la matrice è simmetrica (tappa 14).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <h2>Crocette</h2>
 <div class="mc" data-id="12.c.1" data-ans="B" data-sim><div class="q">Quale delle seguenti forme su \(\R^2\) è un prodotto scalare?</div>
 <ol><li>\(x_1y_1+2(x_1y_2+x_2y_1)+x_2y_2\)</li><li>\(3x_1y_1+x_1y_2+x_2y_1+x_2y_2\)</li><li>\(x_1y_1+x_1y_2+x_2y_1+x_2y_2\)</li><li>\(x_1y_2-x_2y_1\)</li></ol>
 <div class="spieg">(B): \(G=\begin{bmatrix}3&amp;1\\1&amp;1\end{bmatrix}\) simmetrica, \(\det=2&gt;0\), \(\mathcal L(\vv x,\vv x)=2x_1^2+(x_1+x_2)^2\gt0\). (A) ha \(\det G=-3&lt;0\), non è definita positiva. (C) è semidefinita: \(\mathcal L(\vv x,\vv x)=(x_1+x_2)^2\). (D) non è simmetrica.</div></div>
-
 <div class="mc" data-id="12.c.2" data-ans="C" data-sim><div class="q">In uno spazio euclideo \(\|\vv u+\vv v\|^2=\|\vv u\|^2+\|\vv v\|^2\) se e solo se</div>
 <ol><li>\(\vv u=\vv v\)</li><li>\(\vv u\) e \(\vv v\) sono linearmente dipendenti</li><li>\(\langle\vv u,\vv v\rangle=0\)</li><li>\(\|\vv u\|=\|\vv v\|\)</li></ol>
 <div class="spieg">Per Carnot \(\|\vv u+\vv v\|^2=\|\vv u\|^2+\|\vv v\|^2+2\langle\vv u,\vv v\rangle\): l'uguaglianza vale se e solo se \(\langle\vv u,\vv v\rangle=0\) (Pitagora e suo inverso).</div></div>
-
 <div class="mc" data-id="12.c.3" data-ans="A" data-sim><div class="q">Se \(|\langle\vv v,\vv w\rangle|=\|\vv v\|\,\|\vv w\|\), allora</div>
 <ol><li>\(\vv v\) e \(\vv w\) sono linearmente dipendenti</li><li>\(\vv v\perp\vv w\)</li><li>\(\|\vv v\|=\|\vv w\|\)</li><li>\(\vv v=\vv w\)</li></ol>
 <div class="spieg">Caso di uguaglianza nel Teorema 2. Per vettori ortogonali non nulli \(\langle\vv v,\vv w\rangle=0\) e \(\|\vv v\|\|\vv w\|\neq0\): (B) è l'opposto.</div></div>
-
 <div class="mc" data-id="12.c.4" data-ans="D" data-sim><div class="q">In \(\R^3\) con il prodotto standard, quale affermazione è <i>falsa</i>?</div>
 <ol><li>Tre vettori non nulli a due a due ortogonali sono una base</li><li>Un sistema ortogonale di vettori non nulli è linearmente indipendente</li><li>La base canonica è ortonormale</li><li>Quattro vettori non nulli a due a due ortogonali formano una base ortogonale</li></ol>
 <div class="spieg">(D) è falsa: quattro vettori non nulli ortogonali sarebbero indipendenti (Teorema 3), ma in \(\R^3\) non esistono quattro vettori indipendenti (\(\dim\R^3=3\)): un tale sistema non esiste. (A) è il Corollario, (B) il Teorema 3, (C) vero.</div></div>
-
 <div class="mc" data-id="12.c.5" data-ans="B"><div class="q">Le coordinate di \(\vv x=(3,1)\) rispetto alla base ortogonale \(\{(1,1),(1,-1)\}\) di \(\R^2\) sono</div>
 <ol><li>\((4,2)\)</li><li>\((2,1)\)</li><li>\((3,1)\)</li><li>\((1,2)\)</li></ol>
 <div class="spieg">Teorema 4: \(c_1=\langle\vv x,(1,1)\rangle/2=4/2=2\), \(c_2=\langle\vv x,(1,-1)\rangle/2=2/2=1\). (A) dimentica di dividere per \(\|\vv v_j\|^2\): vale solo per basi ortonormali.</div></div>
@@ -386,11 +384,9 @@ Questa ortogonalità non è un caso: la matrice è simmetrica (tappa 13).</div>
 <h2>Esempi (Parte C)</h2>
 <div class="esc" data-id="12.e.1"><div class="testo">Si dia un esempio di forma bilineare simmetrica su \(\R^2\) che non sia un prodotto scalare. Si giustifichi.</div>
 <div class="sol">\(\mathcal L(\vv x,\vv y)=x_1y_1\). È bilineare e simmetrica, ma \(\mathcal L(\vv e_2,\vv e_2)=0\) con \(\vv e_2\neq\vv0\): non è definita positiva (è solo semidefinita). Quindi non è un prodotto scalare.</div></div>
-
 <div class="esc" data-id="12.e.2"><div class="testo">Si dia un esempio di prodotto scalare su \(\R^2\) rispetto al quale i vettori \((1,0)\) e \((1,1)\) siano ortogonali. Si giustifichi.</div>
 <div class="sol">\(\langle\vv x,\vv y\rangle=\vv x^TG\vv y\) con \(G={{prodotto_scalare.ec_G}}\), cioè \(x_1y_1-x_1y_2-x_2y_1+2x_2y_2\). È bilineare e simmetrica (\(G=G^T\)); \(\langle\vv x,\vv x\rangle={{prodotto_scalare.ec_q}}\ge0\), e \(=0\) solo se \(x_2=0\) e \(x_1=x_2\), cioè \(\vv x=\vv0\): definita positiva, quindi un prodotto scalare.
 Inoltre \(\langle(1,0),(1,1)\rangle=(1,-1)\cdot(1,1)=0\). Per il prodotto standard invece \(\langle(1,0),(1,1)\rangle=1\neq0\): l'ortogonalità dipende dal prodotto scalare scelto.</div></div>
-
 <div class="esc" data-id="12.e.3"><div class="testo">Si dia un esempio di vettori non nulli \(\vv u,\vv v\) di \(\R^2\) (prodotto standard) con \(\|\vv u+\vv v\|=\|\vv u\|+\|\vv v\|\). Si giustifichi.</div>
 <div class="sol">\(\vv u=(1,0)\), \(\vv v=(2,0)\): \(\|\vv u+\vv v\|=\|(3,0)\|=3=1+2\). In generale, nella dimostrazione della disuguaglianza triangolare l'uguaglianza richiede \(\langle\vv u,\vv v\rangle=\|\vv u\|\|\vv v\|\), che per Cauchy-Schwarz (caso di uguaglianza) impone che i vettori siano dipendenti, con \(\vv v\) multiplo positivo di \(\vv u\); con \(\vv v=-2\vv u\) si avrebbe invece \(\|\vv u+\vv v\|=1&lt;3\).</div></div>
 </section>
