@@ -1,4 +1,4 @@
-<!--meta {"id":"cambio-base","n":5,"t":"Cambio di base, rette e piani","fonte":"Lezione 5 · ALG pp. 221-224, cap. 1 §§1-4, cap. 4 pp. 210-212","req":["applicazioni"]}-->
+<!--meta {"id": "cambio-base", "n": 6, "t": "Cambio di base", "fonte": "Lezione 5 · ALG pp. 221-224", "req": ["applicazioni"]}-->
 <section data-tappa="capire">
 <h2>Passaggio tra due basi</h2>
 <div class="thm" id="t-passaggio-basi" data-tipo="teo" data-req="d-base t-base-Kn"><span class="nome">Passaggio tra due basi</span>
@@ -49,31 +49,6 @@ a sinistra come una catena.</div>
 <div class="qq" data-id="q05-canonica"><div class="d">Se nel codominio si tiene la base canonica e si cambia solo quella del dominio, quanto vale \(\tilde A\)?</div>
 <div class="r">\(S_W=I\), quindi \(\tilde A=AS_V\): le colonne sono \(L(\tilde{\vv v}_j)\) scritti in coordinate canoniche.</div></div>
 
-<h2>Sistemi di riferimento</h2>
-<p>Un sistema di riferimento nel piano è \((O,\vv u,\vv v)\): un'origine e una base. Si dice <i>cartesiano</i> se \(\vv u\perp\vv v\) e
-\(|\vv u|=|\vv v|=1\). Passando a \((O',\vv u',\vv v')\):
-\(\begin{bmatrix}x_P\\y_P\end{bmatrix}=\begin{bmatrix}x_{O'}\\y_{O'}\end{bmatrix}+S\begin{bmatrix}x'_P\\y'_P\end{bmatrix}\), con \(S\) la matrice di passaggio. La
-rotazione di angolo \(\theta\) ha \(S=\begin{bmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{bmatrix}\).</p>
-
-<h2>Rette e piani</h2>
-<div class="def" id="d-retta-piano" data-req="d-comb-lineare"><span class="nome">Equazioni parametriche di rette e piani</span>
-Una <i>retta</i> è \(\{\vv r_0+t\vv a: t\in\R\}\) con \(\vv a\neq\vv0\) (vettore direzione). Un <i>piano</i> è
-\(\{\vv r_0+t\vv u+s\vv v: t,s\in\R\}\) con \(\vv u,\vv v\) non multipli l'uno dell'altro. La retta per i punti \(A\), \(B\) ha
-\(\vv r_0=\overrightarrow{OA}\), \(\vv a=\overrightarrow{AB}\).</div>
-
-<div class="qq" data-id="q05-retta-cond"><div class="d">Perché nella definizione di retta si chiede \(\vv a\neq\vv0\), e per il piano che \(\vv u,\vv v\) non siano multipli?</div>
-<div class="r">Con \(\vv a=\vv0\) l'insieme è il solo punto \(\vv r_0\). Se \(\vv v=\lambda\vv u\), allora \(t\vv u+s\vv v=(t+\lambda s)\vv u\) e si
-ottiene una retta, non un piano.</div></div>
-
-<p><b>Da cartesiane a parametriche.</b> Le equazioni cartesiane sono un sistema lineare: lo si risolve con il MEG (Rouché-Capelli).
-Un piano di \(\R^3\) è una sola equazione \(ax+by+cz=d\); una retta di \(\R^3\) è un sistema di due equazioni indipendenti.</p>
-
-<p><b>Da parametriche a cartesiane.</b> Bisogna scrivere \(\span\{\vv v_1,\dots,\vv v_k\}\) come nucleo di una matrice:
-si cercano i vettori \(\vv u\) con \(\vv v_j^T\vv u=0\) per ogni \(j\), cioè le soluzioni di \([\vv v_1|\dots|\vv v_k]^T\vv u=\vv0\). Se \(\vv u_1,\dots,\vv u_d\)
-generano queste soluzioni, la matrice con righe \(\vv u_i^T\) dà le equazioni. I termini noti si trovano sostituendo il punto \(\vv r_0\).</p>
-
-<div class="qq" data-id="q05-quante-eq"><div class="d">Quante equazioni cartesiane servono per una retta in \(\R^3\)? E per un piano in \(\R^4\)?</div>
-<div class="r">Retta in \(\R^3\): \(3-1=2\). Piano in \(\R^4\): \(4-2=2\). Il numero di equazioni è \(n\) meno il numero di parametri.</div></div>
 </section>
 
 <section data-tappa="vedere">
@@ -89,52 +64,25 @@ la base non cambia: \(S_W=I_2\).</p>
 <div class="pq"><b>PERCHÉ conviene?</b> Rispetto alla nuova base la matrice è molto più semplice: \(L\) manda \(\tilde{\vv v}_1\) in \(\vv0\) e
 \(\tilde{\vv v}_2,\tilde{\vv v}_3\) nei vettori della base canonica. Scegliere bene la base è l'idea che porta alla diagonalizzazione.</div>
 
-<h2>Tocca a te: da parametriche a cartesiane</h2>
-<p>Piano \(\Pi=\{\vv r_0+t\vv u+s\vv w\}\) con \(\vv r_0={{cambio_base.v2_r0}}\), \(\vv u={{cambio_base.v2_u}}\), \(\vv w={{cambio_base.v2_w}}\).</p>
-<div class="qq tuo"><div class="d">Passo 1: quale sistema risolve il vettore normale \(\vv n\)?</div>
-<div class="r">\(\vv u^T\vv n=0\) e \(\vv w^T\vv n=0\), cioè la matrice con righe \(\vv u^T,\vv w^T\): \({{cambio_base.v2_UT}}\vv n=\vv0\) (già a scala).</div></div>
-<div class="qq tuo"><div class="d">Passo 2: risolvi (una variabile libera) e scegli una soluzione semplice.</div>
-<div class="r">\(n_3=t\), \(n_2=-2t\), \(n_1=-n_2=2t\). Con \(t=1\): \(\vv n={{cambio_base.v2_n}}\).</div></div>
-<div class="qq tuo"><div class="d">Passo 3: trova il termine noto sostituendo \(\vv r_0\), e scrivi l'equazione.</div>
-<div class="r">\(2\cdot1-2\cdot0+2=4\): \(\Pi:\ {{cambio_base.v2_eq}}\).</div></div>
-<p class="sympy">Verificato con SymPy.</p>
 </section>
 
 <section data-tappa="allenarsi">
 <h2>Esercizi</h2>
 
-<div class="ex" data-id="05.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Matrice di passaggio</div>
+<div class="ex" data-id="06.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Matrice di passaggio</div>
 <div class="testo">\(\mathcal B=\{{{cambio_base.e01_b1}},{{cambio_base.e01_b2}}\}\) e \(\tilde{\mathcal B}=\{{{cambio_base.e01_t1}},{{cambio_base.e01_t2}}\}\) sono basi di \(\R^2\). Scrivi la matrice di passaggio \(S\) da \(\mathcal B\) a \(\tilde{\mathcal B}\).</div>
 <div class="auto" data-chiede="elemento (2,2) di S:" data-val="-1"></div>
 <div class="hint">Colonna \(j\) = coordinate di \(\tilde{\vv v}_j\) rispetto a \(\mathcal B\): risolvi \(a(2,1)+b(1,1)=\tilde{\vv v}_j\).</div>
 <div class="sol">\((3,2)=1\cdot(2,1)+1\cdot(1,1)\), \((1,0)=1\cdot(2,1)-1\cdot(1,1)\): \(S={{cambio_base.e01_S}}\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
-<div class="ex" data-id="05.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Cambiare le coordinate</div>
-<div class="testo">Con le basi di 05.0.1, un vettore ha coordinate \(\vv c={{cambio_base.e11_c}}\) rispetto a \(\mathcal B\). Trova le coordinate rispetto a \(\tilde{\mathcal B}\).</div>
+<div class="ex" data-id="06.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Cambiare le coordinate</div>
+<div class="testo">Con le basi di 06.0.1, un vettore ha coordinate \(\vv c={{cambio_base.e11_c}}\) rispetto a \(\mathcal B\). Trova le coordinate rispetto a \(\tilde{\mathcal B}\).</div>
 <div class="auto" data-chiede="coordinate (c̃₁, c̃₂):" data-val="3.1|(3.1)|3;1"></div>
 <div class="sol">\(\tilde{\vv c}=S^{-1}\vv c\), \(S^{-1}={{cambio_base.e11_Si}}\): \(\tilde{\vv c}={{cambio_base.e11_ct}}\). Controllo: \(3(3,2)+1(1,0)=(10,6)=4(2,1)+2(1,1)\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
-<div class="ex" data-id="05.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Retta per due punti</div>
-<div class="testo">Scrivi la retta per \(P=(1,2,-1)\) e \(Q=(3,1,1)\). Stabilisci se passa per \(T={{cambio_base.e12_T}}\) e per \(T'={{cambio_base.e12_T2}}\).</div>
-<div class="sol">\(\vv a=Q-P={{cambio_base.e12_a}}\), \(r=\{(1,2,-1)+t(2,-1,2)\}\). Per \(T\): dalla prima coordinata \(t=2\), e \((1,2,-1)+2(2,-1,2)=(5,0,3)\): sì.
-Per \(T'\) la prima coordinata dà ancora \(t=2\), ma la terza sarebbe \(3\neq2\): no.</div>
-<p class="sympy">Verificato con SymPy.</p></div>
-
-<div class="ex" data-id="05.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Piano per tre punti</div>
-<div class="testo">Trova l'equazione cartesiana del piano per \(A_1=(1,0,0)\), \(A_2=(0,2,0)\), \(A_3=(1,1,1)\).</div>
-<div class="hint">Direzioni \(\vv u=A_2-A_1\), \(\vv w=A_3-A_1\); poi come in "Tocca a te".</div>
-<div class="sol">\(\vv u={{cambio_base.e21_u}}\), \(\vv w={{cambio_base.e21_w}}\). \(-n_1+2n_2=0\), \(n_2+n_3=0\): \(\vv n=(2,1,-1)\). Con \(A_1\): \(2x+y-z=2\).
-Controllo: \(A_2\): \(2\); \(A_3\): \(2+1-1=2\).</div>
-<p class="sympy">Verificato con SymPy.</p></div>
-
-<div class="ex" data-id="05.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Da cartesiane a parametriche</div>
-<div class="testo">Scrivi in forma parametrica la retta \(\begin{cases}x+y-z=2\\ y+2z=1\end{cases}\).</div>
-<div class="sol">Già a scala, libera \(z=t\): \(y=1-2t\), \(x=2-y+z=1+3t\). \(r=\{{{cambio_base.e22_p0}}+t{{cambio_base.e22_d}}\}\).</div>
-<p class="sympy">Verificato con SymPy.</p></div>
-
-<div class="ex" data-id="05.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Una base che semplifica</div>
+<div class="ex" data-id="06.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Una base che semplifica</div>
 <div class="testo">\(L:\R^2\to\R^2\) ha matrice \(A={{cambio_base.e31_M}}\). Calcola la matrice \(\tilde A\) di \(L\) rispetto alla base \(\{(1,1),(1,-1)\}\) (in dominio e codominio). Che cosa fa \(L\) sui due vettori?</div>
 <div class="auto" data-chiede="elemento (1,1) di Ã:" data-val="4"></div>
 <div class="hint">\(\tilde A=S^{-1}AS\) con \(S={{cambio_base.e31_Sb}}\).</div>
@@ -142,7 +90,7 @@ Controllo: \(A_2\): \(2\); \(A_3\): \(2+1-1=2\).</div>
 vettori \(L\) agisce moltiplicando per uno scalare (sono autovettori, tappa 10).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
-<div class="ex" data-id="05.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema finale</div>
+<div class="ex" data-id="06.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema finale</div>
 <div class="testo">Sia \(L:\R^3\to\R^2\) lineare con \(L(1,1,0)=(1,0)\), \(L(0,1,1)=(0,1)\), \(L(1,0,1)=(1,1)\).
 (a) Verificare che \(\tilde{\mathcal B}=\{(1,1,0),(0,1,1),(1,0,1)\}\) è una base di \(\R^3\).
 (b) Determinare la matrice \(A\) di \(L\) rispetto alle basi canoniche.
@@ -158,34 +106,33 @@ Controllo: \(L(1,0,1)=(1,1)\).
 <p class="fonte">Esercizio nello stile delle Parti B, costruito per il sito.</p>
 <p class="sympy">Verificato con SymPy.</p></div>
 
-<div class="ex" data-id="05.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso (tappa 4)</div>
+<div class="ex" data-id="06.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso (tappa 5)</div>
 <div class="testo">Nel problema finale, \(L\) è suriettiva? Iniettiva? Usa le colonne di \(A\) e il nucleo.</div>
 <div class="sol">Suriettiva: \(L(1,0,0)=(1,0)\) e \(L(0,0,1)=(0,1)\) generano \(\R^2\). Non iniettiva: \(\ker(L)=\span\{\vv e_2\}\neq\{\vv0\}\).</div></div>
 
+<div class="ex" data-id="06.R.2" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso (tappa 5: rango)</div>
+<div class="testo">\(A={{dipendenza.eR_A}}\) è la matrice di \(L:\R^2\to\R^2\) nella base canonica e \(S={{dipendenza.eR_S}}\) è la matrice di passaggio dalla canonica a \(\tilde{\mathcal B}\).
+Verifica con il rango che \(\tilde{\mathcal B}\) è una base, calcola la matrice \(\tilde A\) di \(L\) rispetto a \(\tilde{\mathcal B}\), e confronta \(\rk(\tilde A)\) con \(\rk(A)\).</div>
+<div class="auto" data-chiede="rango di Ã:" data-val="1"></div>
+<div class="hint">\(\tilde A=S^{-1}AS\). Se \(\vv x\in\ker(A)\), come sono fatte le coordinate di \(\vv x\) rispetto a \(\tilde{\mathcal B}\)?</div>
+<div class="sol">\(\rk(S)=2\) (colonne non multiple): base. \(S^{-1}={{dipendenza.eR_Si}}\), \(AS={{dipendenza.eR_AS}}\), \(\tilde A=S^{-1}AS={{dipendenza.eR_At}}\). \(\rk(\tilde A)=1=\rk(A)\): cambiare base non cambia il rango (\(r(L)\) dipende da \(L\)).
+Nuclei: \(\ker(A)=\span\{{{dipendenza.eR_k}}\}\), \(\ker(\tilde A)=\span\{{{dipendenza.eR_kt}}\}\) e \(S\cdot{{dipendenza.eR_kt}}={{dipendenza.eR_k}}\): sono lo stesso vettore in coordinate diverse.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
 <h2>Crocette</h2>
-<div class="mc" data-id="05.c.1" data-ans="B" data-sim><div class="q">\(S\) è la matrice di passaggio da \(\mathcal B\) a \(\tilde{\mathcal B}\). Le colonne di \(S\) sono</div>
+<div class="mc" data-id="06.c.1" data-ans="B" data-sim><div class="q">\(S\) è la matrice di passaggio da \(\mathcal B\) a \(\tilde{\mathcal B}\). Le colonne di \(S\) sono</div>
 <ol><li>le coordinate dei vettori di \(\mathcal B\) rispetto a \(\tilde{\mathcal B}\)</li><li>le coordinate dei vettori di \(\tilde{\mathcal B}\) rispetto a \(\mathcal B\)</li>
 <li>i vettori di \(\mathcal B\) in coordinate canoniche</li><li>le righe di \(S^{-1}\)</li></ol>
 <div class="spieg">Teorema di passaggio: colonna \(j\) = coordinate di \(\tilde{\vv v}_j\) rispetto a \(\mathcal B\), e \(\vv c=S\tilde{\vv c}\).</div></div>
-
-<div class="mc" data-id="05.c.2" data-ans="D" data-sim><div class="q">\(L:V\to V\), \(A\) matrice rispetto a \(\mathcal B\), \(S\) passaggio da \(\mathcal B\) a \(\tilde{\mathcal B}\). La matrice rispetto a \(\tilde{\mathcal B}\) è</div>
+<div class="mc" data-id="06.c.2" data-ans="D" data-sim><div class="q">\(L:V\to V\), \(A\) matrice rispetto a \(\mathcal B\), \(S\) passaggio da \(\mathcal B\) a \(\tilde{\mathcal B}\). La matrice rispetto a \(\tilde{\mathcal B}\) è</div>
 <ol><li>\(SAS^{-1}\)</li><li>\(SA\)</li><li>\(AS\)</li><li>\(S^{-1}AS\)</li></ol>
 <div class="spieg">\(\tilde A=S_W^{-1}AS_V\) con \(S_V=S_W=S\).</div></div>
 
-<div class="mc" data-id="05.c.3" data-ans="A" data-sim><div class="q">Il piano \(\{(1,0,0)+t(1,1,0)+s(0,0,1)\}\) ha equazione</div>
-<ol><li>\(x-y=1\)</li><li>\(x+y=1\)</li><li>\(z=0\)</li><li>\(x-y+z=1\)</li></ol>
-<div class="spieg">\(\vv n=(1,-1,0)\) è ortogonale a \((1,1,0)\) e \((0,0,1)\); con il punto \((1,0,0)\) il termine noto è \(1\).</div></div>
-
-<div class="mc" data-id="05.c.4" data-ans="C" data-sim><div class="q">Le rette \(r=\{(1,1,1)+t(1,2,0)\}\) e \(r'=\{(2,3,1)+s(-2,-4,0)\}\)</div>
-<ol><li>sono sghembe</li><li>sono parallele distinte</li><li>coincidono</li><li>si incontrano in un solo punto</li></ol>
-<div class="spieg">Le direzioni sono proporzionali e \((2,3,1)=(1,1,1)+1\cdot(1,2,0)\in r\): stessa retta.</div></div>
-
 <h2>Esempi (Parte C)</h2>
-<div class="esc" data-id="05.e.1"><div class="testo">Si dia un esempio di base \(\tilde{\mathcal B}\) di \(\R^2\) diversa dalla canonica e se ne scriva la matrice di passaggio dalla base canonica. Si giustifichi.</div>
+<div class="esc" data-id="06.e.1"><div class="testo">Si dia un esempio di base \(\tilde{\mathcal B}\) di \(\R^2\) diversa dalla canonica e se ne scriva la matrice di passaggio dalla base canonica. Si giustifichi.</div>
 <div class="sol">\(\tilde{\mathcal B}=\{(1,2),(0,1)\}\). \(S=\begin{bmatrix}1&0\\2&1\end{bmatrix}\): le colonne sono i vettori nuovi in coordinate canoniche. \(ad-bc=1\neq0\),
 quindi \(S\) è invertibile e \(\tilde{\mathcal B}\) è una base.</div></div>
-
-<div class="esc" data-id="05.e.2"><div class="testo">Si dia un esempio di mappa lineare \(L:\R^2\to\R^2\) e di una base rispetto a cui la sua matrice è diagonale, ma rispetto alla canonica non lo è. Si giustifichi.</div>
+<div class="esc" data-id="06.e.2"><div class="testo">Si dia un esempio di mappa lineare \(L:\R^2\to\R^2\) e di una base rispetto a cui la sua matrice è diagonale, ma rispetto alla canonica non lo è. Si giustifichi.</div>
 <div class="sol">\(L=L_A\), \(A=\begin{bmatrix}3&1\\1&3\end{bmatrix}\) (non diagonale). Con \(S=\begin{bmatrix}1&1\\1&-1\end{bmatrix}\): \(S^{-1}AS=\diag(4,2)\), perché
 \(A(1,1)=(4,4)\) e \(A(1,-1)=(2,-2)\). Per il teorema sul cambio di base è la matrice di \(L\) rispetto a \(\{(1,1),(1,-1)\}\).</div></div>
 </section>

@@ -1,4 +1,4 @@
-<!--meta {"id":"determinanti","n":9,"t":"Determinanti","fonte":"Lezione 9 (parti 1a, 1b, 2, 3) · ALG cap. 5 §§1-7, pp. 271-281","req":["grassmann"]}-->
+<!--meta {"id": "determinanti", "n": 9, "t": "Determinanti", "fonte": "Lezione 9 (parti 1a, 1b, 2, 3) · ALG cap. 5 §§1-7, pp. 271-281", "req": ["posizione"]}-->
 <section data-tappa="capire">
 <h2>Il determinante</h2>
 <div class="def" id="d-determinante" data-req="d-matrice d-operazioni t-meg"><span class="nome">Determinante</span>
@@ -206,7 +206,7 @@ posto \(\vv u_k=(F_k,F_{k-1})\) si ha \(\vv u_{k+1}=A\vv u_k\) con \(A={{determi
 <div class="def" id="d-simili" data-req="d-inversa d-prodotto"><span class="nome">Matrici simili</span>
 Due matrici \(A\), \(B\) di ordine \(n\) si dicono <i>simili</i> se esiste una matrice invertibile \(S\) di ordine \(n\) tale che \(B=S^{-1}AS\).</div>
 
-<div class="note">La similitudine è la relazione che incontrammo nella tappa 5: se \(L:V\to V\) ha matrice \(A\) rispetto a una base e \(\tilde A\) rispetto a un'altra, allora \(\tilde A=S^{-1}AS\).
+<div class="note">La similitudine è la relazione che incontrammo nella tappa 6: se \(L:V\to V\) ha matrice \(A\) rispetto a una base e \(\tilde A\) rispetto a un'altra, allora \(\tilde A=S^{-1}AS\).
 Matrici simili rappresentano lo stesso endomorfismo in basi diverse.</div>
 
 <div class="thm" id="t-simili-equivalenza" data-tipo="prop" data-req="d-simili t-inv-prodotto"><span class="nome">La similitudine è una relazione di equivalenza</span>
@@ -222,7 +222,7 @@ Matrici simili rappresentano lo stesso endomorfismo in basi diverse.</div>
 <li>Transitiva: se \(B=S^{-1}AS\) e \(C=S_1^{-1}BS_1\), allora \(C=S_1^{-1}S^{-1}ASS_1=(SS_1)^{-1}A(SS_1)\).
 <span class="why">Sostituzione di \(B\) e inversa del prodotto: \((SS_1)^{-1}=S_1^{-1}S^{-1}\).</span></li>
 <li>\(SS_1\) è invertibile, quindi \(A\) è simile a \(C\).
-<span class="why">Il prodotto di matrici invertibili è invertibile (tappa 3).</span></li>
+<span class="why">Il prodotto di matrici invertibili è invertibile (tappa 2).</span></li>
 </ol>
 <ul class="falsi"><li data-perche="L'inversa di un prodotto inverte l'ordine dei fattori: (SS_1)^{-1}=S_1^{-1}S^{-1}.">\((SS_1)^{-1}=S^{-1}S_1^{-1}\), quindi \(C=S^{-1}S_1^{-1}ASS_1\).</li></ul></div>
 
@@ -255,7 +255,7 @@ Matrici simili rappresentano lo stesso endomorfismo in basi diverse.</div>
 <li>\((S^{-1}AS)(S^{-1}A^nS)=S^{-1}A(SS^{-1})A^nS=S^{-1}A^{n+1}S\).
 <span class="why">\(SS^{-1}=I\) e \(AA^n=A^{n+1}\).</span></li>
 <li>Se \(A\) è invertibile, \(B=S^{-1}AS\) è prodotto di matrici invertibili, quindi invertibile, e \(B^{-1}=S^{-1}A^{-1}(S^{-1})^{-1}=S^{-1}A^{-1}S\).
-<span class="why">Invertibilità e inversa del prodotto (tappa 3).</span></li>
+<span class="why">Invertibilità e inversa del prodotto (tappa 2).</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Non si possono semplificare S e S^{-1} agli estremi: S^{-1}A^nS non è A^n in generale (le matrici non commutano).">\(B^n=(S^{-1}AS)^n=S^{-1}S\,A^n=A^n\).</li></ul></div>
 
@@ -295,7 +295,7 @@ il segno dipende dall'orientazione (per \(n=3\): terna di mano destra o sinistra
 <div class="def" id="d-det-endomorfismo" data-req="t-det-simili d-lineare"><span class="nome">Determinante di un endomorfismo</span>
 Un <i>endomorfismo</i> di \(V\) è una mappa lineare \(L:V\to V\). Se \(\dim V&lt;\infty\) e \(A\) è la matrice rappresentativa di \(L\) rispetto a una base \(\mathcal B\) (in dominio e codominio), si pone \(\det(L):=\det(A)\).</div>
 
-<div class="pq"><b>PERCHÉ la definizione è ben posta?</b> Se \(\tilde A\) è la matrice rispetto a un'altra base, per la tappa 5 \(\tilde A=S^{-1}AS\): \(A\) e \(\tilde A\) sono simili, quindi \(\det(\tilde A)=\det(A)\)
+<div class="pq"><b>PERCHÉ la definizione è ben posta?</b> Se \(\tilde A\) è la matrice rispetto a un'altra base, per la tappa 6 \(\tilde A=S^{-1}AS\): \(A\) e \(\tilde A\) sono simili, quindi \(\det(\tilde A)=\det(A)\)
 per il teorema sui determinanti di matrici simili. Esempio: \(A={{determinanti.c_Ae}}\) e, rispetto alla base \(\{(1,1),(1,-1)\}\), \(\tilde A={{determinanti.c_At}}\); entrambe hanno determinante \({{determinanti.c_dAe}}\).</div>
 
 <div class="qq" data-id="q09-endo"><div class="d">Se \(\det(L)=0\), che cosa dice di \(L\)?</div>
@@ -307,6 +307,7 @@ per il teorema sui determinanti di matrici simili. Esempio: \(A={{determinanti.c
 
 <div class="qq" data-id="q09-ellisse"><div class="d">Usando il teorema, quale area ha l'ellisse \(\{x^2/9+y^2/4\le1\}\)?</div>
 <div class="r">È l'immagine del disco unitario (area \(\pi\)) tramite \(L=\diag(3,2)\), con \(|\det L|=6\): area \(={{determinanti.c_ell}}\). In generale l'ellisse di semiassi \(a,b\) ha area \(\pi ab\), e l'ellissoide di semiassi \(a,b,c\) ha volume \(\frac43\pi abc\).</div></div>
+
 </section>
 
 <section data-tappa="vedere">
@@ -335,6 +336,7 @@ Controllo con Laplace sulla riga 1: \({{determinanti.v_sv1}}\). La stessa riga p
 <div class="qq tuo"><div class="d">Passo 4: conclusione.</div>
 <div class="r">Tutti gli orlati di \(\delta\) sono nulli: \(\rk(M)=2\). Una base di \(\im(M)\) è formata dalle colonne di \(\delta\), cioè la prima e la seconda colonna di \(M\): \({{determinanti.w_base}}\).</div></div>
 <p class="sympy">Verificato con SymPy.</p>
+
 </section>
 
 <section data-tappa="allenarsi">
@@ -410,7 +412,7 @@ Nucleo: \(\dim\ker=3-2=1\), e \(A_{-2}{{determinanti.eF_k2}}=\vv0\) (la somma di
 <p class="fonte">Esercizio nello stile delle Parti B, costruito per il sito.</p>
 <p class="sympy">Verificato con SymPy.</p></div>
 
-<div class="ex" data-id="09.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso (tappa 5)</div>
+<div class="ex" data-id="09.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso (tappa 6)</div>
 <div class="testo">\(L:\R^2\to\R^2\) ha matrice \(A={{determinanti.eR_A}}\) rispetto alla base canonica. Trova la matrice \(\tilde A\) rispetto alla base \(\{(1,1),(1,-1)\}\) e verifica che \(\det(\tilde A)=\det(A)\).</div>
 <div class="sol">\(S={{determinanti.eR_S}}\), \(S^{-1}={{determinanti.eR_Si}}\), \(AS={{determinanti.eR_AS}}\), \(\tilde A=S^{-1}AS={{determinanti.eR_At}}\). \(\det(A)=\det(\tilde A)={{determinanti.eR_d}}\), come dice il teorema sulle matrici simili.
 Anche \(\det(S^{-1}AS)=\det(S)^{-1}\det(A)\det(S)\), con \(\det(S)={{determinanti.eR_dS}}\).</div>
@@ -420,19 +422,15 @@ Anche \(\det(S^{-1}AS)=\det(S)^{-1}\det(A)\det(S)\), con \(\det(S)={{determinant
 <div class="mc" data-id="09.c.1" data-ans="B" data-sim><div class="q">\(A\) è di ordine \(3\) con \(\det(A)=2\). Allora \(\det(3A)\) vale</div>
 <ol><li>\(6\)</li><li>\(54\)</li><li>\(18\)</li><li>\(162\)</li></ol>
 <div class="spieg">\(\det(\lambda A)=\lambda^n\det(A)\): \(3^3\cdot2=54\).</div></div>
-
 <div class="mc" data-id="09.c.2" data-ans="A" data-sim><div class="q">\(A\), \(B\) hanno ordine \(n\), \(\det(A)=3\), \(\det(B)=-2\), \(B\) invertibile. Allora \(\det(AB^{-1})\) vale</div>
 <ol><li>\(-\tfrac32\)</li><li>\(-6\)</li><li>\(\tfrac32\)</li><li>\(1\)</li></ol>
 <div class="spieg">Binet: \(\det(AB^{-1})=\det(A)/\det(B)=3/(-2)\).</div></div>
-
 <div class="mc" data-id="09.c.3" data-ans="D" data-sim><div class="q">Il cofattore \(C_{12}\) di \({{determinanti.c3_M}}\) vale</div>
 <ol><li>\(-5\)</li><li>\(-12\)</li><li>\(24\)</li><li>\(5\)</li></ol>
 <div class="spieg">\(C_{12}=(-1)^{3}\det\begin{bmatrix}0&5\\1&6\end{bmatrix}=-(0-5)=5\). Il valore \(-5\) è il minore senza il segno.</div></div>
-
 <div class="mc" data-id="09.c.4" data-ans="C" data-sim><div class="q">\(M\) è \(3\times4\), ha un minore \(\delta\neq0\) di ordine \(2\) e i due minori di ordine \(3\) che lo orlano sono nulli. Allora \(\rk(M)\)</div>
 <ol><li>vale \(3\)</li><li>vale \(1\)</li><li>vale \(2\)</li><li>non è determinato</li></ol>
 <div class="spieg">Kronecker (d): \(\rk(M)=p=2\).</div></div>
-
 <div class="mc" data-id="09.c.5" data-ans="D" data-sim><div class="q">\(A\) e \(B\) sono simili. Quale affermazione è sempre vera?</div>
 <ol><li>\(A=B\)</li><li>\(AB=BA\)</li><li>\(A^T=B\)</li><li>\(\det(A)=\det(B)\)</li></ol>
 <div class="spieg">Teorema sui determinanti di matrici simili. Le altre tre sono false in generale.</div></div>
@@ -440,10 +438,8 @@ Anche \(\det(S^{-1}AS)=\det(S)^{-1}\det(A)\det(S)\), con \(\det(S)={{determinant
 <h2>Esempi (Parte C)</h2>
 <div class="esc" data-id="09.e.1"><div class="testo">Si dia un esempio di due matrici \(A\), \(B\) invertibili di ordine \(2\) tali che \(A+B\) non sia invertibile. Si giustifichi.</div>
 <div class="sol">\(A=I_2\), \(B=-I_2\). Sono invertibili (\(\det=1\neq0\) per il teorema sulle relazioni). \(A+B=0\) ha \(\det=0\), quindi non è invertibile. Dunque il determinante non è additivo.</div></div>
-
 <div class="esc" data-id="09.e.2"><div class="testo">Si dia un esempio di due matrici di ordine \(2\) con lo stesso determinante che non siano simili. Si giustifichi.</div>
 <div class="sol">\(I_2\) e \(U=\begin{bmatrix}1&1\\0&1\end{bmatrix}\): \(\det(I_2)=\det(U)=1\). Se fossero simili esisterebbe \(S\) invertibile con \(U=S^{-1}I_2S=I_2\), assurdo perché \(U\neq I_2\). Il viceversa del teorema sui determinanti di matrici simili è falso.</div></div>
-
 <div class="esc" data-id="09.e.3"><div class="testo">Si dia un esempio di matrice \(A\) di ordine \(3\) con \(\det(A)=0\), senza righe nulle e senza due righe proporzionali. Si giustifichi.</div>
 <div class="sol">\(A=\begin{bmatrix}1&0&1\\0&1&1\\1&1&2\end{bmatrix}\). La terza riga è la somma delle prime due, quindi le righe sono linearmente dipendenti e per il teorema sulle relazioni \(\det(A)=0\) (anche con \(R_3\to R_3-R_1-R_2\) si ottiene una riga nulla). Nessuna riga è nulla e nessuna è multipla di un'altra.</div></div>
 </section>

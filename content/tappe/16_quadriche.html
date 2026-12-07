@@ -1,4 +1,4 @@
-<!--meta {"id":"quadriche","n":16,"t":"Coniche e quadriche","fonte":"Lezione 15 (quadriche, parti 1-3 e «Riguardo al concetto del centro») · ALG cap. 8","req":["isometrie"]}-->
+<!--meta {"id": "quadriche", "n": 16, "t": "Coniche e quadriche", "fonte": "Lezione 15 (quadriche, parti 1-3 e «Riguardo al concetto del centro») · ALG cap. 8", "req": ["forme-quadratiche"]}-->
 <section data-tappa="capire">
 <h2>Che cos'è una quadrica</h2>
 <div class="def" id="d-quadrica" data-req="d-forma-quadratica d-prodotto-scalare"><span class="nome">Quadrica</span>
@@ -186,6 +186,7 @@ la quadrica o è un cilindro (parte lineare nulla lungo \(\ker A\), cioè \(\vv 
 
 <div class="qq" data-id="q16-cilindro-vs-paraboloide"><div class="d">\(A=\diag(1,1,0)\) e \(\vv b=(0,0,\beta)\): per quali \(\beta\) è un cilindro? E per quali un paraboloide?</div>
 <div class="r">\(\ker A=\span\{\vv e_3\}\), \(\vv b\perp\ker A\iff\beta=0\): allora \(x^2+y^2+c=0\), cilindro (ellittico, una retta o vuota). Se \(\beta\neq0\), non a centro: paraboloide ellittico \(x^2+y^2+2\beta z+c=0\).</div></div>
+
 </section>
 
 <section data-tappa="vedere">
@@ -212,6 +213,7 @@ Con \(w_1=z_1/\sqrt6\), \(w_2=z_2/\sqrt2\) si ha la forma affine \(w_1^2+w_2^2-1
 <div class="qq tuo"><div class="d">Passo 4: di che superficie si tratta? Qual è l'asse?</div>
 <div class="r">\(z_1^2-2z_2^2+z_3^2=1\): due coefficienti positivi, uno negativo, \(p=2\): iperboloide a una falda. Gli autovalori \(1,1\) sono uguali, quindi è di rotazione attorno all'asse dell'autovalore di segno opposto: la retta per il centro con direzione \(\vv e_2\), \(x+1=z=0\).</div></div>
 <p class="sympy">Verificato con SymPy.</p>
+
 </section>
 
 <section data-tappa="allenarsi">
@@ -286,7 +288,7 @@ Se \(|k|&gt;1\) hanno segni opposti: iperbole. Se \(k=\pm1\) un autovalore è nu
 <p class="fonte">Esercizio nello stile delle Parti B, costruito per il sito.</p>
 <p class="sympy">Verificato con SymPy.</p></div>
 
-<div class="ex" data-id="16.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso (tappa 14)</div>
+<div class="ex" data-id="16.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso (tappa 15)</div>
 <div class="testo">Nel problema finale, la forma quadratica \(Q_k(\vv x)=\langle\vv x,A_k\vv x\rangle\) è definita positiva per \(k=1\)? E per \(k=-1\)? Che legame c'è con le superfici trovate?</div>
 <div class="sol">Per \(k=1\) gli autovalori \(1,3,1\) sono tutti positivi: \(Q_1\) è definita positiva (teorema sulla definitezza e autovalori). Per \(k=-1\) gli autovalori \(1,3,-1\) hanno segni diversi: \(Q_{-1}\) è indefinita.
 Legame: \(Q_1\) definita \(\Rightarrow\) ellissoide (non vuoto se \(\tilde c&lt;0\)); \(Q_{-1}\) indefinita \(\Rightarrow\) iperboloide o cono.</div></div>
@@ -295,19 +297,15 @@ Legame: \(Q_1\) definita \(\Rightarrow\) ellissoide (non vuoto se \(\tilde c&lt;
 <div class="mc" data-id="16.c.1" data-ans="B" data-sim><div class="q">Per la quadrica \(\langle\vv x,A\vv x\rangle+2\langle\vv x,\vv b\rangle+c=0\), quale affermazione è vera?</div>
 <ol><li>\(\vv x_0\) è un centro se \(A\vv x_0=\vv b\)</li><li>Se \(A\) è invertibile il centro è unico ed è \(-A^{-1}\vv b\)</li><li>Se \(A\) è singolare non esiste mai un centro</li><li>Il centro appartiene sempre alla quadrica</li></ol>
 <div class="spieg">(B) è la proposizione. (A) ha il segno sbagliato. (C) è falsa: \((x+y)^2=1\). (D) falsa: il centro di una circonferenza non vi appartiene; vi appartiene solo se \(\tilde c=0\).</div></div>
-
 <div class="mc" data-id="16.c.2" data-ans="A" data-sim><div class="q">La conica \(x^2-4y^2=0\) è</div>
 <ol><li>l'unione di due rette incidenti</li><li>un'iperbole</li><li>un'ellisse</li><li>l'unione di due rette parallele</li></ol>
 <div class="spieg">Autovalori \(1,-4\) di segno opposto e \(\tilde c=0\): caso Id. Infatti \((x-2y)(x+2y)=0\).</div></div>
-
 <div class="mc" data-id="16.c.3" data-ans="D" data-sim><div class="q">La conica \(x^2+2y=0\) è</div>
 <ol><li>un'ellisse</li><li>un'iperbole</li><li>l'unione di due rette parallele</li><li>una parabola</li></ol>
 <div class="spieg">\(A=\diag(1,0)\), \(\vv b=(0,1)\): \(\ker A=\span\{\vv e_2\}\) e \(\vv b\not\perp\ker A\), non a centro (\(0=-1\) nella seconda equazione). Caso IIb: \(y=-\frac12x^2\).</div></div>
-
 <div class="mc" data-id="16.c.4" data-ans="C" data-sim><div class="q">La quadrica \(x^2+y^2-z^2+1=0\) è</div>
 <ol><li>un ellissoide</li><li>un iperboloide a una falda</li><li>un iperboloide a due falde</li><li>un cono</li></ol>
 <div class="spieg">Centrata (\(\vv b=\vv0\)), \(\tilde c=1\neq0\) (niente cono). \(x^2+y^2-z^2=-1\): dividendo per \(-1\) i coefficienti sono \(-1,-1,1\), uno solo positivo: due falde.</div></div>
-
 <div class="mc" data-id="16.c.5" data-ans="A" data-sim><div class="q">\(x^2+2y^2+2z=0\) è</div>
 <ol><li>un paraboloide ellittico</li><li>un paraboloide iperbolico</li><li>un cilindro ellittico</li><li>un ellissoide</li></ol>
 <div class="spieg">\(A=\diag(1,2,0)\), \(\vv b=(0,0,1)\not\perp\ker A=\span\{\vv e_3\}\): non a centro (caso III). I due autovalori non nulli hanno lo stesso segno: paraboloide ellittico, \(z=-\frac12x^2-y^2\).</div></div>
@@ -316,11 +314,9 @@ Legame: \(Q_1\) definita \(\Rightarrow\) ellissoide (non vuoto se \(\tilde c&lt;
 <div class="esc" data-id="16.e.1"><div class="testo">Si dia un esempio di conica non vuota con infiniti centri. Si giustifichi.</div>
 <div class="sol">\((x+y)^2=1\), cioè \(A=\begin{bmatrix}1&1\\1&1\end{bmatrix}\), \(\vv b=\vv0\), \(c=-1\). \(A\vv x=\vv0\) equivale a \(x+y=0\): infinite soluzioni, tutta la retta \(x+y=0\) è fatta di centri.
 \(S\) non è vuota: sono le rette parallele \(x+y=1\) e \(x+y=-1\) (caso IIa). Coerente con il criterio: \(\vv b=\vv0\perp\ker A\).</div></div>
-
 <div class="esc" data-id="16.e.2"><div class="testo">Si dia un esempio di quadrica di \(\R^3\) non vuota e non a centro. Si giustifichi.</div>
 <div class="sol">\(z=x^2+y^2\), cioè \(x^2+y^2-z=0\): \(A=\diag(1,1,0)\), \(\vv b=(0,0,-\tfrac12)\), \(c=0\). \(A\vv x=-\vv b\) ha la terza equazione \(0=\frac12\): nessun centro. Equivalentemente \(\ker A=\span\{\vv e_3\}\) e \(\langle\vv b,\vv e_3\rangle\neq0\) (criterio per il centro).
 È non vuota (contiene \(\vv0\)); è un paraboloide ellittico (caso III.1).</div></div>
-
 <div class="esc" data-id="16.e.3"><div class="testo">Si dia un esempio di conica con \(A\) invertibile che si riduce a un punto diverso dall'origine. Si giustifichi.</div>
 <div class="sol">\((x-1)^2+2(y+3)^2=0\), cioè \(x^2+2y^2-2x+12y+19=0\): \(A=\diag(1,2)\), \(\vv b={{quadriche.e3_b}}\), \(c=19\). \(A\) è invertibile, centro \(\vv x_0={{quadriche.e3_x0}}\), \(\tilde c=19+\langle\vv b,\vv x_0\rangle=0\).
 Autovalori \(1,2\) concordi e \(\tilde c=0\): caso Ib, la conica è il solo punto \(\vv x_0=(1,-3)\), che non è l'origine.</div></div>
