@@ -2,8 +2,8 @@
 """Genera dist/GAL.html dalle sorgenti.
 
 1. legge content/tappe/NN_id.html (prima riga: <!--meta {...}-->);
-2. esegue content/calc/tNN.py (SymPy): ogni script espone calc() -> dict nome -> LaTeX
-   e contiene le asserzioni che verificano i risultati; i segnaposto {{nome}} nella tappa
+2. esegue i moduli content/calc/<modulo>.py citati (SymPy): ogni script espone calc() -> dict nome -> LaTeX
+   e contiene le asserzioni che verificano i risultati; i segnaposto {{modulo.nome}} nella tappa
    vengono sostituiti con quei valori, quindi ogni numero mostrato e' calcolato e verificato;
 3. monta il template (site/template.html, site/style.css, site/app.js);
 4. passa il risultato a tools/render_math.mjs, che trasforma \\( \\) e \\[ \\] in HTML KaTeX
@@ -25,15 +25,20 @@ def read(path):
         return f.read()
 
 
-def load_calc(n):
-    path = os.path.join(ROOT, 'content', 'calc', 't%02d.py' % n)
-    if not os.path.exists(path):
-        return {}
-    sys.path.insert(0, os.path.dirname(path))
-    spec = importlib.util.spec_from_file_location('calc_t%02d' % n, path)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod.calc()
+_CALC = {}
+
+
+def load_calc(nome):
+    if nome not in _CALC:
+        path = os.path.join(ROOT, 'content', 'calc', nome + '.py')
+        if not os.path.exists(path):
+            sys.exit('content/calc/%s.py non esiste' % nome)
+        sys.path.insert(0, os.path.dirname(path))
+        spec = importlib.util.spec_from_file_location('calc_' + nome, path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _CALC[nome] = mod.calc()
+    return _CALC[nome]
 
 
 def tappe():
@@ -48,19 +53,21 @@ def tappe():
     return out
 
 
-def fill(path, body, values):
+def fill(path, body):
     def sub(m):
-        key = m.group(1)
-        if key not in values:
-            sys.exit('%s: {{%s}} non calcolato in content/calc' % (path, key))
-        return values[key]
-    return re.sub(r'\{\{(\w+)\}\}', sub, body)
+        values = load_calc(m.group(1))
+        if m.group(2) not in values:
+            sys.exit('%s: {{%s}} non calcolato in content/calc' % (path, m.group(0)[2:-2]))
+        return values[m.group(2)]
+    if re.search(r'\{\{(?![{]|\w+\.\w+\}\})', body):
+        sys.exit('%s: segnaposto senza modulo, usa {{modulo.nome}}' % path)
+    return re.sub(r'\{\{(\w+)\.(\w+)\}\}', sub, body)
 
 
 def assemble():
     parts, metas = [], []
     for path, meta, body in tappe():
-        body = fill(path, body, load_calc(meta['n']))
+        body = fill(path, body)
         metas.append(meta)
         parts.append('<article class="tappa" data-id="%s" hidden>\n%s\n</article>'
                      % (meta['id'], body))

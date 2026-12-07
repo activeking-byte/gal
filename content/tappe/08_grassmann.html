@@ -18,8 +18,8 @@ la base canonica, che in generale non contiene i vettori dati.</div>
 <div class="r">Se \(\vv v_j\) dipende dai precedenti, la sua colonna non è pivot e viene scartata: la base ottenuta non lo contiene, quindi non può contenere tutti i vettori dati
 (un insieme dipendente non può stare in una base).</div></div>
 
-<p><b>Esempio.</b> In \(\R^3\), \(\vv v_1={{c_v1}}\), \(\vv v_2={{c_v2}}\) sono indipendenti (nessuno è multiplo dell'altro). La forma ridotta di
-\({{c_C}}\) è \({{c_Crref}}\), con pivot nelle colonne \(1,2,3\). Una base di \(\R^3\) è dunque \(\{\vv v_1,\vv v_2,\vv e_1\}\).
+<p><b>Esempio.</b> In \(\R^3\), \(\vv v_1={{grassmann.c_v1}}\), \(\vv v_2={{grassmann.c_v2}}\) sono indipendenti (nessuno è multiplo dell'altro). La forma ridotta di
+\({{grassmann.c_C}}\) è \({{grassmann.c_Crref}}\), con pivot nelle colonne \(1,2,3\). Una base di \(\R^3\) è dunque \(\{\vv v_1,\vv v_2,\vv e_1\}\).
 La risposta non è unica: anche \(\vv e_2\) o \(\vv e_3\) al posto di \(\vv e_1\) possono andare bene, a seconda dei vettori dati.</p>
 
 <h2>Intersezione di sottospazi</h2>
@@ -39,11 +39,11 @@ La risposta non è unica: anche \(\vv e_2\) o \(\vv e_3\) al posto di \(\vv e_1\
 <ul class="falsi"><li data-perche="Un elemento dell'unione sta in almeno uno dei sottospazi, non in tutti: la chiusura vale solo se i due vettori stanno nello stesso \(W_i\).">Se \(\vv u,\vv v\in W_1\cup W_2\), allora \(\alpha\vv u+\beta\vv v\in W_1\cup W_2\), perché ognuno è un sottospazio.</li></ul></div>
 
 <p><b>Esempi.</b> (1) In \(\R^3\), i piani \(W_1:x+y+z=0\) e \(W_2:x-z=0\) hanno intersezione \(W_1\cap W_2\): il sistema di due equazioni con \(\rk=2\) ha una variabile
-libera, e \(W_1\cap W_2=\span\{{{c_pd}}\}\), una retta per l'origine, di dimensione \(1\).
+libera, e \(W_1\cap W_2=\span\{{{grassmann.c_pd}}\}\), una retta per l'origine, di dimensione \(1\).
 (2) In \(\M_\K(n,n)\), le matrici simmetriche, le triangolari alte e le triangolari basse sono sottospazi, e la loro intersezione è formata dalle matrici diagonali.</p>
 
 <div class="qq" data-id="q08-unione"><div class="d">L'analogo della Proposizione 1 per l'<i>unione</i> è falso. Trova un controesempio in \(\R^2\).</div>
-<div class="r">\(W_1=\span\{{{c_r1}}\}\) (retta \(y=x\)) e \(W_2=\span\{{{c_r2}}\}\) (retta \(y=-x\)). I due vettori stanno nell'unione, ma la somma \({{c_r12}}\)
+<div class="r">\(W_1=\span\{{{grassmann.c_r1}}\}\) (retta \(y=x\)) e \(W_2=\span\{{{grassmann.c_r2}}\}\) (retta \(y=-x\)). I due vettori stanno nell'unione, ma la somma \({{grassmann.c_r12}}\)
 non sta né in \(W_1\) né in \(W_2\). L'unione di due sottospazi è un sottospazio solo se uno dei due contiene l'altro.</div></div>
 
 <div class="qq" data-id="q08-dim-int"><div class="d">Se \(W_1,W_2\) hanno dimensione finita, che cosa si può dire di \(\dim(W_1\cap W_2)\) rispetto a \(\dim W_1\) e \(\dim W_2\)?</div>
@@ -83,8 +83,8 @@ Siano \(W_1,W_2\) sottospazi di \(V\). La <i>somma</i> è \(W_1+W_2:=\{\vv v\in 
 ogni \(\vv w_1+\vv w_2\) sta in \(W\), quindi \(W_1+W_2\subset W\). Per trovare una base di \(W_1+W_2\): si uniscono i generatori e con il MEG si estrae
 un sottosistema indipendente massimale (colonne pivot).</div>
 
-<div class="qq" data-id="q08-somma-dim"><div class="d">In \(\R^2\), \(W_1=\span\{{{c_r1}}\}\), \(W_2=\span\{{{c_r2}}\}\). Chi è \(W_1+W_2\)?</div>
-<div class="r">Per la Proposizione 2 è \(\span\{{{c_r1}},{{c_r2}}\}\). I due vettori sono indipendenti, quindi \(\dim(W_1+W_2)=2\) e \(W_1+W_2=\R^2\).</div></div>
+<div class="qq" data-id="q08-somma-dim"><div class="d">In \(\R^2\), \(W_1=\span\{{{grassmann.c_r1}}\}\), \(W_2=\span\{{{grassmann.c_r2}}\}\). Chi è \(W_1+W_2\)?</div>
+<div class="r">Per la Proposizione 2 è \(\span\{{{grassmann.c_r1}},{{grassmann.c_r2}}\}\). I due vettori sono indipendenti, quindi \(\dim(W_1+W_2)=2\) e \(W_1+W_2=\R^2\).</div></div>
 
 <h2>Somma diretta (esterna)</h2>
 <div class="def" id="d-somma-diretta" data-req="d-spazio-vettoriale"><span class="nome">Somma diretta \(U\oplus V\)</span>
@@ -120,7 +120,7 @@ più in generale \(\K^n\oplus\K^m\cong\K^{n+m}\). Gli spazi \(U\oplus V\) e \(V\
 \(\{(\vv u,\vv v):\vv v=\vv0\}\) di \(U\oplus V\).</div>
 
 <div class="qq" data-id="q08-base-dir"><div class="d">\(U\) ha dimensione \(2\) e \(V\) ha dimensione \(3\). Quanti elementi ha la base di \(U\oplus V\) della Proposizione 3? Quale spazio \(\K^p\) è isomorfo a \(U\oplus V\)?</div>
-<div class="r">\(2+3={{c_dimUV}}\) elementi, quindi \(U\oplus V\cong\K^{5}\) (due spazi della stessa dimensione finita sono isomorfi).</div></div>
+<div class="r">\(2+3={{grassmann.c_dimUV}}\) elementi, quindi \(U\oplus V\cong\K^{5}\) (due spazi della stessa dimensione finita sono isomorfi).</div></div>
 
 <h2>La formula di Grassmann</h2>
 <div class="thm" id="t-grassmann" data-tipo="teo" data-star data-req="t-somma t-intersezione t-base-somma-diretta t-rango-nullita d-isomorfismo d-lineare"><span class="nome">Teorema 1 (formula di Grassmann)</span>
@@ -215,24 +215,24 @@ Esempio: \(\R^m=\span\{\vv e_1\}\oplus\dots\oplus\span\{\vv e_m\}\).</div>
 <section data-tappa="vedere">
 <h2>Base di \(W_1\cap W_2\) e \(W_1+W_2\) in \(\R^4\)</h2>
 <p>In \(\R^4\) sia \(W_1=\span\{\vv a_1,\vv a_2\}\), \(W_2=\span\{\vv b_1,\vv b_2\}\), con
-\(\vv a_1={{v_a1}}\), \(\vv a_2={{v_a2}}\), \(\vv b_1={{v_b1}}\), \(\vv b_2={{v_b2}}\). Si cercano una base di \(W_1+W_2\) e una di \(W_1\cap W_2\).</p>
+\(\vv a_1={{grassmann.v_a1}}\), \(\vv a_2={{grassmann.v_a2}}\), \(\vv b_1={{grassmann.v_b1}}\), \(\vv b_2={{grassmann.v_b2}}\). Si cercano una base di \(W_1+W_2\) e una di \(W_1\cap W_2\).</p>
 <p><b>Passo 1. Dimensioni.</b> \(\vv a_1,\vv a_2\) non sono uno multiplo dell'altro, e neppure \(\vv b_1,\vv b_2\): \(\dim W_1=\dim W_2=2\).</p>
-<p><b>Passo 2. Base della somma.</b> Per la Proposizione 2, \(W_1+W_2=\span\{\vv a_1,\vv a_2,\vv b_1,\vv b_2\}\). Con il MEG su \(A=[\vv a_1|\vv a_2|\vv b_1|\vv b_2]={{v_A}}\)
-si ottiene la forma ridotta \({{v_Arref}}\), con pivot nelle colonne \(1,2,4\). Dunque \(\{\vv a_1,\vv a_2,\vv b_2\}\) è una base di \(W_1+W_2\) e \(\dim(W_1+W_2)=3\).</p>
+<p><b>Passo 2. Base della somma.</b> Per la Proposizione 2, \(W_1+W_2=\span\{\vv a_1,\vv a_2,\vv b_1,\vv b_2\}\). Con il MEG su \(A=[\vv a_1|\vv a_2|\vv b_1|\vv b_2]={{grassmann.v_A}}\)
+si ottiene la forma ridotta \({{grassmann.v_Arref}}\), con pivot nelle colonne \(1,2,4\). Dunque \(\{\vv a_1,\vv a_2,\vv b_2\}\) è una base di \(W_1+W_2\) e \(\dim(W_1+W_2)=3\).</p>
 <p><b>Passo 3. Dimensione dell'intersezione.</b> Per Grassmann \(\dim(W_1\cap W_2)=2+2-3=1\).</p>
 <p><b>Passo 4. Base dell'intersezione.</b> Un vettore sta in \(W_1\cap W_2\) se \(t_1\vv a_1+t_2\vv a_2=s_1\vv b_1+s_2\vv b_2\), cioè \(A\,(t_1,t_2,-s_1,-s_2)^T=\vv0\).
-Il nucleo di \(A\) è generato da \({{v_n}}\): \(\vv a_1+\vv a_2-\vv b_1=\vv0\). Quindi \(t_1\vv a_1+t_2\vv a_2=\vv a_1+\vv a_2={{v_int}}\), e \(\{{{v_int}}\}\) è una base di \(W_1\cap W_2\).</p>
-<p><b>Passo 5. Controllo.</b> \({{v_int}}=\vv b_1\in W_2\), e \(\vv b_1=\vv a_1+\vv a_2\in W_1\). La somma non è diretta, perché \(W_1\cap W_2\neq\{\vv0\}\).</p>
+Il nucleo di \(A\) è generato da \({{grassmann.v_n}}\): \(\vv a_1+\vv a_2-\vv b_1=\vv0\). Quindi \(t_1\vv a_1+t_2\vv a_2=\vv a_1+\vv a_2={{grassmann.v_int}}\), e \(\{{{grassmann.v_int}}\}\) è una base di \(W_1\cap W_2\).</p>
+<p><b>Passo 5. Controllo.</b> \({{grassmann.v_int}}=\vv b_1\in W_2\), e \(\vv b_1=\vv a_1+\vv a_2\in W_1\). La somma non è diretta, perché \(W_1\cap W_2\neq\{\vv0\}\).</p>
 <p class="sympy">Verificato con SymPy.</p>
 <div class="pq"><b>PERCHÉ il nucleo dà l'intersezione?</b> Il nucleo di \([\,\text{base di }W_1\,|\,\text{base di }W_2\,]\) contiene i coefficienti delle combinazioni uguali a \(\vv0\):
 \(\vv x\in W_1\cap W_2\) significa che \(\vv x\) si scrive nei due modi, e la differenza dei due è una combinazione nulla.</div>
 
 <h2>Tocca a te: sottospazio dato da equazioni</h2>
-<p>In \(\R^4\), \(W_1=\ker(E)\) con \(E={{t_E}}\), e \(W_2=\span\{\vv c_1,\vv c_2\}\), \(\vv c_1={{t_c1}}\), \(\vv c_2={{t_c2}}\).</p>
+<p>In \(\R^4\), \(W_1=\ker(E)\) con \(E={{grassmann.t_E}}\), e \(W_2=\span\{\vv c_1,\vv c_2\}\), \(\vv c_1={{grassmann.t_c1}}\), \(\vv c_2={{grassmann.t_c2}}\).</p>
 <div class="qq tuo"><div class="d">Passo 1: trova una base di \(W_1\) risolvendo \(E\vv x=\vv0\).</div>
-<div class="r">\(x_1=-x_2\), \(x_3=x_4\), con \(x_2,x_4\) libere: base \(\vv g_1={{t_g1}}\), \(\vv g_2={{t_g2}}\), \(\dim W_1=2\).</div></div>
+<div class="r">\(x_1=-x_2\), \(x_3=x_4\), con \(x_2,x_4\) libere: base \(\vv g_1={{grassmann.t_g1}}\), \(\vv g_2={{grassmann.t_g2}}\), \(\dim W_1=2\).</div></div>
 <div class="qq tuo"><div class="d">Passo 2: un vettore generico di \(W_2\) è \(s_1\vv c_1+s_2\vv c_2\). Quando sta in \(W_1\)?</div>
-<div class="r">\(s_1\vv c_1+s_2\vv c_2={{t_gen}}\) e \(E(s_1\vv c_1+s_2\vv c_2)={{t_Eg}}\). È nullo se e solo se \(s_2=0\).</div></div>
+<div class="r">\(s_1\vv c_1+s_2\vv c_2={{grassmann.t_gen}}\) e \(E(s_1\vv c_1+s_2\vv c_2)={{grassmann.t_Eg}}\). È nullo se e solo se \(s_2=0\).</div></div>
 <div class="qq tuo"><div class="d">Passo 3: scrivi una base di \(W_1\cap W_2\) e la sua dimensione.</div>
 <div class="r">Con \(s_2=0\) restano i multipli di \(\vv c_1\): \(W_1\cap W_2=\span\{\vv c_1\}\), dimensione \(1\).</div></div>
 <div class="qq tuo"><div class="d">Passo 4: calcola \(\dim(W_1+W_2)\) con Grassmann e trova una base.</div>
@@ -244,10 +244,10 @@ Il nucleo di \(A\) è generato da \({{v_n}}\): \(\vv a_1+\vv a_2-\vv b_1=\vv0\).
 <h2>Esercizi</h2>
 
 <div class="ex" data-id="08.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Completamento a base</div>
-<div class="testo">In \(\R^3\), \(\vv v_1={{e01_v1}}\) e \(\vv v_2={{e01_v2}}\) sono indipendenti. Applicando la ricetta con la matrice \([\vv v_1|\vv v_2|\vv e_1|\vv e_2|\vv e_3]\), quale vettore \(\vv e_i\) va aggiunto per ottenere una base di \(\R^3\)?</div>
+<div class="testo">In \(\R^3\), \(\vv v_1={{grassmann.e01_v1}}\) e \(\vv v_2={{grassmann.e01_v2}}\) sono indipendenti. Applicando la ricetta con la matrice \([\vv v_1|\vv v_2|\vv e_1|\vv e_2|\vv e_3]\), quale vettore \(\vv e_i\) va aggiunto per ottenere una base di \(\R^3\)?</div>
 <div class="auto" data-chiede="indice i del vettore e_i aggiunto:" data-val="1|e1|e_1"></div>
 <div class="hint">Le colonne pivot sono le prime non combinazione delle precedenti: \(\vv v_1,\vv v_2\) lo sono, e \(\vv e_1\) non sta in \(\span\{\vv v_1,\vv v_2\}\)?</div>
-<div class="sol">La forma ridotta di \({{e01_C}}\) è \({{e01_Cr}}\): pivot nelle colonne \(1,2,3\), cioè \(\vv v_1,\vv v_2,\vv e_1\). Si aggiunge \(\vv e_1\), e \(\{\vv v_1,\vv v_2,\vv e_1\}\) è una base di \(\R^3\).</div>
+<div class="sol">La forma ridotta di \({{grassmann.e01_C}}\) è \({{grassmann.e01_Cr}}\): pivot nelle colonne \(1,2,3\), cioè \(\vv v_1,\vv v_2,\vv e_1\). Si aggiunge \(\vv e_1\), e \(\{\vv v_1,\vv v_2,\vv e_1\}\) è una base di \(\R^3\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="08.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Formula di Grassmann</div>
@@ -261,15 +261,15 @@ Il nucleo di \(A\) è generato da \({{v_n}}\): \(\vv a_1+\vv a_2-\vv b_1=\vv0\).
 <div class="testo">In \(\R^3\) siano \(W_1:x+2y-z=0\) e \(W_2:2x-y+z=0\). Trova una base di \(W_1\cap W_2\) e dai la terza coordinata del suo vettore con prima coordinata \(1\).</div>
 <div class="auto" data-chiede="terza coordinata:" data-val="-5"></div>
 <div class="hint">\(W_1\cap W_2\) è l'insieme delle soluzioni del sistema delle due equazioni.</div>
-<div class="sol">Il sistema ha matrice \({{e12_sum}}\), di rango \(2\): una variabile libera. Sommando le equazioni, \(3x+y=0\), quindi \(y=-3x\); poi \(z=x+2y=-5x\).
-Base: \(\{{{e12_d}}\}\), e \(\dim(W_1\cap W_2)=1\). Controllo: \(1-6+5=0\), \(2+3-5=0\).</div>
+<div class="sol">Il sistema ha matrice \({{grassmann.e12_sum}}\), di rango \(2\): una variabile libera. Sommando le equazioni, \(3x+y=0\), quindi \(y=-3x\); poi \(z=x+2y=-5x\).
+Base: \(\{{{grassmann.e12_d}}\}\), e \(\dim(W_1\cap W_2)=1\). Controllo: \(1-6+5=0\), \(2+3-5=0\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="08.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Somma diretta in \(\R^3\)</div>
-<div class="testo">Sia \(W_1=\span\{{{e13_h1}},{{e13_h2}}\}\subset\R^3\). Per \(W_2=\span\{{{e13_k1}}\}\) e per \(W_2'=\span\{{{e13_k2}}\}\), dire se \(\R^3=W_1\oplus W_2\) e se \(\R^3=W_1\oplus W_2'\). Quanto vale \(\dim(W_1\cap W_2)\)?</div>
+<div class="testo">Sia \(W_1=\span\{{{grassmann.e13_h1}},{{grassmann.e13_h2}}\}\subset\R^3\). Per \(W_2=\span\{{{grassmann.e13_k1}}\}\) e per \(W_2'=\span\{{{grassmann.e13_k2}}\}\), dire se \(\R^3=W_1\oplus W_2\) e se \(\R^3=W_1\oplus W_2'\). Quanto vale \(\dim(W_1\cap W_2)\)?</div>
 <div class="auto" data-chiede="dim(W₁∩W₂):" data-val="1"></div>
 <div class="hint">Controlla se il vettore di \(W_2\) sta in \(W_1\). Per \(W_2'\) basta che \(\vv h_1,\vv h_2,\vv k_2\) siano indipendenti.</div>
-<div class="sol">\({{e13_k1}}=\vv h_1-\vv h_2\in W_1\): quindi \(W_2\subset W_1\), \(W_1\cap W_2=W_2\) ha dimensione \(1\) e la somma non è diretta (e \(W_1+W_2=W_1\neq\R^3\)).
+<div class="sol">\({{grassmann.e13_k1}}=\vv h_1-\vv h_2\in W_1\): quindi \(W_2\subset W_1\), \(W_1\cap W_2=W_2\) ha dimensione \(1\) e la somma non è diretta (e \(W_1+W_2=W_1\neq\R^3\)).
 Per \(W_2'\): \(\det[\vv h_1|\vv h_2|\vv k_2]\neq0\), quindi i tre vettori sono una base di \(\R^3\), \(W_1\cap W_2'=\{\vv0\}\) e \(\R^3=W_1\oplus W_2'\) (Grassmann: \(2+1-0=3\)).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
@@ -298,28 +298,28 @@ quindi \(S+T=\M_\R(3,3)\) (un sottospazio di dimensione massima è tutto lo spaz
 Anche \(U'=\span\{\vv e_3\}\) lo è: \((0,0,1)\notin W\) perché \(1\neq3\cdot0\), quindi \(W\cap U'=\{\vv0\}\) e \(2+1=3\).</div></div>
 
 <div class="ex" data-id="08.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Somma diretta con parametro</div>
-<div class="testo">In \(\R^4\) sia \(W_k=\span\{(1,k,0,1),(0,1,k,0)\}\) e \(W=\ker(E)\), con \(E={{e31_E}}\). Per quale \(k\in\R\) la somma \(W_k+W\) <i>non</i> è diretta? Per tale \(k\) trova una base di \(W_k\cap W\).</div>
+<div class="testo">In \(\R^4\) sia \(W_k=\span\{(1,k,0,1),(0,1,k,0)\}\) e \(W=\ker(E)\), con \(E={{grassmann.e31_E}}\). Per quale \(k\in\R\) la somma \(W_k+W\) <i>non</i> è diretta? Per tale \(k\) trova una base di \(W_k\cap W\).</div>
 <div class="auto" data-chiede="valore di k:" data-val="1"></div>
 <div class="hint">\(\dim W_k=2\) per ogni \(k\) e \(\dim W=2\): la somma è diretta se e solo se \(W_k\cap W=\{\vv0\}\), cioè se un vettore \(s_1(1,k,0,1)+s_2(0,1,k,0)\) soddisfa \(E\vv x=\vv0\) solo con \(s_1=s_2=0\).</div>
 <div class="sol">\(s_1(1,k,0,1)+s_2(0,1,k,0)=(s_1,\ ks_1+s_2,\ ks_2,\ s_1)\). Imponendo \(x_1-x_3=0\) e \(x_2-2x_4=0\): \(s_1-ks_2=0\) e \((k-2)s_1+s_2=0\).
-Il determinante dei coefficienti è \({{e31_dt}}\): il sistema ha solo la soluzione nulla se \(k\neq1\) (e allora \(\R^4=W_k\oplus W\)), mentre per \(k=1\) il rango è \(1\) e c'è una retta di soluzioni
-(\(s_1=s_2\)). Per \(k=1\), \(W_1=\span\{{{e31_W1}}\ \text{(colonne)}\}\) e \(W_1\cap W=\span\{{{e31_z}}\}\), che è la somma delle due colonne. Controllo: \(1-1=0\), \(2-2\cdot1=0\).
-Inoltre \(W=\span\{{{e31_wb1}},{{e31_wb2}}\}\) e \(\dim(W_1+W)=2+2-1=3\).</div>
+Il determinante dei coefficienti è \({{grassmann.e31_dt}}\): il sistema ha solo la soluzione nulla se \(k\neq1\) (e allora \(\R^4=W_k\oplus W\)), mentre per \(k=1\) il rango è \(1\) e c'è una retta di soluzioni
+(\(s_1=s_2\)). Per \(k=1\), \(W_1=\span\{{{grassmann.e31_W1}}\ \text{(colonne)}\}\) e \(W_1\cap W=\span\{{{grassmann.e31_z}}\}\), che è la somma delle due colonne. Controllo: \(1-1=0\), \(2-2\cdot1=0\).
+Inoltre \(W=\span\{{{grassmann.e31_wb1}},{{grassmann.e31_wb2}}\}\) e \(\dim(W_1+W)=2+2-1=3\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="08.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema finale</div>
-<div class="testo">In \(\R^4\) siano \(W_1=\span\{{{eF_u1}},{{eF_u2}}\}\) e, al variare di \(k\in\R\), \(W_2=\span\{{{eF_w1}},{{eF_w2}}\}\).
+<div class="testo">In \(\R^4\) siano \(W_1=\span\{{{grassmann.eF_u1}},{{grassmann.eF_u2}}\}\) e, al variare di \(k\in\R\), \(W_2=\span\{{{grassmann.eF_w1}},{{grassmann.eF_w2}}\}\).
 (a) Determinare i valori di \(k\) per cui \(W_1\cap W_2\neq\{\vv0\}\).
 (b) Per tale valore di \(k\), determinare una base di \(W_1\cap W_2\) e una base di \(W_1+W_2\).
 (c) Sempre per tale \(k\), determinare un complemento di \(W_1+W_2\) in \(\R^4\).</div>
 <div class="hint">(a) \(\dim W_1=\dim W_2=2\) per ogni \(k\): \(W_1\cap W_2=\{\vv0\}\) se e solo se i quattro vettori sono indipendenti, cioè \(\det\neq0\).</div>
 <div class="hint">(c) Completa la base di \(W_1+W_2\) trovata in (b) con la ricetta su \([\,\text{base}\,|\,\vv e_1|\dots|\vv e_4]\).</div>
 <div class="sol">(a) \(\vv u_1,\vv u_2\) non sono uno multiplo dell'altro; \(\vv w_1\) e \(\vv w_2\) neanche (la quarta coordinata di \(\vv w_1\) è \(0\), quella di \(\vv w_2\) è \(1\)): le dimensioni sono \(2\).
-Per Grassmann \(\dim(W_1\cap W_2)=4-\dim(W_1+W_2)=4-\rk(D)\), con \(D=[\vv u_1|\vv u_2|\vv w_1|\vv w_2]={{eF_D}}\). \(\det D={{eF_det}}\), quindi \(W_1\cap W_2\neq\{\vv0\}\) se e solo se \(k=-1\).
+Per Grassmann \(\dim(W_1\cap W_2)=4-\dim(W_1+W_2)=4-\rk(D)\), con \(D=[\vv u_1|\vv u_2|\vv w_1|\vv w_2]={{grassmann.eF_D}}\). \(\det D={{grassmann.eF_det}}\), quindi \(W_1\cap W_2\neq\{\vv0\}\) se e solo se \(k=-1\).
 Per \(k\neq-1\), \(\R^4=W_1\oplus W_2\).
-(b) Per \(k=-1\), \(\vv w_2={{eF_w2m}}\). La forma ridotta di \(D\) è \({{eF_Frref}}\), con pivot nelle colonne \(1,2,3\): una base di \(W_1+W_2\) è \(\{\vv u_1,\vv u_2,\vv w_1\}\), \(\dim=3\), quindi \(\dim(W_1\cap W_2)=2+2-3=1\).
-Il nucleo di \(D\) è generato da \({{eF_N}}\): \(-\vv u_1+\vv u_2+\vv w_2=\vv0\), cioè \(\vv w_2=\vv u_1-\vv u_2\). Quindi \(W_1\cap W_2=\span\{{{eF_int}}\}\).
-(c) Con \(C=[\vv u_1|\vv u_2|\vv w_1|\vv e_1|\vv e_2|\vv e_3|\vv e_4]={{eF_C}}\) il MEG dà pivot nelle colonne \(1,2,3,4\): si aggiunge \(\vv e_1\), e \(U=\span\{\vv e_1\}\) è un complemento di \(W_1+W_2\):
+(b) Per \(k=-1\), \(\vv w_2={{grassmann.eF_w2m}}\). La forma ridotta di \(D\) è \({{grassmann.eF_Frref}}\), con pivot nelle colonne \(1,2,3\): una base di \(W_1+W_2\) è \(\{\vv u_1,\vv u_2,\vv w_1\}\), \(\dim=3\), quindi \(\dim(W_1\cap W_2)=2+2-3=1\).
+Il nucleo di \(D\) è generato da \({{grassmann.eF_N}}\): \(-\vv u_1+\vv u_2+\vv w_2=\vv0\), cioè \(\vv w_2=\vv u_1-\vv u_2\). Quindi \(W_1\cap W_2=\span\{{{grassmann.eF_int}}\}\).
+(c) Con \(C=[\vv u_1|\vv u_2|\vv w_1|\vv e_1|\vv e_2|\vv e_3|\vv e_4]={{grassmann.eF_C}}\) il MEG dà pivot nelle colonne \(1,2,3,4\): si aggiunge \(\vv e_1\), e \(U=\span\{\vv e_1\}\) è un complemento di \(W_1+W_2\):
 \(\R^4=(W_1+W_2)\oplus U\).</div>
 <p class="fonte">Esercizio nello stile delle Parti B, costruito per il sito.</p>
 <p class="sympy">Verificato con SymPy.</p></div>

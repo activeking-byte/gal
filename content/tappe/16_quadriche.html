@@ -12,8 +12,8 @@ Per \(n=3\) si parla di <i>superficie quadriche</i>; per \(n=2\) di <i>coniche</
 <div class="qq" data-id="q16-A-nonnulla"><div class="d">Perché si chiede \(A\neq[0]\)?</div>
 <div class="r">Se \(A=[0]\) l'equazione è \(2\langle\vv x,\vv b\rangle+c=0\), di primo grado: un iperpiano (o l'insieme vuoto, o tutto \(\R^n\)), non una quadrica.</div></div>
 
-<p><b>Esempio.</b> \(x^2+y^2+z^2+2(x-z)-2=0\) ha \(A=I_3\), \(\vv b={{c_sf_b}}\), \(c=-2\). Completando i quadrati diventa \((x+1)^2+y^2+(z-1)^2=4\):
-la sfera di centro \({{c_sf_x0}}\) e raggio \(2\).</p>
+<p><b>Esempio.</b> \(x^2+y^2+z^2+2(x-z)-2=0\) ha \(A=I_3\), \(\vv b={{quadriche.c_sf_b}}\), \(c=-2\). Completando i quadrati diventa \((x+1)^2+y^2+(z-1)^2=4\):
+la sfera di centro \({{quadriche.c_sf_x0}}\) e raggio \(2\).</p>
 <p>Una quadrica può ridursi a un punto (\(x^2+y^2+z^2=0\)) o essere vuota (\(x^2+y^2+z^2+1=0\)). Le quadriche non vuote di \(\R^2\) sono
 sezioni di un cono con un piano: ellisse (o circonferenza, o punto), iperbole (o due rette incidenti), parabola (o due rette parallele).</p>
 
@@ -60,9 +60,9 @@ La parte lineare sparisce, e \(S\) è simmetrica rispetto a \(\vv x_0\): \(\vv x
 <div class="note">Con \(\vv x_0\) centro vale anche \(\tilde c=c+\langle\vv b,\vv x_0\rangle=p(\vv x_0)\): il termine noto centrato è il valore di \(p\) nel centro.</div>
 
 <div class="qq" data-id="q16-centro-esempi"><div class="d">Determina i centri di: (1) \(x^2+y^2+2x=0\); (2) \(x^2+y^2-2xy-2y-1=0\); (3) \(x^2+y^2-2xy+2x-2y-3=0\).</div>
-<div class="r">(1) \(A=I\), \(\vv b=(1,0)^T\): \(A\vv x=-\vv b\) ha l'unica soluzione \({{c_e1_x0}}\) (la circonferenza \((x+1)^2+y^2=1\)).
-(2) \(A={{c_A2}}\), \(\vv b={{c_e2_b}}\): il sistema è \(x-y=0\), \(-x+y=1\), senza soluzioni. Nessun centro: è una parabola, \(y=\frac12+\frac12(x-y)^2\).
-(3) \(\vv b={{c_e3_b}}\): il sistema si riduce a \(x-y=-1\). Infiniti centri, la retta \(y=x+1\): \((x-y+1)^2-4=0\) sono le due rette parallele \(y=x-1\), \(y=x+3\).</div></div>
+<div class="r">(1) \(A=I\), \(\vv b=(1,0)^T\): \(A\vv x=-\vv b\) ha l'unica soluzione \({{quadriche.c_e1_x0}}\) (la circonferenza \((x+1)^2+y^2=1\)).
+(2) \(A={{quadriche.c_A2}}\), \(\vv b={{quadriche.c_e2_b}}\): il sistema è \(x-y=0\), \(-x+y=1\), senza soluzioni. Nessun centro: è una parabola, \(y=\frac12+\frac12(x-y)^2\).
+(3) \(\vv b={{quadriche.c_e3_b}}\): il sistema si riduce a \(x-y=-1\). Infiniti centri, la retta \(y=x+1\): \((x-y+1)^2-4=0\) sono le due rette parallele \(y=x-1\), \(y=x+3\).</div></div>
 
 <div class="qq" data-id="q16-centro-unico"><div class="d">Il sistema \(A\vv x=-\vv b\) può avere nessuna, una o infinite soluzioni. Quando accade ciascun caso? \(A\) singolare esclude il centro?</div>
 <div class="r">Per Rouché-Capelli: una sola soluzione se \(A\) è invertibile (\(\vv x_0=-A^{-1}\vv b\)); altrimenti nessuna o infinite. \(A\) singolare non esclude il centro: l'esempio (3) sopra ha \(A\) singolare e infiniti centri. Il criterio preciso è nel seguito (\(\vv b\perp\ker A\)).</div></div>
@@ -94,11 +94,11 @@ La parte lineare sparisce, e \(S\) è simmetrica rispetto a \(\vv x_0\): \(\vv x
 <li data-perche="Il centro risolve \(A\vv x_0=-\vv b\), con il segno meno: \(\vv x_0=-A^{-1}\vv b\). Per \(x^2+2x\) il centro è \(-1\), non \(+1\).">Il centro è \(\vv x_0=A^{-1}\vv b\).</li></ul></div>
 
 <div class="qq" data-id="q16-xy"><div class="d">Trova le forme canoniche metrica e affine di \(xy=1\).</div>
-<div class="r">È già centrata (\(\vv b=\vv0\), centro \(\vv0\), \(\tilde c=-1\)). \(A={{c_xy_A}}\) ha autovalori \({{c_xy_ev}}\); con la base ortonormale \(\{\frac1{\sqrt2}(1,-1),\frac1{\sqrt2}(1,1)\}\) (colonne di \(Q={{c_xy_Q}}\) in ordine di autovalore) si ha
+<div class="r">È già centrata (\(\vv b=\vv0\), centro \(\vv0\), \(\tilde c=-1\)). \(A={{quadriche.c_xy_A}}\) ha autovalori \({{quadriche.c_xy_ev}}\); con la base ortonormale \(\{\frac1{\sqrt2}(1,-1),\frac1{\sqrt2}(1,1)\}\) (colonne di \(Q={{quadriche.c_xy_Q}}\) in ordine di autovalore) si ha
 \(x=\frac1{\sqrt2}(z_1+z_2)\), \(y=\frac1{\sqrt2}(z_2-z_1)\) e \(xy=\frac12z_2^2-\frac12z_1^2\). Forma metrica: \(\frac12z_2^2-\frac12z_1^2-1=0\). Con \(w_1=z_2/\sqrt2\), \(w_2=z_1/\sqrt2\): \(w_1^2-w_2^2-1=0\), forma affine dell'iperbole.</div></div>
 
 <div class="qq" data-id="q16-semiassi"><div class="d">Come si leggono i semiassi di un ellissoide dalla forma canonica metrica?</div>
-<div class="r">Da \(\lambda_1z_1^2+\lambda_2z_2^2+\lambda_3z_3^2+\tilde c=0\) con tutti i \(\lambda_i\) dello stesso segno opposto a \(\tilde c\): i semiassi sono \(\sqrt{|\tilde c/\lambda_i|}\), lungo gli autovettori. Esempio: \(57x^2+43y^2+48xy+50z^2=900\) ha \(A={{c_el_A}}\), autovalori \(25,50,75\), semiassi \(\sqrt{900/25}=6\), \(\sqrt{900/50}=3\sqrt2\), \(\sqrt{900/75}=2\sqrt3\).</div></div>
+<div class="r">Da \(\lambda_1z_1^2+\lambda_2z_2^2+\lambda_3z_3^2+\tilde c=0\) con tutti i \(\lambda_i\) dello stesso segno opposto a \(\tilde c\): i semiassi sono \(\sqrt{|\tilde c/\lambda_i|}\), lungo gli autovettori. Esempio: \(57x^2+43y^2+48xy+50z^2=900\) ha \(A={{quadriche.c_el_A}}\), autovalori \(25,50,75\), semiassi \(\sqrt{900/25}=6\), \(\sqrt{900/50}=3\sqrt2\), \(\sqrt{900/75}=2\sqrt3\).</div></div>
 
 <h2>Classificazione delle coniche</h2>
 <div class="thm" id="t-classificazione-coniche" data-tipo="teo" data-req="t-forma-canonica d-autovalore"><span class="nome">Classificazione delle coniche</span>
@@ -144,8 +144,8 @@ La parte lineare sparisce, e \(S\) è simmetrica rispetto a \(\vv x_0\): \(\vv x
 Nel caso IIb, nelle coordinate \(\tilde{\vv z}\) la parabola è \(\tilde z_2=-\frac{\lambda_1}{2b'_2}\tilde z_1^2\). L'<i>asse</i> è la retta \(\tilde z_1=0\): parallela a \(\ker A\), cioè
 \(\{\vv x:\ \langle\vv u_1,\vv x\rangle+\langle\vv u_1,\vv b\rangle/\lambda_1=0\}\). Il <i>vertice</i> è il punto in cui l'asse incontra la parabola, \(\tilde{\vv z}=\vv0\).</div>
 
-<p><b>Esempio.</b> \((x-y)^2+x+2y=0\): \(A={{c_par_A}}\), \(\vv b={{c_par_b}}\). Autovalore \(2\) con \(\vv u_1=\frac1{\sqrt2}(1,-1)\), nucleo \(\span\{(1,1)\}\); \(\langle\vv b,(1,1)\rangle=\frac32\neq0\): parabola.
-Asse: \(\frac{x-y}{\sqrt2}+\frac{\langle\vv u_1,\vv b\rangle}{2}=0\), cioè \(y=x-\frac14\). Sostituendo nell'equazione: \(\frac1{16}+3x-\frac12=0\), vertice \({{c_par_V}}\).</p>
+<p><b>Esempio.</b> \((x-y)^2+x+2y=0\): \(A={{quadriche.c_par_A}}\), \(\vv b={{quadriche.c_par_b}}\). Autovalore \(2\) con \(\vv u_1=\frac1{\sqrt2}(1,-1)\), nucleo \(\span\{(1,1)\}\); \(\langle\vv b,(1,1)\rangle=\frac32\neq0\): parabola.
+Asse: \(\frac{x-y}{\sqrt2}+\frac{\langle\vv u_1,\vv b\rangle}{2}=0\), cioè \(y=x-\frac14\). Sostituendo nell'equazione: \(\frac1{16}+3x-\frac12=0\), vertice \({{quadriche.c_par_V}}\).</p>
 <div class="qq" data-id="q16-asse"><div class="d">Perché l'asse è parallelo a \(\ker A\) e non a \(\vv u_1\)?</div>
 <div class="r">L'asse è \(\tilde z_1=0\), cioè \(z_1\) costante: \(\vv u_1\) è la direzione in cui \(z_1\) varia (perpendicolare all'asse), mentre lungo \(\vv u_2\in\ker A\) \(z_1\) non cambia. La parabola è simmetrica rispetto a questa retta (\(\tilde z_1\mapsto-\tilde z_1\)).</div></div>
 
@@ -191,24 +191,24 @@ la quadrica o è un cilindro (parte lineare nulla lungo \(\ker A\), cioè \(\vv 
 <section data-tappa="vedere">
 <h2>Una conica a centro</h2>
 <p>Classifichiamo \(S:\ 2x^2+2xy+2y^2-2x+2y-4=0\) e troviamone gli assi.</p>
-<p><b>Passo 1. I dati.</b> \(A={{v_A}}\), \(\vv b={{v_b}}\), \(c=-4\) (il coefficiente di \(xy\) è \(2a_{12}\), quindi \(a_{12}=1\); \(-2x=2\cdot(-1)x\)).</p>
-<p><b>Passo 2. Il centro.</b> \(\det A=3\neq0\), \(A^{-1}={{v_Ainv}}\). \(\vv x_0=-A^{-1}\vv b={{v_x0}}\). Controllo: \(A\vv x_0=(1,-1)^T=-\vv b\).</p>
-<p><b>Passo 3. Il termine noto centrato.</b> \(\tilde c=c+\langle\vv b,\vv x_0\rangle=-4+(-1-1)={{v_ct}}\), che è anche \(p(\vv x_0)\).</p>
-<p><b>Passo 4. Autovalori.</b> \((\lambda-2)^2-1=0\): \(\lambda=1\) con \(\vv u_1=\frac1{\sqrt2}(1,-1)\), \(\lambda=3\) con \(\vv u_2=\frac1{\sqrt2}(1,1)\). \(Q={{v_Q}}\). Con \(\vv x-\vv x_0=Q\vv z\):
+<p><b>Passo 1. I dati.</b> \(A={{quadriche.v_A}}\), \(\vv b={{quadriche.v_b}}\), \(c=-4\) (il coefficiente di \(xy\) è \(2a_{12}\), quindi \(a_{12}=1\); \(-2x=2\cdot(-1)x\)).</p>
+<p><b>Passo 2. Il centro.</b> \(\det A=3\neq0\), \(A^{-1}={{quadriche.v_Ainv}}\). \(\vv x_0=-A^{-1}\vv b={{quadriche.v_x0}}\). Controllo: \(A\vv x_0=(1,-1)^T=-\vv b\).</p>
+<p><b>Passo 3. Il termine noto centrato.</b> \(\tilde c=c+\langle\vv b,\vv x_0\rangle=-4+(-1-1)={{quadriche.v_ct}}\), che è anche \(p(\vv x_0)\).</p>
+<p><b>Passo 4. Autovalori.</b> \((\lambda-2)^2-1=0\): \(\lambda=1\) con \(\vv u_1=\frac1{\sqrt2}(1,-1)\), \(\lambda=3\) con \(\vv u_2=\frac1{\sqrt2}(1,1)\). \(Q={{quadriche.v_Q}}\). Con \(\vv x-\vv x_0=Q\vv z\):
 \(z_1^2+3z_2^2-6=0\) (forma canonica metrica).</p>
-<p><b>Passo 5. Conclusione.</b> Autovalori concordi e \(\tilde c\) di segno opposto: ellisse (caso Ic) con semiassi \({{v_sa1}}\) lungo \((1,-1)\) e \({{v_sa2}}\) lungo \((1,1)\), centrata in \((1,-1)\).
-Con \(w_1=z_1/\sqrt6\), \(w_2=z_2/\sqrt2\) si ha la forma affine \(w_1^2+w_2^2-1=0\). Controllo: \({{v_pt}}=\vv x_0+\sqrt6\,\vv u_1\) soddisfa l'equazione.</p>
+<p><b>Passo 5. Conclusione.</b> Autovalori concordi e \(\tilde c\) di segno opposto: ellisse (caso Ic) con semiassi \({{quadriche.v_sa1}}\) lungo \((1,-1)\) e \({{quadriche.v_sa2}}\) lungo \((1,1)\), centrata in \((1,-1)\).
+Con \(w_1=z_1/\sqrt6\), \(w_2=z_2/\sqrt2\) si ha la forma affine \(w_1^2+w_2^2-1=0\). Controllo: \({{quadriche.v_pt}}=\vv x_0+\sqrt6\,\vv u_1\) soddisfa l'equazione.</p>
 <p class="sympy">Verificato con SymPy.</p>
 <div class="pq"><b>PERCHÉ i semiassi sono \(\sqrt6\) e \(\sqrt2\)?</b> Da \(z_1^2/6+z_2^2/2=1\): \(\sqrt{|\tilde c/\lambda_i|}=\sqrt{6/1},\sqrt{6/3}\). L'autovalore minore dà il semiasse maggiore.</div>
 
 <h2>Tocca a te: una quadrica di \(\R^3\)</h2>
 <p>Classifica \(S:\ x^2-2y^2+z^2+2x=0\).</p>
 <div class="qq tuo"><div class="d">Passo 1: scrivi \(A\), \(\vv b\), \(c\) e dì se \(S\) ha centro unico.</div>
-<div class="r">\(A={{v2_A}}\), \(\vv b={{v2_b}}\), \(c=0\). Gli autovalori \(1,-2,1\) sono non nulli: \(A\) invertibile, centro unico.</div></div>
+<div class="r">\(A={{quadriche.v2_A}}\), \(\vv b={{quadriche.v2_b}}\), \(c=0\). Gli autovalori \(1,-2,1\) sono non nulli: \(A\) invertibile, centro unico.</div></div>
 <div class="qq tuo"><div class="d">Passo 2: trova il centro.</div>
-<div class="r">\(A^{-1}={{v2_Ainv}}\), \(\vv x_0=-A^{-1}\vv b={{v2_x0}}\).</div></div>
+<div class="r">\(A^{-1}={{quadriche.v2_Ainv}}\), \(\vv x_0=-A^{-1}\vv b={{quadriche.v2_x0}}\).</div></div>
 <div class="qq tuo"><div class="d">Passo 3: calcola \(\tilde c\) e scrivi la forma canonica metrica.</div>
-<div class="r">\(\tilde c=c+\langle\vv b,\vv x_0\rangle={{v2_ct}}\). \(A\) è già diagonale (\(Q=I\)): \(z_1^2-2z_2^2+z_3^2-1=0\).</div></div>
+<div class="r">\(\tilde c=c+\langle\vv b,\vv x_0\rangle={{quadriche.v2_ct}}\). \(A\) è già diagonale (\(Q=I\)): \(z_1^2-2z_2^2+z_3^2-1=0\).</div></div>
 <div class="qq tuo"><div class="d">Passo 4: di che superficie si tratta? Qual è l'asse?</div>
 <div class="r">\(z_1^2-2z_2^2+z_3^2=1\): due coefficienti positivi, uno negativo, \(p=2\): iperboloide a una falda. Gli autovalori \(1,1\) sono uguali, quindi è di rotazione attorno all'asse dell'autovalore di segno opposto: la retta per il centro con direzione \(\vv e_2\), \(x+1=z=0\).</div></div>
 <p class="sympy">Verificato con SymPy.</p>
@@ -221,14 +221,14 @@ Con \(w_1=z_1/\sqrt6\), \(w_2=z_2/\sqrt2\) si ha la forma affine \(w_1^2+w_2^2-1
 <div class="testo">Scrivi la conica \(3x^2-2xy+y^2+4x-6y+5=0\) nella forma \(\langle\vv x,A\vv x\rangle+2\langle\vv x,\vv b\rangle+c=0\).</div>
 <div class="auto" data-chiede="elemento (1,2) di A:" data-val="-1"></div>
 <div class="hint">Il termine misto \(-2xy\) è \(2a_{12}xy\); i termini lineari sono \(2b_1x+2b_2y\).</div>
-<div class="sol">\(A={{e01_A}}\) (\(2a_{12}=-2\)), \(\vv b={{e01_b}}\) (\(2b_1=4\), \(2b_2=-6\)), \(c=5\).</div>
+<div class="sol">\(A={{quadriche.e01_A}}\) (\(2a_{12}=-2\)), \(\vv b={{quadriche.e01_b}}\) (\(2b_1=4\), \(2b_2=-6\)), \(c=5\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="16.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Centro e natura della conica</div>
 <div class="testo">Sia \(S:\ 2x^2+2xy+3y^2-8x-14y+18=0\). Trova il centro e stabilisci che cos'è \(S\).</div>
 <div class="auto" data-chiede="ordinata del centro:" data-val="2"></div>
 <div class="hint">\(\vv x_0=-A^{-1}\vv b\); poi \(\tilde c=c+\langle\vv b,\vv x_0\rangle\) e il segno degli autovalori (traccia e determinante).</div>
-<div class="sol">\(A={{e11_A}}\), \(\vv b={{e11_b}}\), \(\det A=5\), \(A^{-1}=\frac15\,{{e11_Ainv}}\). \(\vv x_0=-A^{-1}\vv b={{e11_x0}}\).
+<div class="sol">\(A={{quadriche.e11_A}}\), \(\vv b={{quadriche.e11_b}}\), \(\det A=5\), \(A^{-1}=\frac15\,{{quadriche.e11_Ainv}}\). \(\vv x_0=-A^{-1}\vv b={{quadriche.e11_x0}}\).
 \(\tilde c=18+(-4\cdot1-7\cdot2)=0\). Traccia \(5&gt;0\) e determinante \(5&gt;0\): autovalori entrambi positivi. Caso Ib: \(S\) è il solo punto \((1,2)\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
@@ -236,14 +236,14 @@ Con \(w_1=z_1/\sqrt6\), \(w_2=z_2/\sqrt2\) si ha la forma affine \(w_1^2+w_2^2-1
 <div class="testo">Classifica \(S:\ xy-2x-y-1=0\) e calcola \(\tilde c\).</div>
 <div class="auto" data-chiede="\(\tilde c\):" data-val="-3"></div>
 <div class="hint">\(A\) ha elementi diagonali nulli e \(a_{12}=\frac12\).</div>
-<div class="sol">\(A={{e12_A}}\), \(\vv b={{e12_b}}\), \(c=-1\). \(A\vv x=-\vv b\): \(y/2=1\), \(x/2=1/2\), \(\vv x_0={{e12_x0}}\).
+<div class="sol">\(A={{quadriche.e12_A}}\), \(\vv b={{quadriche.e12_b}}\), \(c=-1\). \(A\vv x=-\vv b\): \(y/2=1\), \(x/2=1/2\), \(\vv x_0={{quadriche.e12_x0}}\).
 \(\tilde c=-1+(-1\cdot1-\frac12\cdot2)=-3\). Autovalori \(\pm\frac12\) (opposti), \(\tilde c\neq0\): iperbole (caso Ie). Infatti \((x-1)(y-2)=3\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="16.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Quadrica in \(\R^3\)</div>
 <div class="testo">Classifica \(S:\ x^2+4y^2-z^2-2x+8y+1=0\) trovando centro e forma canonica metrica.</div>
 <div class="hint">\(A\) è diagonale: gli autovalori sono i coefficienti dei quadrati.</div>
-<div class="sol">\(A=\diag(1,4,-1)\), \(\vv b={{e13_b}}\), \(c=1\). \(A\) è invertibile: \(\vv x_0=-A^{-1}\vv b={{e13_x0}}\). \(\tilde c=1+(-1\cdot1+4\cdot(-1))=-4\).
+<div class="sol">\(A=\diag(1,4,-1)\), \(\vv b={{quadriche.e13_b}}\), \(c=1\). \(A\) è invertibile: \(\vv x_0=-A^{-1}\vv b={{quadriche.e13_x0}}\). \(\tilde c=1+(-1\cdot1+4\cdot(-1))=-4\).
 Forma: \(z_1^2+4z_2^2-z_3^2-4=0\), cioè \(\frac{z_1^2}4+z_2^2-\frac{z_3^2}4=1\): due coefficienti positivi, uno negativo. Iperboloide a una falda.</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
@@ -251,7 +251,7 @@ Forma: \(z_1^2+4z_2^2-z_3^2-4=0\), cioè \(\frac{z_1^2}4+z_2^2-\frac{z_3^2}4=1\)
 <div class="testo">Trova i semiassi e le loro direzioni per \(5x^2-4xy+8y^2=36\).</div>
 <div class="auto" data-chiede="semiasse maggiore:" data-val="3"></div>
 <div class="hint">È già centrata (\(\vv b=\vv0\)). Diagonalizza \(A\).</div>
-<div class="sol">\(A={{e21_A}}\), \({{e21_char}}\): autovalori \(4\) e \(9\), con autovettori \({{e21_v4}}\) e \({{e21_v9}}\) (ortogonali). Forma metrica: \(4z_1^2+9z_2^2-36=0\), \(\frac{z_1^2}9+\frac{z_2^2}4=1\).
+<div class="sol">\(A={{quadriche.e21_A}}\), \({{quadriche.e21_char}}\): autovalori \(4\) e \(9\), con autovettori \({{quadriche.e21_v4}}\) e \({{quadriche.e21_v9}}\) (ortogonali). Forma metrica: \(4z_1^2+9z_2^2-36=0\), \(\frac{z_1^2}9+\frac{z_2^2}4=1\).
 Semiassi \(\sqrt{36/4}=3\) lungo \((2,1)\) e \(\sqrt{36/9}=2\) lungo \((1,-2)\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
@@ -259,15 +259,15 @@ Semiassi \(\sqrt{36/4}=3\) lungo \((2,1)\) e \(\sqrt{36/9}=2\) lungo \((1,-2)\).
 <div class="testo">Mostra che \(S:\ (x+2y)^2+x-2y=0\) è una parabola e trova asse e vertice.</div>
 <div class="auto" data-chiede="ascissa del vertice:" data-val="21/200|0.105"></div>
 <div class="hint">\(\ker A\) dà la direzione dell'asse; l'asse è \(\langle\vv u_1,\vv x\rangle+\langle\vv u_1,\vv b\rangle/\lambda_1=0\).</div>
-<div class="sol">\(A={{e22_A}}\), \(\vv b={{e22_b}}\). Autovalori \(5\) (\(\vv u_1=\frac1{\sqrt5}(1,2)\)) e \(0\), con \(\ker A=\span\{{{e22_k}}\}\). \(\langle\vv b,(2,-1)\rangle=2\neq0\): non a centro, parabola (IIb).
-\(\langle\vv u_1,\vv b\rangle=-\frac3{2\sqrt5}\). Asse: \(\frac{x+2y}{\sqrt5}-\frac3{10\sqrt5}=0\), cioè \(x+2y=\frac3{10}\). Sull'asse \(p=\frac9{100}+x-2y=0\), quindi \(x-2y=-\frac9{100}\) e il vertice è \({{e22_V}}\).</div>
+<div class="sol">\(A={{quadriche.e22_A}}\), \(\vv b={{quadriche.e22_b}}\). Autovalori \(5\) (\(\vv u_1=\frac1{\sqrt5}(1,2)\)) e \(0\), con \(\ker A=\span\{{{quadriche.e22_k}}\}\). \(\langle\vv b,(2,-1)\rangle=2\neq0\): non a centro, parabola (IIb).
+\(\langle\vv u_1,\vv b\rangle=-\frac3{2\sqrt5}\). Asse: \(\frac{x+2y}{\sqrt5}-\frac3{10\sqrt5}=0\), cioè \(x+2y=\frac3{10}\). Sull'asse \(p=\frac9{100}+x-2y=0\), quindi \(x-2y=-\frac9{100}\) e il vertice è \({{quadriche.e22_V}}\).</div>
 <p class="sympy">Verificato con SymPy (anche la simmetria rispetto all'asse).</p></div>
 
 <div class="ex" data-id="16.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Conica con parametro</div>
 <div class="testo">Al variare di \(k\in\R\), classifica \(S_k:\ x^2+2kxy+y^2=1\).</div>
 <div class="auto" data-chiede="valore \(k&gt;0\) per cui \(S_k\) è unione di due rette:" data-val="1"></div>
 <div class="hint">\(\vv b=\vv0\), \(c=-1\): è centrata nell'origine, \(\tilde c=-1\neq0\). Gli autovalori di \(A\) sono \(1\pm k\).</div>
-<div class="sol">\(A={{e31_A}}\), autovalori \(1+k\) (autovettore \((1,1)\)) e \(1-k\) (\((1,-1)\)). Se \(|k|&lt;1\) sono entrambi positivi e \(\tilde c&lt;0\): ellisse (circonferenza per \(k=0\)), con semiassi \(1/\sqrt{1+k}\) e \(1/\sqrt{1-k}\).
+<div class="sol">\(A={{quadriche.e31_A}}\), autovalori \(1+k\) (autovettore \((1,1)\)) e \(1-k\) (\((1,-1)\)). Se \(|k|&lt;1\) sono entrambi positivi e \(\tilde c&lt;0\): ellisse (circonferenza per \(k=0\)), con semiassi \(1/\sqrt{1+k}\) e \(1/\sqrt{1-k}\).
 Se \(|k|&gt;1\) hanno segni opposti: iperbole. Se \(k=\pm1\) un autovalore è nullo, \(\vv b=\vv0\) è a centro (IIa): \((x\pm y)^2=1\), due rette parallele \(x\pm y=\pm1\).</div></div>
 
 <div class="ex" data-id="16.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema finale</div>
@@ -278,10 +278,10 @@ Se \(|k|&gt;1\) hanno segni opposti: iperbole. Se \(k=\pm1\) un autovalore è nu
 (d) Per \(k=0\): dire che superficie è.</div>
 <div class="hint">(a) \(A_k\) è a blocchi: il blocco \(2\times2\) ha autovalori \(1,3\). Usa il criterio \(\vv b\perp\ker A\) per \(k=0\).</div>
 <div class="hint">(b), (c) \(\tilde c=c+\langle\vv b,\vv x_0\rangle\); poi conta i coefficienti positivi.</div>
-<div class="sol">Qui \(A_k={{eF_A}}\), \(\vv b={{eF_b}}\), \(c=-3\). Gli autovalori sono \(1,3,k\).
+<div class="sol">Qui \(A_k={{quadriche.eF_A}}\), \(\vv b={{quadriche.eF_b}}\), \(c=-3\). Gli autovalori sono \(1,3,k\).
 (a) Se \(k\neq0\), \(A_k\) è invertibile: centro unico. Se \(k=0\), \(\ker A_0=\span\{\vv e_3\}\) e \(\langle\vv b,\vv e_3\rangle=1\neq0\): non è a centro (il sistema \(A\vv x=-\vv b\) ha la terza equazione \(0=-1\)). Dunque: a centro \(\iff k\neq0\), e allora il centro è unico.
-(b) \(k=1\): \(A^{-1}={{eF_A1inv}}\), \(\vv x_0=-A^{-1}\vv b={{eF_x01}}\); \(\tilde c=-3+(-1-1-1)={{eF_ct1}}\). Autovalori \(1,3,1\) concordi, \(\tilde c\) opposto: \(z_1^2+3z_2^2+z_3^2-6=0\), ellissoide (\(p=3\)) di semiassi \(\sqrt6\), \(\sqrt2\), \(\sqrt6\) (rotazione attorno all'asse di \(\lambda=3\)).
-(c) \(k=-1\): \(\vv x_0={{eF_x0m}}\) (\(z_0=-1/k=1\)); \(\tilde c=-3+(-1-1+1)={{eF_ctm}}\). Autovalori \(1,3,-1\): \(z_1^2+3z_2^2-z_3^2-4=0\), cioè \(\frac{z_1^2}4+\frac{3z_2^2}4-\frac{z_3^2}4=1\): \(p=2\), iperboloide a una falda.
+(b) \(k=1\): \(A^{-1}={{quadriche.eF_A1inv}}\), \(\vv x_0=-A^{-1}\vv b={{quadriche.eF_x01}}\); \(\tilde c=-3+(-1-1-1)={{quadriche.eF_ct1}}\). Autovalori \(1,3,1\) concordi, \(\tilde c\) opposto: \(z_1^2+3z_2^2+z_3^2-6=0\), ellissoide (\(p=3\)) di semiassi \(\sqrt6\), \(\sqrt2\), \(\sqrt6\) (rotazione attorno all'asse di \(\lambda=3\)).
+(c) \(k=-1\): \(\vv x_0={{quadriche.eF_x0m}}\) (\(z_0=-1/k=1\)); \(\tilde c=-3+(-1-1+1)={{quadriche.eF_ctm}}\). Autovalori \(1,3,-1\): \(z_1^2+3z_2^2-z_3^2-4=0\), cioè \(\frac{z_1^2}4+\frac{3z_2^2}4-\frac{z_3^2}4=1\): \(p=2\), iperboloide a una falda.
 (d) \(k=0\): autovalori \(1,3,0\), non a centro, \(\lambda_1\lambda_2=3&gt;0\): paraboloide ellittico (caso III.1).</div>
 <p class="fonte">Esercizio nello stile delle Parti B, costruito per il sito.</p>
 <p class="sympy">Verificato con SymPy.</p></div>
@@ -322,6 +322,6 @@ Legame: \(Q_1\) definita \(\Rightarrow\) ellissoide (non vuoto se \(\tilde c&lt;
 È non vuota (contiene \(\vv0\)); è un paraboloide ellittico (caso III.1).</div></div>
 
 <div class="esc" data-id="16.e.3"><div class="testo">Si dia un esempio di conica con \(A\) invertibile che si riduce a un punto diverso dall'origine. Si giustifichi.</div>
-<div class="sol">\((x-1)^2+2(y+3)^2=0\), cioè \(x^2+2y^2-2x+12y+19=0\): \(A=\diag(1,2)\), \(\vv b={{e3_b}}\), \(c=19\). \(A\) è invertibile, centro \(\vv x_0={{e3_x0}}\), \(\tilde c=19+\langle\vv b,\vv x_0\rangle=0\).
+<div class="sol">\((x-1)^2+2(y+3)^2=0\), cioè \(x^2+2y^2-2x+12y+19=0\): \(A=\diag(1,2)\), \(\vv b={{quadriche.e3_b}}\), \(c=19\). \(A\) è invertibile, centro \(\vv x_0={{quadriche.e3_x0}}\), \(\tilde c=19+\langle\vv b,\vv x_0\rangle=0\).
 Autovalori \(1,2\) concordi e \(\tilde c=0\): caso Ib, la conica è il solo punto \(\vv x_0=(1,-3)\), che non è l'origine.</div></div>
 </section>

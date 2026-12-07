@@ -40,7 +40,7 @@ gli elementi non nulli di \(\ker(L)\).</div>
 <div class="r">Sì: se le colonne \(i\) e \(j\) sono uguali, \(\vv e_i-\vv e_j\neq\vv0\) sta in \(\ker(A)\). Dunque \(\ker(A)\neq\{\vv0\}\) e \(0\) è un autovalore.</div></div>
 
 <div class="esempio"><b>Esempi.</b>
-(1) \(L:\R^3\to\R^3\), \(L(x,y,z):=(x,y,0)\) (proiezione sul piano \((x,y)\)), matrice \({{c_P}}\). Il vettore \(\vv v=(0,0,1)\) è un autovettore relativo a \(\lambda=0\):
+(1) \(L:\R^3\to\R^3\), \(L(x,y,z):=(x,y,0)\) (proiezione sul piano \((x,y)\)), matrice \({{autovalori.c_P}}\). Il vettore \(\vv v=(0,0,1)\) è un autovettore relativo a \(\lambda=0\):
 \(L(\vv v)=\vv0=0\vv v\). Ogni vettore \((x,y,0)\neq\vv0\) è un autovettore relativo a \(\lambda=1\). Non ci sono altri autovalori.<br>
 (2) In dimensione infinita: \(V=C^\infty(\R)\), \(L(f):=f'\). Gli autovettori relativi a \(\lambda\) sono le soluzioni non banali di \(f'=\lambda f\), cioè
 \(f(x)=ce^{\lambda x}\), \(c\neq0\): ogni \(\lambda\in\R\) è un autovalore.<br>
@@ -94,9 +94,9 @@ Per questo «diagonalizzabile» senza altro vuol dire «su \(\C\)»; se si inten
 (c) \(A\) è diagonalizzabile su \(\K\) se e solo se \(\K^n\) ha una base di autovettori di \(A\): sono le colonne di \(S\), e gli elementi sulla diagonale di \(D\) sono i corrispondenti autovalori.
 Quindi per diagonalizzare bisogna saper trovare autovalori e autovettori di una matrice: è il resto della tappa. Quando una base di autovettori esiste è la tappa 11.</div>
 
-<div class="qq" data-id="q10-reale"><div class="d">\(A={{c_Rot}}\) (rotazione di \(90^\circ\)). Ha autovalori reali? E su \(\C\)?</div>
+<div class="qq" data-id="q10-reale"><div class="d">\(A={{autovalori.c_Rot}}\) (rotazione di \(90^\circ\)). Ha autovalori reali? E su \(\C\)?</div>
 <div class="r">Su \(\R\): \(A\vv x\) è \(\vv x\) ruotato di \(90^\circ\), mai un multiplo di \(\vv x\) se \(\vv x\neq\vv0\): nessun autovalore reale. Su \(\C\): \(p(\lambda)=\lambda^2+1\) ha radici \(\pm i\), e
-\(A{{c_Rot_x}}={{c_Rot_Ax}}=i{{c_Rot_x}}\). Quindi \(A\) non è diagonalizzabile su \(\R\), lo è su \(\C\).</div></div>
+\(A{{autovalori.c_Rot_x}}={{autovalori.c_Rot_Ax}}=i{{autovalori.c_Rot_x}}\). Quindi \(A\) non è diagonalizzabile su \(\R\), lo è su \(\C\).</div></div>
 
 <h2>Autospazi</h2>
 <div class="thm" id="t-autospazio" data-tipo="prop" data-req="d-autovalore d-nucleo t-det-invertibilita t-rouche-capelli"><span class="nome">Autovettori e nucleo di \(A-\lambda I\)</span>
@@ -120,8 +120,8 @@ Il sottospazio \(\ker(A-\lambda I)\) si chiama <i>autospazio</i> di \(A\) relati
 </ol>
 <ul class="falsi"><li data-perche="Lo zero sta nel nucleo ma non è mai un autovettore: gli autovettori sono gli elementi NON nulli del nucleo.">Gli autovettori relativi a \(\lambda\) sono tutti gli elementi di \(\ker(A-\lambda I)\).</li></ul></div>
 
-<div class="qq" data-id="q10-banale"><div class="d">\(A={{c_Ab}}\). Perché \(\lambda=1\) non è un autovalore? Che cosa si vede in \(A-I\)?</div>
-<div class="r">\(A-I={{c_AbI}}\) ha rango \(2\), quindi \(\ker(A-I)=\{\vv0\}\): non ci sono autovettori. Un autospazio di un <i>vero</i> autovalore non è mai banale: se il nucleo risulta \(\{\vv0\}\), o \(\lambda\) non è un autovalore o c'è un errore nel calcolo.</div></div>
+<div class="qq" data-id="q10-banale"><div class="d">\(A={{autovalori.c_Ab}}\). Perché \(\lambda=1\) non è un autovalore? Che cosa si vede in \(A-I\)?</div>
+<div class="r">\(A-I={{autovalori.c_AbI}}\) ha rango \(2\), quindi \(\ker(A-I)=\{\vv0\}\): non ci sono autovettori. Un autospazio di un <i>vero</i> autovalore non è mai banale: se il nucleo risulta \(\{\vv0\}\), o \(\lambda\) non è un autovalore o c'è un errore nel calcolo.</div></div>
 
 <h2>Polinomio caratteristico</h2>
 <div class="def" id="d-pol-caratteristico" data-req="t-autospazio d-determinante"><span class="nome">Polinomio caratteristico</span>
@@ -146,10 +146,10 @@ Per la proposizione precedente, gli autovalori di \(A\) sono le radici di \(p\).
 </ol>
 <ul class="falsi"><li data-perche="Gli autovalori NON sono invarianti per MEG: le operazioni elementari cambiano gli autovalori. Il fatto vale per una matrice che è già triangolare, non per quella ridotta.">Si riduce \(A\) a scala con il MEG e gli autovalori di \(A\) sono gli elementi diagonali della matrice ridotta.</li></ul></div>
 
-<div class="qq" data-id="q10-triang"><div class="d">Autovalori di \(A={{c_T}}\)?</div>
+<div class="qq" data-id="q10-triang"><div class="d">Autovalori di \(A={{autovalori.c_T}}\)?</div>
 <div class="r">\(A\) è triangolare alta: gli autovalori sono \(2,\,5,\,-4\), cioè gli elementi sulla diagonale.</div></div>
 
-<div class="qq" data-id="q10-meg"><div class="d">\(A={{c_Mg}}\) si riduce a scala con \(R_2\to R_2-R_1\): \({{c_Mr}}\). Gli autovalori sono gli stessi?</div>
+<div class="qq" data-id="q10-meg"><div class="d">\(A={{autovalori.c_Mg}}\) si riduce a scala con \(R_2\to R_2-R_1\): \({{autovalori.c_Mr}}\). Gli autovalori sono gli stessi?</div>
 <div class="r">No. Per \(A\): \(p(\lambda)=\lambda^2-2\lambda\), autovalori \(0\) e \(2\). Per la ridotta: \(p(\lambda)=\lambda^2-\lambda\), autovalori \(0\) e \(1\).
 Il MEG conserva l'insieme delle soluzioni dei sistemi, non gli autovalori.</div></div>
 
@@ -170,8 +170,8 @@ L'autovalore si dice <i>semplice</i> se \(m_a(\lambda_0)=1\), <i>multiplo</i> se
 <div class="qq" data-id="q10-semplice"><div class="d">Un autovalore semplice può essere irregolare?</div>
 <div class="r">No: \(1\le m_g\le m_a=1\) forza \(m_g=1=m_a\). L'irregolarità richiede un autovalore multiplo.</div></div>
 
-<div class="esempio"><b>Esempio.</b> \(A={{c_J}}\): \(p(\lambda)=(1-\lambda)^2\), quindi \(\lambda=1\) ha \(m_a=2\). Ma \(A-I={{c_JI}}\) ha rango \(1\), quindi \(m_g=2-1=1\),
-con autospazio \(\span\{{{c_Jk}}\}\). L'autovalore è doppio e irregolare.</div>
+<div class="esempio"><b>Esempio.</b> \(A={{autovalori.c_J}}\): \(p(\lambda)=(1-\lambda)^2\), quindi \(\lambda=1\) ha \(m_a=2\). Ma \(A-I={{autovalori.c_JI}}\) ha rango \(1\), quindi \(m_g=2-1=1\),
+con autospazio \(\span\{{{autovalori.c_Jk}}\}\). L'autovalore è doppio e irregolare.</div>
 
 <div class="qq" data-id="q10-mgma"><div class="d">\(A\) è \(5\times5\) e \(\rk(A-2I)=3\). Che cosa si può dire di \(m_g(2)\) e di \(m_a(2)\)?</div>
 <div class="r">\(m_g(2)=5-3=2\). Allora \(2\le m_a(2)\): la molteplicità algebrica è almeno \(2\), ma da questi dati non si può dire di più.</div></div>
@@ -179,27 +179,27 @@ con autospazio \(\span\{{{c_Jk}}\}\). L'autovalore è doppio e irregolare.</div>
 
 <section data-tappa="vedere">
 <h2>Autovalori, autospazi e molteplicità di una matrice \(3\times3\)</h2>
-<p>Sia \(A={{v_A}}\). Cerchiamo autovalori, una base di ogni autospazio e le molteplicità.</p>
-<p><b>Passo 1. Polinomio caratteristico.</b> \(A-\lambda I={{v_AmI}}\). Sviluppiamo secondo la seconda riga, che ha un solo elemento non nullo:
-\(p(\lambda)=(1-\lambda)\det{{v_minore}}=(1-\lambda)^2(3-\lambda)\).</p>
+<p>Sia \(A={{autovalori.v_A}}\). Cerchiamo autovalori, una base di ogni autospazio e le molteplicità.</p>
+<p><b>Passo 1. Polinomio caratteristico.</b> \(A-\lambda I={{autovalori.v_AmI}}\). Sviluppiamo secondo la seconda riga, che ha un solo elemento non nullo:
+\(p(\lambda)=(1-\lambda)\det{{autovalori.v_minore}}=(1-\lambda)^2(3-\lambda)\).</p>
 <p><b>Passo 2. Autovalori.</b> \(\lambda_1=3\) con \(m_a=1\) (semplice) e \(\lambda_2=1\) con \(m_a=2\) (doppio).</p>
-<p><b>Passo 3. Autospazio di \(\lambda=1\).</b> \(A-I={{v_A1}}\). Con \(R_1\leftrightarrow R_3\) e poi \(R_2\leftrightarrow R_3\) si ottiene la matrice a scala \({{v_A1r}}\). Rango \(2\), una sola variabile libera (\(z\)):
-\(y=0\), \(x=-2z\). Quindi \(\ker(A-I)=\span\{{{v_k1}}\}\), \(m_g(1)=3-2=1\).</p>
-<p><b>Passo 4. Autospazio di \(\lambda=3\).</b> \(A-3I={{v_A3}}\), con forma ridotta \({{v_A3r}}\): \(x=y=0\), \(z\) libera. \(\ker(A-3I)=\span\{{{v_k3}}\}\), \(m_g(3)=1\).</p>
-<p><b>Passo 5. Controllo.</b> \(A{{v_k1}}={{v_Ak1}}=1\cdot{{v_k1}}\) e \(A{{v_k3}}={{v_Ak3}}=3\cdot{{v_k3}}\).</p>
+<p><b>Passo 3. Autospazio di \(\lambda=1\).</b> \(A-I={{autovalori.v_A1}}\). Con \(R_1\leftrightarrow R_3\) e poi \(R_2\leftrightarrow R_3\) si ottiene la matrice a scala \({{autovalori.v_A1r}}\). Rango \(2\), una sola variabile libera (\(z\)):
+\(y=0\), \(x=-2z\). Quindi \(\ker(A-I)=\span\{{{autovalori.v_k1}}\}\), \(m_g(1)=3-2=1\).</p>
+<p><b>Passo 4. Autospazio di \(\lambda=3\).</b> \(A-3I={{autovalori.v_A3}}\), con forma ridotta \({{autovalori.v_A3r}}\): \(x=y=0\), \(z\) libera. \(\ker(A-3I)=\span\{{{autovalori.v_k3}}\}\), \(m_g(3)=1\).</p>
+<p><b>Passo 5. Controllo.</b> \(A{{autovalori.v_k1}}={{autovalori.v_Ak1}}=1\cdot{{autovalori.v_k1}}\) e \(A{{autovalori.v_k3}}={{autovalori.v_Ak3}}=3\cdot{{autovalori.v_k3}}\).</p>
 <p><b>Passo 6. Conclusione.</b> \(\lambda=3\) è semplice, quindi regolare. \(\lambda=1\) è multiplo con \(m_g=1&lt;m_a=2\): irregolare.</p>
 <p class="sympy">Verificato con SymPy.</p>
 <div class="pq"><b>PERCHÉ \(m_g=3-\rk\)?</b> L'autospazio è il nucleo di \(A-\lambda I\), e per rango e nullità \(\dim\ker=n-\rk\). Si conta quante variabili libere restano dopo il MEG: qui una sola, quindi lo spazio ha dimensione \(1\).</div>
 
 <h2>Tocca a te</h2>
-<p>Sia \(B={{v2_B}}\).</p>
+<p>Sia \(B={{autovalori.v2_B}}\).</p>
 <div class="qq tuo"><div class="d">Passo 1: calcola \(p(\lambda)\) con lo sviluppo secondo la seconda colonna. Quali sono gli autovalori e le \(m_a\)?</div>
-<div class="r">\(B-\lambda I={{v2_BmI}}\). La seconda colonna ha solo \((3-\lambda)\): \(p(\lambda)=(3-\lambda)\det{{v2_minore}}=(3-\lambda)\big((4-\lambda)^2-1\big)=(3-\lambda)^2(5-\lambda)\).
+<div class="r">\(B-\lambda I={{autovalori.v2_BmI}}\). La seconda colonna ha solo \((3-\lambda)\): \(p(\lambda)=(3-\lambda)\det{{autovalori.v2_minore}}=(3-\lambda)\big((4-\lambda)^2-1\big)=(3-\lambda)^2(5-\lambda)\).
 Autovalori: \(3\) con \(m_a=2\) e \(5\) con \(m_a=1\).</div></div>
 <div class="qq tuo"><div class="d">Passo 2: trova \(\rk(B-3I)\), quindi \(m_g(3)\), e una base dell'autospazio.</div>
-<div class="r">\(B-3I={{v2_B3}}\): le righe sono multiple della prima, rango \(1\). \(m_g(3)=3-1=2\). L'equazione è \(x+z=0\), variabili libere \(y,z\): base \(\{{{v2_k3a}},{{v2_k3b}}\}\). \(3\) è regolare.</div></div>
+<div class="r">\(B-3I={{autovalori.v2_B3}}\): le righe sono multiple della prima, rango \(1\). \(m_g(3)=3-1=2\). L'equazione è \(x+z=0\), variabili libere \(y,z\): base \(\{{{autovalori.v2_k3a}},{{autovalori.v2_k3b}}\}\). \(3\) è regolare.</div></div>
 <div class="qq tuo"><div class="d">Passo 3: trova l'autospazio di \(5\) e controlla.</div>
-<div class="r">\(B-5I={{v2_B5}}\), a scala ridotta \({{v2_B5r}}\): \(x=z\), \(y=2z\). Base \({{v2_k5}}\). Controllo: \(2\cdot1+3\cdot2+2\cdot1=10=5\cdot2\) (seconda componente di \(B\vv v\)), le altre componenti \(5\) e \(5\) coincidono con \(5\cdot1\).</div></div>
+<div class="r">\(B-5I={{autovalori.v2_B5}}\), a scala ridotta \({{autovalori.v2_B5r}}\): \(x=z\), \(y=2z\). Base \({{autovalori.v2_k5}}\). Controllo: \(2\cdot1+3\cdot2+2\cdot1=10=5\cdot2\) (seconda componente di \(B\vv v\)), le altre componenti \(5\) e \(5\) coincidono con \(5\cdot1\).</div></div>
 <div class="qq tuo"><div class="d">Passo 4: quali autovalori sono regolari? Quanti autovettori indipendenti si sono trovati in tutto?</div>
 <div class="r">Entrambi sono regolari: \(m_g(3)=m_a(3)=2\) e \(m_g(5)=m_a(5)=1\). In tutto \(2+1=3\) autovettori indipendenti: una base di \(\R^3\) (se ne riparla nella tappa 11).</div></div>
 <p class="sympy">Verificato con SymPy.</p>
@@ -209,80 +209,80 @@ Autovalori: \(3\) con \(m_a=2\) e \(5\) con \(m_a=1\).</div></div>
 <h2>Esercizi</h2>
 
 <div class="ex" data-id="10.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Matrice triangolare</div>
-<div class="testo">Trova gli autovalori di \(T={{e01_T}}\). Quale di essi è negativo?</div>
+<div class="testo">Trova gli autovalori di \(T={{autovalori.e01_T}}\). Quale di essi è negativo?</div>
 <div class="auto" data-chiede="autovalore negativo:" data-val="-2"></div>
 <div class="hint">\(T\) è triangolare: guarda la diagonale.</div>
 <div class="sol">\(T\) è triangolare alta, quindi gli autovalori sono gli elementi diagonali: \(3,\,-2,\,4\). Quello negativo è \(-2\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="10.0.2" data-g="0"><div class="titolo"><span class="g">0</span>Verificare un autovettore</div>
-<div class="testo">\(M={{e02_M}}\) e \(\vv v={{e02_v}}\). Mostra che \(\vv v\) è un autovettore di \(M\) e indica l'autovalore.</div>
+<div class="testo">\(M={{autovalori.e02_M}}\) e \(\vv v={{autovalori.e02_v}}\). Mostra che \(\vv v\) è un autovettore di \(M\) e indica l'autovalore.</div>
 <div class="auto" data-chiede="autovalore:" data-val="3"></div>
 <div class="hint">Calcola \(M\vv v\) e confrontalo con \(\vv v\).</div>
-<div class="sol">\(M\vv v={{e02_Mv}}=3\vv v\) e \(\vv v\neq\vv0\): autovettore relativo a \(\lambda=3\).</div>
+<div class="sol">\(M\vv v={{autovalori.e02_Mv}}=3\vv v\) e \(\vv v\neq\vv0\): autovettore relativo a \(\lambda=3\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="10.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Autovalori di una matrice \(2\times2\)</div>
-<div class="testo">Trova gli autovalori di \(M={{e11_M}}\). Quale è il maggiore?</div>
+<div class="testo">Trova gli autovalori di \(M={{autovalori.e11_M}}\). Quale è il maggiore?</div>
 <div class="auto" data-chiede="autovalore maggiore:" data-val="7"></div>
 <div class="hint">\(p(\lambda)=\lambda^2-(\text{traccia})\lambda+\det M\) per una matrice \(2\times2\).</div>
 <div class="sol">\(p(\lambda)=(5-\lambda)(4-\lambda)-6=\lambda^2-9\lambda+14=(\lambda-2)(\lambda-7)\). Autovalori \(2\) e \(7\); il maggiore è \(7\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="10.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Dimensione di un autospazio</div>
-<div class="testo">\(A={{e12_A}}\) ha l'autovalore \(3\). Calcola \(m_a(3)\), \(m_g(3)\) e dì se \(3\) è regolare.</div>
+<div class="testo">\(A={{autovalori.e12_A}}\) ha l'autovalore \(3\). Calcola \(m_a(3)\), \(m_g(3)\) e dì se \(3\) è regolare.</div>
 <div class="auto" data-chiede="m_g(3):" data-val="2"></div>
 <div class="hint">\(m_g=n-\rk(A-3I)\).</div>
 <div class="sol">Sviluppando secondo la seconda riga: \(p(\lambda)=(3-\lambda)\big((2-\lambda)^2-1\big)=(3-\lambda)^2(1-\lambda)\): \(m_a(3)=2\).
-\(A-3I={{e12_N}}\) ha rango \(1\), quindi \(m_g(3)=3-1=2\). \(3\) è regolare.</div>
+\(A-3I={{autovalori.e12_N}}\) ha rango \(1\), quindi \(m_g(3)=3-1=2\). \(3\) è regolare.</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="10.1.3" data-g="1"><div class="titolo"><span class="g">1</span>L'autovalore zero</div>
-<div class="testo">\(A={{e13_A}}\). Spiega perché \(0\) è un autovalore di \(A\), trova \(m_g(0)\) e un autovettore relativo a \(0\).</div>
+<div class="testo">\(A={{autovalori.e13_A}}\). Spiega perché \(0\) è un autovalore di \(A\), trova \(m_g(0)\) e un autovettore relativo a \(0\).</div>
 <div class="auto" data-chiede="m_g(0):" data-val="1"></div>
 <div class="hint">\(0\) è autovalore se e solo se \(\ker(A)\neq\{\vv0\}\).</div>
 <div class="sol">La seconda riga è il doppio della prima, quindi \(\rk(A)=2&lt;3\) e \(\ker(A)\neq\{\vv0\}\): \(0\) è autovalore. \(m_g(0)=3-2=1\).
-Un autovettore è \({{e13_k}}\): \(A\vv x=\vv0\).</div>
+Un autovettore è \({{autovalori.e13_k}}\): \(A\vv x=\vv0\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="10.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Autospazi e molteplicità</div>
-<div class="testo">Per \(A={{e21_A}}\) trova gli autovalori con \(m_a\), una base di ogni autospazio, \(m_g\) e stabilisci quali autovalori sono regolari.</div>
+<div class="testo">Per \(A={{autovalori.e21_A}}\) trova gli autovalori con \(m_a\), una base di ogni autospazio, \(m_g\) e stabilisci quali autovalori sono regolari.</div>
 <div class="auto" data-chiede="m_g dell'autovalore doppio:" data-val="1"></div>
 <div class="hint">Sviluppa \(\det(A-\lambda I)\) secondo la terza colonna.</div>
-<div class="sol">\(p(\lambda)=(3-\lambda)\det{{e21_m}}=(3-\lambda)(\lambda^2-2\lambda+1)=(3-\lambda)(1-\lambda)^2\). Autovalori: \(3\) (\(m_a=1\)) e \(1\) (\(m_a=2\)).
-\(A-I={{e21_N1}}\) ha rango \(2\): \(x=y\), \(z=0\), base \({{e21_k1}}\), \(m_g(1)=1\). \(A-3I={{e21_N3}}\) ha rango \(2\): base \({{e21_k3}}\), \(m_g(3)=1\).
+<div class="sol">\(p(\lambda)=(3-\lambda)\det{{autovalori.e21_m}}=(3-\lambda)(\lambda^2-2\lambda+1)=(3-\lambda)(1-\lambda)^2\). Autovalori: \(3\) (\(m_a=1\)) e \(1\) (\(m_a=2\)).
+\(A-I={{autovalori.e21_N1}}\) ha rango \(2\): \(x=y\), \(z=0\), base \({{autovalori.e21_k1}}\), \(m_g(1)=1\). \(A-3I={{autovalori.e21_N3}}\) ha rango \(2\): base \({{autovalori.e21_k3}}\), \(m_g(3)=1\).
 \(3\) è regolare (semplice), \(1\) è irregolare (\(1&lt;2\)).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="10.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Un parametro</div>
-<div class="testo">Sia \(A={{e22_A}}\), \(k\in\R\). Trova \(k\) per cui \(2\) è un autovalore di \(A\). Per tale \(k\), \(2\) è regolare?</div>
+<div class="testo">Sia \(A={{autovalori.e22_A}}\), \(k\in\R\). Trova \(k\) per cui \(2\) è un autovalore di \(A\). Per tale \(k\), \(2\) è regolare?</div>
 <div class="auto" data-chiede="k:" data-val="-1/2|-0.5"></div>
 <div class="hint">\(2\) è autovalore se e solo se \(\det(A-2I)=0\).</div>
-<div class="sol">\(\det(A-2I)=(1-2)(3-2)-2k=-1-2k=0\) se e solo se \(k=-\tfrac12\). Allora \(A={{e22_A2}}\) e \(p(\lambda)=(1-\lambda)(3-\lambda)+1=(\lambda-2)^2\): \(m_a(2)=2\).
-\(A-2I={{e22_AmI}}\) ha rango \(1\), quindi \(m_g(2)=1&lt;2\): \(2\) è irregolare.</div>
+<div class="sol">\(\det(A-2I)=(1-2)(3-2)-2k=-1-2k=0\) se e solo se \(k=-\tfrac12\). Allora \(A={{autovalori.e22_A2}}\) e \(p(\lambda)=(1-\lambda)(3-\lambda)+1=(\lambda-2)^2\): \(m_a(2)=2\).
+\(A-2I={{autovalori.e22_AmI}}\) ha rango \(1\), quindi \(m_g(2)=1&lt;2\): \(2\) è irregolare.</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="10.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Regolarità al variare di un parametro</div>
-<div class="testo">Sia \(A_k={{e31_A}}\), \(k\in\R\). Calcola gli autovalori e le \(m_a\). Per quale \(k\) l'autovalore \(2\) è regolare?</div>
+<div class="testo">Sia \(A_k={{autovalori.e31_A}}\), \(k\in\R\). Calcola gli autovalori e le \(m_a\). Per quale \(k\) l'autovalore \(2\) è regolare?</div>
 <div class="auto" data-chiede="k:" data-val="0"></div>
 <div class="hint">\(A_k\) è triangolare. Poi studia \(\rk(A_k-2I)\) al variare di \(k\).</div>
-<div class="sol">\(A_k\) è triangolare: autovalori \(2\) (\(m_a=2\)) e \(3\) (\(m_a=1\)). \(A_k-2I={{e31_N}}\). Le colonne non nulle sono \((k,0,0)\) e \((1,0,1)\): se \(k\neq0\) sono indipendenti,
-il rango è \(2\) e \(m_g(2)=1\): irregolare. Se \(k=0\), \({{e31_N0}}\) ha rango \(1\) e \(m_g(2)=2=m_a(2)\). Regolare se e solo se \(k=0\).</div>
+<div class="sol">\(A_k\) è triangolare: autovalori \(2\) (\(m_a=2\)) e \(3\) (\(m_a=1\)). \(A_k-2I={{autovalori.e31_N}}\). Le colonne non nulle sono \((k,0,0)\) e \((1,0,1)\): se \(k\neq0\) sono indipendenti,
+il rango è \(2\) e \(m_g(2)=1\): irregolare. Se \(k=0\), \({{autovalori.e31_N0}}\) ha rango \(1\) e \(m_g(2)=2=m_a(2)\). Regolare se e solo se \(k=0\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="10.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema finale</div>
-<div class="testo">Per \(k\in\R\) sia \(A_k={{eF_A}}\) e \(L_k:\R^3\to\R^3\), \(L_k(\vv x):=A_k\vv x\).
+<div class="testo">Per \(k\in\R\) sia \(A_k={{autovalori.eF_A}}\) e \(L_k:\R^3\to\R^3\), \(L_k(\vv x):=A_k\vv x\).
 (a) Determinare il polinomio caratteristico di \(A_k\), gli autovalori e le loro molteplicità algebriche.
 (b) Calcolare \(m_g\) di ciascun autovalore al variare di \(k\) e dire per quali \(k\) tutti gli autovalori sono regolari.
 (c) Per \(k=0\) determinare una base di ciascun autospazio.
 (d) Per \(k=0\) scrivere una matrice invertibile \(S\) e una matrice diagonale \(D\) con \(S^{-1}A_0S=D\), e stabilire se \(\ker(L_0)\) è banale.</div>
 <div class="hint">(a) Sviluppa secondo la seconda riga.</div>
 <div class="hint">(b) \(m_g(1)=3-\rk(A_k-I)\); \(m_g(3)\) si ottiene dal confronto con \(m_a(3)\).</div>
-<div class="sol">(a) \(A_k-\lambda I\) ha seconda riga \((0,\,1-\lambda,\,0)\): \(p(\lambda)=(1-\lambda)\det{{eF_m}}=(1-\lambda)^2(3-\lambda)\), indipendente da \(k\). Autovalori \(1\) (\(m_a=2\)) e \(3\) (\(m_a=1\)).
-(b) \(A_k-I={{eF_N}}\): le righe non nulle \((0,k,0)\) e \((1,1,2)\) sono indipendenti se e solo se \(k\neq0\). Se \(k\neq0\): rango \(2\), \(m_g(1)=1&lt;2\), irregolare. Se \(k=0\): rango \(1\), \(m_g(1)=2=m_a(1)\).
+<div class="sol">(a) \(A_k-\lambda I\) ha seconda riga \((0,\,1-\lambda,\,0)\): \(p(\lambda)=(1-\lambda)\det{{autovalori.eF_m}}=(1-\lambda)^2(3-\lambda)\), indipendente da \(k\). Autovalori \(1\) (\(m_a=2\)) e \(3\) (\(m_a=1\)).
+(b) \(A_k-I={{autovalori.eF_N}}\): le righe non nulle \((0,k,0)\) e \((1,1,2)\) sono indipendenti se e solo se \(k\neq0\). Se \(k\neq0\): rango \(2\), \(m_g(1)=1&lt;2\), irregolare. Se \(k=0\): rango \(1\), \(m_g(1)=2=m_a(1)\).
 L'autovalore \(3\) è semplice, quindi \(m_g(3)=1\) per ogni \(k\). Tutti regolari se e solo se \(k=0\).
-(c) \(k=0\): \(A_0={{eF_A0}}\). \(A_0-I={{eF_N0}}\): equazione \(x+y+2z=0\), basi dell'autospazio di \(1\): \(\{{{eF_k1a}},{{eF_k1b}}\}\). \(A_0-3I={{eF_N03}}\): \(x=y=0\), base dell'autospazio di \(3\): \(\{{{eF_k3}}\}\).
-(d) Colonne di \(S\) = autovettori, \(D\) con i rispettivi autovalori: \(S={{eF_S}}\), \(D={{eF_D}}\), \(\det S={{eF_detS}}\neq0\), \(S^{-1}={{eF_Si}}\), e \(S^{-1}A_0S=D\) (verificato con SymPy).
+(c) \(k=0\): \(A_0={{autovalori.eF_A0}}\). \(A_0-I={{autovalori.eF_N0}}\): equazione \(x+y+2z=0\), basi dell'autospazio di \(1\): \(\{{{autovalori.eF_k1a}},{{autovalori.eF_k1b}}\}\). \(A_0-3I={{autovalori.eF_N03}}\): \(x=y=0\), base dell'autospazio di \(3\): \(\{{{autovalori.eF_k3}}\}\).
+(d) Colonne di \(S\) = autovettori, \(D\) con i rispettivi autovalori: \(S={{autovalori.eF_S}}\), \(D={{autovalori.eF_D}}\), \(\det S={{autovalori.eF_detS}}\neq0\), \(S^{-1}={{autovalori.eF_Si}}\), e \(S^{-1}A_0S=D\) (verificato con SymPy).
 \(0\) non è un autovalore (\(p(0)=3\neq0\), cioè \(\det A_0=3\)), quindi \(\ker(L_0)=\{\vv0\}\).</div>
 <p class="fonte">Esercizio nello stile delle Parti B, costruito per il sito.</p>
 <p class="sympy">Verificato con SymPy.</p></div>
@@ -291,7 +291,7 @@ L'autovalore \(3\) è semplice, quindi \(m_g(3)=1\) per ogni \(k\). Tutti regola
 <div class="testo">Sia \(A\) la matrice dell'esempio svolto in <i>Vedere</i>. Calcola \(\det(A)\) con Laplace; spiega perché \(\ker(A)\) è banale; calcola \(\det(A^2)\) con il teorema di Binet.</div>
 <div class="auto" data-chiede="det(A²):" data-val="9"></div>
 <div class="hint">Sviluppa secondo la seconda riga.</div>
-<div class="sol">\(\det(A)=1\cdot\det\begin{bmatrix}1&0\\1&3\end{bmatrix}={{eR_detA}}\neq0\), quindi \(A\) è invertibile e \(\ker(A)=\{\vv0\}\): \(0\) non è un autovalore. Per Binet \(\det(A^2)=\det(A)^2=9\).</div>
+<div class="sol">\(\det(A)=1\cdot\det\begin{bmatrix}1&0\\1&3\end{bmatrix}={{autovalori.eR_detA}}\neq0\), quindi \(A\) è invertibile e \(\ker(A)=\{\vv0\}\): \(0\) non è un autovalore. Per Binet \(\det(A^2)=\det(A)^2=9\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <h2>Crocette</h2>
@@ -318,11 +318,11 @@ L'autovalore \(3\) è semplice, quindi \(m_g(3)=1\) per ogni \(k\). Tutti regola
 <h2>Esempi (Parte C)</h2>
 <div class="esc" data-id="10.e.1"><div class="testo">Si dia un esempio di matrice \(2\times2\) con un autovalore irregolare. Si giustifichi.</div>
 <div class="hint">Serve un autovalore multiplo con \(m_g&lt;m_a\).</div>
-<div class="sol">\(A={{c_J}}\). \(p(\lambda)=(1-\lambda)^2\), quindi \(m_a(1)=2\). \(A-I={{c_JI}}\) ha rango \(1\), per rango e nullità \(m_g(1)=2-1=1&lt;2\): l'autovalore \(1\) è irregolare (e, per la proposizione \(1\le m_g\le m_a\), è compatibile).</div></div>
+<div class="sol">\(A={{autovalori.c_J}}\). \(p(\lambda)=(1-\lambda)^2\), quindi \(m_a(1)=2\). \(A-I={{autovalori.c_JI}}\) ha rango \(1\), per rango e nullità \(m_g(1)=2-1=1&lt;2\): l'autovalore \(1\) è irregolare (e, per la proposizione \(1\le m_g\le m_a\), è compatibile).</div></div>
 
 <div class="esc" data-id="10.e.2"><div class="testo">Si dia un esempio di matrice reale \(2\times2\) senza autovalori reali, ma con autovalori complessi. Si giustifichi.</div>
-<div class="sol">\(A={{c_Rot}}\). \(p(\lambda)=\lambda^2+1\) non ha radici reali, quindi per la proposizione sugli autovettori (\(\lambda\) è autovalore se e solo se \(\det(A-\lambda I)=0\)) \(A\) non ha autovalori reali. Su \(\C\) le radici sono \(\pm i\); ad esempio \(A{{c_Rot_x}}={{c_Rot_Ax}}=i{{c_Rot_x}}\) con \({{c_Rot_x}}\neq\vv0\).</div></div>
+<div class="sol">\(A={{autovalori.c_Rot}}\). \(p(\lambda)=\lambda^2+1\) non ha radici reali, quindi per la proposizione sugli autovettori (\(\lambda\) è autovalore se e solo se \(\det(A-\lambda I)=0\)) \(A\) non ha autovalori reali. Su \(\C\) le radici sono \(\pm i\); ad esempio \(A{{autovalori.c_Rot_x}}={{autovalori.c_Rot_Ax}}=i{{autovalori.c_Rot_x}}\) con \({{autovalori.c_Rot_x}}\neq\vv0\).</div></div>
 
 <div class="esc" data-id="10.e.3"><div class="testo">Si dia un esempio di matrice \(2\times2\) non nulla, con \(0\) tra gli autovalori e un altro autovalore diverso da \(0\). Si giustifichi.</div>
-<div class="sol">\(A={{e3_A}}\), non nulla. \(\det A=0\), quindi \(\ker(A)\neq\{\vv0\}\): \(0\) è un autovalore (autovettore \({{e3_k0}}\)). \(p(\lambda)=\lambda^2-5\lambda=\lambda(\lambda-5)\): l'altro autovalore è \(5\), con autovettore \({{e3_k5}}\).</div></div>
+<div class="sol">\(A={{autovalori.e3_A}}\), non nulla. \(\det A=0\), quindi \(\ker(A)\neq\{\vv0\}\): \(0\) è un autovalore (autovettore \({{autovalori.e3_k0}}\)). \(p(\lambda)=\lambda^2-5\lambda=\lambda(\lambda-5)\): l'altro autovalore è \(5\), con autovettore \({{autovalori.e3_k5}}\).</div></div>
 </section>

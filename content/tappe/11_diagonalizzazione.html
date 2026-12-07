@@ -101,10 +101,10 @@ con \(m_g\le m_a\) si ha l'uguaglianza.</div>
 <div class="qq" data-id="q11-viceversa"><div class="d">La matrice \(\begin{bmatrix}2&0&0\\0&2&0\\0&0&5\end{bmatrix}\) è diagonalizzabile. Ha 3 autovalori distinti?</div>
 <div class="r">No: gli autovalori sono \(2\) (doppio) e \(5\). È diagonalizzabile perché è già diagonale, ma il corollario non lo dice: serve il Teorema 1 (qui \(m_g(2)=2=m_a(2)\)).</div></div>
 
-<div class="note"><b>Esempi.</b> (1) \(A={{c_triA}}\) è triangolare: gli autovalori sono gli elementi della diagonale, \(1,-2,3\). Sono 3 reali distinti: \(A\) è diagonalizzabile su \(\R\).<br>
-(2) La rotazione di \(90^\circ\) in senso antiorario, \(L:\R^2\to\R^2\), ha matrice \(A={{c_rotA}}\) e \(p_A(\lambda)=\begin{vmatrix}-\lambda&-1\\1&-\lambda\end{vmatrix}=\lambda^2+1\), con due radici distinte non reali \(\pm i\).
+<div class="note"><b>Esempi.</b> (1) \(A={{diagonalizzazione.c_triA}}\) è triangolare: gli autovalori sono gli elementi della diagonale, \(1,-2,3\). Sono 3 reali distinti: \(A\) è diagonalizzabile su \(\R\).<br>
+(2) La rotazione di \(90^\circ\) in senso antiorario, \(L:\R^2\to\R^2\), ha matrice \(A={{diagonalizzazione.c_rotA}}\) e \(p_A(\lambda)=\begin{vmatrix}-\lambda&-1\\1&-\lambda\end{vmatrix}=\lambda^2+1\), con due radici distinte non reali \(\pm i\).
 Dunque \(A\) è diagonalizzabile su \(\C\), non su \(\R\) (e \(L\) non ha autovettori reali: nessuna retta è mandata in sé).
-Su \(\C\): \(A-iI={{c_rotAmI}}\), con nucleo generato da \({{c_rotv1}}\); analogamente \({{c_rotv2}}\) per \(-i\). Così \(S={{c_rotS}}\), \(D={{c_rotD}}\) e \(A=SDS^{-1}\).</div>
+Su \(\C\): \(A-iI={{diagonalizzazione.c_rotAmI}}\), con nucleo generato da \({{diagonalizzazione.c_rotv1}}\); analogamente \({{diagonalizzazione.c_rotv2}}\) per \(-i\). Così \(S={{diagonalizzazione.c_rotS}}\), \(D={{diagonalizzazione.c_rotD}}\) e \(A=SDS^{-1}\).</div>
 
 <h2>Come si trovano \(S\) e \(D\)</h2>
 <p>Dati \(A\) diagonalizzabile di ordine \(n\), si cercano (a) una base \(\mathcal B\) di \(\K^n\) fatta di autovettori di \(A\); (b) una matrice invertibile \(S\) e una diagonale \(D\)
@@ -140,10 +140,10 @@ colonna di \(S\) è un autovettore relativo all'autovalore al posto \((j,j)\) di
 <div class="qq" data-id="q11-potenze"><div class="d">Perché conviene calcolare \(A^{50}\) con \(SD^{50}S^{-1}\) invece che moltiplicando \(A\) per se stessa?</div>
 <div class="r">\(D^{50}\) si scrive subito (potenze degli elementi diagonali); resta da fare un solo prodotto \(SD^{50}S^{-1}\), con \(S^{-1}\) calcolata una volta.</div></div>
 
-<div class="note"><b>Facoltativo: numeri di Fibonacci.</b> Con \(F_{k+1}=F_k+F_{k-1}\), \(F_1=F_2=1\): \(\begin{bmatrix}F_k\\F_{k-1}\end{bmatrix}=A^{k-1}\begin{bmatrix}1\\0\end{bmatrix}\) con \(A={{c_fibA}}\).
+<div class="note"><b>Facoltativo: numeri di Fibonacci.</b> Con \(F_{k+1}=F_k+F_{k-1}\), \(F_1=F_2=1\): \(\begin{bmatrix}F_k\\F_{k-1}\end{bmatrix}=A^{k-1}\begin{bmatrix}1\\0\end{bmatrix}\) con \(A={{diagonalizzazione.c_fibA}}\).
 \(p_A(\lambda)=\lambda^2-\lambda-1\) ha radici \(\lambda_{1,2}=\frac{1\pm\sqrt5}{2}\), distinte, quindi \(A\) è diagonalizzabile, e \(A^{k-1}=SD^{k-1}S^{-1}\) dà la formula di Binet
 \[F_k=\frac{\lambda_1^k-\lambda_2^k}{\sqrt5}=\frac{(1+\sqrt5)^k-(1-\sqrt5)^k}{2^k\sqrt5}.\]
-Ad esempio \(F_{10}={{c_fibF10}}\), cioè l'elemento \((1,1)\) di \(A^9={{c_fibF10m}}\).</div>
+Ad esempio \(F_{10}={{diagonalizzazione.c_fibF10}}\), cioè l'elemento \((1,1)\) di \(A^9={{diagonalizzazione.c_fibF10m}}\).</div>
 
 <h2>Traccia, determinante e autovalori</h2>
 <div class="def" id="d-traccia" data-req="d-matrice"><span class="nome">Traccia</span>
@@ -169,7 +169,7 @@ Per \(n=2\): \(p(\lambda)=\lambda^2-\tr(A)\lambda+\det(A)\).</div>
 <div class="qq" data-id="q11-det-zero"><div class="d">Sapendo che \(\det A=\prod\lambda_i\), come si legge dagli autovalori se \(A\) è invertibile?</div>
 <div class="r">\(A\) è invertibile \(\iff\det A\neq0\iff\) nessun autovalore è \(0\). Concorda con \(\lambda=0\) autovalore \(\iff\ker A\neq\{\vv0\}\).</div></div>
 
-<div class="note"><b>Uso pratico.</b> Il teorema serve a <i>controllare</i> gli autovalori calcolati. Per \(A={{c_A2}}\): \(\tr A=7\), \(\det A=12\), quindi \(p(\lambda)=\lambda^2-7\lambda+12=(\lambda-3)(\lambda-4)\) e gli autovalori sono \(3\) e \(4\) (somma \(7\), prodotto \(12\)).</div>
+<div class="note"><b>Uso pratico.</b> Il teorema serve a <i>controllare</i> gli autovalori calcolati. Per \(A={{diagonalizzazione.c_A2}}\): \(\tr A=7\), \(\det A=12\), quindi \(p(\lambda)=\lambda^2-7\lambda+12=(\lambda-3)(\lambda-4)\) e gli autovalori sono \(3\) e \(4\) (somma \(7\), prodotto \(12\)).</div>
 
 <h2>Il polinomio caratteristico non cambia per similitudine</h2>
 <div class="thm" id="t-invarianza-pc" data-tipo="teo" data-star data-req="d-simili t-binet d-pol-caratteristico"><span class="nome">Teorema 2 (invarianza del polinomio caratteristico sotto similitudine)</span>
@@ -189,14 +189,14 @@ Per \(n=2\): \(p(\lambda)=\lambda^2-\tr(A)\lambda+\det(A)\).</div>
 </ol>
 <ul class="falsi"><li data-perche="In generale S⁻¹XS≠X: non si semplificano le matrici, solo i determinanti. Si usa Binet, che vale per il prodotto, non per la matrice.">\(S^{-1}(A-\lambda I)S=A-\lambda I\), perché \(S^{-1}\) e \(S\) si semplificano.</li></ul></div>
 
-<div class="qq" data-id="q11-simili-numeri"><div class="d">\(A={{c_Aa}}\), \(S={{c_Sa}}\), \(B=S^{-1}AS={{c_Ba}}\). Verifica che hanno lo stesso polinomio caratteristico.</div>
+<div class="qq" data-id="q11-simili-numeri"><div class="d">\(A={{diagonalizzazione.c_Aa}}\), \(S={{diagonalizzazione.c_Sa}}\), \(B=S^{-1}AS={{diagonalizzazione.c_Ba}}\). Verifica che hanno lo stesso polinomio caratteristico.</div>
 <div class="r">\(p_A(\lambda)=\lambda^2-5\lambda-2\): \(\tr A=5\), \(\det A=-2\). Per \(B\): \(\tr B=-2+7=5\), \(\det B=-14+12=-2\). Stessa traccia, stesso determinante, stesso \(p\).</div></div>
 
 <div class="note"><b>Osservazione A.</b> Matrici simili hanno gli stessi autovalori, con le stesse molteplicità algebriche (e quindi stessa traccia e stesso determinante). Inoltre, se \(B=S^{-1}AS\) e \(\vv v\) è un autovettore di
 \(B\) relativo a \(\lambda\), allora \(A(S\vv v)=SB\vv v=S(\lambda\vv v)=\lambda S\vv v\): \(\vv u:=S\vv v\) è un autovettore di \(A\) relativo a \(\lambda\).<br>
 <b>Osservazione B.</b> Se \(L:V\to V\) è un endomorfismo con \(\dim V&lt;\infty\), le matrici rappresentative di \(L\) rispetto a basi diverse sono simili (tappa 5). Quindi \(p_A\) non dipende dalla base: si chiama
 <i>polinomio caratteristico di \(L\)</i>.<br>
-<b>Osservazione C.</b> Il viceversa del Teorema 2 <u>non</u> è vero: \(p_A=p_B\) non implica che \(A\) e \(B\) siano simili. Controesempio: \(I={{c_I2}}\) e \(J={{c_J}}\) hanno entrambe \(p(\lambda)=(1-\lambda)^2\), ma \(S^{-1}IS=I\neq J\)
+<b>Osservazione C.</b> Il viceversa del Teorema 2 <u>non</u> è vero: \(p_A=p_B\) non implica che \(A\) e \(B\) siano simili. Controesempio: \(I={{diagonalizzazione.c_I2}}\) e \(J={{diagonalizzazione.c_J}}\) hanno entrambe \(p(\lambda)=(1-\lambda)^2\), ma \(S^{-1}IS=I\neq J\)
 per ogni \(S\) invertibile (e infatti \(I\) è diagonalizzabile, \(J\) no: \(\rk(J-I)=1\), \(m_g(1)=1&lt;2\)).</div>
 
 <div class="qq" data-id="q11-viceversa-simili"><div class="d">Due matrici hanno lo stesso polinomio caratteristico. Puoi concludere che sono simili? E se hanno anche lo stesso rango?</div>
@@ -205,30 +205,30 @@ per ogni \(S\) invertibile (e infatti \(I\) è diagonalizzabile, \(J\) no: \(\rk
 
 <section data-tappa="vedere">
 <h2>Esempio svolto: diagonalizzare e calcolare una potenza</h2>
-<p>Sia \(A={{v_A}}\). Stabiliamo se è diagonalizzabile e, in caso affermativo, troviamo \(S\), \(D\) con \(A=SDS^{-1}\), poi \(A^5\).</p>
+<p>Sia \(A={{diagonalizzazione.v_A}}\). Stabiliamo se è diagonalizzabile e, in caso affermativo, troviamo \(S\), \(D\) con \(A=SDS^{-1}\), poi \(A^5\).</p>
 <p><b>Passo 1. Polinomio caratteristico.</b> Sviluppando \(\det(A-\lambda I)\) lungo la seconda colonna (un solo elemento non nullo, \(1-\lambda\)):
-\((1-\lambda)\big[(5-\lambda)(-1-\lambda)+8\big]=(1-\lambda)(\lambda^2-4\lambda+3)\). Quindi \(p_A(\lambda)={{v_p}}\).</p>
+\((1-\lambda)\big[(5-\lambda)(-1-\lambda)+8\big]=(1-\lambda)(\lambda^2-4\lambda+3)\). Quindi \(p_A(\lambda)={{diagonalizzazione.v_p}}\).</p>
 <p><b>Passo 2. Autovalori.</b> \(\lambda_1=3\) con \(m_a=1\); \(\lambda_2=1\) con \(m_a=2\). (\(1+2=3=n\).) \(\lambda_1\) è semplice, quindi regolare.</p>
-<p><b>Passo 3. Regolarità di \(\lambda_2=1\).</b> \(A-I={{v_AmI}}\): le tre righe sono uguali, \(\rk(A-I)=1\), quindi \(m_g(1)=3-1=2=m_a(1)\). Tutti gli autovalori sono regolari e reali:
+<p><b>Passo 3. Regolarità di \(\lambda_2=1\).</b> \(A-I={{diagonalizzazione.v_AmI}}\): le tre righe sono uguali, \(\rk(A-I)=1\), quindi \(m_g(1)=3-1=2=m_a(1)\). Tutti gli autovalori sono regolari e reali:
 \(A\) è diagonalizzabile (su \(\R\), per Teorema 1 e 1a).</p>
-<p><b>Passo 4. Basi degli autospazi.</b> Per \(\lambda=3\): \(A-3I={{v_Am3I}}\). Con \(R_2\to R_2-2R_1\), \(R_3\to R_3-2R_1\): \({{v_Am3Is}}\). Da \(2x-2z=0\), \(-2y+2z=0\): \(x=y=z\), base \(\{{{v_v3}}\}\).
-Per \(\lambda=1\): una sola equazione \(4x-2z=0\), cioè \(z=2x\), con \(x,y\) liberi: base \(\Big\{{{v_w1}},{{v_w2}}\Big\}\).</p>
-<p><b>Passo 5. \(S\) e \(D\).</b> Uniamo le basi: \(S={{v_S}}\), \(D={{v_D}}\). Controllo senza invertire: \(AS={{v_AS}}=SD\). Quindi \(A=SDS^{-1}\), con \(S^{-1}={{v_Si}}\).
-Un altro ordine, \(S'={{v_S2}}\), \(D'={{v_D2}}\), va altrettanto bene.</p>
-<p><b>Passo 6. Potenza.</b> \(A^5=SD^5S^{-1}\) con \(D^5={{v_D5}}\): \(A^5={{v_A5}}\).</p>
-<p><b>Passo 7. Controllo con traccia e determinante.</b> \(\tr A={{v_tr}}=3+1+1\) e \(\det A={{v_det}}=3\cdot1\cdot1\).</p>
+<p><b>Passo 4. Basi degli autospazi.</b> Per \(\lambda=3\): \(A-3I={{diagonalizzazione.v_Am3I}}\). Con \(R_2\to R_2-2R_1\), \(R_3\to R_3-2R_1\): \({{diagonalizzazione.v_Am3Is}}\). Da \(2x-2z=0\), \(-2y+2z=0\): \(x=y=z\), base \(\{{{diagonalizzazione.v_v3}}\}\).
+Per \(\lambda=1\): una sola equazione \(4x-2z=0\), cioè \(z=2x\), con \(x,y\) liberi: base \(\Big\{{{diagonalizzazione.v_w1}},{{diagonalizzazione.v_w2}}\Big\}\).</p>
+<p><b>Passo 5. \(S\) e \(D\).</b> Uniamo le basi: \(S={{diagonalizzazione.v_S}}\), \(D={{diagonalizzazione.v_D}}\). Controllo senza invertire: \(AS={{diagonalizzazione.v_AS}}=SD\). Quindi \(A=SDS^{-1}\), con \(S^{-1}={{diagonalizzazione.v_Si}}\).
+Un altro ordine, \(S'={{diagonalizzazione.v_S2}}\), \(D'={{diagonalizzazione.v_D2}}\), va altrettanto bene.</p>
+<p><b>Passo 6. Potenza.</b> \(A^5=SD^5S^{-1}\) con \(D^5={{diagonalizzazione.v_D5}}\): \(A^5={{diagonalizzazione.v_A5}}\).</p>
+<p><b>Passo 7. Controllo con traccia e determinante.</b> \(\tr A={{diagonalizzazione.v_tr}}=3+1+1\) e \(\det A={{diagonalizzazione.v_det}}=3\cdot1\cdot1\).</p>
 <p class="sympy">Verificato con SymPy.</p>
 <div class="pq"><b>PERCHÉ il passo 3 è quello decisivo?</b> I passi 1 e 2 non bastano: un autovalore doppio può avere un solo autovettore indipendente. Solo \(\rk(A-\lambda I)\) dice
 quanti autovettori indipendenti ci sono davvero (\(m_g=n-\rk\)).</div>
 
 <h2>Tocca a te: una matrice non diagonalizzabile</h2>
-<p>Sia \(A={{w_A}}\). Stabilisci se \(A\) è diagonalizzabile.</p>
+<p>Sia \(A={{diagonalizzazione.w_A}}\). Stabilisci se \(A\) è diagonalizzabile.</p>
 <div class="qq tuo"><div class="d">Passo 1: calcola \(p_A(\lambda)\) e gli autovalori con le molteplicità algebriche.</div>
-<div class="r">\(p_A(\lambda)={{w_p}}\): \(\lambda=2\) con \(m_a=2\), \(\lambda=3\) con \(m_a=1\).</div></div>
+<div class="r">\(p_A(\lambda)={{diagonalizzazione.w_p}}\): \(\lambda=2\) con \(m_a=2\), \(\lambda=3\) con \(m_a=1\).</div></div>
 <div class="qq tuo"><div class="d">Passo 2: quale autovalore va controllato, e perché? Calcola \(A-2I\) e il suo rango.</div>
-<div class="r">Solo \(\lambda=2\) (il \(3\) è semplice, quindi regolare). \(A-2I={{w_AmI}}\); la prima e la terza riga sono indipendenti, la seconda è nulla: \(\rk=2\).</div></div>
+<div class="r">Solo \(\lambda=2\) (il \(3\) è semplice, quindi regolare). \(A-2I={{diagonalizzazione.w_AmI}}\); la prima e la terza riga sono indipendenti, la seconda è nulla: \(\rk=2\).</div></div>
 <div class="qq tuo"><div class="d">Passo 3: concludi. Qual è un autovettore di \(2\)?</div>
-<div class="r">\(m_g(2)=3-2=1&lt;2=m_a(2)\): \(\lambda=2\) è irregolare, quindi \(A\) non è diagonalizzabile (né su \(\R\) né su \(\C\)). L'unico autovettore indipendente per \(2\) è \({{w_k}}\).</div></div>
+<div class="r">\(m_g(2)=3-2=1&lt;2=m_a(2)\): \(\lambda=2\) è irregolare, quindi \(A\) non è diagonalizzabile (né su \(\R\) né su \(\C\)). L'unico autovettore indipendente per \(2\) è \({{diagonalizzazione.w_k}}\).</div></div>
 <div class="qq tuo"><div class="d">Passo 4: controllo. Quanto valgono \(\tr A\) e \(\det A\) e che cosa concordano?</div>
 <div class="r">\(\tr A=2+2+3=7\), \(\det A=2\cdot2\cdot3=12\), come la somma e il prodotto degli autovalori con molteplicità.</div></div>
 <p class="sympy">Verificato con SymPy.</p>
@@ -238,84 +238,84 @@ quanti autovettori indipendenti ci sono davvero (\(m_g=n-\rk\)).</div>
 <h2>Esercizi</h2>
 
 <div class="ex" data-id="11.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Autovalori da traccia e determinante</div>
-<div class="testo">\(A={{e01_A}}\). Trova gli autovalori usando \(\tr A\) e \(\det A\). Quale è il maggiore?</div>
+<div class="testo">\(A={{diagonalizzazione.e01_A}}\). Trova gli autovalori usando \(\tr A\) e \(\det A\). Quale è il maggiore?</div>
 <div class="auto" data-chiede="autovalore maggiore:" data-val="3"></div>
 <div class="hint">Per una matrice \(2\times2\), \(p(\lambda)=\lambda^2-\tr(A)\lambda+\det(A)\).</div>
-<div class="sol">\(\tr A=1\), \(\det A=-6\): \(p(\lambda)={{e01_p}}=(\lambda-3)(\lambda+2)\). Autovalori \(3\) e \(-2\): somma \(1\), prodotto \(-6\). Il maggiore è \(3\).</div>
+<div class="sol">\(\tr A=1\), \(\det A=-6\): \(p(\lambda)={{diagonalizzazione.e01_p}}=(\lambda-3)(\lambda+2)\). Autovalori \(3\) e \(-2\): somma \(1\), prodotto \(-6\). Il maggiore è \(3\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="11.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Molteplicità geometrica</div>
-<div class="testo">\(A={{e11_A}}\). Calcola \(m_g(2)\) e stabilisci se \(A\) è diagonalizzabile.</div>
+<div class="testo">\(A={{diagonalizzazione.e11_A}}\). Calcola \(m_g(2)\) e stabilisci se \(A\) è diagonalizzabile.</div>
 <div class="auto" data-chiede="\(m_g(2)\):" data-val="1"></div>
 <div class="hint">\(m_g(\lambda)=n-\rk(A-\lambda I)\).</div>
-<div class="sol">Triangolare: \(p_A(\lambda)={{e11_p}}\), \(m_a(2)=2\). \(A-2I={{e11_AmI}}\) ha rango \(2\) (prima e terza riga indipendenti), quindi \(m_g(2)=3-2=1\). Poiché \(1&lt;2\), \(\lambda=2\)
+<div class="sol">Triangolare: \(p_A(\lambda)={{diagonalizzazione.e11_p}}\), \(m_a(2)=2\). \(A-2I={{diagonalizzazione.e11_AmI}}\) ha rango \(2\) (prima e terza riga indipendenti), quindi \(m_g(2)=3-2=1\). Poiché \(1&lt;2\), \(\lambda=2\)
 è irregolare e \(A\) non è diagonalizzabile.</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="11.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Trovare \(S\) e \(D\)</div>
-<div class="testo">\(A={{e12_A}}\). Dimostra che è diagonalizzabile su \(\R\) e trova \(S\) invertibile e \(D\) diagonale con \(A=SDS^{-1}\). Quale è l'autovalore minore?</div>
+<div class="testo">\(A={{diagonalizzazione.e12_A}}\). Dimostra che è diagonalizzabile su \(\R\) e trova \(S\) invertibile e \(D\) diagonale con \(A=SDS^{-1}\). Quale è l'autovalore minore?</div>
 <div class="auto" data-chiede="autovalore minore:" data-val="-3"></div>
 <div class="hint">\(p_A(\lambda)=\lambda^2-\tr(A)\lambda+\det(A)\). Con due autovalori reali distinti vale il corollario.</div>
 <div class="hint">Autovettori: \(\ker(A-\lambda I)\) per ogni autovalore.</div>
-<div class="sol">\(\tr A=-1\), \(\det A=-6\): \(p_A(\lambda)={{e12_p}}=(\lambda-2)(\lambda+3)\). Due autovalori reali distinti: \(A\) è diagonalizzabile su \(\R\) (Corollario).
-\(A-2I={{e12_Am2I}}\): \(-x+2y=0\), autovettore \({{e12_u2}}\). \(A+3I={{e12_Ap3I}}\): \(2x+y=0\), autovettore \({{e12_u3}}\).
-\(S={{e12_S}}\), \(D={{e12_D}}\), \(S^{-1}={{e12_Si}}\). Controllo: \(A\vv u_2=2\vv u_2\) e \(A\vv u_3=-3\vv u_3\).</div>
+<div class="sol">\(\tr A=-1\), \(\det A=-6\): \(p_A(\lambda)={{diagonalizzazione.e12_p}}=(\lambda-2)(\lambda+3)\). Due autovalori reali distinti: \(A\) è diagonalizzabile su \(\R\) (Corollario).
+\(A-2I={{diagonalizzazione.e12_Am2I}}\): \(-x+2y=0\), autovettore \({{diagonalizzazione.e12_u2}}\). \(A+3I={{diagonalizzazione.e12_Ap3I}}\): \(2x+y=0\), autovettore \({{diagonalizzazione.e12_u3}}\).
+\(S={{diagonalizzazione.e12_S}}\), \(D={{diagonalizzazione.e12_D}}\), \(S^{-1}={{diagonalizzazione.e12_Si}}\). Controllo: \(A\vv u_2=2\vv u_2\) e \(A\vv u_3=-3\vv u_3\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="11.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Potenze</div>
-<div class="testo">\(A={{e13_A}}\). Diagonalizza \(A\) e calcola \(A^n\) per ogni \(n\ge1\); in particolare, quanto vale l'elemento \((1,1)\) di \(A^{10}\)?</div>
+<div class="testo">\(A={{diagonalizzazione.e13_A}}\). Diagonalizza \(A\) e calcola \(A^n\) per ogni \(n\ge1\); in particolare, quanto vale l'elemento \((1,1)\) di \(A^{10}\)?</div>
 <div class="auto" data-chiede="elemento (1,1) di \(A^{10}\):" data-val="2047"></div>
 <div class="hint">\(p_A(\lambda)=\lambda^2-3\lambda+2\). Poi \(A^n=SD^nS^{-1}\).</div>
-<div class="sol">\(p_A(\lambda)={{e13_p}}=(\lambda-1)(\lambda-2)\). Autovettori: \((1,2)\) per \(1\) e \((1,1)\) per \(2\). \(S={{e13_S}}\), \(D={{e13_D}}\), \(S^{-1}={{e13_Si}}\).
-\(A^n=SD^nS^{-1}\) con \(D^n={{e13_Dn}}\): \(A^n={{e13_An}}\). Per \(n=10\): \(A^{10}={{e13_A10}}\), elemento \((1,1)\) uguale a \(2^{11}-1=2047\).
+<div class="sol">\(p_A(\lambda)={{diagonalizzazione.e13_p}}=(\lambda-1)(\lambda-2)\). Autovettori: \((1,2)\) per \(1\) e \((1,1)\) per \(2\). \(S={{diagonalizzazione.e13_S}}\), \(D={{diagonalizzazione.e13_D}}\), \(S^{-1}={{diagonalizzazione.e13_Si}}\).
+\(A^n=SD^nS^{-1}\) con \(D^n={{diagonalizzazione.e13_Dn}}\): \(A^n={{diagonalizzazione.e13_An}}\). Per \(n=10\): \(A^{10}={{diagonalizzazione.e13_A10}}\), elemento \((1,1)\) uguale a \(2^{11}-1=2047\).
 Controllo con \(n=1\): \(2^2-1=3\), \(1-2=-1\), \(-2+4=2\), \(2-2=0\): è \(A\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="11.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Parametro: diagonalizzabilità</div>
-<div class="testo">Sia \(A_k={{e21_A}}\) con \(k\in\R\). Determina per quali \(k\) la matrice \(A_k\) è diagonalizzabile. Per quale valore di \(k\) <u>non</u> lo è?</div>
+<div class="testo">Sia \(A_k={{diagonalizzazione.e21_A}}\) con \(k\in\R\). Determina per quali \(k\) la matrice \(A_k\) è diagonalizzabile. Per quale valore di \(k\) <u>non</u> lo è?</div>
 <div class="auto" data-chiede="valore di \(k\) per cui NON è diagonalizzabile:" data-val="1|k=1"></div>
 <div class="hint">Il polinomio caratteristico di una matrice triangolare si legge sulla diagonale. Distingui \(k=1\) e \(k\neq1\).</div>
-<div class="sol">\(p(\lambda)={{e21_p}}\). Se \(k\neq1\): autovalori \(1\) (semplice, regolare) e \(k\) (doppio). \(A_k-kI={{e21_AmkI}}\): la seconda riga è \((1-k)\) volte la prima, quindi
-\(\rk=1\) e \(m_g(k)=3-1=2=m_a(k)\): regolare, \(A_k\) diagonalizzabile. Se \(k=1\): unico autovalore \(1\), \(m_a=3\), \(A_1-I={{e21_A1mI}}\) ha rango \(1\), \(m_g=2&lt;3\): non diagonalizzabile.
+<div class="sol">\(p(\lambda)={{diagonalizzazione.e21_p}}\). Se \(k\neq1\): autovalori \(1\) (semplice, regolare) e \(k\) (doppio). \(A_k-kI={{diagonalizzazione.e21_AmkI}}\): la seconda riga è \((1-k)\) volte la prima, quindi
+\(\rk=1\) e \(m_g(k)=3-1=2=m_a(k)\): regolare, \(A_k\) diagonalizzabile. Se \(k=1\): unico autovalore \(1\), \(m_a=3\), \(A_1-I={{diagonalizzazione.e21_A1mI}}\) ha rango \(1\), \(m_g=2&lt;3\): non diagonalizzabile.
 Quindi \(A_k\) è diagonalizzabile esattamente per \(k\neq1\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="11.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Parametro: reale o complesso</div>
-<div class="testo">Sia \(A_k={{e22_A}}\), \(k\in\R\). Per quali \(k\) è diagonalizzabile su \(\R\)? Per quali su \(\C\)? Per quale \(k\) non lo è nemmeno su \(\C\)?</div>
+<div class="testo">Sia \(A_k={{diagonalizzazione.e22_A}}\), \(k\in\R\). Per quali \(k\) è diagonalizzabile su \(\R\)? Per quali su \(\C\)? Per quale \(k\) non lo è nemmeno su \(\C\)?</div>
 <div class="auto" data-chiede="\(k\) per cui non è diagonalizzabile nemmeno su \(\C\):" data-val="0|k=0"></div>
 <div class="hint">\(p(\lambda)=(1-\lambda)^2+k\). Studia il segno di \(k\); il caso \(k=0\) a parte.</div>
-<div class="sol">\(p_{A_k}(\lambda)={{e22_p}}\), radici \(\lambda=1\pm\sqrt{-k}\). Se \(k&lt;0\): due radici reali distinte, \(A_k\) è diagonalizzabile su \(\R\) (e su \(\C\)).
-Se \(k&gt;0\): due radici non reali distinte (\(1\pm i\sqrt k\)): diagonalizzabile su \(\C\), non su \(\R\). Se \(k=0\): \(\lambda=1\) doppio e \(A_0-I={{e22_A0mI}}\) ha rango \(1\),
+<div class="sol">\(p_{A_k}(\lambda)={{diagonalizzazione.e22_p}}\), radici \(\lambda=1\pm\sqrt{-k}\). Se \(k&lt;0\): due radici reali distinte, \(A_k\) è diagonalizzabile su \(\R\) (e su \(\C\)).
+Se \(k&gt;0\): due radici non reali distinte (\(1\pm i\sqrt k\)): diagonalizzabile su \(\C\), non su \(\R\). Se \(k=0\): \(\lambda=1\) doppio e \(A_0-I={{diagonalizzazione.e22_A0mI}}\) ha rango \(1\),
 \(m_g=1&lt;2\): non diagonalizzabile né su \(\R\) né su \(\C\). Riassumendo: su \(\R\) per \(k&lt;0\); su \(\C\) per \(k\neq0\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="11.3.1" data-g="3"><div class="titolo"><span class="g">3</span>L'inversa di una matrice diagonalizzabile</div>
-<div class="testo">\(A={{e31_A}}\). (a) Diagonalizza \(A\). (b) Dimostra che se \(A=SDS^{-1}\) è invertibile, allora \(A^{-1}=SD^{-1}S^{-1}\), e deduci gli autovalori di \(A^{-1}\).
+<div class="testo">\(A={{diagonalizzazione.e31_A}}\). (a) Diagonalizza \(A\). (b) Dimostra che se \(A=SDS^{-1}\) è invertibile, allora \(A^{-1}=SD^{-1}S^{-1}\), e deduci gli autovalori di \(A^{-1}\).
 (c) Calcola \(A^{-1}\). Quale è l'autovalore minore di \(A^{-1}\)?</div>
 <div class="auto" data-chiede="autovalore minore di \(A^{-1}\):" data-val="1/5|0.2"></div>
 <div class="hint">\((XYZ)^{-1}=Z^{-1}Y^{-1}X^{-1}\) (tappa 3). \(D\) è invertibile perché nessun autovalore è \(0\) (\(\det A\neq0\)).</div>
-<div class="sol">(a) \(\tr A=7\), \(\det A={{e31_det}}\): \(p_A(\lambda)={{e31_p}}=(\lambda-2)(\lambda-5)\). Autovettori: \((1,-2)\) per \(2\), \((1,1)\) per \(5\). \(S={{e31_S}}\), \(D={{e31_D}}\).
+<div class="sol">(a) \(\tr A=7\), \(\det A={{diagonalizzazione.e31_det}}\): \(p_A(\lambda)={{diagonalizzazione.e31_p}}=(\lambda-2)(\lambda-5)\). Autovettori: \((1,-2)\) per \(2\), \((1,1)\) per \(5\). \(S={{diagonalizzazione.e31_S}}\), \(D={{diagonalizzazione.e31_D}}\).
 (b) \(\det A=\prod\lambda_i\neq0\), quindi nessun \(\lambda_i\) è nullo e \(D\) è invertibile con \(D^{-1}=\diag(\lambda_i^{-1})\). Allora \((SDS^{-1})^{-1}=(S^{-1})^{-1}D^{-1}S^{-1}=SD^{-1}S^{-1}\):
 \(A^{-1}\) è diagonalizzabile con gli stessi autovettori e autovalori \(1/\lambda_i\).
-(c) \(D^{-1}={{e31_Di}}\) e \(A^{-1}={{e31_Ai}}\). Autovalori \(1/2\) e \(1/5\): il minore è \(1/5\).</div>
+(c) \(D^{-1}={{diagonalizzazione.e31_Di}}\) e \(A^{-1}={{diagonalizzazione.e31_Ai}}\). Autovalori \(1/2\) e \(1/5\): il minore è \(1/5\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="11.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema finale</div>
-<div class="testo">Per \(k\in\R\) sia \(A_k={{eF_A}}\).
+<div class="testo">Per \(k\in\R\) sia \(A_k={{diagonalizzazione.eF_A}}\).
 (a) Calcolare il polinomio caratteristico di \(A_k\) e i suoi autovalori al variare di \(k\).
 (b) Determinare per quali \(k\) la matrice \(A_k\) è diagonalizzabile su \(\R\) e per quali su \(\C\).
 (c) Per \(k=4\), trovare una matrice invertibile \(S\) e una diagonale \(D\) con \(A_4=SDS^{-1}\).
 (d) Per \(k=4\), dire se \(A_4\) è invertibile senza calcolarne il determinante, e verificare con la traccia.</div>
 <div class="hint">(a) Sviluppa \(\det(A_k-\lambda I)\) lungo la seconda riga.</div>
 <div class="hint">(b) Casi: \(k&lt;0\), \(k=0\), \(k&gt;0\); per \(k&gt;0\) controlla quando \(2+\sqrt k=3\).</div>
-<div class="sol">(a) Sviluppando lungo la seconda riga: \(p(\lambda)={{eF_p}}\). Autovalori: \(3\) e \(2\pm\sqrt k\) (non reali per \(k&lt;0\)).
+<div class="sol">(a) Sviluppando lungo la seconda riga: \(p(\lambda)={{diagonalizzazione.eF_p}}\). Autovalori: \(3\) e \(2\pm\sqrt k\) (non reali per \(k&lt;0\)).
 (b) \(k&lt;0\): \(2\pm i\sqrt{-k}\) non reali, distinti e diversi da \(3\): tre autovalori distinti, diagonalizzabile su \(\C\) ma non su \(\R\).
-\(k=0\): \(2\) doppio e \(3\) semplice; \(A_0-2I={{eF_A0mI}}\) ha rango \(2\), \(m_g(2)=1&lt;2\): non diagonalizzabile.
+\(k=0\): \(2\) doppio e \(3\) semplice; \(A_0-2I={{diagonalizzazione.eF_A0mI}}\) ha rango \(2\), \(m_g(2)=1&lt;2\): non diagonalizzabile.
 \(k&gt;0\), \(k\neq1\): \(3\), \(2+\sqrt k\), \(2-\sqrt k\) sono reali e distinti (\(2+\sqrt k=3\) solo se \(k=1\); \(2-\sqrt k=3\) è impossibile): diagonalizzabile su \(\R\).
-\(k=1\): autovalori \(3\) (doppio) e \(1\); \(A_1-3I={{eF_A1m3I}}\) ha rango \(1\), \(m_g(3)=2=m_a(3)\): regolare, diagonalizzabile.
+\(k=1\): autovalori \(3\) (doppio) e \(1\); \(A_1-3I={{diagonalizzazione.eF_A1m3I}}\) ha rango \(1\), \(m_g(3)=2=m_a(3)\): regolare, diagonalizzabile.
 Quindi su \(\R\) per \(k&gt;0\); su \(\C\) per \(k\neq0\).
-(c) \(k=4\): \(p(\lambda)={{eF_p4}}\), autovalori \(4,3,0\) distinti. \(A_4-4I\): \(y=0\), \(z=2x\), autovettore \({{eF_u4}}\). \(A_4-3I\): \(-x+z=0\) e \(4x-z=0\) danno \(x=z=0\), autovettore \({{eF_u3}}\).
-\(A_4\vv v=\vv0\): \(2x+z=0\), \(y=0\), autovettore \({{eF_u0}}\). \(S={{eF_S}}\), \(D={{eF_D}}\), \(\det S={{eF_detS}}\neq0\). Controllo \(AS=SD\).
+(c) \(k=4\): \(p(\lambda)={{diagonalizzazione.eF_p4}}\), autovalori \(4,3,0\) distinti. \(A_4-4I\): \(y=0\), \(z=2x\), autovettore \({{diagonalizzazione.eF_u4}}\). \(A_4-3I\): \(-x+z=0\) e \(4x-z=0\) danno \(x=z=0\), autovettore \({{diagonalizzazione.eF_u3}}\).
+\(A_4\vv v=\vv0\): \(2x+z=0\), \(y=0\), autovettore \({{diagonalizzazione.eF_u0}}\). \(S={{diagonalizzazione.eF_S}}\), \(D={{diagonalizzazione.eF_D}}\), \(\det S={{diagonalizzazione.eF_detS}}\neq0\). Controllo \(AS=SD\).
 (d) Un autovalore è \(0\), quindi \(\ker A_4\neq\{\vv0\}\) e \(A_4\) non è invertibile (\(\det A_4=4\cdot3\cdot0=0\)). Traccia: \(2+3+2=7=4+3+0\).</div>
 <p class="fonte">Esercizio nello stile delle Parti B, costruito per il sito.</p>
 <p class="sympy">Verificato con SymPy.</p></div>
@@ -323,8 +323,8 @@ Quindi su \(\R\) per \(k&gt;0\); su \(\C\) per \(k\neq0\).
 <div class="ex" data-id="11.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso (tappa 9: Binet)</div>
 <div class="testo">Per la matrice \(A\) dell'esercizio 11.1.3, calcola \(\det(A)\) e \(\det(A^{10})\) senza usare la matrice \(A^{10}\).</div>
 <div class="auto" data-chiede="\(\det(A^{10})\):" data-val="1024"></div>
-<div class="sol">\(\det A=3\cdot0-(-1)\cdot2={{eR_det}}\) (anche prodotto degli autovalori \(1\cdot2\)). Per il teorema di Binet \(\det(A^{10})=(\det A)^{10}=2^{10}=1024\).
-Controllo con \(A^{10}={{e13_A10}}\): \(2047\cdot(-1022)-(-1023)\cdot2046=-2\,092\,034+2\,093\,058=1024\).</div>
+<div class="sol">\(\det A=3\cdot0-(-1)\cdot2={{diagonalizzazione.eR_det}}\) (anche prodotto degli autovalori \(1\cdot2\)). Per il teorema di Binet \(\det(A^{10})=(\det A)^{10}=2^{10}=1024\).
+Controllo con \(A^{10}={{diagonalizzazione.e13_A10}}\): \(2047\cdot(-1022)-(-1023)\cdot2046=-2\,092\,034+2\,093\,058=1024\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <h2>Crocette</h2>
@@ -361,7 +361,7 @@ poiché gli autovalori non sono reali, per il Teorema 1a non lo è su \(\R\).</d
 
 <div class="esc" data-id="11.e.3"><div class="testo">Si dia un esempio di matrice \(3\times3\) diagonalizzabile, non diagonale, con un autovalore di molteplicità algebrica \(2\). Si giustifichi.</div>
 <div class="hint">Triangolare inferiore con diagonale \((2,1,1)\) e \(\rk(A-I)=1\).</div>
-<div class="sol">\(A={{ec_A}}\) (non diagonale). \(p_A(\lambda)=(2-\lambda)(1-\lambda)^2\): \(m_a(1)=2\), \(m_a(2)=1\). \(A-I={{ec_AmI}}\) ha rango \(1\), quindi \(m_g(1)=2=m_a(1)\); \(2\) è semplice. Tutti
-gli autovalori sono regolari: per il Teorema 1 \(A\) è diagonalizzabile. Infatti \(S={{ec_S}}\) (autovettori \((1,1,1)\) per \(2\); \(\vv e_2,\vv e_3\) per \(1\)) dà \(S^{-1}AS=\diag(2,1,1)\).</div>
+<div class="sol">\(A={{diagonalizzazione.ec_A}}\) (non diagonale). \(p_A(\lambda)=(2-\lambda)(1-\lambda)^2\): \(m_a(1)=2\), \(m_a(2)=1\). \(A-I={{diagonalizzazione.ec_AmI}}\) ha rango \(1\), quindi \(m_g(1)=2=m_a(1)\); \(2\) è semplice. Tutti
+gli autovalori sono regolari: per il Teorema 1 \(A\) è diagonalizzabile. Infatti \(S={{diagonalizzazione.ec_S}}\) (autovettori \((1,1,1)\) per \(2\); \(\vv e_2,\vv e_3\) per \(1\)) dà \(S^{-1}AS=\diag(2,1,1)\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 </section>

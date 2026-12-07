@@ -26,11 +26,11 @@ Il prodotto è definito solo se il numero di colonne di \(A\) è uguale al numer
 <p class="senza">La proprietà associativa è dimostrata in ALG p. 114; le altre seguono dalla definizione.</p></div>
 
 <div class="pq"><b>PERCHÉ \(AB\neq BA\) in generale?</b> Anche quando entrambi i prodotti esistono e sono dello stesso tipo, i
-conti sono diversi: con \(A={{c_A}}\) e \(B={{c_B}}\) si ha \(AB={{c_AB}}\) ma \(BA={{c_BA}}\). Non si può "portare a sinistra"
+conti sono diversi: con \(A={{matrici.c_A}}\) e \(B={{matrici.c_B}}\) si ha \(AB={{matrici.c_AB}}\) ma \(BA={{matrici.c_BA}}\). Non si può "portare a sinistra"
 una matrice cambiando il lato.</div>
 
 <div class="qq" data-id="q02-ab0"><div class="d">Se \(AB=0\), allora \(A=0\) oppure \(B=0\)? Dai un controesempio o una ragione.</div>
-<div class="r">Falso: \({{c_N1}}{{c_N2}}=0\) con entrambe le matrici non nulle. Per le matrici non vale la legge
+<div class="r">Falso: \({{matrici.c_N1}}{{matrici.c_N2}}=0\) con entrambe le matrici non nulle. Per le matrici non vale la legge
 di annullamento del prodotto (vale se una delle due è invertibile).</div></div>
 
 <p>Un sistema si scrive in <b>forma matriciale</b> \(A\vv x=\vv b\), con \(A\) la matrice dei coefficienti.</p>
@@ -173,22 +173,22 @@ sola \([A\,|\,B]\).</p>
 
 <section data-tappa="vedere">
 <h2>Inversa colonna per colonna</h2>
-<p>Sia \(A={{v_A}}\). È a scala con \(3\) pivot: \(\rk(A)=3\), quindi \(A\) è invertibile (condizioni di invertibilità, (iv)).</p>
+<p>Sia \(A={{matrici.v_A}}\). È a scala con \(3\) pivot: \(\rk(A)=3\), quindi \(A\) è invertibile (condizioni di invertibilità, (iv)).</p>
 <p><b>Passo 1.</b> Si risolvono \(A\vv x=\vv e_1\), \(A\vv x=\vv e_2\), \(A\vv x=\vv e_3\) con la sostituzione all'indietro:
-\(\vv u_1={{v_u1}}\), \(\vv u_2={{v_u2}}\), \(\vv u_3={{v_u3}}\).</p>
-<p><b>Passo 2.</b> \(A^{-1}=[\vv u_1|\vv u_2|\vv u_3]={{v_Ai}}\). Controllo: \(AA^{-1}=I_3\).</p>
-<p><b>Passo 3.</b> Ora ogni sistema con matrice \(A\) si risolve con un prodotto: per \(\vv b={{v_b}}\),
-\(\vv x=A^{-1}\vv b={{v_x}}\).</p>
+\(\vv u_1={{matrici.v_u1}}\), \(\vv u_2={{matrici.v_u2}}\), \(\vv u_3={{matrici.v_u3}}\).</p>
+<p><b>Passo 2.</b> \(A^{-1}=[\vv u_1|\vv u_2|\vv u_3]={{matrici.v_Ai}}\). Controllo: \(AA^{-1}=I_3\).</p>
+<p><b>Passo 3.</b> Ora ogni sistema con matrice \(A\) si risolve con un prodotto: per \(\vv b={{matrici.v_b}}\),
+\(\vv x=A^{-1}\vv b={{matrici.v_x}}\).</p>
 <p class="sympy">Verificato con SymPy.</p>
 
 <h2>Tocca a te: MEG-J su \([A\,|\,I_3]\)</h2>
-<p>Partenza: \[{{v2_AI}}\]</p>
+<p>Partenza: \[{{matrici.v2_AI}}\]</p>
 <div class="qq tuo"><div class="d">Passo 1 (MEG): porta il blocco di sinistra a scala. Una sola operazione basta.</div>
-<div class="r">\(R_3\to R_3-R_1\): \[{{v2_G1}}\] Tre pivot, tutti uguali a \(1\): \(A\) è invertibile e la normalizzazione non serve.</div></div>
+<div class="r">\(R_3\to R_3-R_1\): \[{{matrici.v2_G1}}\] Tre pivot, tutti uguali a \(1\): \(A\) è invertibile e la normalizzazione non serve.</div></div>
 <div class="qq tuo"><div class="d">Passo 2 (seconda eliminazione): annulla gli elementi sopra i pivot, dal basso.</div>
-<div class="r">\(R_2\to R_2-R_3\), poi \(R_1\to R_1-2R_2\): \[{{v2_G3}}\]</div></div>
+<div class="r">\(R_2\to R_2-R_3\), poi \(R_1\to R_1-2R_2\): \[{{matrici.v2_G3}}\]</div></div>
 <div class="qq tuo"><div class="d">Passo 3: leggi \(A^{-1}\) e controlla un elemento di \(AA^{-1}\).</div>
-<div class="r">\(A^{-1}={{v2_inv}}\). Per esempio la riga 1 di \(A\), \((1,2,0)\), per la colonna 1 di \(A^{-1}\), \((-1,1,-1)\), dà \(-1+2+0=1\).</div></div>
+<div class="r">\(A^{-1}={{matrici.v2_inv}}\). Per esempio la riga 1 di \(A\), \((1,2,0)\), per la colonna 1 di \(A^{-1}\), \((-1,1,-1)\), dà \(-1+2+0=1\).</div></div>
 <p class="sympy">Verificato con SymPy.</p>
 </section>
 
@@ -196,66 +196,66 @@ sola \([A\,|\,B]\).</p>
 <h2>Esercizi</h2>
 
 <div class="ex" data-id="02.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Quali prodotti esistono</div>
-<div class="testo">Siano \(P={{e01_P}}\) e \(Q={{e01_Q}}\). Di che tipo sono \(PQ\) e \(QP\)? Calcola l'elemento \((1,1)\) di \(PQ\).</div>
-<div class="auto" data-chiede="(PQ)₁₁ =" data-val="{{e01_PQ11}}"></div>
+<div class="testo">Siano \(P={{matrici.e01_P}}\) e \(Q={{matrici.e01_Q}}\). Di che tipo sono \(PQ\) e \(QP\)? Calcola l'elemento \((1,1)\) di \(PQ\).</div>
+<div class="auto" data-chiede="(PQ)₁₁ =" data-val="{{matrici.e01_PQ11}}"></div>
 <div class="hint">\(2\times3\) per \(3\times2\) dà \(2\times2\).</div>
-<div class="sol">\(PQ\) è \(2\times2\), \(QP\) è \(3\times3\): \(PQ={{e01_PQ}}\), \(QP={{e01_QP}}\). L'elemento \((1,1)\) è
+<div class="sol">\(PQ\) è \(2\times2\), \(QP\) è \(3\times3\): \(PQ={{matrici.e01_PQ}}\), \(QP={{matrici.e01_QP}}\). L'elemento \((1,1)\) è
 \(1\cdot2+0\cdot0+2\cdot1=4\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="02.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Trasposta di un prodotto</div>
 <div class="testo">Con \(P\), \(Q\) di 02.0.1, calcola \((PQ)^T\) e \(Q^TP^T\). Perché \(P^TQ^T\) non va bene?</div>
 <div class="hint">\(P^T\) è \(3\times2\), \(Q^T\) è \(2\times3\): che tipo ha \(P^TQ^T\)?</div>
-<div class="sol">\((PQ)^T={{e11_PQT}}=Q^TP^T\). Invece \(P^TQ^T\) è \(3\times3\): non può essere uguale a una \(2\times2\).</div>
+<div class="sol">\((PQ)^T={{matrici.e11_PQT}}=Q^TP^T\). Invece \(P^TQ^T\) è \(3\times3\): non può essere uguale a una \(2\times2\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="02.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Rouché-Capelli</div>
-<div class="testo">Usa Rouché-Capelli per dire se \({{e12_sis}}\) ha soluzioni e da quanti parametri dipendono; poi scrivile.</div>
+<div class="testo">Usa Rouché-Capelli per dire se \({{matrici.e12_sis}}\) ha soluzioni e da quanti parametri dipendono; poi scrivile.</div>
 <div class="auto" data-chiede="numero di parametri:" data-val="2"></div>
 <div class="hint">\(R_2\to R_2-2R_1\), \(R_3\to R_3-R_1\), poi \(R_3\to R_3-R_2\).</div>
-<div class="sol">\[{{e12_U}}\] \(\rk(A)=\rk([A|\vv b])=2\): soluzioni con \(4-2=2\) parametri. Libere \(x_2=s\), \(x_4=t\):
-\(x_3=1-t\), \(x_1=1-2s+x_3=2-2s-t\). \[{{e12_sol}}\]</div>
+<div class="sol">\[{{matrici.e12_U}}\] \(\rk(A)=\rk([A|\vv b])=2\): soluzioni con \(4-2=2\) parametri. Libere \(x_2=s\), \(x_4=t\):
+\(x_3=1-t\), \(x_1=1-2s+x_3=2-2s-t\). \[{{matrici.e12_sol}}\]</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="02.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Inversa \(2\times2\)</div>
-<div class="testo">Calcola l'inversa di \(M={{e13_M}}\) con la formula e verifica \(MM^{-1}=I_2\).</div>
+<div class="testo">Calcola l'inversa di \(M={{matrici.e13_M}}\) con la formula e verifica \(MM^{-1}=I_2\).</div>
 <div class="auto" data-chiede="ad − bc =" data-val="1"></div>
-<div class="sol">\(ad-bc=6-5=1\neq0\): \(M^{-1}={{e13_Mi}}\).</div>
+<div class="sol">\(ad-bc=6-5=1\neq0\): \(M^{-1}={{matrici.e13_Mi}}\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="02.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Inversa \(3\times3\) con MEG-J</div>
-<div class="testo">Calcola \(H^{-1}\) per \(H={{e21_H}}\).</div>
+<div class="testo">Calcola \(H^{-1}\) per \(H={{matrici.e21_H}}\).</div>
 <div class="hint">\(R_3\to R_3-R_1\), poi \(R_3\to R_3+R_2\): l'ultimo pivot vale \(3\).</div>
 <div class="hint">Normalizza \(R_3\to\tfrac13R_3\), poi \(R_2\to R_2-R_3\), \(R_1\to R_1-R_2\).</div>
-<div class="sol">Con le operazioni degli indizi su \([H|I_3]\) si arriva a \([I_3|H^{-1}]\): \[H^{-1}={{e21_Hi}}.\]</div>
+<div class="sol">Con le operazioni degli indizi su \([H|I_3]\) si arriva a \([I_3|H^{-1}]\): \[H^{-1}={{matrici.e21_Hi}}.\]</div>
 <p class="sympy">Verificato con SymPy: \(HH^{-1}=I_3\).</p></div>
 
 <div class="ex" data-id="02.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Equazioni di matrici</div>
-<div class="testo">Siano \(A={{e22_A}}\), \(B={{e22_B}}\), \(B'={{e22_B2}}\). Risolvi \(AX=B\) e \(YA=B'\).</div>
+<div class="testo">Siano \(A={{matrici.e22_A}}\), \(B={{matrici.e22_B}}\), \(B'={{matrici.e22_B2}}\). Risolvi \(AX=B\) e \(YA=B'\).</div>
 <div class="hint">\(A\) è invertibile; attenzione al lato su cui moltiplicare.</div>
-<div class="sol">\(A^{-1}={{e22_Ai}}\). \(X=A^{-1}B={{e22_X}}\) (di tipo \(2\times3\)); \(Y=B'A^{-1}={{e22_Y}}\).</div>
+<div class="sol">\(A^{-1}={{matrici.e22_Ai}}\). \(X=A^{-1}B={{matrici.e22_X}}\) (di tipo \(2\times3\)); \(Y=B'A^{-1}={{matrici.e22_Y}}\).</div>
 <p class="sympy">Verificato con SymPy: \(AX=B\), \(YA=B'\).</p></div>
 
 <div class="ex" data-id="02.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Invertibilità al variare di \(k\)</div>
-<div class="testo">Per quali \(k\in\R\) la matrice \(A_k={{e31_A}}\) è invertibile?</div>
+<div class="testo">Per quali \(k\in\R\) la matrice \(A_k={{matrici.e31_A}}\) è invertibile?</div>
 <div class="hint">\(R_3\to R_3-R_1\) e guarda i possibili pivot.</div>
 <div class="hint">Il caso \(k=0\) va trattato a parte: il secondo "pivot" si annulla.</div>
-<div class="sol">\(R_3\to R_3-R_1\): \(U={{e31_U}}\). Se \(k\neq0\) e \(k\neq2\) i pivot sono \(1,k,2-k\): rango \(3\), invertibile.
+<div class="sol">\(R_3\to R_3-R_1\): \(U={{matrici.e31_U}}\). Se \(k\neq0\) e \(k\neq2\) i pivot sono \(1,k,2-k\): rango \(3\), invertibile.
 Se \(k=2\) l'ultima riga è nulla: rango \(2\). Se \(k=0\) la seconda e la terza riga sono \((0,0,1)\) e \((0,0,2)\):
 dopo \(R_3\to R_3-2R_2\) il rango è \(2\). Quindi \(A_k\) è invertibile se e solo se \(k\notin\{0,2\}\).</div>
 <p class="sympy">Verificato con SymPy per \(k=0,2\) e valori di prova.</p></div>
 
 <div class="ex" data-id="02.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema finale</div>
-<div class="testo">Sia \(A_k={{eF_A}}\), \(k\in\R\).
+<div class="testo">Sia \(A_k={{matrici.eF_A}}\), \(k\in\R\).
 (a) Determinare per quali \(k\) la matrice \(A_k\) è invertibile.
 (b) Per \(k=0\) calcolare \(A_0^{-1}\).
-(c) Per \(k=1\) stabilire se le equazioni \(A_1X={{eF_B1}}\) e \(A_1X={{eF_B2}}\) hanno soluzioni \(X\in\M_\R(3,2)\) e, se sì, trovarle tutte.</div>
+(c) Per \(k=1\) stabilire se le equazioni \(A_1X={{matrici.eF_B1}}\) e \(A_1X={{matrici.eF_B2}}\) hanno soluzioni \(X\in\M_\R(3,2)\) e, se sì, trovarle tutte.</div>
 <div class="auto" data-chiede="(a) A_k singolare per k =" data-val="1"></div>
 <div class="hint">(a) \(R_2\to R_2-2R_1\), \(R_3\to R_3-R_1\), \(R_3\to R_3-R_2\).</div>
 <div class="hint">(c) \(A_1\) è singolare: risolvi colonna per colonna, riducendo \([A_1|B]\) una volta sola.</div>
-<div class="sol">(a) La riduzione dà \(U={{eF_U}}\): pivot \(1,1,1-k\). Invertibile se e solo se \(k\neq1\).
-(b) \(A_0^{-1}={{eF_A0i}}\) (MEG-J su \([A_0|I_3]\); controlla \(A_0A_0^{-1}=I_3\)).
-(c) Con \(\vv c=(1,3,2)^T\): la riduzione di \([A_1|\vv c]\) è \({{eF_U1}}\), compatibile, soluzioni
+<div class="sol">(a) La riduzione dà \(U={{matrici.eF_U}}\): pivot \(1,1,1-k\). Invertibile se e solo se \(k\neq1\).
+(b) \(A_0^{-1}={{matrici.eF_A0i}}\) (MEG-J su \([A_0|I_3]\); controlla \(A_0A_0^{-1}=I_3\)).
+(c) Con \(\vv c=(1,3,2)^T\): la riduzione di \([A_1|\vv c]\) è \({{matrici.eF_U1}}\), compatibile, soluzioni
 \((1,1,0)+t(-1,1,1)\). La prima equazione ha colonne \(\vv c\) e \(2\vv c\): soluzioni
 \(X=\begin{bmatrix}1-t&2-u\\1+t&2+u\\t&u\end{bmatrix}\), \(t,u\in\R\). La seconda ha come seconda colonna \((1,0,0)^T\), e
 \(\rk([A_1|(1,0,0)^T])=3\neq2\): nessuna soluzione.</div>
@@ -263,7 +263,7 @@ dopo \(R_3\to R_3-2R_2\) il rango è \(2\). Quindi \(A_k\) è invertibile se e s
 <p class="sympy">Verificato con SymPy: ranghi, inversa, insieme delle soluzioni.</p></div>
 
 <div class="ex" data-id="02.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso (tappa 1)</div>
-<div class="testo">Riduci a scala \({{e31_A0}}\) (è \(A_k\) di 02.3.1 con \(k=0\)) e verifica che il rango è \(2\).</div>
+<div class="testo">Riduci a scala \({{matrici.e31_A0}}\) (è \(A_k\) di 02.3.1 con \(k=0\)) e verifica che il rango è \(2\).</div>
 <div class="auto" data-chiede="rango =" data-val="2"></div>
 <div class="sol">\(R_3\to R_3-R_1\) dà le righe \((1,2,0)\), \((0,0,1)\), \((0,0,2)\); poi \(R_3\to R_3-2R_2\): due righe non nulle, rango \(2\).</div></div>
 
@@ -273,7 +273,7 @@ dopo \(R_3\to R_3-2R_2\) il rango è \(2\). Quindi \(A_k\) è invertibile se e s
 <li>ha un'unica soluzione per ogni \(\vv b\)</li><li>ha infinite soluzioni solo se \(\vv b=\vv0\)</li></ol>
 <div class="spieg">\([A|\vv b]\) ha \(3\) righe, quindi rango \(\le3=\rk(A)\): sempre compatibile. Le soluzioni dipendono da \(5-3=2\) parametri.</div></div>
 
-<div class="mc" data-id="02.c.2" data-ans="A" data-sim><div class="q">La matrice \({{mc_C}}\):</div>
+<div class="mc" data-id="02.c.2" data-ans="A" data-sim><div class="q">La matrice \({{matrici.mc_C}}\):</div>
 <ol><li>è singolare</li><li>ha inversa \(\tfrac12\begin{bmatrix}2&-4\\-1&2\end{bmatrix}\)</li><li>ha rango \(2\)</li><li>è invertibile perché non ha righe nulle</li></ol>
 <div class="spieg">\(ad-bc=4-4=0\): singolare. La seconda riga è metà della prima, rango \(1\).</div></div>
 
@@ -281,8 +281,8 @@ dopo \(R_3\to R_3-2R_2\) il rango è \(2\). Quindi \(A_k\) è invertibile se e s
 <ol><li>\(AB=BA\)</li><li>\((A+B)^{-1}=A^{-1}+B^{-1}\)</li><li>\((AB)^T=A^TB^T\)</li><li>\((A^T)^T=A\)</li></ol>
 <div class="spieg">(A) il prodotto non è commutativo; (B) falso già per \(A=B=I\); (C) l'ordine si inverte: \((AB)^T=B^TA^T\).</div></div>
 
-<div class="mc" data-id="02.c.4" data-ans="C" data-sim><div class="q">Sia \(D={{mc_D}}\). Allora \(D^2\) è</div>
-<ol><li>\(I_2\)</li><li>\(\begin{bmatrix}1&1\\0&1\end{bmatrix}\)</li><li>\({{mc_D2}}\)</li><li>\(\begin{bmatrix}1&1\\0&2\end{bmatrix}\)</li></ol>
+<div class="mc" data-id="02.c.4" data-ans="C" data-sim><div class="q">Sia \(D={{matrici.mc_D}}\). Allora \(D^2\) è</div>
+<ol><li>\(I_2\)</li><li>\(\begin{bmatrix}1&1\\0&1\end{bmatrix}\)</li><li>\({{matrici.mc_D2}}\)</li><li>\(\begin{bmatrix}1&1\\0&2\end{bmatrix}\)</li></ol>
 <div class="spieg">Riga per colonna: l'elemento \((1,2)\) è \(1\cdot1+1\cdot1=2\).</div></div>
 
 <div class="mc" data-id="02.c.5" data-ans="A" data-sim><div class="q">\(A\) quadrata di ordine \(n\), e il sistema \(A\vv x=\vv 0\) ha una soluzione non nulla. Allora</div>
@@ -292,7 +292,7 @@ dopo \(R_3\to R_3-2R_2\) il rango è \(2\). Quindi \(A_k\) è invertibile se e s
 <h2>Esempi (Parte C)</h2>
 <div class="esc" data-id="02.e.1"><div class="testo">Si diano due matrici \(A,B\in\M_\R(2,2)\) non nulle con \(AB=0\). Si giustifichi, e si spieghi perché nessuna delle due può essere invertibile.</div>
 <div class="hint">Se \(A\) fosse invertibile, moltiplica \(AB=0\) a sinistra per \(A^{-1}\).</div>
-<div class="sol">\(A={{c_N1}}\), \(B={{c_N2}}\): il prodotto riga per colonna dà \(0\) in ogni posto. Se \(A\) fosse invertibile,
+<div class="sol">\(A={{matrici.c_N1}}\), \(B={{matrici.c_N2}}\): il prodotto riga per colonna dà \(0\) in ogni posto. Se \(A\) fosse invertibile,
 \(B=A^{-1}(AB)=A^{-1}0=0\), assurdo; analogamente per \(B\) moltiplicando a destra per \(B^{-1}\).</div></div>
 
 <div class="esc" data-id="02.e.2"><div class="testo">Si dia un esempio di matrice \(3\times3\) singolare senza elementi nulli. Si giustifichi.</div>

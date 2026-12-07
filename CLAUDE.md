@@ -14,8 +14,8 @@
 
 - `content/tappe/NN_id.html`: una tappa. Prima riga `<!--meta {"id","n","t","fonte","req"}-->`, poi tre
   `<section data-tappa="capire|vedere|allenarsi">`.
-- `content/calc/tNN.py`: `calc()` restituisce un dizionario nome → LaTeX, con le `assert` che verificano ogni risultato.
-  Nella tappa il valore si usa come `{{nome}}`; un nome mancante fa fallire la build.
+- `content/calc/<argomento>.py`: `calc()` restituisce un dizionario nome → LaTeX, con le `assert` che verificano ogni risultato.
+  Nella tappa il valore si usa come `{{argomento.nome}}`, anche da tappe diverse; un nome mancante fa fallire la build.
 - `content/esame.html`: formato d'esame ed errata.
 - `site/`: template, CSS, app. `tools/`: build, controlli, test.
 

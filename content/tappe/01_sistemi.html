@@ -108,30 +108,30 @@ contiene una sola dipendente nuova, e così via.</div>
 <section data-tappa="vedere">
 <h2>Un sistema risolto passo passo</h2>
 <p>Risolviamo il sistema con matrice completa</p>
-\[{{v_A}}.\]
+\[{{sistemi.v_A}}.\]
 <p><b>Passo 1.</b> Annulliamo la prima colonna sotto il pivot \(1\): \(R_2\to R_2-2R_1\), \(R_3\to R_3+R_1\).</p>
-\[{{v_M1}}\]
+\[{{sistemi.v_M1}}\]
 <p><b>Passo 2.</b> La seconda colonna sotto la prima riga è nulla: il pivot successivo sta nella terza colonna.
 \(R_3\to R_3-R_2\):</p>
-\[{{v_U}}\]
+\[{{sistemi.v_U}}\]
 <p><b>Passo 3.</b> Lettura. Non ci sono pivot nell'ultima colonna, quindi il sistema ha soluzioni.
 Il rango è \(2\); i pivot stanno nelle colonne di \(x\) e \(z\), che sono dipendenti; \(y=s\) e \(w=t\) sono libere.</p>
 <p><b>Passo 4.</b> Sostituzione all'indietro: dalla seconda riga \(z=1-t\); dalla prima
 \(x=1-2s+z-t=2-2s-2t\). L'insieme delle soluzioni è</p>
-\[{{v_sol}}.\]
+\[{{sistemi.v_sol}}.\]
 <p class="sympy">Verificato con SymPy: il punto \((2,0,1,0)\) è soluzione, le due direzioni risolvono il sistema
 omogeneo, e i parametri sono \(4-\rk(A)=2\).</p>
 
 <h2>Ora tocca a te, un passo alla volta</h2>
-<p>Stesso procedimento sul sistema con matrice completa \[{{v2_A}}.\] I passi li fai tu; apri il controllo solo dopo.</p>
+<p>Stesso procedimento sul sistema con matrice completa \[{{sistemi.v2_A}}.\] I passi li fai tu; apri il controllo solo dopo.</p>
 <div class="qq tuo"><div class="d">Passo 1: annulla la prima colonna sotto il pivot. Quali operazioni, e che matrice ottieni?</div>
-<div class="r">\(R_2\to R_2-2R_1\), \(R_3\to R_3-3R_1\): \[{{v2_M1}}\]</div></div>
+<div class="r">\(R_2\to R_2-2R_1\), \(R_3\to R_3-3R_1\): \[{{sistemi.v2_M1}}\]</div></div>
 <div class="qq tuo"><div class="d">Passo 2: completa la riduzione a scala.</div>
-<div class="r">\(R_3\to R_3-R_2\): \[{{v2_U}}\]</div></div>
+<div class="r">\(R_3\to R_3-R_2\): \[{{sistemi.v2_U}}\]</div></div>
 <div class="qq tuo"><div class="d">Passo 3: leggi la forma a scala. Ci sono soluzioni? Quante? Quali variabili sono libere?</div>
 <div class="r">Nessun pivot nell'ultima colonna e un pivot in ogni colonna dei coefficienti: soluzione unica, nessuna variabile libera.</div></div>
 <div class="qq tuo"><div class="d">Passo 4: trova la soluzione con la sostituzione all'indietro.</div>
-<div class="r">\(\vv x={{v2_sol}}\).</div></div>
+<div class="r">\(\vv x={{sistemi.v2_sol}}\).</div></div>
 <p class="sympy">Verificato con SymPy.</p>
 <div class="pq"><b>PERCHÉ due parametri?</b> Ci sono \(4\) incognite e \(2\) pivot: ogni colonna senza pivot dà una
 variabile libera. Nella tappa 2 questo diventa il teorema di Rouché-Capelli: \(n-\rk(A)\) parametri.</div>
@@ -142,64 +142,64 @@ variabile libera. Nella tappa 2 questo diventa il teorema di Rouché-Capelli: \(
 
 <div class="ex" data-id="01.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Quali sono a scala?</div>
 <div class="testo">Stabilisci quali matrici sono a scala:
-\[ {{e01_m1}},\quad {{e01_m2}},\quad {{e01_m3}},\quad {{e01_m4}}. \]</div>
+\[ {{sistemi.e01_m1}},\quad {{sistemi.e01_m2}},\quad {{sistemi.e01_m3}},\quad {{sistemi.e01_m4}}. \]</div>
 <div class="hint">Conta gli zeri iniziali \(l_i\) di ogni riga e controlla che crescano strettamente, salvo le righe nulle in fondo.</div>
 <div class="sol">La prima è a scala (\(l=0,2,3\)). La seconda no: \(l_1=1\), \(l_2=0\). La terza no: \(l_2=l_3=2\) con righe non
 nulle. La quarta sì: è la matrice nulla, \(l_1=l_2=n\).</div>
 <p class="sympy">Verificato con SymPy secondo la definizione del corso.</p></div>
 
 <div class="ex" data-id="01.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Ridurre a scala</div>
-<div class="testo">Riduci a scala \(B={{e11_B}}\) e calcola \(\rk(B)\).</div>
+<div class="testo">Riduci a scala \(B={{sistemi.e11_B}}\) e calcola \(\rk(B)\).</div>
 <div class="auto" data-chiede="rk(B) =" data-val="3"></div>
 <div class="hint">Il pivot della prima riga è \(1\): \(R_2\to R_2-2R_1\), \(R_3\to R_3-3R_1\).</div>
 <div class="sol">Dopo le due operazioni si ottiene già una matrice a scala:
-\[{{e11_U}}.\] Ci sono tre pivot, quindi \(\rk(B)=3\).</div>
+\[{{sistemi.e11_U}}.\] Ci sono tre pivot, quindi \(\rk(B)=3\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="01.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Rango di una matrice rettangolare</div>
-<div class="testo">Calcola il rango di \(C={{e12_C}}\).</div>
+<div class="testo">Calcola il rango di \(C={{sistemi.e12_C}}\).</div>
 <div class="auto" data-chiede="rk(C) =" data-val="2"></div>
 <div class="hint">Dopo aver annullato la prima colonna, la seconda colonna non ha pivot: si passa alla terza.</div>
 <div class="sol">\(R_2\to R_2-2R_1\), \(R_3\to R_3-3R_1\), poi \(R_3\to R_3-R_2\):
-\[{{e12_U}}.\] Due righe non nulle: \(\rk(C)=2\).</div>
+\[{{sistemi.e12_U}}.\] Due righe non nulle: \(\rk(C)=2\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="01.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Leggere la forma a scala</div>
 <div class="testo">Per ciascuna matrice completa già a scala dì quante soluzioni ha il sistema e, se è una, trovala:
-\[{{e13_U}},\qquad {{e13_U2}}.\]</div>
+\[{{sistemi.e13_U}},\qquad {{sistemi.e13_U2}}.\]</div>
 <div class="hint">Cerca un pivot nell'ultima colonna; poi conta le colonne senza pivot.</div>
 <div class="sol">Nella prima l'ultima riga dice \(0=2\): nessuna soluzione. Nella seconda ogni colonna dei coefficienti ha un
-pivot: soluzione unica. Dal basso \(z=1\), \(y=-z=-1\), \(x=2-y=3\): \(\vv x={{e13_sol2}}\).</div>
+pivot: soluzione unica. Dal basso \(z=1\), \(y=-z=-1\), \(x=2-y=3\): \(\vv x={{sistemi.e13_sol2}}\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="01.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Soluzioni con due parametri</div>
-<div class="testo">Risolvi \({{e21_sis}}\). Usa 01.1.2 (colonne senza pivot) e 01.1.3 (lettura).</div>
+<div class="testo">Risolvi \({{sistemi.e21_sis}}\). Usa 01.1.2 (colonne senza pivot) e 01.1.3 (lettura).</div>
 <div class="hint">\(R_2\to R_2-R_1\), \(R_3\to R_3-2R_1\), poi \(R_3\to R_3-R_2\).</div>
 <div class="hint">Pivot nelle colonne di \(x\) e \(y\): libere \(z=s\), \(w=t\).</div>
-<div class="sol">Riduzione: \[{{e21_U}}.\] Dalla seconda riga \(y=1+s-2t\); dalla prima \(x=2-y-z-w=1-2s+t\). Quindi
-\[{{e21_sol}}.\]</div>
+<div class="sol">Riduzione: \[{{sistemi.e21_U}}.\] Dalla seconda riga \(y=1+s-2t\); dalla prima \(x=2-y-z-w=1-2s+t\). Quindi
+\[{{sistemi.e21_sol}}.\]</div>
 <p class="sympy">Verificato con SymPy: punto particolare e direzioni.</p></div>
 
 <div class="ex" data-id="01.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Un sistema impossibile</div>
-<div class="testo">Stabilisci se il sistema \({{e22_sis}}\) ha soluzioni.</div>
+<div class="testo">Stabilisci se il sistema \({{sistemi.e22_sis}}\) ha soluzioni.</div>
 <div class="auto" data-chiede="numero di soluzioni (0, 1 o inf):" data-val="0|nessuna"></div>
 <div class="hint">Riduci la matrice completa e guarda l'ultima colonna.</div>
 <div class="sol">\(R_2\to R_2-2R_1\), \(R_3\to R_3-4R_1\), \(R_3\to R_3-R_2\):
-\[{{e22_U}}.\] L'ultima riga è \(0=1\): nessuna soluzione. Si noti che \(\rk(A)=2\) mentre \(\rk([A|\vv b])=3\).</div>
+\[{{sistemi.e22_U}}.\] L'ultima riga è \(0=1\): nessuna soluzione. Si noti che \(\rk(A)=2\) mentre \(\rk([A|\vv b])=3\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="01.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Discutere al variare di un parametro</div>
-<div class="testo">Al variare di \(k\in\R\) stabilisci quante soluzioni ha \({{e31_sis}}\) e trovale.</div>
+<div class="testo">Al variare di \(k\in\R\) stabilisci quante soluzioni ha \({{sistemi.e31_sis}}\) e trovale.</div>
 <div class="hint">Riduci lasciando \(k\) simbolico; non dividere mai per un'espressione che può annullarsi.</div>
 <div class="hint">Distingui i casi \(k\neq1\) e \(k=1\).</div>
-<div class="sol">\(R_2\to R_2-R_1\), \(R_3\to R_3-R_1\): \[{{e31_U}}.\]
+<div class="sol">\(R_2\to R_2-R_1\), \(R_3\to R_3-R_1\): \[{{sistemi.e31_U}}.\]
 Se \(k\neq1\) ci sono tre pivot: soluzione unica. Dividendo (lecito perché \(k-1\neq0\)): \(z=1\), \(y=0\), \(x=0\).
 Se \(k=1\) le ultime due righe sono nulle: resta \(x+y+z=1\), con infinite soluzioni dipendenti da due parametri,
 \(\{(1-s-t,s,t)\}\).</div>
 <p class="sympy">Verificato con SymPy su valori di prova di \(k\) e per \(k=1\).</p></div>
 
 <div class="ex" data-id="01.F.1" data-g="F" data-esame data-pt="7"><div class="titolo"><span class="g">F</span>Problema finale</div>
-<div class="testo">Si consideri il sistema in \(\R^4\) \[{{eF1_sis}}\] con \(c\in\R\).
+<div class="testo">Si consideri il sistema in \(\R^4\) \[{{sistemi.eF1_sis}}\] con \(c\in\R\).
 (a) Per quali \(c\) il sistema ha soluzioni? (b) Per tali \(c\) si scriva l'insieme delle soluzioni e si dica da quanti
 parametri dipende. Si costruisce da 01.2.1 e 01.3.1.</div>
 <div class="auto" data-chiede="c =" data-val="1/2|0.5"></div>
@@ -207,9 +207,9 @@ parametri dipende. Si costruisce da 01.2.1 e 01.3.1.</div>
 <div class="hint">Riordina le righe mettendo per prima la quarta, che ha il coefficiente di \(x\) più semplice.</div>
 <div class="hint">La seconda equazione ha i coefficienti doppi della quarta.</div>
 <div class="sol">Con \(R_1\leftrightarrow R_4\), poi \(R_2\to R_2-2R_1\), \(R_4\to R_4+R_3\) e infine \(R_2\leftrightarrow R_3\):
-\[{{eF1_U}}.\] (a) Il sistema ha soluzioni se e solo se \(1-2c=0\), cioè \(c=\tfrac12\). Per gli altri \(c\) c'è
+\[{{sistemi.eF1_U}}.\] (a) Il sistema ha soluzioni se e solo se \(1-2c=0\), cioè \(c=\tfrac12\). Per gli altri \(c\) c'è
 un pivot nell'ultima colonna. (b) Per \(c=\tfrac12\): \(\rk(A)=2\), due parametri \(z=s\), \(w=t\); \(y=2s+6t\) dalla seconda
-riga, \(3x=\tfrac12-y-2s-4t\) dalla prima. \[{{eF1_sol}}.\]</div>
+riga, \(3x=\tfrac12-y-2s-4t\) dalla prima. \[{{sistemi.eF1_sol}}.\]</div>
 <p class="fonte">Dalla crocetta 2 del 23 giugno 2026, riformulata con un parametro.</p>
 <p class="sympy">Verificato con SymPy: ranghi per \(c=\tfrac12\) e \(c=-1\), punto particolare e direzioni.</p></div>
 
@@ -225,7 +225,7 @@ esistono, ci sono almeno due variabili libere e quindi infinite soluzioni.</div>
 <div class="spieg">Il rango è al più \(3\): se \(\rk(A)=\rk([A|\vv b])=3\) la soluzione è unica. Può anche non averne (pivot
 nell'ultima colonna) o averne infinite.</div></div>
 
-<div class="mc" data-id="01.c.2" data-ans="B" data-sim><div class="q">Il rango di \({{mc2_Q}}\) è</div>
+<div class="mc" data-id="01.c.2" data-ans="B" data-sim><div class="q">Il rango di \({{sistemi.mc2_Q}}\) è</div>
 <ol><li>\(1\)</li><li>\(2\)</li><li>\(3\)</li><li>\(0\)</li></ol>
 <div class="spieg">La seconda riga è il doppio della prima, la terza no: dopo il MEG restano due righe non nulle.</div></div>
 

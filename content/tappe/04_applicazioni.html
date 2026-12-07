@@ -137,21 +137,21 @@ ogni spazio di dimensione \(n\) è isomorfo a \(\K^n\).</div>
 <section data-tappa="vedere">
 <h2>Matrice, nucleo e una controimmagine</h2>
 <p>Sia \(L:\R^3\to\R^2\), \(L(x,y,z)=(x+2y-z,\ 2x+4y+z)\).</p>
-<p><b>Passo 1. Matrice rappresentativa.</b> \(L(\vv e_1)={{v_Le1}}\), \(L(\vv e_2)={{v_Le2}}\), \(L(\vv e_3)={{v_Le3}}\), quindi \(A={{v_A}}\).</p>
-<p><b>Passo 2. Nucleo.</b> \(R_2\to R_2-2R_1\): \({{v_U}}\). Pivot in \(x\) e \(z\), libera \(y=t\): \(z=0\), \(x=-2t\).
-\(\ker(L)=\span\{{{v_n1}}\}\neq\{\vv0\}\): \(L\) non è iniettiva.</p>
-<p><b>Passo 3. Controimmagine di \(\vv w={{v_w}}\).</b> Con le stesse operazioni: \({{v_Uw}}\), quindi \(z=1\), \(x=3-2y\). Con \(y=0\):
-\(\vv v_0={{v_v0}}\). Per la struttura delle controimmagini \(L^{-1}(\vv w)=\{\vv v_0+t(-2,1,0):t\in\R\}\).</p>
+<p><b>Passo 1. Matrice rappresentativa.</b> \(L(\vv e_1)={{applicazioni.v_Le1}}\), \(L(\vv e_2)={{applicazioni.v_Le2}}\), \(L(\vv e_3)={{applicazioni.v_Le3}}\), quindi \(A={{applicazioni.v_A}}\).</p>
+<p><b>Passo 2. Nucleo.</b> \(R_2\to R_2-2R_1\): \({{applicazioni.v_U}}\). Pivot in \(x\) e \(z\), libera \(y=t\): \(z=0\), \(x=-2t\).
+\(\ker(L)=\span\{{{applicazioni.v_n1}}\}\neq\{\vv0\}\): \(L\) non è iniettiva.</p>
+<p><b>Passo 3. Controimmagine di \(\vv w={{applicazioni.v_w}}\).</b> Con le stesse operazioni: \({{applicazioni.v_Uw}}\), quindi \(z=1\), \(x=3-2y\). Con \(y=0\):
+\(\vv v_0={{applicazioni.v_v0}}\). Per la struttura delle controimmagini \(L^{-1}(\vv w)=\{\vv v_0+t(-2,1,0):t\in\R\}\).</p>
 <p class="sympy">Verificato con SymPy.</p>
 
 <h2>Tocca a te: coordinate rispetto a una base</h2>
-<p>\(\vv b_1={{v2_b1}}\), \(\vv b_2={{v2_b2}}\), \(\vv b_3={{v2_b3}}\), \(\vv v={{v2_v}}\).</p>
+<p>\(\vv b_1={{applicazioni.v2_b1}}\), \(\vv b_2={{applicazioni.v2_b2}}\), \(\vv b_3={{applicazioni.v2_b3}}\), \(\vv v={{applicazioni.v2_v}}\).</p>
 <div class="qq tuo"><div class="d">Passo 1: quale sistema risolvono le coordinate di \(\vv v\)? Scrivi la matrice completa.</div>
-<div class="r">\(c_1\vv b_1+c_2\vv b_2+c_3\vv b_3=\vv v\), cioè \(S\vv c=\vv v\) con \(S=[\vv b_1|\vv b_2|\vv b_3]\): \({{v2_Sv}}\).</div></div>
+<div class="r">\(c_1\vv b_1+c_2\vv b_2+c_3\vv b_3=\vv v\), cioè \(S\vv c=\vv v\) con \(S=[\vv b_1|\vv b_2|\vv b_3]\): \({{applicazioni.v2_Sv}}\).</div></div>
 <div class="qq tuo"><div class="d">Passo 2: riduci a scala. È una base?</div>
-<div class="r">\(R_3\to R_3-R_1\), \(R_3\to R_3+R_2\): \({{v2_U}}\). Tre pivot: \(S\) è invertibile e \(\{\vv b_1,\vv b_2,\vv b_3\}\) è una base.</div></div>
+<div class="r">\(R_3\to R_3-R_1\), \(R_3\to R_3+R_2\): \({{applicazioni.v2_U}}\). Tre pivot: \(S\) è invertibile e \(\{\vv b_1,\vv b_2,\vv b_3\}\) è una base.</div></div>
 <div class="qq tuo"><div class="d">Passo 3: sostituzione all'indietro.</div>
-<div class="r">\(c_3=\tfrac53\), \(c_2=3-c_3=\tfrac43\), \(c_1=2-c_2=\tfrac23\): \(\vv c={{v2_c}}\).</div></div>
+<div class="r">\(c_3=\tfrac53\), \(c_2=3-c_3=\tfrac43\), \(c_1=2-c_2=\tfrac23\): \(\vv c={{applicazioni.v2_c}}\).</div></div>
 <p class="sympy">Verificato con SymPy.</p>
 </section>
 
@@ -166,56 +166,56 @@ ogni spazio di dimensione \(n\) è isomorfo a \(\K^n\).</div>
 
 <div class="ex" data-id="04.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Matrice rappresentativa</div>
 <div class="testo">Scrivi la matrice di \(L:\R^3\to\R^2\), \(L(x,y,z)=(x-y,\ 2y+z)\), e calcola \(L(1,1,1)\) come prodotto.</div>
-<div class="sol">Colonne \(L(\vv e_1)=(1,0)\), \(L(\vv e_2)=(-1,2)\), \(L(\vv e_3)=(0,1)\): \(A={{e11_A}}\). \(A(1,1,1)^T=(0,3)^T\).</div></div>
+<div class="sol">Colonne \(L(\vv e_1)=(1,0)\), \(L(\vv e_2)=(-1,2)\), \(L(\vv e_3)=(0,1)\): \(A={{applicazioni.e11_A}}\). \(A(1,1,1)^T=(0,3)^T\).</div></div>
 
 <div class="ex" data-id="04.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Iniettiva?</div>
-<div class="testo">Stabilisci se \(L_C\) e \(L_D\) sono iniettive, con \(C={{e12_C}}\) e \(D={{e12_D}}\). Per quella non iniettiva scrivi il nucleo.</div>
+<div class="testo">Stabilisci se \(L_C\) e \(L_D\) sono iniettive, con \(C={{applicazioni.e12_C}}\) e \(D={{applicazioni.e12_D}}\). Per quella non iniettiva scrivi il nucleo.</div>
 <div class="hint">Iniettiva \(\iff\ker=\{\vv0\}\iff\) l'omogeneo ha solo la soluzione banale \(\iff\rk=\) numero di colonne.</div>
 <div class="sol">\(C\): la seconda colonna è il doppio della prima, \(\rk(C)=1&lt;2\); \(\ker(C)=\span\{(-2,1)\}\), non iniettiva.
 \(D\): \(R_2\to R_2-R_1\), \(R_3\to R_3-2R_1\), \(R_3\to R_3-R_2\) dà rango \(2\): iniettiva.</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="04.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Coordinate in \(\R^2\)</div>
-<div class="testo">Verifica che \(\{(1,1),(1,-1)\}\) è una base di \(\R^2\) e trova le coordinate di \(\vv v={{e13_v}}\).</div>
+<div class="testo">Verifica che \(\{(1,1),(1,-1)\}\) è una base di \(\R^2\) e trova le coordinate di \(\vv v={{applicazioni.e13_v}}\).</div>
 <div class="auto" data-chiede="coordinate (c₁, c₂):" data-val="3.2|(3.2)|3;2"></div>
 <div class="sol">\(S=\begin{bmatrix}1&1\\1&-1\end{bmatrix}\), \(ad-bc=-2\neq0\): invertibile, quindi base. \(c_1+c_2=5\), \(c_1-c_2=1\): \(\vv c=(3,2)\).</div></div>
 
 <div class="ex" data-id="04.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Controimmagini</div>
-<div class="testo">Sia \(E={{e21_E}}\). Calcola \(L_E^{-1}(\vv b)\) per \(\vv b={{e21_b}}\) e stabilisci se \(\vv b'={{e21_bb}}\in\im(L_E)\).</div>
+<div class="testo">Sia \(E={{applicazioni.e21_E}}\). Calcola \(L_E^{-1}(\vv b)\) per \(\vv b={{applicazioni.e21_b}}\) e stabilisci se \(\vv b'={{applicazioni.e21_bb}}\in\im(L_E)\).</div>
 <div class="hint">La terza riga di \(E\) è la somma delle prime due: confronta i termini noti.</div>
 <div class="sol">\(R_3\to R_3-R_1-R_2\) annulla la terza riga e il termine noto diventa \(3-1-2=0\) per \(\vv b\), \(4-3=1\) per \(\vv b'\).
 Quindi \(\vv b'\notin\im(L_E)\). Per \(\vv b\): libere \(x_3=s\), \(x_4=t\);
-\(L_E^{-1}(\vv b)=\{{{e21_p}}+s{{e21_d1}}+t{{e21_d2}}\}\), cioè \(\vv v_0+\ker(E)\).</div>
+\(L_E^{-1}(\vv b)=\{{{applicazioni.e21_p}}+s{{applicazioni.e21_d1}}+t{{applicazioni.e21_d2}}\}\), cioè \(\vv v_0+\ker(E)\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="04.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Derivata su \(P_2\)</div>
 <div class="testo">Sia \(D:P_2\to P_1\), \(D(p)=p'\). (a) Scrivi la matrice di \(D\) rispetto alle basi \(\{1,x,x^2\}\) e \(\{1,x\}\).
 (b) Usala per calcolare \(D(q)\), \(q=3-x+4x^2\). (c) Trova le coordinate di \(q\) rispetto alla base \(\{1,\,1+x,\,(1+x)^2\}\).</div>
 <div class="hint">(a) Colonna \(j\) = coordinate di \(D(x^{j-1})\). (c) Scrivi \(a+b(1+x)+c(1+x)^2=q\) e confronta i coefficienti.</div>
-<div class="sol">(a) \(D(1)=0\), \(D(x)=1\), \(D(x^2)=2x\): \({{e22_D}}\). (b) coordinate \((3,-1,4)\mapsto{{e22_Dq}}\), cioè \(q'=-1+8x\).
-(c) \(c=4\) (coefficiente di \(x^2\)); \(b+2c=-1\Rightarrow b=-9\); \(a+b+c=3\Rightarrow a=8\): \({{e22_cb}}\).</div>
+<div class="sol">(a) \(D(1)=0\), \(D(x)=1\), \(D(x^2)=2x\): \({{applicazioni.e22_D}}\). (b) coordinate \((3,-1,4)\mapsto{{applicazioni.e22_Dq}}\), cioè \(q'=-1+8x\).
+(c) \(c=4\) (coefficiente di \(x^2\)); \(b+2c=-1\Rightarrow b=-9\); \(a+b+c=3\Rightarrow a=8\): \({{applicazioni.e22_cb}}\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="04.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Base al variare di \(k\)</div>
-<div class="testo">Per quali \(k\in\R\) i vettori \({{e31_v1}},{{e31_v2}},{{e31_v3}}\) formano una base di \(\R^3\)?</div>
+<div class="testo">Per quali \(k\in\R\) i vettori \({{applicazioni.e31_v1}},{{applicazioni.e31_v2}},{{applicazioni.e31_v3}}\) formano una base di \(\R^3\)?</div>
 <div class="hint">\(R_2\to R_2-R_1\), poi \(R_3\to R_3-kR_2\).</div>
-<div class="sol">Si ottiene \({{e31_U}}\): pivot \(1,1,1+k^2\). Poiché \(1+k^2>0\) per ogni \(k\in\R\), il rango è sempre \(3\): base per ogni \(k\).
+<div class="sol">Si ottiene \({{applicazioni.e31_U}}\): pivot \(1,1,1+k^2\). Poiché \(1+k^2>0\) per ogni \(k\in\R\), il rango è sempre \(3\): base per ogni \(k\).
 (Su \(\C\) non lo sarebbe per \(k=\pm i\).)</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="04.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema finale</div>
-<div class="testo">Per \(k\in\R\) sia \(L_k:\R^3\to\R^3\) la mappa rappresentata da \(A_k={{eF_A}}\).
+<div class="testo">Per \(k\in\R\) sia \(L_k:\R^3\to\R^3\) la mappa rappresentata da \(A_k={{applicazioni.eF_A}}\).
 (a) Per quali \(k\) la mappa \(L_k\) è iniettiva? E biiettiva?
 (b) Per \(k=1\) determinare \(\ker(L_1)\).
-(c) Per \(k=1\) determinare \(L_1^{-1}(\vv w)\) con \(\vv w={{eF_w}}\) e stabilire se \(\vv w'={{eF_w2}}\in\im(L_1)\).</div>
+(c) Per \(k=1\) determinare \(L_1^{-1}(\vv w)\) con \(\vv w={{applicazioni.eF_w}}\) e stabilire se \(\vv w'={{applicazioni.eF_w2}}\in\im(L_1)\).</div>
 <div class="auto" data-chiede="(a) non iniettiva per k =" data-val="1"></div>
 <div class="hint">\(R_3\to R_3-R_1\), \(R_3\to R_3+R_2\).</div>
 <div class="hint">Iniettiva \(\iff\) rango \(3\); per una mappa \(\R^3\to\R^3\) questo equivale a invertibile, quindi biiettiva.</div>
-<div class="sol">(a) \(U={{eF_U}}\): rango \(3\iff k\neq1\). Per \(k\neq1\), \(A_k\) è invertibile e \(L_k\) è biiettiva; per \(k=1\) non è né iniettiva
+<div class="sol">(a) \(U={{applicazioni.eF_U}}\): rango \(3\iff k\neq1\). Per \(k\neq1\), \(A_k\) è invertibile e \(L_k\) è biiettiva; per \(k=1\) non è né iniettiva
 né biiettiva.
-(b) \(k=1\): \(y+z=0\), \(x+y=0\), libera \(z=t\): \(\ker(L_1)=\span\{{{eF_n}}\}\).
-(c) \([A_1|\vv w]\to{{eF_U1}}\): compatibile, \(\vv v_0={{eF_p}}\) (con \(z=0\)), quindi \(L_1^{-1}(\vv w)=\{\vv v_0+t(1,-1,1)\}\).
-\([A_1|\vv w']\to{{eF_U2}}\): \(0=-1\), quindi \(\vv w'\notin\im(L_1)\).</div>
+(b) \(k=1\): \(y+z=0\), \(x+y=0\), libera \(z=t\): \(\ker(L_1)=\span\{{{applicazioni.eF_n}}\}\).
+(c) \([A_1|\vv w]\to{{applicazioni.eF_U1}}\): compatibile, \(\vv v_0={{applicazioni.eF_p}}\) (con \(z=0\)), quindi \(L_1^{-1}(\vv w)=\{\vv v_0+t(1,-1,1)\}\).
+\([A_1|\vv w']\to{{applicazioni.eF_U2}}\): \(0=-1\), quindi \(\vv w'\notin\im(L_1)\).</div>
 <p class="fonte">Esercizio nello stile delle Parti B, costruito per il sito.</p>
 <p class="sympy">Verificato con SymPy.</p></div>
 
