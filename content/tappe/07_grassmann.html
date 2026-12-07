@@ -200,13 +200,49 @@ Ad esempio, ogni retta per l'origine non contenuta in un piano \(W\) è un compl
 <div class="r">No. \(U=\span\{\vv e_2\}\) e \(U'=\span\{(1,1)\}\): \(W\cap U=W\cap U'=\{\vv0\}\) e \(\dim W+\dim U=2\), quindi \(W\oplus U=W\oplus U'=\R^2\) (Grassmann), ma \(U\neq U'\).</div></div>
 
 <p><b>Complemento ortogonale.</b> In \(\R^n\) esiste un complemento privilegiato \(W^\perp:=\{\vv u\in\R^n:\forall\vv w\in W\ \ \vv u\perp\vv w\}\), con \(W\oplus W^\perp=\R^n\);
-se \(W=\span\{\vv w_1,\dots,\vv w_k\}\), allora \(W^\perp=\ker([\vv w_1|\dots|\vv w_k]^T)\). Se ne riparla nella tappa 13.</p>
+se \(W=\span\{\vv w_1,\dots,\vv w_k\}\), allora \(W^\perp\) è l'insieme delle soluzioni del sistema omogeneo \(\langle\vv x,\vv w_i\rangle=0\), \(i=1,\dots,k\),
+la cui matrice dei coefficienti ha i vettori \(\vv w_i\) scritti <i>come righe</i>: \(W^\perp=\ker([\vv w_1|\dots|\vv w_k]^T)\). Se ne riparla nella tappa 13.</p>
+
+<div class="note"><b>Osservazione (dimensione di \(W^\perp\)).</b> Se \(\vv w_1,\dots,\vv w_k\) sono una base di \(W\), la matrice \(A=[\vv w_1|\dots|\vv w_k]^T\) ha rango \(k\) e \(n\) colonne,
+quindi per rango più nullità \(\dim W^\perp=\dim\ker(A)=n-k=\dim\R^n-\dim W\). Dunque \(\dim W+\dim W^\perp=n\), in accordo con Grassmann e \(W\cap W^\perp=\{\vv0\}\).
+In \(\R^3\), il complemento ortogonale di un piano per l'origine è la retta per l'origine ortogonale al piano. Poiché un'equazione cartesiana \(ax+by+cz=0\) dice che \((x,y,z)\) è ortogonale a \((a,b,c)\),
+i coefficienti dell'equazione di un piano sono le coordinate di un vettore non nullo ortogonale al piano, e questo vettore genera \(W^\perp\).</div>
+
+<p><b>Esempio.</b> In \(\R^3\) sia \(W=\span\{{{grassmann.o_w1}},{{grassmann.o_w2}}\}\). La matrice dei coefficienti del sistema \(\langle\vv x,\vv w_i\rangle=0\) è \({{grassmann.o_A}}\), già a scala, di rango \(2\):
+le equazioni sono \(x+2z=0\) e \(y-z=0\), cioè \(x=-2t\), \(y=t\), \(z=t\) con \(t\in\R\). Quindi \(W^\perp=\span\{{{grassmann.o_n}}\}\), e \(\dim W^\perp=3-2=1\).
+Il piano \(W\) ha equazione cartesiana \(2x-y-z=0\), i cui coefficienti sono proprio le coordinate del generatore di \(W^\perp\). Controllo su \(\vv w_1\): \(2\cdot1-0-2=0\).</p>
+
+<div class="qq" data-id="q08-perp-dim"><div class="d">Se \(W\) è una retta di \(\R^4\), che dimensione ha \(W^\perp\)? Che equazioni lo descrivono?</div>
+<div class="r">\(\dim W^\perp=4-1=3\). Se \(W=\span\{\vv w\}\), \(W^\perp\) è l'iperpiano di equazione \(\langle\vv x,\vv w\rangle=0\): una sola equazione cartesiana, con coefficienti le coordinate di \(\vv w\).</div></div>
 
 <h2>Somma diretta di \(m\) spazi</h2>
-<div class="def" id="d-somma-m" data-req="d-somma-interna"><span class="nome">Somma diretta di \(m\) sottospazi</span>
-Siano \(W_1,\dots,W_m\) sottospazi di \(V\). Si scrive \(V=W_1\oplus\dots\oplus W_m\) se la mappa \(L(\vv w_1,\dots,\vv w_m):=\vv w_1+\dots+\vv w_m\) da \(W_1\oplus\dots\oplus W_m\) (coppie di \(m\) vettori)
-a \(V\) è biettiva. Equivale a: ogni \(\vv v\in V\) si scrive in modo unico come \(\vv w_1+\dots+\vv w_m\) con \(\vv w_i\in W_i\).
-Esempio: \(\R^m=\span\{\vv e_1\}\oplus\dots\oplus\span\{\vv e_m\}\).</div>
+<div class="def" id="d-somma-esterna-m" data-req="d-somma-diretta"><span class="nome">Somma diretta esterna di \(m\) spazi</span>
+Siano \(V_1,\dots,V_m\) spazi vettoriali su \(\K\). Si pone \(V_1\oplus\dots\oplus V_m:=\{(\vv v_1,\dots,\vv v_m):\ \vv v_1\in V_1,\dots,\vv v_m\in V_m\}\), con somma
+\((\vv u_1,\dots,\vv u_m)+(\vv v_1,\dots,\vv v_m):=(\vv u_1+\vv v_1,\dots,\vv u_m+\vv v_m)\) e prodotto per scalare \(\lambda(\vv v_1,\dots,\vv v_m):=(\lambda\vv v_1,\dots,\lambda\vv v_m)\). È uno spazio vettoriale su \(\K\).</div>
+
+<p>Esempio: \(\underbrace{\K^n\oplus\dots\oplus\K^n}_{m\text{ volte}}\cong\M_\K(n,m)\) con \(L(\vv x_1,\dots,\vv x_m):=[\vv x_1|\dots|\vv x_m]\): la mappa è lineare e manda la base canonica
+(i vettori \(\vv e_i\) in un solo blocco) nelle \(nm\) matrici elementari, quindi è biettiva. Ad esempio, con \(n=2\) e \(m=3\), \((\vv x_1,\vv x_2,\vv x_3)\mapsto[\vv x_1|\vv x_2|\vv x_3]\in\M_\K(2,3)\).
+La dimensione è \(\dim V_1+\dots+\dim V_m\) (si estende la Proposizione 3).</p>
+
+<div class="def" id="d-somma-m" data-req="d-somma-interna d-somma-esterna-m"><span class="nome">Somma diretta di \(m\) sottospazi</span>
+Uno spazio \(V\) è <i>somma diretta</i> di suoi sottospazi \(W_1,\dots,W_m\), e si scrive \(V=W_1\oplus\dots\oplus W_m\) (oppure \(V=\bigoplus_{i=1}^mW_i\)), se ogni \(\vv v\in V\)
+si rappresenta in uno e un solo modo come \(\vv v=\vv w_1+\dots+\vv w_m\) con \(\vv w_i\in W_i\) (somma diretta <i>interna</i>).
+Esempio: \(\R^m=\span\{\vv e_1\}\oplus\dots\oplus\span\{\vv e_m\}\), cioè \(\R^m\) è somma diretta delle \(m\) rette generate dai vettori della base canonica.</div>
+
+<div class="thm" id="t-somma-m-biiettiva" data-tipo="prop" data-req="d-somma-m d-somma-esterna-m d-isomorfismo d-lineare"><span class="nome">Caratterizzazione con la mappa somma</span>
+<div class="enunciato">Siano \(W_1,\dots,W_m\) sottospazi di \(V\) e sia \(L:\bigoplus_{i=1}^mW_i\to V\) (somma esterna) definita da \(L(\vv w_1,\dots,\vv w_m):=\vv w_1+\dots+\vv w_m\). Allora \(L\) è lineare, e \(V=W_1\oplus\dots\oplus W_m\)
+(rappresentazione unica) se e solo se \(L\) è biettiva, cioè un isomorfismo.</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>\(L\) è lineare.
+<span class="why">Somma e prodotto per scalare della somma esterna sono componente per componente, e in \(V\) valgono la distributività e la commutatività.</span></li>
+<li>Ogni \(\vv v\in V\) ha una rappresentazione \(\vv w_1+\dots+\vv w_m\) se e solo se \(L\) è suriettiva.
+<span class="why">\(\vv v\in\im(L)\) significa esattamente che \(\vv v=L(\vv w_1,\dots,\vv w_m)\) per qualche \(m\)-upla.</span></li>
+<li>La rappresentazione è unica se e solo se \(L\) è iniettiva.
+<span class="why">Due \(m\)-uple diverse con la stessa somma \(\vv v\) sono due elementi distinti del dominio con la stessa immagine, e viceversa.</span></li>
+<li>Quindi esistenza e unicità valgono insieme se e solo se \(L\) è biettiva, e una mappa lineare biettiva è un isomorfismo.
+<span class="why">Si combinano i passi 2 e 3; un isomorfismo è una mappa lineare biettiva.</span></li>
+</ol></div>
 
 <div class="qq" data-id="q08-m"><div class="d">Perché per \(m\ge3\) non basta chiedere che le intersezioni a coppie siano \(\{\vv0\}\)?</div>
 <div class="r">Tre rette distinte per l'origine in \(\R^2\) hanno intersezioni a coppie \(\{\vv0\}\), ma \(\dim\R^2=2&lt;1+1+1\): la scrittura non è unica. Serve l'unicità della scrittura (equivalentemente, che \(L\) sia iniettiva).</div></div>
