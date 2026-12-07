@@ -37,13 +37,13 @@ def calc():
     R = {}
 
     # ---------- Capire ----------
-    # sfera x^2+y^2+z^2+2(x-z)-2=0
-    A, b, c = sp.eye(3), sp.Matrix([1, 0, -1]), -2
-    assert pol(A, b, c, [x, y, z]) == sp.expand(x**2 + y**2 + z**2 + 2 * (x - z) - 2)
+    # sfera x^2+y^2+z^2-4x+2y-4=0
+    A, b, c = sp.eye(3), sp.Matrix([-2, 1, 0]), -4
+    assert pol(A, b, c, [x, y, z]) == sp.expand(x**2 + y**2 + z**2 - 4 * x + 2 * y - 4)
     x0 = centro(A, b)
-    assert list(x0) == [-1, 0, 1]
+    assert list(x0) == [2, -1, 0]
     ct = ctilde(A, b, c, x0)
-    assert ct == -4 and sp.sqrt(-ct) == 2
+    assert ct == -9 and sp.sqrt(-ct) == 3
     R['c_sf_b'], R['c_sf_x0'], R['c_sf_ct'] = vec(*b), vec(*x0), lt(ct)
 
     # xy = 1
@@ -75,27 +75,27 @@ def calc():
     R['c_e2_b'], R['c_e3_b'] = vec(*b2), vec(*b3)
     R['c_A2'] = L(A2)
 
-    # vertice e asse della parabola (x-y)^2+x+2y=0
-    Ap = sp.Matrix([[1, -1], [-1, 1]]); bp = sp.Matrix([h, 1])
-    assert pol(Ap, bp, 0, [x, y]) == sp.expand((x - y)**2 + x + 2 * y)
+    # vertice e asse della parabola (x-y)^2+4x-2y=0
+    Ap = sp.Matrix([[1, -1], [-1, 1]]); bp = sp.Matrix([2, -1])
+    assert pol(Ap, bp, 0, [x, y]) == sp.expand((x - y)**2 + 4 * x - 2 * y)
     u1 = sp.Matrix([1, -1]) / s2          # lambda=2
     u2 = sp.Matrix([1, 1]) / s2           # nucleo
     assert Ap * u1 == 2 * u1 and Ap * u2 == sp.zeros(2, 1)
     assert (bp.T * u2)[0] != 0            # non a centro
     asse = sp.simplify((u1.T * sp.Matrix([x, y]))[0] + (u1.T * bp)[0] / 2)
-    assert sp.simplify(asse * s2 - (x - y - sp.Rational(1, 4))) == 0
-    sol = sp.solve([x - y - sp.Rational(1, 4), pol(Ap, bp, 0, [x, y])], [x, y], dict=True)[0]
-    assert sol[x] == sp.Rational(7, 48) and sol[y] == -sp.Rational(5, 48)
+    assert sp.simplify(asse * s2 - (x - y + sp.Rational(3, 2))) == 0
+    sol = sp.solve([x - y + sp.Rational(3, 2), pol(Ap, bp, 0, [x, y])], [x, y], dict=True)[0]
+    assert sol[x] == sp.Rational(3, 8) and sol[y] == sp.Rational(15, 8)
     R['c_par_A'], R['c_par_b'] = L(Ap), vec(*bp)
     R['c_par_V'] = vec(sol[x], sol[y])
 
-    # ellissoide 57x^2+43y^2+48xy+50z^2=900
-    Ae = sp.Matrix([[57, 24, 0], [24, 43, 0], [0, 0, 50]])
-    assert pol(Ae, sp.zeros(3, 1), -900, [x, y, z]) == sp.expand(57 * x**2 + 43 * y**2 + 48 * x * y + 50 * z**2 - 900)
+    # ellissoide 13x^2+13y^2-10xy+16z^2=144
+    Ae = sp.Matrix([[13, -5, 0], [-5, 13, 0], [0, 0, 16]])
+    assert pol(Ae, sp.zeros(3, 1), -144, [x, y, z]) == sp.expand(13 * x**2 + 13 * y**2 - 10 * x * y + 16 * z**2 - 144)
     ev = Ae.eigenvals()
-    assert ev == {25: 1, 50: 1, 75: 1}
-    sa = [sp.sqrt(sp.Rational(900, l)) for l in (25, 50, 75)]
-    assert sa == [6, 3 * s2, 2 * sp.sqrt(3)]
+    assert ev == {8: 1, 18: 1, 16: 1}
+    sa = [sp.sqrt(sp.Rational(144, l)) for l in (8, 18, 16)]
+    assert sa == [3 * s2, 2 * s2, 3]
     R['c_el_A'] = L(Ae)
 
     # ---------- Vedere 1: 2x^2+2xy+2y^2-2x+2y-4=0 ----------
