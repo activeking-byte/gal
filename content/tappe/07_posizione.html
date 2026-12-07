@@ -1,0 +1,405 @@
+<!--meta {"id":"posizione","n":7,"t":"Posizione reciproca di rette e piani, ortogonalità, fasci","fonte":"Lezione 7 (parti 1 e 2) e Lezione 7bis · ALG cap. 1 §§1-4, cap. 4","req":["dipendenza"]}-->
+<section data-tappa="capire">
+<h2>Posizione di due rette</h2>
+<div class="def" id="d-posizione-rette" data-req="d-retta-piano"><span class="nome">Rette incidenti, parallele, sghembe</span>
+Due rette \(l_1\), \(l_2\) (nel piano o nello spazio) sono: <i>incidenti</i> se \(l_1\cap l_2\) è un solo punto; <i>parallele</i> se
+\(l_1\cap l_2=\emptyset\) oppure \(l_1=l_2\) (una retta è parallela a se stessa); <i>sghembe</i> se \(l_1\cap l_2=\emptyset\) e non sono complanari.
+Nello spazio due rette distinte sono parallele se sono contenute in uno stesso piano e non hanno punti comuni. Nel piano esistono solo i primi due casi.</div>
+
+<div class="qq" data-id="q07-vuota"><div class="d">Due rette dello spazio con intersezione vuota sono sghembe?</div>
+<div class="r">Non necessariamente: devono anche essere non complanari. Per esempio \(l_1=\{{{q2_r1}}+t{{q2_u}}\}\) e \(l_2=\{{{q2_r2}}+s{{q2_v}}\}\)
+hanno direzioni proporzionali, non hanno punti comuni e sono parallele distinte.</div></div>
+
+<div class="thm" id="t-rette-nel-piano" data-tipo="prop" data-req="d-posizione-rette t-cramer"><span class="nome">Rette nel piano</span>
+<div class="enunciato">Siano \(l_1:\vv r=\vv r_1+t\vv u\) e \(l_2:\vv r=\vv r_2+s\vv v\) due rette del piano. Sono incidenti se e solo se \(\vv u,\vv v\) sono linearmente
+indipendenti, e sono parallele se e solo se \(\vv u,\vv v\) sono dipendenti (\(\vv u=\lambda\vv v\)). Per rette \(a_1x+b_1y=d_1\), \(a_2x+b_2y=d_2\) la condizione di incidenza è
+\(a_1b_2-a_2b_1\neq0\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>I punti comuni sono le soluzioni del sistema \(\vv r_1+t\vv u=\vv r_2+s\vv v\), cioè \(A\begin{bmatrix}t\\s\end{bmatrix}=\vv r_2-\vv r_1\) con \(A:=[\vv u\,|\,-\vv v]\).
+<span class="why">Si uguagliano le due equazioni parametriche, usando due parametri diversi \(t\) ed \(s\).</span></li>
+<li>Il sistema è quadrato \(2\times2\): ha una sola soluzione se e solo se \(A\) è invertibile, cioè \(\rk(A)=2\).
+<span class="why">Teorema di Cramer.</span></li>
+<li>\(\rk(A)=2\) se e solo se le colonne \(\vv u\) e \(-\vv v\) sono indipendenti, cioè \(\vv u,\vv v\) sono indipendenti. Se sono dipendenti il sistema non ha una sola soluzione e le rette sono parallele.
+<span class="why">Il rango per colonne è il massimo numero di colonne indipendenti. Nel piano non esistono altre posizioni.</span></li>
+<li>Per le equazioni cartesiane la matrice dei coefficienti è \(\begin{bmatrix}a_1&b_1\\a_2&b_2\end{bmatrix}\), invertibile se e solo se \(a_1b_2-a_2b_1\neq0\).
+<span class="why">Criterio di invertibilità per matrici \(2\times2\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Nel piano due rette non incidenti sono parallele; l'intersezione vuota non basta nello spazio, ma qui non ci sono rette sghembe.">Nel piano, se \(l_1\cap l_2=\emptyset\), le rette sono sghembe.</li></ul></div>
+
+<div class="qq" data-id="q07-parametri"><div class="d">Perché nel sistema \(\vv r_1+t\vv u=\vv r_2+s\vv v\) si usano due parametri diversi? Che cosa succede se si usa lo stesso \(t\)?</div>
+<div class="r">Un punto comune corrisponde in generale a due valori diversi dei parametri. Esempio: \(l_1=\{{{q1_r1}}+t{{q1_u}}\}\), \(l_2=\{{{q1_r2}}+s{{q1_v}}\}\).
+Con lo stesso \(t\) non c'è soluzione, ma le rette si incontrano in \({{q1_P}}\), per \(t=-1\) su \(l_1\) e \(s=-2\) su \(l_2\).</div></div>
+
+<h2>Rette nello spazio: forma parametrica</h2>
+<div class="thm" id="t-rette-spazio" data-tipo="teo" data-req="d-posizione-rette t-rouche-capelli d-dipendenza t-rango-righe-colonne"><span class="nome">Teorema 1 (rette nello spazio, forma parametrica)</span>
+<div class="enunciato">Siano \(l_1:\vv r=\vv r_1+t\vv u\) e \(l_2:\vv r=\vv r_2+s\vv v\) rette di \(\R^3\), e \(\vv b:=\vv r_2-\vv r_1\). Allora:
+(i) se \(\vv u,\vv v\) sono dipendenti, \(l_1\parallel l_2\), e \(l_1\neq l_2\) se e solo se \(\vv u,\vv b\) sono indipendenti;
+(ii) se \(\vv u,\vv v,\vv b\) sono indipendenti, \(l_1,l_2\) sono sghembe;
+(iii) se \(\vv u,\vv v\) sono indipendenti e \(\vv u,\vv v,\vv b\) dipendenti, \(l_1,l_2\) sono incidenti.
+In termini di rango, con \(A:=[\vv u\,|-\vv v]\): \(\rk(A)=1\) e \(\rk([A|\vv b])=1\) (coincidenti) oppure \(2\) (parallele distinte);
+\(\rk(A)=2\) e \(\rk([A|\vv b])=2\) (incidenti) oppure \(3\) (sghembe).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>I punti comuni sono le soluzioni di \(t\vv u-s\vv v=\vv b\), cioè di \(A\begin{bmatrix}t\\s\end{bmatrix}=\vv b\).
+<span class="why">Si uguagliano le equazioni parametriche con due parametri diversi.</span></li>
+<li>(i) Se \(\vv u,\vv v\) sono dipendenti (e non nulli) allora \(\rk(A)=1\). Entrambe le rette stanno nel piano \(\vv r_1+\span\{\vv u,\vv b\}\), quindi sono complanari.
+<span class="why">\(\vv v\) è multiplo di \(\vv u\), quindi le colonne di \(A\) sono proporzionali. \(\vv r_2=\vv r_1+\vv b\) sta nel piano e la direzione \(\vv v\in\span\{\vv u\}\).</span></li>
+<li>Se \(\rk([A|\vv b])=1\), cioè \(\vv b\in\span\{\vv u\}\), allora \(\vv r_2\in l_1\) e le rette hanno la stessa direzione: \(l_1=l_2\). Se \(\rk([A|\vv b])=2\) il sistema non ha soluzioni, \(l_1\cap l_2=\emptyset\): parallele distinte. In ogni caso \(\rk([A|\vv b])=1\) equivale a \(\vv u,\vv b\) dipendenti.
+<span class="why">Teorema di Rouché-Capelli: \(A\vv x=\vv b\) ha soluzioni se e solo se \(\rk([A|\vv b])=\rk(A)\). Poiché \(\vv v\in\span\{\vv u\}\), \(\rk([\vv u|-\vv v|\vv b])=\rk([\vv u|\vv b])\).</span></li>
+<li>(ii) Se \(\vv u,\vv v,\vv b\) sono indipendenti, \(\rk([A|\vv b])=3&gt;\rk(A)\): nessuna soluzione, \(l_1\cap l_2=\emptyset\).
+<span class="why">Rouché-Capelli, con il rango uguale al massimo numero di colonne indipendenti.</span></li>
+<li>Le rette non sono complanari: se stessero in un piano di direzione \(W\) (\(\dim W=2\)), allora \(\vv u,\vv v\in W\) e anche \(\vv b=\vv r_2-\vv r_1\in W\), e tre vettori di uno spazio di dimensione 2 sono dipendenti. Quindi sono sghembe.
+<span class="why">In uno spazio di dimensione \(n\) più di \(n\) vettori sono dipendenti: contraddice l'indipendenza di \(\vv u,\vv v,\vv b\).</span></li>
+<li>(iii) Se \(\vv u,\vv v\) sono indipendenti, \(\rk(A)=2\). Se \(\vv u,\vv v,\vv b\) sono dipendenti, \(\rk([A|\vv b])=2\) (\(\vv b\) combinazione di \(\vv u,\vv v\)). Il sistema ha una sola soluzione: \(l_1,l_2\) sono incidenti.
+<span class="why">Rouché-Capelli: \(\rk(A)=\rk([A|\vv b])=2=\) numero delle incognite. \(\rk([A|\vv b])\le3\) perché ci sono tre righe, e vale \(2\) perché \(\vv b\) dipende da \(\vv u,\vv v\) indipendenti.</span></li>
+<li>I casi sono tutti: se \(\vv u,\vv v\) dipendenti vale (i), altrimenti vale (ii) o (iii).
+<span class="why">Per tre vettori \(\vv u,\vv v,\vv b\), con \(\vv u,\vv v\) indipendenti, o sono tutti e tre indipendenti o dipendenti.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Anche due rette parallele distinte hanno intersezione vuota; per essere sghembe serve che u, v, b siano indipendenti.">Se il sistema \(t\vv u-s\vv v=\vv b\) non ha soluzioni, le rette sono sghembe.</li></ul></div>
+
+<div class="note">Il criterio si legge sui ranghi di \(A=[\vv u|-\vv v]\) e della completa \([A|\vv b]\):
+\((1,1)\) coincidenti, \((1,2)\) parallele distinte, \((2,2)\) incidenti, \((2,3)\) sghembe. Nel piano la matrice completa ha due righe: il caso \((2,3)\) è impossibile,
+per questo nel piano non ci sono rette sghembe.</div>
+
+<div class="qq" data-id="q07-sghembe-piano"><div class="d">Perché nel piano non esistono rette sghembe, in termini di rango?</div>
+<div class="r">La matrice completa \([\vv u|-\vv v|\vv b]\) ha solo due righe, quindi \(\rk\le2\); il caso \(\rk([A|\vv b])=3\) non può accadere.</div></div>
+
+<h2>Posizione di due piani: forma parametrica</h2>
+<div class="thm" id="t-piani-posizione" data-tipo="teo" data-req="d-retta-piano t-rouche-capelli t-rango-righe-colonne d-generatori"><span class="nome">Posizione reciproca di piani (forma parametrica)</span>
+<div class="enunciato">Siano \(\Pi_1:\vv r=\vv r_1+t\vv u_1+s\vv v_1\) e \(\Pi_2:\vv r=\vv r_2+t'\vv u_2+s'\vv v_2\) piani di \(\R^3\) e sia
+\(A:=[\vv u_1|\vv v_1|-\vv u_2|-\vv v_2]\), \(\vv b:=\vv r_2-\vv r_1\). Vale una sola alternativa: \(\Pi_1,\Pi_2\) sono
+parallele distinte, oppure \(\Pi_1=\Pi_2\), oppure incidenti (si intersecano in una retta). In termini di rango:
+\(\rk(A)=\rk([A|\vv b])=2\): coincidenti; \(\rk(A)=2\), \(\rk([A|\vv b])=3\): paralleli distinti; \(\rk(A)=3\) (allora \(\rk([A|\vv b])=3\)): incidenti.</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>I punti comuni sono le soluzioni di \(\vv r_1+t\vv u_1+s\vv v_1=\vv r_2+t'\vv u_2+s'\vv v_2\), cioè \(A[t,s,t',s']^T=\vv b\): tre equazioni in quattro incognite.
+<span class="why">Si uguagliano le equazioni parametriche con parametri diversi.</span></li>
+<li>Le prime due colonne sono indipendenti (definiscono un piano), quindi \(2\le\rk(A)\le3\), e \(\rk(A)\le\rk([A|\vv b])\le3\).
+<span class="why">Il rango per colonne conta le colonne indipendenti; \(A\) ha solo 3 righe. Aggiungere una colonna non diminuisce il rango.</span></li>
+<li>Se \(\rk(A)=\rk([A|\vv b])=2\): \(\span\{\vv u_1,\vv v_1\}=\span\{\vv u_2,\vv v_2\}=:W\) e \(\vv b\in W\), quindi \(\vv r_2\in\Pi_1\) e \(\Pi_1=\vv r_1+W=\vv r_2+W=\Pi_2\).
+<span class="why">\(\span\) delle quattro colonne ha dimensione 2 e contiene le due coppie indipendenti, che ne sono basi. Per Rouché-Capelli \(\rk([A|\vv b])=\rk(A)\) significa \(\vv b\in\span\) delle colonne.</span></li>
+<li>Se \(\rk(A)=2\) e \(\rk([A|\vv b])=3\): nessuna soluzione, \(\Pi_1\cap\Pi_2=\emptyset\), e le due giaciture coincidono: paralleli distinti.
+<span class="why">Rouché-Capelli: il sistema è incompatibile. La giacitura è lo \(\span\) delle colonne, di dimensione 2 come in 3.</span></li>
+<li>Se \(\rk(A)=3\): \(\rk([A|\vv b])=3\), il sistema ha soluzioni, \(4-3=1\) incognita libera, e \(\Pi_1\neq\Pi_2\): l'intersezione è una retta.
+<span class="why">Rouché-Capelli e il numero di variabili libere. I piani sono diversi perché le giaciture hanno somma di dimensione 3: \(\span\{\vv u_1,\vv v_1\}\neq\span\{\vv u_2,\vv v_2\}\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Due piani con r(A)=2 possono avere intersezione vuota: se r([A|b])=3 sono paralleli distinti.">Se \(\rk(A)=2\), i piani coincidono.</li></ul></div>
+
+<div class="qq" data-id="q07-piani-rango"><div class="d">Con tre equazioni e quattro incognite, perché due piani distinti che si incontrano si incontrano in una retta e non in un punto?</div>
+<div class="r">Con \(\rk(A)=3\) e 4 incognite resta \(4-3=1\) parametro libero: l'insieme dei punti comuni dipende da un parametro, è una retta.</div></div>
+
+<h2>Posizione da equazioni cartesiane</h2>
+<div class="thm" id="t-piani-cartesiani" data-tipo="teo" data-req="t-piani-posizione t-rango-nullita"><span class="nome">Due piani in forma cartesiana</span>
+<div class="enunciato">Un piano di \(\R^3\) ha equazione \(ax+by+cz=d\) con \((a,b,c)\neq\vv0\) (la condizione è anche necessaria). Siano
+\(\Pi_1:a_1x+b_1y+c_1z=d_1\), \(\Pi_2:a_2x+b_2y+c_2z=d_2\), \(A\) la matrice dei coefficienti. Allora: \(\rk(A)=2\): incidenti (si tagliano in una retta);
+\(\rk(A)=1\) e \(\rk([A|\vv d])=1\): coincidenti; \(\rk(A)=1\) e \(\rk([A|\vv d])=2\): paralleli distinti.</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Se \((a,b,c)=\vv0\) l'equazione non ha soluzioni (\(d\neq0\)) oppure è soddisfatta da tutto \(\R^3\) (\(d=0\)): non è un piano. Quindi le righe di \(A\) sono non nulle e \(1\le\rk(A)\le2\).
+<span class="why">Una matrice con una riga non nulla ha rango almeno 1; ha due righe, quindi rango al più 2.</span></li>
+<li>Se \(\rk(A)=2\), anche \(\rk([A|\vv d])=2\) (ci sono solo due righe): per Rouché-Capelli ci sono soluzioni, con \(3-2=1\) variabile libera. L'intersezione è una retta: piani incidenti.
+<span class="why">Rouché-Capelli. Le soluzioni dell'omogeneo associato formano un sottospazio di dimensione \(3-\rk(A)\) (rango più nullità).</span></li>
+<li>Se \(\rk(A)=1\), la seconda riga di \(A\) è multiplo della prima: \((a_2,b_2,c_2)=\lambda(a_1,b_1,c_1)\). Se anche \(\rk([A|\vv d])=1\), allora \(d_2=\lambda d_1\) e le due equazioni sono equivalenti: \(\Pi_1=\Pi_2\).
+<span class="why">Due righe dipendenti: la seconda equazione si ottiene moltiplicando la prima per \(\lambda\neq0\), e le soluzioni sono le stesse.</span></li>
+<li>Se \(\rk(A)=1\) e \(\rk([A|\vv d])=2\), il sistema non ha soluzioni: \(\Pi_1\cap\Pi_2=\emptyset\) e le giaciture (nuclei di \(A\)) sono uguali: paralleli distinti.
+<span class="why">Rouché-Capelli: \(\rk([A|\vv d])&gt;\rk(A)\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Anche i coefficienti proporzionali con termini noti non proporzionali danno piani paralleli distinti.">Se la seconda riga di \(A\) è multiplo della prima, i piani coincidono.</li></ul></div>
+
+<div class="qq" data-id="q07-cart-piani"><div class="d">\(\Pi_1:{{q3_e1}}\) e \(\Pi_2:{{q3_e2}}\) coincidono? E se in \(\Pi_2\) il termine noto fosse \(7\) (\({{q3_e2b}}\))?</div>
+<div class="r">I coefficienti sono proporzionali (\(-3\) volte) e anche i termini noti: \(\rk(A)=\rk([A|\vv d])=1\), \(\Pi_1=\Pi_2\). Con \(7\) al posto di \(-9\) la completa ha rango \(2\): paralleli distinti.</div></div>
+
+<div class="thm" id="t-retta-cartesiana" data-tipo="prop" data-req="t-piani-cartesiani t-rango-nullita"><span class="nome">Una retta di \(\R^3\) come due equazioni</span>
+<div class="enunciato">Due equazioni \(a_1x+b_1y+c_1z=d_1\), \(a_2x+b_2y+c_2z=d_2\) con \((a_1,b_1,c_1),(a_2,b_2,c_2)\) linearmente indipendenti descrivono una retta.
+Viceversa, ogni retta di \(\R^3\) è descritta da un sistema di questo tipo.</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Se le due righe sono indipendenti, \(\rk(A)=2=\rk([A|\vv d])\) e \(A\vv x=\vv d\) ha soluzioni con \(3-2=1\) variabile libera: sono \(\vv p_0+t\vv u\) con \(\vv u\neq\vv0\), una retta.
+<span class="why">Rouché-Capelli; \(\vv u\) è una soluzione non nulla dell'omogeneo, che ha una variabile libera.</span></li>
+<li>Viceversa sia \(l:\vv r=\vv r_0+t\vv u\), \(\vv u=(u_1,u_2,u_3)\neq\vv0\). L'equazione \([u_1\ u_2\ u_3]\,\vv n=0\) ha uno spazio di soluzioni di dimensione \(3-1=2\): ne scegliamo una base \(\vv n_1,\vv n_2\) (indipendenti).
+<span class="why">Teorema di rango più nullità per la matrice \(1\times3\) non nulla.</span></li>
+<li>Poniamo \(d_i:=\langle\vv n_i,\vv r_0\rangle\) e sia \(A\) la matrice con righe \(\vv n_1^T,\vv n_2^T\). Allora \(\vv u\in\ker(A)\) e \(\rk(A)=2\), quindi \(\ker(A)=\span\{\vv u\}\).
+<span class="why">\(\ker(A)\) ha dimensione \(3-2=1\) e contiene \(\vv u\neq\vv0\).</span></li>
+<li>Le soluzioni di \(A\vv x=\vv d\) sono \(\vv r_0+\ker(A)=l\) (\(\vv r_0\) è una soluzione particolare).
+<span class="why">Struttura delle controimmagini: soluzione particolare più nucleo.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Con righe dipendenti le due equazioni definiscono un piano (o niente), non una retta.">Due equazioni qualunque di \(\R^3\) descrivono sempre una retta.</li></ul></div>
+
+<div class="thm" id="t-rette-cartesiane" data-tipo="teo" data-req="t-retta-cartesiana t-controimmagini t-rouche-capelli"><span class="nome">Due rette in forma cartesiana (4 equazioni)</span>
+<div class="enunciato">Siano \(l_1,l_2\) rette di \(\R^3\), ciascuna descritta da due equazioni con righe indipendenti, \(A\) la matrice \(4\times3\) dei coefficienti del sistema di tutte e
+quattro le equazioni, \(\vv d\) il vettore dei termini noti. Allora \(2\le\rk(A)\le3\) e:
+\(\rk(A)=3\), \(\rk([A|\vv d])=3\): incidenti; \(\rk(A)=3\), \(\rk([A|\vv d])=4\): sghembe;
+\(\rk(A)=2\), \(\rk([A|\vv d])=3\): parallele distinte; \(\rk(A)=2\), \(\rk([A|\vv d])=2\): coincidenti.</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>\(l_1\cap l_2\) è l'insieme delle soluzioni delle quattro equazioni, \(A\vv x=\vv d\). Le prime due righe sono indipendenti, quindi \(\rk(A)\ge2\); le colonne sono 3, quindi \(\rk(A)\le3\).
+<span class="why">Il rango per righe conta le righe indipendenti; il rango per colonne è al più il numero di colonne.</span></li>
+<li>Sia \(\tilde l_i\) la retta passante per l'origine che si ottiene sostituendo i termini noti con zero (sistema omogeneo associato). Se \(\vv p_i\in l_i\), allora \(l_i=\vv p_i+\tilde l_i\), con \(\tilde l_i=\ker\) della matrice di \(l_i\).
+<span class="why">Struttura delle controimmagini: \(l_i\) è l'insieme delle controimmagini di \(\vv d_i\) rispetto a \(L_{A_i}\), cioè soluzione particolare più nucleo. In particolare \(\tilde l_i\parallel l_i\).</span></li>
+<li>Se \(\rk(A)=3\) e \(\rk([A|\vv d])=3\): una sola soluzione (rango uguale al numero di incognite): incidenti.
+<span class="why">Rouché-Capelli.</span></li>
+<li>Se \(\rk(A)=3\) e \(\rk([A|\vv d])=4\): nessuna soluzione, \(l_1\cap l_2=\emptyset\). L'omogeneo ha solo la soluzione nulla, quindi \(\tilde l_1\cap\tilde l_2=\{\vv0\}\), \(\tilde l_1\neq\tilde l_2\): le direzioni sono diverse e le rette non sono parallele, quindi sono sghembe.
+<span class="why">Rouché-Capelli (sistema incompatibile; omogeneo con \(\rk(A)=3\)=numero di incognite). Se le rette fossero parallele avrebbero \(\tilde l_1=\tilde l_2\).</span></li>
+<li>Se \(\rk(A)=2\) e \(\rk([A|\vv d])=2\): le soluzioni dipendono da \(3-2=1\) parametro, \(l_1\cap l_2\) è una retta contenuta in \(l_1\) e in \(l_2\), quindi \(l_1=l_2\).
+<span class="why">Una retta contenuta in una retta coincide con essa.</span></li>
+<li>Se \(\rk(A)=2\) e \(\rk([A|\vv d])=3\): \(l_1\cap l_2=\emptyset\), ma l'omogeneo ha infinite soluzioni (\(3-2=1\) libera): \(\tilde l_1\cap\tilde l_2\) è una retta, quindi \(\tilde l_1=\tilde l_2\) e \(l_1\parallel l_2\), distinte.
+<span class="why">Rouché-Capelli sul sistema non omogeneo e sul sistema omogeneo associato.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Con rk(A)=3 e rk([A|d])=4 le rette non hanno punti comuni, ma sono sghembe perché le direzioni sono diverse, non parallele.">Se \(l_1\cap l_2=\emptyset\) allora \(l_1\parallel l_2\).</li></ul></div>
+
+<div class="pq"><b>PERCHÉ non conviene ricordare la tabella?</b> Si analizza il sistema con Rouché-Capelli. Per distinguere sghembe da parallele distinte (intersezione vuota in entrambi i casi) si
+guarda il sistema omogeneo associato, cioè le rette spostate nell'origine: sghembe se e solo se le rette spostate sono incidenti (solo l'origine); parallele se e solo se le rette spostate coincidono.
+La direzione dipende dai coefficienti, la posizione dai termini noti.</div>
+
+<div class="qq" data-id="q07-termini-noti"><div class="d">Cambiando il termine noto di un'equazione di una retta, cambia la direzione della retta?</div>
+<div class="r">No: la direzione è il nucleo della matrice dei coefficienti, che non cambia. Cambia la posizione: la retta viene traslata.</div></div>
+
+<h2>Retta e piano</h2>
+<div class="thm" id="t-span-contenuto" data-tipo="prop" data-req="d-generatori t-span d-sottospazio"><span class="nome">Proposizione 1 (inclusione di span)</span>
+<div class="enunciato">Sia \(W\) uno spazio vettoriale, \(U=\span\{\vv u_1,\dots,\vv u_k\}\) e \(V\) sottospazi di \(W\). Allora \(U\subset V\) se e solo se \(\vv u_j\in V\) per \(j=1,\dots,k\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Se \(U\subset V\), allora \(\vv u_j\in U\subset V\) per ogni \(j\).
+<span class="why">I generatori appartengono allo span che generano.</span></li>
+<li>Viceversa, se \(\vv u_j\in V\) per ogni \(j\), ogni combinazione lineare \(c_1\vv u_1+\dots+c_k\vv u_k\) sta in \(V\).
+<span class="why">\(V\) è un sottospazio: contiene ogni combinazione lineare dei suoi elementi.</span></li>
+<li>Ogni elemento di \(U\) è una tale combinazione, quindi \(U\subset V\).
+<span class="why">Definizione di \(\span\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Bisogna controllare tutti i generatori: uno solo in V non basta.">\(U\subset V\) se almeno un generatore di \(U\) sta in \(V\).</li></ul></div>
+
+<div class="thm" id="t-span-dip" data-tipo="prop" data-req="t-span-contenuto d-dipendenza t-dipendenza-comb"><span class="nome">Proposizione 2 (appartenere allo span)</span>
+<div class="enunciato">Siano \(\vv v_1,\dots,\vv v_m\in W\) linearmente indipendenti e \(\vv u\in W\). Allora \(\vv u\in V:=\span\{\vv v_1,\dots,\vv v_m\}\) se e solo se \(\vv u,\vv v_1,\dots,\vv v_m\) sono linearmente dipendenti.</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Se \(\vv u\in V\), \(\vv u=\sum c_i\vv v_i\). Allora \(1\cdot\vv u-\sum c_i\vv v_i=\vv0\) è una combinazione nulla con coefficiente \(1\neq0\): i vettori sono dipendenti.
+<span class="why">Definizione di dipendenza: esiste una combinazione nulla non banale.</span></li>
+<li>Viceversa sia \(c\vv u+c_1\vv v_1+\dots+c_m\vv v_m=\vv0\) con coefficienti non tutti nulli. Se fosse \(c=0\), si avrebbe \(\sum c_i\vv v_i=\vv0\) con \(c_i\) non tutti nulli, contro l'indipendenza di \(\vv v_1,\dots,\vv v_m\).
+<span class="why">Ipotesi di indipendenza dei \(\vv v_i\).</span></li>
+<li>Quindi \(c\neq0\) e \(\vv u=\sum(-c_i/c)\vv v_i\in V\).
+<span class="why">Si divide per \(c\) e si porta il resto a destra.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Serve l'indipendenza dei v_i: altrimenti la dipendenza può venire solo dai v_i (anche se u non sta nello span).">Vale anche se \(\vv v_1,\dots,\vv v_m\) sono dipendenti.</li></ul></div>
+
+<div class="qq" data-id="q07-prop2-ipotesi"><div class="d">Perché nella Proposizione 2 si chiede che \(\vv v_1,\dots,\vv v_m\) siano indipendenti? Un controesempio senza l'ipotesi?</div>
+<div class="r">Se \(\vv v_1=\vv v_2\) (dipendenti), allora \(\vv u,\vv v_1,\vv v_2\) sono dipendenti per qualunque \(\vv u\), anche per \(\vv u\notin\span\{\vv v_1,\vv v_2\}\). Per esempio \(\vv v_1=\vv v_2=\vv e_1\), \(\vv u=\vv e_2\).</div></div>
+
+<div class="thm" id="t-retta-piano" data-tipo="teo" data-req="t-span-dip t-rette-spazio t-piani-cartesiani t-cramer"><span class="nome">Posizione di una retta rispetto a un piano</span>
+<div class="enunciato"><i>Cartesiane.</i> Siano \(\Pi:ax+by+cz=d\) e \(l\) data da due equazioni (righe indipendenti), \(A\) la matrice \(3\times3\) dei coefficienti. Se \(\rk(A)=3\), \(l\) e \(\Pi\) sono incidenti
+(un punto). Se \(\rk(A)=2\): con \(\rk([A|\vv d])=2\) è \(l\subset\Pi\); con \(\rk([A|\vv d])=3\) è \(l\cap\Pi=\emptyset\) (\(l\) è parallela a \(\Pi\) in senso stretto).<br>
+<i>Parametriche.</i> Siano \(l:\vv r=\vv r_0+t\vv u\), \(\Pi:\vv r=\vv r_1+s_1\vv v_1+s_2\vv v_2\) (\(\vv v_1,\vv v_2\) indipendenti). \(l\) è parallela a \(\Pi\) in senso largo
+(\(l\subset\Pi\) o \(l\cap\Pi=\emptyset\)) se e solo se \(\vv v_1,\vv v_2,\vv u\) sono dipendenti. Con \(A:=[\vv v_1|\vv v_2|-\vv u]\), \(\vv b:=\vv r_0-\vv r_1\): se sono indipendenti \(l,\Pi\) sono incidenti; se sono dipendenti,
+\(\rk([A|\vv b])=2\) dà \(l\subset\Pi\), \(\rk([A|\vv b])=3\) dà \(l\cap\Pi=\emptyset\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>L'intersezione \(\Pi\cap l\) è l'insieme delle soluzioni delle tre equazioni, un sistema \(3\times3\). Le righe di \(l\) sono indipendenti, quindi \(\rk(A)\ge2\).
+<span class="why">Rango per righe.</span></li>
+<li>Se \(\rk(A)=3\), \(A\) è invertibile e c'è una sola soluzione: un solo punto comune.
+<span class="why">Teorema di Cramer.</span></li>
+<li>Se \(\rk(A)=2=\rk([A|\vv d])\), le soluzioni dipendono da \(3-2=1\) parametro: \(\Pi\cap l\) è una retta contenuta in \(l\), cioè \(l\), e \(l\subset\Pi\).
+<span class="why">Rouché-Capelli; una retta contenuta in una retta coincide con essa.</span></li>
+<li>Se \(\rk(A)=2\) e \(\rk([A|\vv d])=3\): nessuna soluzione, \(l\cap\Pi=\emptyset\).
+<span class="why">Rouché-Capelli.</span></li>
+<li>Parametriche: sia \(\tilde l=\span\{\vv u\}\) e \(\tilde\Pi=\span\{\vv v_1,\vv v_2\}\) le rette e piani spostati nell'origine. \(l\) è parallela a \(\Pi\) (in senso largo) se e solo se \(\tilde l\subset\tilde\Pi\), cioè \(\vv u\in\tilde\Pi\).
+<span class="why">Dopo la traslazione la questione diventa l'inclusione di due sottospazi; per la Proposizione 1 basta controllare il generatore \(\vv u\).</span></li>
+<li>Per la Proposizione 2, \(\vv u\in\span\{\vv v_1,\vv v_2\}\) se e solo se \(\vv v_1,\vv v_2,\vv u\) sono dipendenti.
+<span class="why">\(\vv v_1,\vv v_2\) sono indipendenti per ipotesi.</span></li>
+<li>Se \(\vv v_1,\vv v_2,\vv u\) sono indipendenti, \(\rk(A)=3\): il sistema \(A[s_1,s_2,t]^T=\vv b\) ha una sola soluzione, incidenti. Se sono dipendenti, \(\rk(A)=2\) (\(\vv v_1,\vv v_2\) indipendenti) e si applica Rouché-Capelli: \(\rk([A|\vv b])=2\) dà infinite soluzioni (\(l\subset\Pi\)), \(3\) nessuna.
+<span class="why">Rouché-Capelli, come nel caso cartesiano.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Con rk(A)=2 c'è parallelismo in senso largo; l è contenuta in Π solo se anche rk([A|d])=2.">Se \(\rk(A)=2\) allora \(l\cap\Pi=\emptyset\).</li></ul></div>
+
+<div class="qq" data-id="q07-par-sensi"><div class="d">Una retta contenuta in un piano è parallela al piano? E quando si dice parallela in senso stretto?</div>
+<div class="r">In senso largo sì (\(\tilde l\subset\tilde\Pi\)). In senso stretto si intende \(l\cap\Pi=\emptyset\), cioè \(\rk(A)=2\) e \(\rk([A|\vv d])=3\).</div></div>
+
+<h2>Prodotto scalare standard e ortogonalità</h2>
+<div class="def" id="d-ortogonalita-std" data-req="d-spazio-vettoriale"><span class="nome">Prodotto scalare standard e ortogonalità in \(\R^n\)</span>
+Per \(\vv x=(x_1,\dots,x_n)\), \(\vv y=(y_1,\dots,y_n)\in\R^n\): \(\langle\vv x,\vv y\rangle:=\sum_{i=1}^n x_iy_i\) (prodotto scalare standard). Due vettori sono
+<i>ortogonali</i>, \(\vv x\perp\vv y\), se \(\langle\vv x,\vv y\rangle=0\).</div>
+
+<div class="note">In geometria euclidea il prodotto scalare si definisce con \(\vv u\cdot\vv v:=|\vv u||\vv v|\cos\alpha\), e \(|\vv u|=\sqrt{\vv u\cdot\vv u}\). In un sistema di riferimento cartesiano \((O,\vec\imath,\vec\jmath,\vec k)\)
+(versori ortogonali) coincide con il prodotto scalare standard delle coordinate. Non è il prodotto per uno scalare \(\lambda\vv u\).</div>
+
+<div class="esempio"><b>Esempio.</b> In \(\R^4\), \(\vv x={{e01_x}}\) e \(\vv y={{e01_y}}\): \(\langle\vv x,\vv y\rangle={{e01_terms}}={{e01_ps}}\neq0\), non ortogonali.</div>
+
+<div class="thm" id="t-normale-piano" data-tipo="prop" data-req="d-ortogonalita-std t-controimmagini"><span class="nome">Vettore normale di un piano</span>
+<div class="enunciato">I coefficienti \(\vv a=(a,b,c)\) nell'equazione \(ax+by+cz=d\) di un piano \(\Pi\) sono le coordinate di un vettore ortogonale a \(\Pi\), cioè ortogonale ad ogni vettore \(\overrightarrow{P_0P}\) con \(P_0,P\in\Pi\).
+Il piano per \(P_0=(x_0,y_0,z_0)\) ortogonale a \(\vv a\) ha equazione \(a(x-x_0)+b(y-y_0)+c(z-z_0)=0\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Fissiamo \(P_0\in\Pi\). Un punto \(P=(x,y,z)\) sta in \(\Pi\) se e solo se \(ax+by+cz=d=ax_0+by_0+cz_0\).
+<span class="why">\(P_0\) soddisfa l'equazione.</span></li>
+<li>Questo equivale a \(a(x-x_0)+b(y-y_0)+c(z-z_0)=0\), cioè \(\langle\vv u,\vv a\rangle=0\) con \(\vv u=\overrightarrow{P_0P}\).
+<span class="why">Si sottrae la seconda uguaglianza dalla prima e si riconosce il prodotto scalare standard.</span></li>
+<li>Quindi \(P\in\Pi\) se e solo se \(\overrightarrow{P_0P}\perp\vv a\): \(\vv a\) è ortogonale al piano.
+<span class="why">Definizione di ortogonalità in \(\R^3\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Il vettore (a,b,c) è ortogonale al piano, non contenuto nella sua giacitura: non è una direzione del piano.">Il vettore \((a,b,c)\) è parallelo al piano \(ax+by+cz=d\).</li></ul></div>
+
+<div class="qq" data-id="q07-normale"><div class="d">Il vettore \((a,b,c)\) dei coefficienti è un vettore della giacitura del piano? Controlla con il piano \({{q4_eq}}\).</div>
+<div class="r">No: \(\vv n={{q4_n}}\) ha \(\langle\vv n,\vv n\rangle={{q4_nn}}\neq0\), quindi non è ortogonale a se stesso e non sta nella giacitura (che è formata dai vettori ortogonali a \(\vv n\)).</div></div>
+
+<p>Nel piano: il vettore \((a,b)\) è ortogonale alla retta \(ax+by=d\), e \((-b,a)\) è ortogonale ad \((a,b)\) perché \(-ba+ab=0\); è quindi una direzione della retta.</p>
+
+<h2>Fasci di piani</h2>
+<div class="def" id="d-fascio" data-req="t-normale-piano"><span class="nome">Fascio di piani</span>
+Un <i>fascio</i> è una famiglia di piani. Il fascio di piani paralleli a \(ax+by+cz=d_0\) è \(ax+by+cz=d\), con \(d\in\R\) parametro. Il <i>fascio di piani passanti per una retta</i> \(l:\ a_1x+b_1y+c_1z=d_1\), \(a_2x+b_2y+c_2z=d_2\) è
+\[\alpha(a_1x+b_1y+c_1z)+\beta(a_2x+b_2y+c_2z)=\alpha d_1+\beta d_2,\quad(\alpha,\beta)\neq(0,0).\]
+I parametri \(\alpha,\beta\) sono definiti a meno di un fattore non nullo.</div>
+
+<div class="thm" id="t-fascio-retta" data-tipo="prop" data-req="d-fascio t-retta-cartesiana"><span class="nome">Piani contenenti una retta</span>
+<div class="enunciato">Sia \(l\) la retta delle due equazioni (a), (b) con righe indipendenti. Un piano \(\Pi\) contiene \(l\) se e solo se una sua equazione è combinazione lineare \(\alpha(a)+\beta(b)\) di (a) e (b).</div>
+<p class="senza">Senza dimostrazione negli appunti (ALG, fasci di rette e piani). Una direzione è ovvia: se \(P\) soddisfa (a) e (b), soddisfa ogni loro combinazione.</p></div>
+
+<div class="pq"><b>PERCHÉ \(\alpha,\beta\) sono definiti a meno di scalare?</b> Moltiplicare un'equazione per \(\lambda\neq0\) non cambia il piano. Il fascio ha quindi "un solo parametro essenziale", il rapporto \(\alpha:\beta\), come le rette per un punto del piano.
+Per trovare un piano del fascio si impone una condizione (passare per un punto, essere ortogonale a un vettore) che dà un'equazione omogenea in \(\alpha,\beta\).</div>
+
+<div class="qq" data-id="q07-fascio-unico"><div class="d">Le equazioni \(2x+3y+z=3\) e \(4x+6y+2z=6\) sono due piani diversi del fascio dei piani paralleli?</div>
+<div class="r">No: sono lo stesso piano, la seconda equazione è il doppio della prima. Nel fascio si descrive un piano con il parametro \(d\), non con l'equazione.</div></div>
+</section>
+
+<section data-tappa="vedere">
+<h2>Due rette parametriche nello spazio</h2>
+<p>\(l_1:\ \vv r={{v1_r1}}+t{{v1_u}}\) e \(l_2:\ \vv r={{v1_r2}}+s{{v1_v}}\). Stabilire la posizione reciproca.</p>
+<p><b>Passo 1. Direzioni.</b> \(\vv u={{v1_u}}\) e \(\vv v={{v1_v}}\) non sono proporzionali: \(\rk([\vv u|\vv v])=2\). Le rette non sono parallele.</p>
+<p><b>Passo 2.</b> \(\vv b=\vv r_2-\vv r_1={{v1_b}}\). Si riduce \([A|\vv b]\) con \(A=[\vv u|-\vv v]\) (parametri diversi per le due rette):</p>
+\[{{v1_s1}}\]
+\[{{v1_s2}}\]
+<p><b>Passo 3.</b> \(\rk(A)=2\) e \(\rk([A|\vv b])=3\): il sistema non ha soluzioni, \(\vv u,\vv v,\vv b\) sono indipendenti. Le rette sono <b>sghembe</b>.</p>
+<p><b>Controllo.</b> \(\det[\vv u|\vv v|\vv b]={{v1_det}}\neq0\): i tre vettori sono indipendenti.</p>
+<p class="sympy">Verificato con SymPy.</p>
+<p><b>Variante.</b> Se si sposta \(l_2\) in \(\vv r_2'={{v1_r2b}}\) (stessa direzione \(\vv v\)), \(\vv b'={{v1_bb}}\):</p>
+\[{{v1_s1b}}\]
+\[{{v1_s2b}}\]
+<p>\(\rk(A)=\rk([A|\vv b'])=2\): incidenti. Dal sistema ridotto \(t-s=0\), \(s=1\): \(t=s=1\), e il punto comune è \({{v1_P}}\).</p>
+<div class="pq"><b>PERCHÉ una sola retta spostata cambia tutto?</b> La direzione resta la stessa (\(\rk(A)=2\) nei due casi): cambia solo \(\vv b\), cioè la posizione.</div>
+
+<h2>Tocca a te: due rette da equazioni cartesiane</h2>
+<p>\(l_1:\ {{v2_l1}}\qquad l_2:\ {{v2_l2}}\)</p>
+<div class="qq tuo"><div class="d">Passo 1: scrivi la matrice completa \([A|\vv d]\) delle quattro equazioni.</div>
+<div class="r">\([A|\vv d]={{v2_M0}}\).</div></div>
+<div class="qq tuo"><div class="d">Passo 2: riducila a scala (usa la prima riga per azzerare la prima colonna; poi la seconda riga).</div>
+<div class="r">\({{v2_s1}}\)<br>poi \({{v2_s2}}\)<br>infine \({{v2_s3}}\), cioè \({{v2_Mf}}\).</div></div>
+<div class="qq tuo"><div class="d">Passo 3: ranghi di \(A\) e di \([A|\vv d]\), e conclusione.</div>
+<div class="r">\(\rk(A)=2\), \(\rk([A|\vv d])=3\): nessun punto comune, ma l'omogeneo ha una variabile libera, quindi le rette spostate nell'origine coincidono: <b>parallele distinte</b>.</div></div>
+<div class="qq tuo"><div class="d">Passo 4: controllo con la direzione. Verifica che \(\vv w={{v2_w}}\) risolve \(A\vv w=\vv0\).</div>
+<div class="r">\(A\vv w=\vv0\) per ogni riga di \(A={{v2_A}}\): \(\vv w\) è la direzione comune. Le righe 3 e 4 sono combinazioni delle prime due (riga 1 \(\pm\) riga 2) ma i termini noti no: \({{v2_d3}}\neq{{v2_d3c}}\).</div></div>
+<p class="sympy">Verificato con SymPy.</p>
+</section>
+
+<section data-tappa="allenarsi">
+<h2>Esercizi</h2>
+
+<div class="ex" data-id="07.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Prodotto scalare</div>
+<div class="testo">In \(\R^4\) siano \(\vv x={{e01_x}}\) e \(\vv y={{e01_y}}\). Calcola \(\langle\vv x,\vv y\rangle\).</div>
+<div class="auto" data-chiede="⟨x,y⟩ =" data-val="4"></div>
+<div class="hint">Somma dei prodotti delle componenti corrispondenti.</div>
+<div class="sol">\(\langle\vv x,\vv y\rangle={{e01_terms}}={{e01_ps}}\). Non sono ortogonali.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="07.0.2" data-g="0"><div class="titolo"><span class="g">0</span>Piano parallelo per un punto</div>
+<div class="testo">Il piano \(\Pi:\ {{e02_eq}}\) e il punto \(P={{e02_P}}\). Il piano parallelo a \(\Pi\) per \(P\) ha equazione \(2x-3y+z=d\): trova \(d\).</div>
+<div class="auto" data-chiede="d =" data-val="-1"></div>
+<div class="hint">I piani paralleli a \(\Pi\) formano il fascio con gli stessi coefficienti: sostituisci le coordinate di \(P\).</div>
+<div class="sol">\(d={{e02_calc}}=-1\): \({{e02_Peq}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="07.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Piani con un parametro</div>
+<div class="testo">\(\Pi_1:\ {{e11_e1}}\) e \(\Pi_2:\ {{e11_e2}}\). Per quale \(k\) i piani coincidono? Per gli altri valori che posizione hanno?</div>
+<div class="auto" data-chiede="k =" data-val="6"></div>
+<div class="hint">I coefficienti sono proporzionali: \(\rk(A)=1\). Poi guarda il rango della completa.</div>
+<div class="sol">La seconda riga dei coefficienti è il doppio della prima, \(\rk(A)=1\). La completa \(\begin{bmatrix}1&2&-1&3\\2&4&-2&k\end{bmatrix}\) ha rango \(1\) se e solo se \(k=2\cdot3=6\): coincidenti.
+Per \(k\neq6\) il rango è \(2\): paralleli distinti.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="07.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Rette parametriche</div>
+<div class="testo">\(l_1:\ \vv r={{e12_r1}}+t{{e12_u}}\), \(l_2:\ \vv r={{e12_r2}}+s{{e12_v}}\). Calcola \(\rk([\vv u|-\vv v|\vv b])\) e stabilisci la posizione.</div>
+<div class="auto" data-chiede="rango di [u|-v|b]:" data-val="1"></div>
+<div class="hint">\(\vv b=\vv r_2-\vv r_1={{e12_b}}\). Confronta \(\vv b\) e \(\vv v\) con \(\vv u\).</div>
+<div class="sol">\([\vv u|-\vv v|\vv b]={{e12_M}}\): le colonne sono multipli di \(\vv u\) (\(-\vv v=2\vv u\), \(\vv b=2\vv u\)), rango \(1\). Quindi \(\rk(A)=\rk([A|\vv b])=1\): le rette <b>coincidono</b>.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="07.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Piano ortogonale a una retta</div>
+<div class="testo">Scrivi il piano per \(P={{e13_P}}\) ortogonale alla retta \(l:\ \vv r={{e13_r0}}+t{{e13_u}}\), nella forma \(2x-y+3z=d\) e dai \(d\).</div>
+<div class="auto" data-chiede="d =" data-val="-3"></div>
+<div class="hint">Un vettore normale al piano è la direzione di \(l\). Sostituisci \(P\).</div>
+<div class="sol">Normale \(\vv n={{e13_u}}\), \(d={{e13_calc}}=-3\): \({{e13_eq}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="07.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Retta e piano con un parametro</div>
+<div class="testo">\(l:\ {{e21_l}}\) e \(\Pi_k:\ {{e21_pi}}\). Per quale \(k\) la retta \(l\) non è incidente a \(\Pi_k\)? Per quel valore, \(l\subset\Pi_k\) o \(l\cap\Pi_k=\emptyset\)?</div>
+<div class="auto" data-chiede="k =" data-val="0"></div>
+<div class="hint">\(l\) e \(\Pi_k\) sono incidenti se e solo se la matrice \(3\times3\) dei coefficienti è invertibile.</div>
+<div class="sol">\(A_k={{e21_Ak}}\), \(\det A_k=-3k\) (sviluppo), nullo se e solo se \(k=0\). Per \(k\neq0\) incidenti.
+Per \(k=0\): \([A|\vv d]={{e21_M0}}\), la terza riga è la somma delle prime due (anche nei termini noti: \(1+0=1\)), quindi \(\rk(A)=\rk([A|\vv d])=2\) e \(l\subset\Pi_0\).
+(Con termine noto \(3\) al posto di \(1\), la completa avrebbe rango \(3\): \(l\) parallela in senso stretto.)</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="07.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Fascio per una retta</div>
+<div class="testo">\(l:\ {{e22_l}}\) e \(P={{e22_P}}\). Scrivi il fascio dei piani per \(l\) e trova il piano del fascio passante per \(P\). Con \(\beta=1\), quanto vale \(\alpha\)?</div>
+<div class="auto" data-chiede="α =" data-val="2"></div>
+<div class="hint">Il fascio è \({{e22_f}}\). Sostituisci \(P\) per ottenere una condizione su \(\alpha,\beta\).</div>
+<div class="sol">Nel punto \(P\) i due primi membri valgono \({{e22_L}}\). La condizione è \({{e22_cond}}\), cioè \({{e22_cond2}}\): \(\alpha=2\beta\). Con \(\beta=1\), \(\alpha=2\): il piano è \({{e22_pi}}\). Controllo: passa per \(P\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="07.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Rette dipendenti da un parametro</div>
+<div class="testo">\(l_1:\ \vv r={{e31_r1}}+t{{e31_u}}\), \(l_2:\ \vv r={{e31_r2h}}+s{{e31_v}}\). Al variare di \(h\in\R\) studia la posizione. Per quale \(h\) sono incidenti?</div>
+<div class="auto" data-chiede="h =" data-val="-3"></div>
+<div class="hint">Le direzioni non sono mai proporzionali. Le rette sono incidenti se e solo se \(\vv u,\vv v,\vv b\) sono dipendenti: \(\det[\vv u|\vv v|\vv b]=0\).</div>
+<div class="sol">\(\vv b={{e31_bh}}\) e \(\det[\vv u|\vv v|\vv b]={{e31_det}}\), nullo se e solo se \(h=-3\). Le direzioni sono indipendenti, quindi non sono mai parallele.
+Per \(h=-3\): incidenti, con \({{e31_ts}}\) e punto comune \({{e31_P}}\). Per \(h\neq-3\): sghembe.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="07.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema finale</div>
+<div class="testo">Sia \(r:\ \vv r={{eF_P0}}+t{{eF_u}}\) e per \(k\in\R\) sia \(\Pi_k:\ {{eF_pik}}\).
+(a) Scrivere \(r\) con due equazioni cartesiane.
+(b) Al variare di \(k\) determinare la posizione reciproca di \(r\) e \(\Pi_k\).
+(c) Scrivere l'equazione del piano \(\Pi'\) del fascio di piani passanti per \(r\) che contiene il punto \(Q={{eF_Q}}\).
+(d) Sia \(s\) la retta per \(Q\) ortogonale a \(\Pi'\). Determinare la posizione reciproca di \(r\) e \(s\).</div>
+<div class="hint">(a) Due vettori indipendenti ortogonali a \(\vv u\) danno le righe; i termini noti si trovano sostituendo il punto.</div>
+<div class="hint">(b) Matrice \(3\times3\) dei coefficienti, determinante in \(k\); poi il caso eccezionale con Rouché-Capelli.</div>
+<div class="sol">(a) \(\vv n_1={{eF_n1}}\) e \(\vv n_2={{eF_n2}}\) sono ortogonali a \(\vv u\) e indipendenti. Con \(P_0\): \(r:\ {{eF_cart}}\).
+(b) \(A_k={{eF_Ak}}\), \(\det A_k=k-3\). Per \(k\neq3\): \(\rk(A)=3\), \(r\) e \(\Pi_k\) incidenti. Per \(k=3\): \(A_3={{eF_A3}}\), \(\rk(A_3)=2\) (terza riga = \(3\cdot\)riga 1 \(-\) riga 2) e anche il termine noto: \({{eF_comb}}\), quindi \(\rk([A|\vv d])=2\) e \(r\subset\Pi_3\).
+(c) Fascio: \({{eF_fascio}}\). Con \(Q\): \({{eF_condc}}\), cioè \(\alpha=-2\beta\). Con \(\beta=1\): \(\Pi':\ {{eF_pic}}\). Controllo: \(r\) è contenuta in \(\Pi'\) (il punto \(P_0\) la verifica e \(\vv u\) è ortogonale a \({{eF_nc}}\)).
+(d) \(s:\ \vv r={{eF_s}}\) (direzione \({{eF_sdir}}\), normale di \(\Pi'\)). Direzioni indipendenti. \(\vv b=Q-P_0={{eF_b}}\) e \(\det[\vv u|\vv v|\vv b]=\det{{eF_Mu}}={{eF_det}}\neq0\): \(r\) e \(s\) sono sghembe.</div>
+<p class="fonte">Esercizio nello stile delle Parti B, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="07.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso (tappa 6)</div>
+<div class="testo">In \(\R^4\) il piano \(\{\vv r_0+t\vv u+s\vv v\}\) ha \(\vv u={{eR_u}}\), \(\vv v={{eR_v}}\). Verifica che \(\vv u,\vv v\) sono indipendenti e, con rango più nullità, dimmi quante equazioni cartesiane servono.</div>
+<div class="sol">\([\vv u|\vv v]\) ha rango \(2\) (due colonne non proporzionali). Le equazioni sono le righe di una matrice \(A\) con \(\ker(A)=\span\{\vv u,\vv v\}\), di dimensione \(2\): per rango più nullità \(\rk(A)=4-2={{eR_r}}\), cioè 2 equazioni indipendenti. I vettori normali sono le soluzioni di \({{eR_UV}}\vv n=\vv0\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<h2>Crocette</h2>
+<div class="mc" data-id="07.c.1" data-ans="B" data-sim><div class="q">Due rette di \(\R^3\) hanno direzioni indipendenti \(\vv u,\vv v\) e \(\rk([\vv u|\vv v|\vv b])=3\), con \(\vv b=\vv r_2-\vv r_1\). Sono</div>
+<ol><li>incidenti</li><li>sghembe</li><li>parallele distinte</li><li>coincidenti</li></ol>
+<div class="spieg">\(\rk([A|\vv b])=3&gt;\rk(A)=2\): nessun punto comune e non complanari (Teorema 1 (ii)).</div></div>
+
+<div class="mc" data-id="07.c.2" data-ans="C" data-sim><div class="q">Due piani in forma cartesiana hanno \(\rk(A)=1\) e \(\rk([A|\vv d])=2\). Sono</div>
+<ol><li>coincidenti</li><li>incidenti in una retta</li><li>paralleli distinti</li><li>incidenti in un punto</li></ol>
+<div class="spieg">Coefficienti proporzionali, termini noti no: sistema incompatibile con la stessa giacitura.</div></div>
+
+<div class="mc" data-id="07.c.3" data-ans="D" data-sim><div class="q">Un vettore ortogonale al piano \(3x-y+2z=5\) è</div>
+<ol><li>\((3,1,2)\)</li><li>\((1,-3,2)\)</li><li>\((2,-1,3)\)</li><li>\((3,-1,2)\)</li></ol>
+<div class="spieg">I coefficienti \((a,b,c)\) sono le coordinate di un vettore normale.</div></div>
+
+<div class="mc" data-id="07.c.4" data-ans="A" data-sim><div class="q">Due rette, ciascuna data da due equazioni, hanno \(\rk(A)=2\) e \(\rk([A|\vv d])=3\) (sistema delle quattro equazioni). Sono</div>
+<ol><li>parallele distinte</li><li>sghembe</li><li>incidenti</li><li>coincidenti</li></ol>
+<div class="spieg">Nessun punto comune; l'omogeneo ha infinite soluzioni, le rette spostate coincidono: stessa direzione.</div></div>
+
+<div class="mc" data-id="07.c.5" data-ans="B" data-sim><div class="q">La retta \(x+y=1\), \(x-z=0\) è contenuta nel piano</div>
+<ol><li>\(x+y+z=1\)</li><li>\(2x+y-z=1\)</li><li>\(x+2y-z=2\)</li><li>\(x-y+z=0\)</li></ol>
+<div class="spieg">\(2x+y-z=1\) è la somma delle due equazioni (\(1+0=1\)): appartiene al fascio. Le altre non sono combinazioni.</div></div>
+
+<h2>Esempi (Parte C)</h2>
+<div class="esc" data-id="07.e.1"><div class="testo">Si dia un esempio di due rette sghembe di \(\R^3\). Si giustifichi.</div>
+<div class="hint">Direzioni indipendenti e \(\vv b\) fuori dal loro span.</div>
+<div class="sol">\(l_1=\{t\vv e_1\}\), \(l_2=\{\vv e_3+s\vv e_2\}\). \(\vv u=\vv e_1\), \(\vv v=\vv e_2\), \(\vv b=\vv e_3\) sono indipendenti: \(\rk([\vv u|-\vv v|\vv b])=3\) e, per il Teorema 1 (ii), le rette sono sghembe.</div></div>
+
+<div class="esc" data-id="07.e.2"><div class="testo">Si dia un esempio di retta parallela a un piano in senso largo ma non in senso stretto. Si giustifichi.</div>
+<div class="sol">\(\Pi:\ x+y+z=1\), \(l:\ y+z=0,\ x=1\). La matrice dei coefficienti ha righe \((1,1,1),(0,1,1),(1,0,0)\): la prima è somma delle altre e \(1=0+1\), quindi \(\rk(A)=\rk([A|\vv d])=2\) e, per il teorema retta-piano, \(l\subset\Pi\): parallela in senso largo, ma \(l\cap\Pi\neq\emptyset\).</div></div>
+
+<div class="esc" data-id="07.e.3"><div class="testo">Si diano tre piani distinti contenenti l'asse \(z\). Si giustifichi con i fasci.</div>
+<div class="sol">L'asse \(z\) è \(x=0\), \(y=0\) (righe indipendenti). Il fascio per l'asse è \(\alpha x+\beta y=0\). Con \((\alpha,\beta)=(1,1),(1,-1),(1,2)\): \(x+y=0\), \(x-y=0\), \(x+2y=0\). Contengono l'asse (i punti \((0,0,z)\) li verificano) e sono distinti perché i vettori normali \((1,1,0),(1,-1,0),(1,2,0)\) non sono proporzionali.</div></div>
+</section>

@@ -1,0 +1,328 @@
+<!--meta {"id":"spettrale","n":13,"t":"Gram-Schmidt, matrici ortogonali, teorema spettrale","fonte":"Lezione 12 · ALG cap. 7 §§4-5 pp. 368-372, 382-385, cap. 8 §2 pp. 418-421","req":["prodotto-scalare"]}-->
+<section data-tappa="capire">
+<h2>Proiezione ortogonale su un sottospazio</h2>
+<p>Nella tappa precedente la proiezione ortogonale di \(\vv v\) su una retta \(\span\{\vv w\}\) era \(\vv v_0=\frac{\langle\vv v,\vv w\rangle}{\|\vv w\|^2}\vv w\).
+Ora \(V\) è uno spazio euclideo e \(W\subseteq V\) un sottospazio qualsiasi.</p>
+
+<div class="thm" id="t-proiezione-ortogonale" data-tipo="teo" data-req="t-proiezione-retta d-base-ortogonale d-ortogonali d-sottospazio"><span class="nome">Proiezione ortogonale su un sottospazio</span>
+<div class="enunciato">Sia \(\{\vv w_1,\dots,\vv w_k\}\) una base ortogonale di \(W\subseteq V\) e sia \(\vv v\in V\). Il vettore
+\[\vv v_0:=\sum_{i=1}^k\frac{\langle\vv v,\vv w_i\rangle}{\|\vv w_i\|^2}\,\vv w_i\]
+è la <i>proiezione ortogonale</i> di \(\vv v\) su \(W\): è l'unico vettore di \(W\) a distanza minima da \(\vv v\), e \(\vv v-\vv v_0\perp W\), cioè
+\(\vv v-\vv v_0\) è ortogonale a ogni vettore di \(W\). In altre parole \(\vv v_0\) è la somma delle proiezioni ortogonali sulle rette \(W_i:=\span\{\vv w_i\}\).</div>
+<p class="senza">Senza dimostrazione negli appunti.</p></div>
+
+<div class="pq"><b>PERCHÉ la formula richiede una base <i>ortogonale</i>?</b> Per verificare che \(\vv v-\vv v_0\perp\vv w_j\) si calcola
+\(\langle\vv v-\vv v_0,\vv w_j\rangle=\langle\vv v,\vv w_j\rangle-\sum_i c_i\langle\vv w_i,\vv w_j\rangle\). Se \(\langle\vv w_i,\vv w_j\rangle=0\) per \(i\neq j\)
+resta solo \(c_j\|\vv w_j\|^2\), che vale proprio \(\langle\vv v,\vv w_j\rangle\): la differenza è \(0\). Con una base qualsiasi i termini misti non si annullano e la formula è falsa.</div>
+
+<div class="qq" data-id="q13-proiez"><div class="d">\(W=\span\{\vv w_1,\vv w_2\}\subseteq\R^3\) con \(\vv w_1={{p_w1}}\), \(\vv w_2={{p_w2}}\) (ortogonali). Calcola la proiezione di \(\vv v={{p_v}}\) su \(W\) e verifica che \(\vv v-\vv v_0\perp W\).</div>
+<div class="r">I coefficienti sono \(\frac{\langle\vv v,\vv w_1\rangle}{\|\vv w_1\|^2}=\frac22=1\) e \(\frac{\langle\vv v,\vv w_2\rangle}{\|\vv w_2\|^2}=\frac{10}{6}=\frac53\), quindi
+\(\vv v_0={{p_v0}}\). Allora \(\vv v-\vv v_0={{p_r}}\), e questo vettore ha prodotto scalare \(0\) sia con \(\vv w_1\) sia con \(\vv w_2\).</div></div>
+
+<h2>L'algoritmo di Gram-Schmidt</h2>
+<p><b>Problema.</b> Dato un sistema \(\{\vv v_1,\dots,\vv v_k\}\) linearmente indipendente in \(V\), con \(W:=\span\{\vv v_1,\dots,\vv v_k\}\),
+trovare una base <i>ortogonale</i> di \(W\). La base \(\{\vv v_1,\dots,\vv v_k\}\) c'è già, ma in generale non è ortogonale.</p>
+
+<div class="thm" id="t-gram-schmidt" data-tipo="teo" data-req="t-proiezione-ortogonale t-ortogonali-indip"><span class="nome">Ortogonalizzazione di Gram-Schmidt</span>
+<div class="enunciato">Dati \(\vv v_1,\dots,\vv v_k\in V\), si pone \(\vv w_1:=\vv v_1\) e, supposti già costruiti \(\vv w_1,\dots,\vv w_i\),
+\[\vv w_{i+1}:=\vv v_{i+1}-\vv v_{i+1}^0,\qquad \vv v_{i+1}^0:=\sum_{j=1}^{i}\frac{\langle\vv v_{i+1},\vv w_j\rangle}{\|\vv w_j\|^2}\,\vv w_j,\]
+cioè \(\vv v_{i+1}^0\) è la proiezione ortogonale di \(\vv v_{i+1}\) su \(W_i:=\span\{\vv w_1,\dots,\vv w_i\}\). Allora \(\vv w_1,\dots,\vv w_k\) sono a due a due ortogonali e
+\(\span\{\vv w_1,\dots,\vv w_i\}=\span\{\vv v_1,\dots,\vv v_i\}\) per ogni \(i\). Se i \(\vv v_i\) sono linearmente indipendenti, tutti i \(\vv w_i\) sono non nulli e formano una base ortogonale di \(W\).</div>
+<p class="senza">Senza dimostrazione negli appunti: la costruzione è la proiezione ortogonale del teorema precedente, applicata passo dopo passo.</p></div>
+
+<div class="pq"><b>PERCHÉ \(\vv w_{i+1}\) è ortogonale ai precedenti?</b> I vettori \(\vv w_1,\dots,\vv w_i\) formano già un sistema ortogonale, quindi una base ortogonale di \(W_i\), e si può usare la formula della proiezione.
+\(\vv w_{i+1}=\vv v_{i+1}-\vv v^0_{i+1}\) è la differenza tra \(\vv v_{i+1}\) e la sua proiezione su \(W_i\), perciò è ortogonale a \(W_i\), cioè a tutti i \(\vv w_j\), \(j\le i\).</div>
+
+<div class="qq" data-id="q13-passi"><div class="d">Quanti prodotti scalari servono per calcolare \(\vv w_3\) a partire da \(\vv v_3\), \(\vv w_1\), \(\vv w_2\)? E per \(\vv w_2\)?</div>
+<div class="r">Per \(\vv w_2\): \(\langle\vv v_2,\vv w_1\rangle\) e \(\|\vv w_1\|^2\). Per \(\vv w_3\): \(\langle\vv v_3,\vv w_1\rangle\), \(\langle\vv v_3,\vv w_2\rangle\), \(\|\vv w_1\|^2\), \(\|\vv w_2\|^2\). I numeri \(\|\vv w_j\|^2\) si calcolano una volta sola e si riusano.</div></div>
+
+<p><b>Sistema dipendente.</b> Cosa succede se l'algoritmo viene applicato a vettori linearmente <i>dipendenti</i>? Prima o poi \(\vv v_{i+1}\in W_i\), quindi \(\vv v_{i+1}=\vv v^0_{i+1}\) e
+\(\vv w_{i+1}=\vv0\). Quel \(\vv w_{i+1}\) si scarta e si prosegue con il vettore successivo: i \(\vv w\) non nulli sono una base ortogonale di \(W\).</p>
+
+<div class="qq" data-id="q13-dip"><div class="d">Applica Gram-Schmidt a \(\vv v_1={{d_a1}}\), \(\vv v_2={{d_a2}}\), \(\vv v_3={{d_a3}}\). Che cosa trovi per \(\vv w_3\), e perché?</div>
+<div class="r">\(\vv w_1=\vv v_1\), \(\|\vv w_1\|^2=5\), \(\langle\vv v_2,\vv w_1\rangle=4\), quindi \(\vv w_2=\vv v_2-\frac45\vv w_1={{d_w2}}\). Per \(\vv v_3\) la proiezione su \(\span\{\vv w_1,\vv w_2\}\) è \(\vv v_3\) stesso, quindi
+\(\vv w_3=\vv0\). Infatti \(\vv v_3=2\vv v_1+\vv v_2\in\span\{\vv v_1,\vv v_2\}\): \(\vv w_3=\vv0\) segnala che \(\vv v_3\) dipende dai precedenti. Si scarta, e \(\{\vv w_1,\vv w_2\}\) è una base ortogonale di \(W\).</div></div>
+
+<div class="qq" data-id="q13-ort-norm"><div class="d">Dopo Gram-Schmidt si ottiene una base ortogonale. Come si arriva a una base <i>ortonormale</i>?</div>
+<div class="r">Si divide ogni vettore per la sua norma: \(\vv u_i:=\frac{1}{\|\vv w_i\|}\vv w_i\). I \(\vv u_i\) hanno norma \(1\) e restano a due a due ortogonali.</div></div>
+
+<h2>Matrici ortogonali</h2>
+<p>Sia \(\mathcal B=\{\vv u_1,\dots,\vv u_n\}\) una base ortonormale di \(\R^n\) e sia \(Q:=[\vv u_1|\vv u_2|\dots|\vv u_n]\) la matrice di passaggio dalla base canonica a \(\mathcal B\).
+L'elemento di posto \((i,j)\) di \(Q^TQ\) è \(\vv u_i^T\vv u_j=\langle\vv u_i,\vv u_j\rangle=\delta_{ij}\), dove \(\delta_{ij}\) è il <i>simbolo di Kronecker</i>
+(\(\delta_{ij}=1\) se \(i=j\), \(0\) se \(i\neq j\)). Dunque \(Q^TQ=I=[\delta_{ij}]\).</p>
+
+<div class="def" id="d-matrice-ortogonale" data-req="d-prodotto d-trasposta d-inversa"><span class="nome">Matrice ortogonale</span>
+Una matrice quadrata \(Q\) a elementi in \(\R\) si dice <i>ortogonale</i> se \(Q^TQ=I\).</div>
+
+<p>Poiché \(Q\) è quadrata, \(Q^T\) è un'inversa sinistra e quindi l'inversa: ogni matrice ortogonale è invertibile con \(Q^{-1}=Q^T\). Inoltre anche \(Q^T\) è ortogonale, perché
+\(Q^TQ=I\) implica \((Q^T)^TQ^T=QQ^T=I\).</p>
+
+<div class="thm" id="t-ortogonale-colonne" data-tipo="prop" data-req="d-matrice-ortogonale d-base-ortogonale t-ortogonali-indip t-invertibilita"><span class="nome">Matrici ortogonali e basi ortonormali</span>
+<div class="enunciato">Sia \(Q\) una matrice di ordine \(n\) a elementi in \(\R\). Le tre condizioni seguenti sono equivalenti:
+(i) \(Q\) è ortogonale; (ii) le colonne di \(Q\) formano una base ortonormale di \(\R^n\); (iii) le righe di \(Q\) formano una base ortonormale di \(\R^n\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Siano \(\vv u_1,\dots,\vv u_n\) le colonne di \(Q\). L'elemento \((i,j)\) di \(Q^TQ\) è \(\vv u_i^T\vv u_j=\langle\vv u_i,\vv u_j\rangle\).
+<span class="why">La riga \(i\) di \(Q^T\) è la colonna \(\vv u_i\) scritta in orizzontale, e il prodotto righe per colonne è il prodotto scalare standard.</span></li>
+<li>(i)\(\Leftrightarrow\)(ii): \(Q^TQ=I\) vale se e solo se \(\langle\vv u_i,\vv u_j\rangle=\delta_{ij}\) per ogni \(i,j\), cioè se e solo se \(\vv u_1,\dots,\vv u_n\) sono ortonormali. Essendo \(n\) vettori indipendenti di \(\R^n\), sono una base.
+<span class="why">\(\delta_{ij}\) è l'elemento \((i,j)\) di \(I\). Un sistema ortogonale di vettori non nulli è indipendente, e \(n\) vettori indipendenti in uno spazio di dimensione \(n\) sono una base.</span></li>
+<li>(i)\(\Rightarrow\)(iii): se \(Q^TQ=I\) allora \(QQ^T=I\), cioè \((Q^T)^TQ^T=I\), quindi \(Q^T\) è ortogonale.
+<span class="why">\(Q\) è quadrata: la sua inversa sinistra \(Q^T\) è anche inversa destra.</span></li>
+<li>Per il passo 2 applicato a \(Q^T\), le colonne di \(Q^T\) sono una base ortonormale. Ma le colonne di \(Q^T\) sono le righe di \(Q\).
+<span class="why">Trasporre scambia righe e colonne.</span></li>
+<li>(iii)\(\Rightarrow\)(i): se le righe di \(Q\) sono ortonormali, le colonne di \(Q^T\) lo sono, quindi \(Q^T\) è ortogonale per il passo 2, cioè \((Q^T)^TQ^T=QQ^T=I\). Allora \(Q^{-1}=Q^T\) e \(Q^TQ=I\).
+<span class="why">Un'inversa destra di una matrice quadrata è l'inversa, che commuta con \(Q\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Colonne ortogonali non bastano: \(Q^TQ\) è diagonale ma, se le norme non sono 1, non è \(I\). Per esempio \(Q=\mathrm{diag}(1,2)\) non è ortogonale.">(ii) vale già se le colonne di \(Q\) sono ortogonali tra loro e non nulle.</li></ul></div>
+
+<div class="qq" data-id="q13-orto-ex"><div class="d">\(Q={{o_Q}}\) è ortogonale? Quanto vale \(Q^{-1}\)?</div>
+<div class="r">Le colonne \(\frac15(3,4)\) e \(\frac15(-4,3)\) hanno norma \(\frac{9+16}{25}=1\) e prodotto scalare \(\frac{-12+12}{25}=0\): sono ortonormali, quindi \(Q\) è ortogonale e
+\(Q^{-1}=Q^T={{o_Qt}}\).</div></div>
+
+<div class="qq" data-id="q13-norma-colonne"><div class="d">Una matrice ha colonne ortogonali a due a due, tutte non nulle, ma non di norma \(1\). È ortogonale?</div>
+<div class="r">No: \(Q^TQ\) è diagonale ma non è \(I\). Per avere una matrice ortogonale bisogna anche <i>normalizzare</i> le colonne.</div></div>
+
+<div class="thm" id="t-base-ortonormale" data-tipo="cor" data-req="t-gram-schmidt t-ortogonali-indip t-dimensione"><span class="nome">Esistenza di basi ortonormali</span>
+<div class="enunciato">Ogni spazio euclideo \(V\) di dimensione finita ammette una base ortonormale.</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Sia \(\{\vv v_1,\dots,\vv v_n\}\) una base qualsiasi di \(V\) e siano \(\vv w_1,\dots,\vv w_n\) i vettori che si ottengono con Gram-Schmidt.
+<span class="why">Una base esiste per ogni spazio di dimensione finita.</span></li>
+<li>Ogni \(\vv w_i\) è non nullo.
+<span class="why">\(\vv w_i=\vv v_i-\vv v_i^0\) con \(\vv v_i^0\in\span\{\vv w_1,\dots,\vv w_{i-1}\}=\span\{\vv v_1,\dots,\vv v_{i-1}\}\), e \(\vv v_i\) non sta in questo span perché i \(\vv v_j\) sono indipendenti.</span></li>
+<li>Quindi \(\{\vv w_1,\dots,\vv w_n\}\) è un sistema ortogonale di \(n=\dim V\) vettori non nulli, cioè una base ortogonale.
+<span class="why">Un sistema ortogonale di vettori non nulli è indipendente, e \(n\) vettori indipendenti in dimensione \(n\) sono una base.</span></li>
+<li>I vettori \(\vv u_i:=\vv w_i/\|\vv w_i\|\) formano una base ortonormale.
+<span class="why">Sono multipli non nulli dei \(\vv w_i\) (stesso span, ancora ortogonali) e hanno norma \(1\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Senza l'ortogonalità la formula della proiezione non vale, e i vettori \(\vv v_i/\|\vv v_i\|\) in generale non sono ortogonali: normalizzare non basta.">Basta dividere i vettori di una base qualsiasi per la loro norma.</li></ul></div>
+
+<div class="note">Fissata una base ortonormale \(\{\vv u_1,\dots,\vv u_n\}\), se \(\vv v=\sum b_i\vv u_i\) e \(\vv w=\sum c_j\vv u_j\) si ha
+\(\langle\vv v,\vv w\rangle=\sum_{i,j}b_ic_j\langle\vv u_i,\vv u_j\rangle=\sum_i b_ic_i=\langle\vv b,\vv c\rangle\): rispetto a una base ortonormale il prodotto scalare di \(V\) diventa il prodotto scalare standard di \(\R^n\).
+Per questo si fissa una base <i>ortonormale</i> e non una base qualsiasi: \(V\) viene identificato con \(\R^n\) <i>con il suo prodotto scalare standard</i>.</div>
+
+<h2>Diagonalizzazione ortogonale e teorema spettrale</h2>
+<p>Il problema della diagonalizzazione per un endomorfismo \(L:V\to V\) chiede una base rispetto a cui la matrice di \(L\) è diagonale. Se \(V\) è uno spazio euclideo di dimensione finita
+c'è una versione naturale: trovare una base <i>ortogonale</i> rispetto a cui la matrice di \(L\) è diagonale. Fissando una base ortonormale, il problema si riduce a un problema sulle matrici: ci si chiede
+quando in \(\R^n\) (con il prodotto scalare standard) esiste una base ortonormale di autovettori. La matrice di passaggio \(Q\) da quella canonica a una base ortonormale è ortogonale e \(\tilde A=Q^{-1}AQ=Q^TAQ\).</p>
+
+<div class="def" id="d-ortog-diagonalizzabile" data-req="d-diagonalizzabile d-matrice-ortogonale"><span class="nome">Matrice ortogonalmente diagonalizzabile</span>
+Una matrice quadrata \(A\) a elementi in \(\R\) si dice <i>ortogonalmente diagonalizzabile</i> se esiste una matrice ortogonale \(Q\) tale che \(Q^TAQ\) è diagonale.
+Allora \(A=QDQ^T\) con \(D:=Q^TAQ\) diagonale.</div>
+
+<div class="note">La diagonalizzazione ortogonale è sempre su \(\R\): \(A\) è la matrice rappresentativa di un endomorfismo dello spazio euclideo \(\R^n\) (non di \(\C^n\)).</div>
+
+<div class="def" id="d-simmetrica" data-req="d-trasposta"><span class="nome">Matrice simmetrica</span>
+Una matrice quadrata \(A\) si dice <i>simmetrica</i> se \(A^T=A\), cioè \(a_{ij}=a_{ji}\) per ogni \(i,j\).</div>
+
+<div class="qq" data-id="q13-simm-ex"><div class="d">\(A_1=\begin{bmatrix}1&0&4\\0&2&5\\4&5&3\end{bmatrix}\) e \(A_2=\begin{bmatrix}0&-1\\1&1\end{bmatrix}\): quali sono simmetriche?</div>
+<div class="r">\(A_1\) sì (\(a_{13}=a_{31}=4\), \(a_{23}=a_{32}=5\), \(a_{12}=a_{21}=0\)). \(A_2\) no: \(a_{12}=-1\neq1=a_{21}\).</div></div>
+
+<div class="thm" id="t-ortog-diag-simmetrica" data-tipo="prop" data-req="d-ortog-diagonalizzabile d-simmetrica d-matrice-ortogonale"><span class="nome">Ortogonalmente diagonalizzabile implica simmetrica</span>
+<div class="enunciato">Se \(A\) è ortogonalmente diagonalizzabile, allora \(A\) è simmetrica.</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Per ipotesi \(A=QDQ^T\) con \(Q\) ortogonale e \(D\) diagonale.
+<span class="why">Da \(Q^TAQ=D\), moltiplicando a sinistra per \(Q\) e a destra per \(Q^T\) e usando \(QQ^T=I\).</span></li>
+<li>\(A^T=(QDQ^T)^T=(Q^T)^TD^TQ^T\).
+<span class="why">La trasposta di un prodotto è il prodotto delle trasposte in ordine inverso.</span></li>
+<li>\((Q^T)^TD^TQ^T=QDQ^T\).
+<span class="why">\((Q^T)^T=Q\), e una matrice diagonale è uguale alla sua trasposta: \(D^T=D\).</span></li>
+<li>Quindi \(A^T=QDQ^T=A\).
+<span class="why">È il passo 1.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="La trasposta inverte l'ordine dei fattori: \((QDQ^T)^T=(Q^T)^TD^TQ^T\), non \(Q^TD^TQ\).">\((QDQ^T)^T=Q^TD^TQ\), e poi si conclude come prima.</li></ul></div>
+
+<div class="thm" id="t-spettrale" data-tipo="teo" data-req="t-ortog-diag-simmetrica d-autovalore t-autospazio d-prodotto-scalare"><span class="nome">Teorema spettrale</span>
+<div class="enunciato">Una matrice quadrata \(A\) a elementi in \(\R\) è ortogonalmente diagonalizzabile se e solo se \(A\) è simmetrica. In particolare, se \(A\) è simmetrica:
+(i) tutti gli autovalori di \(A\) sono reali; (ii) gli autospazi di \(A\) sono ortogonali a due a due, cioè \(\vv v\perp\vv w\) per ogni coppia di autovettori \(\vv v,\vv w\) di \(A\) relativi ad autovalori diversi.</div>
+<p class="senza">L'implicazione "simmetrica \(\Rightarrow\) ortogonalmente diagonalizzabile" e il punto (i) sono senza dimostrazione negli appunti; l'implicazione inversa è la proposizione precedente. Si dimostra (ii).</p>
+<p class="dim-titolo">Dimostrazione di (ii)</p>
+<ol class="dim">
+<li>Per ogni matrice \(A\) di ordine \(n\) e ogni \(\vv x,\vv y\in\R^n\): \(\langle A\vv x,\vv y\rangle=(A\vv x)^T\vv y=\vv x^TA^T\vv y=\langle\vv x,A^T\vv y\rangle\).
+<span class="why">\(\langle\vv u,\vv w\rangle=\vv u^T\vv w\), e \((A\vv x)^T=\vv x^TA^T\) (trasposta del prodotto).</span></li>
+<li>Siano \(\vv v,\vv w\) autovettori della matrice simmetrica \(A\), con \(A\vv v=\lambda_1\vv v\), \(A\vv w=\lambda_2\vv w\) e \(\lambda_1\neq\lambda_2\). Allora \(\langle A\vv v,\vv w\rangle=\langle\lambda_1\vv v,\vv w\rangle=\lambda_1\langle\vv v,\vv w\rangle\).
+<span class="why">\(\vv v\) è un autovettore e il prodotto scalare è lineare nel primo argomento.</span></li>
+<li>Allo stesso tempo \(\langle A\vv v,\vv w\rangle=\langle\vv v,A^T\vv w\rangle=\langle\vv v,A\vv w\rangle=\langle\vv v,\lambda_2\vv w\rangle=\lambda_2\langle\vv v,\vv w\rangle\).
+<span class="why">Passo 1; poi \(A^T=A\) perché \(A\) è simmetrica; poi \(\vv w\) è un autovettore e il prodotto scalare è lineare nel secondo argomento.</span></li>
+<li>Quindi \(\lambda_1\langle\vv v,\vv w\rangle=\lambda_2\langle\vv v,\vv w\rangle\), cioè \((\lambda_2-\lambda_1)\langle\vv v,\vv w\rangle=0\).
+<span class="why">Si confrontano i passi 2 e 3 e si porta tutto a sinistra.</span></li>
+<li>Siccome \(\lambda_2\neq\lambda_1\), segue \(\langle\vv v,\vv w\rangle=0\), cioè \(\vv v\perp\vv w\).
+<span class="why">Un prodotto di due numeri reali è nullo solo se lo è uno dei fattori, e il primo non lo è.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Indipendenti non vuol dire ortogonali: \((1,0)\) e \((1,1)\) sono indipendenti ma non ortogonali. L'ortogonalità si ottiene proprio dalla simmetria, come nel passo 3.">Poiché \(\lambda_1\neq\lambda_2\), \(\vv v\) e \(\vv w\) sono indipendenti, e quindi ortogonali.</li></ul></div>
+
+<div class="qq" data-id="q13-simm-serve"><div class="d">\(B={{s_B}}\) ha autovettori \((1,0)\) (autovalore \(2\)) e \((1,1)\) (autovalore \(3\)). Sono ortogonali? Cosa dice questo sul teorema spettrale?</div>
+<div class="r">\(\langle(1,0),(1,1)\rangle=1\neq0\): non sono ortogonali. Nessuna contraddizione: \(B\) <i>non è simmetrica</i>. L'ipotesi "\(A\) simmetrica" è necessaria. Per confronto, \(S={{s_S}}\) è simmetrica e i suoi autovettori \((1,1)\) e \((1,-1)\) (autovalori \(3\) e \(1\)) sono ortogonali.</div></div>
+
+<div class="qq" data-id="q13-ort-diag-no"><div class="d">Una matrice diagonalizzabile è sempre ortogonalmente diagonalizzabile?</div>
+<div class="r">No. Per il teorema spettrale serve la simmetria. \(B\) qui sopra ha due autovalori distinti, quindi è diagonalizzabile, ma non è simmetrica, quindi non è ortogonalmente diagonalizzabile.</div></div>
+
+<div class="qq" data-id="q13-molt"><div class="d">Se \(A\) è simmetrica e ha un autovalore doppio, la base di autovettori trovata con il metodo standard della diagonalizzazione è ortogonale?</div>
+<div class="r">Non necessariamente. Gli autovettori di autospazi diversi sono ortogonali per (ii), ma due vettori della base di uno stesso autospazio di dimensione \(\ge2\) possono non esserlo. Il risultato è garantito solo se tutti gli autovalori sono <i>semplici</i>; altrimenti in ogni autospazio di dimensione \(\ge2\) si usa Gram-Schmidt.</div></div>
+
+<div class="note"><b>Procedura per diagonalizzare ortogonalmente una matrice simmetrica \(A\).</b>
+<ol>
+<li>Si controlla che \(A^T=A\): per il teorema spettrale la base ortonormale di autovettori esiste.</li>
+<li>Si calcolano gli autovalori, cioè le radici di \(\det(A-\lambda I)\) (sono reali).</li>
+<li>Per ogni autovalore \(\lambda\) si trova una base dell'autospazio \(\ker(A-\lambda I)\).</li>
+<li>Per gli autospazi di dimensione \(\ge2\) si applica Gram-Schmidt. Se la dimensione è \(1\), un vettore da solo è già una base ortogonale. Autospazi diversi sono già ortogonali tra loro.</li>
+<li>Si normalizzano tutti i vettori. Si mettono in colonna in una matrice \(Q=[\vv u_1|\dots|\vv u_n]\) e si mette \(D=\diag(\lambda_1,\dots,\lambda_n)\), con gli autovalori nello stesso ordine delle colonne di \(Q\).</li>
+<li>Controllo: \(Q^TQ=I\) e \(Q^TAQ=D\), cioè \(A=QDQ^T\).</li>
+</ol>
+La risposta non è unica: si può cambiare l'ordine dei vettori, e moltiplicare alcuni vettori per \(-1\).</div>
+
+<div class="qq" data-id="q13-ortog-trucco"><div class="d">\(A\) simmetrica di ordine \(3\) ha l'autovalore \(\lambda\) con autospazio di dimensione \(2\) (un piano di equazione \(ax+by+cz=0\)). Come trovi senza sistemi l'autospazio dell'altro autovalore?</div>
+<div class="r">Per (ii) è ortogonale al piano, quindi è la retta generata da \(\vv n=(a,b,c)\), il vettore dei coefficienti dell'equazione.</div></div>
+</section>
+
+<section data-tappa="vedere">
+<h2>Una matrice simmetrica con autovalore doppio</h2>
+<p>Troviamo una matrice ortogonale \(Q\) e una matrice diagonale \(D\) tali che \(Q^TAQ=D\), con \(A={{v_A}}\).</p>
+<p><b>Passo 1. Simmetria.</b> \(A^T=A\): per il teorema spettrale \(A\) è ortogonalmente diagonalizzabile.</p>
+<p><b>Passo 2. Autovalori.</b> \(\det(A-\lambda I)=-(\lambda-7)(\lambda+2)^2\): gli autovalori sono \(7\) (semplice) e \(-2\) (doppio).</p>
+<p><b>Passo 3. Autospazio di \(-2\).</b> \(A+2I\) ha rango \(1\): il sistema ha una sola equazione \(x+2y+2z=0\), con \(y,z\) libere. Con \((y,z)=(1,0)\) e \((0,1)\) si ottiene la base
+\(\vv v_1={{v_p1}}\), \(\vv v_2={{v_p2}}\). Non è ortogonale: \(\langle\vv v_1,\vv v_2\rangle=4\neq0\).</p>
+<p><b>Passo 4. Autospazio di \(7\).</b> Invece di risolvere il sistema, per il teorema spettrale (ii) è la retta ortogonale al piano \(x+2y+2z=0\): \(\vv v_3={{v_n}}\). Controllo: \(A\vv v_3=7\vv v_3\).</p>
+<p><b>Passo 5. Gram-Schmidt nell'autospazio di \(-2\).</b> \(\vv w_1:=\vv v_1\) e \(\vv w_2:=\vv v_2-\frac{\langle\vv v_2,\vv w_1\rangle}{\|\vv w_1\|^2}\vv w_1=\vv v_2-\frac45\vv w_1={{v_w2}}\).
+Per evitare le frazioni si può usare il multiplo \(5\vv w_2={{v_w2s}}\), che ha norma al quadrato \(45\): è ancora un autovettore, perché sta nell'autospazio.</p>
+<p><b>Passo 6. Normalizzazione.</b> \(\|\vv w_1\|^2=5\), \(\|5\vv w_2\|^2=45\), \(\|\vv v_3\|^2=9\):
+\(\vv u_1={{v_u1}}\), \(\vv u_2={{v_u2}}\), \(\vv u_3=\frac13{{v_n}}\).</p>
+<p><b>Passo 7. \(Q\) e \(D\).</b> \(Q=[\vv u_1|\vv u_2|\vv u_3]={{v_Q}}\), \(D=\diag(-2,-2,7)={{v_D}}\): gli autovalori sono nello stesso ordine delle colonne di \(Q\).</p>
+<p><b>Controllo.</b> \(Q^TQ={{v_QtQ}}\) e \(Q^TAQ={{v_QtAQ}}=D\).</p>
+<p class="sympy">Verificato con SymPy.</p>
+<div class="pq"><b>PERCHÉ Gram-Schmidt solo nell'autospazio doppio?</b> Il vettore \(\vv u_3\) è già ortogonale a \(\vv u_1,\vv u_2\) per il teorema spettrale, perché sta in un autospazio diverso. L'ortogonalità tra \(\vv v_1\) e \(\vv v_2\) invece non è garantita: sono due vettori scelti nello stesso piano.</div>
+
+<h2>Tocca a te: matrice con parametro</h2>
+<p>Sia \(A_a={{t_A}}\) con \(a\in\R\). Per quale \(a\) la matrice è ortogonalmente diagonalizzabile? Per quel valore trova \(Q\) e \(D\) con \(A_a=QDQ^T\).</p>
+<div class="qq tuo"><div class="d">Passo 1: quale condizione su \(a\) dà una matrice ortogonalmente diagonalizzabile?</div>
+<div class="r">Per il teorema spettrale deve essere simmetrica: \(a_{13}=a\) deve essere uguale a \(a_{31}=2\). Quindi \(a=2\), e \(A_2={{t_A2}}\).</div></div>
+<div class="qq tuo"><div class="d">Passo 2: calcola autovalori e autospazi.</div>
+<div class="r">\(A_2-I\) ha rango \(1\) (equazione \(x+y+2z=0\)), \(\det(A_2-\lambda I)=-(\lambda-1)^2(\lambda-7)\): autovalori \(1\) (doppio) e \(7\). Base dell'autospazio di \(1\): \(\vv v_1={{t_v1}}\), \(\vv v_2={{t_v2}}\), con \(\langle\vv v_1,\vv v_2\rangle=2\neq0\).
+Autospazio di \(7\): ortogonale al piano, \(\vv v_3={{t_n}}\).</div></div>
+<div class="qq tuo"><div class="d">Passo 3: ortogonalizza la base dell'autospazio doppio.</div>
+<div class="r">\(\vv w_1=\vv v_1\), \(\vv w_2=\vv v_2-\frac22\vv w_1={{t_w2}}\), con \(\|\vv w_1\|^2=2\) e \(\|\vv w_2\|^2=3\).</div></div>
+<div class="qq tuo"><div class="d">Passo 4: normalizza e scrivi \(Q\) e \(D\).</div>
+<div class="r">\(\vv u_1={{t_u1}}\), \(\vv u_2={{t_u2}}\), \(\vv u_3={{t_u3}}\). \(Q={{t_Q}}\) e \(D={{t_D}}\), con \(Q^TQ=I\) e \(Q^TA_2Q=D\).</div></div>
+<p class="sympy">Verificato con SymPy.</p>
+</section>
+
+<section data-tappa="allenarsi">
+<h2>Esercizi</h2>
+
+<div class="ex" data-id="13.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Proiezione su un piano</div>
+<div class="testo">In \(\R^3\) sia \(W=\span\{\vv w_1,\vv w_2\}\) con \(\vv w_1={{e01_w1}}\) e \(\vv w_2={{e01_w2}}\) (ortogonali). Calcola la proiezione ortogonale di \(\vv v={{e01_v}}\) su \(W\).</div>
+<div class="auto" data-chiede="coefficiente di w₁ (⟨v,w₁⟩/‖w₁‖²):" data-val="5/2|2.5"></div>
+<div class="hint">Formula: \(\vv v_0=\frac{\langle\vv v,\vv w_1\rangle}{\|\vv w_1\|^2}\vv w_1+\frac{\langle\vv v,\vv w_2\rangle}{\|\vv w_2\|^2}\vv w_2\).</div>
+<div class="sol">\(\langle\vv v,\vv w_1\rangle=5\), \(\|\vv w_1\|^2=2\), \(\langle\vv v,\vv w_2\rangle=-1\), \(\|\vv w_2\|^2=6\). \(\vv v_0=\frac52\vv w_1-\frac16\vv w_2={{e01_v0}}\).
+Controllo: \(\vv v-\vv v_0={{e01_r}}\) è ortogonale a \(\vv w_1\) e \(\vv w_2\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Gram-Schmidt su due vettori</div>
+<div class="testo">Ortogonalizza \(\vv v_1={{e11_v1}}\), \(\vv v_2={{e11_v2}}\) con Gram-Schmidt e poi normalizza.</div>
+<div class="auto" data-chiede="‖w₂‖²:" data-val="3"></div>
+<div class="hint">\(\vv w_1=\vv v_1\); poi \(\vv w_2=\vv v_2-\frac{\langle\vv v_2,\vv w_1\rangle}{\|\vv w_1\|^2}\vv w_1\).</div>
+<div class="sol">\(\langle\vv v_2,\vv w_1\rangle=2\), \(\|\vv w_1\|^2=2\): \(\vv w_2=\vv v_2-\vv w_1={{e11_w2}}\), \(\|\vv w_2\|^2=3\). Controllo: \(\langle\vv w_1,\vv w_2\rangle=1-1+0=0\).
+Normalizzati: \(\vv u_1={{e11_u1}}\), \(\vv u_2={{e11_u2}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Un sistema dipendente</div>
+<div class="testo">Applica Gram-Schmidt a \(\vv v_1={{e12_v1}}\), \(\vv v_2={{e12_v2}}\), \(\vv v_3={{e12_v3}}\). Che cosa trovi? Qual è la dimensione di \(\span\{\vv v_1,\vv v_2,\vv v_3\}\)?</div>
+<div class="auto" data-chiede="dimensione dello span:" data-val="2"></div>
+<div class="hint">Se compare un \(\vv w_i=\vv0\), quel vettore si scarta.</div>
+<div class="sol">\(\vv w_1=\vv v_1\), \(\|\vv w_1\|^2=3\). \(\langle\vv v_2,\vv w_1\rangle=3\): \(\vv w_2=\vv v_2-\vv w_1={{e12_w2}}\), \(\|\vv w_2\|^2=2\).
+\(\langle\vv v_3,\vv w_1\rangle=6\), \(\langle\vv v_3,\vv w_2\rangle=2\): \(\vv w_3=\vv v_3-2\vv w_1-\vv w_2=\vv0\). Infatti \(\vv v_3=\vv v_1+\vv v_2\).
+Si scarta \(\vv w_3\): \(\{\vv w_1,\vv w_2\}\) è una base ortogonale dello span, che ha dimensione \(2\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Matrice ortogonale con parametro</div>
+<div class="testo">Sia \(Q_b={{e13_Q}}\), con \(b&gt;0\). Per quale \(b\) la matrice \(Q_b\) è ortogonale? Quanto vale allora \(Q_b^{-1}\)?</div>
+<div class="auto" data-chiede="valore di b²:" data-val="1/5|0.2"></div>
+<div class="hint">Le colonne devono avere norma \(1\) (e devono essere ortogonali: controlla).</div>
+<div class="sol">Le colonne \((b,-2b)\) e \((2b,b)\) hanno prodotto scalare \(2b^2-2b^2=0\) e norma al quadrato \(5b^2\). Ortonormali se e solo se \(5b^2=1\), cioè \(b=\frac1{\sqrt5}\).
+Allora \(Q_b={{e13_Qn}}\) e \(Q_b^{-1}=Q_b^T={{e13_Qi}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Simmetria e diagonalizzazione</div>
+<div class="testo">Sia \(A_k={{e21_A}}\) con \(k\in\R\). (a) Per quali \(k\) la matrice \(A_k\) è ortogonalmente diagonalizzabile? (b) Per il minore di questi valori trova \(Q\) ortogonale e \(D\) diagonale con \(A_k=QDQ^T\).</div>
+<div class="auto" data-chiede="somma dei valori di k trovati in (a):" data-val="3"></div>
+<div class="hint">Teorema spettrale: serve \(A_k^T=A_k\), cioè \(k^2=3k-2\).</div>
+<div class="sol">(a) La simmetria richiede \(k^2=3k-2\), cioè \(k^2-3k+2=0\), \(k=1\) o \(k=2\) (somma \(3\)); gli altri elementi sono già simmetrici. Per il teorema spettrale sono esattamente questi due valori.
+(b) \(k=1\): \(A_1={{e21_A1}}\). Gli autovalori sono \(0\) e \(2\) (doppio). Autospazio di \(0\): \(x+y=0\), \(z=0\), base \((1,-1,0)\). Autospazio di \(2\): \(x=y\), base \((1,1,0)\), \((0,0,1)\), già ortogonale: non serve Gram-Schmidt.
+Normalizzando: \(Q={{e21_Q}}\), \(D={{e21_D}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Autovalori distinti</div>
+<div class="testo">Trova \(Q\) ortogonale e \(D\) diagonale con \(Q^TAQ=D\), dove \(A={{e22_A}}\). Spiega perché non serve Gram-Schmidt.</div>
+<div class="auto" data-chiede="autovalore maggiore:" data-val="6"></div>
+<div class="hint">\(\det(A-\lambda I)=(3-\lambda)(\lambda^2-7\lambda+6)\).</div>
+<div class="sol">Autovalori \(1,3,6\), tutti semplici. Autospazi: \(\lambda=1\): \(x+2y=0\), \(\vv v=(2,-1,0)\); \(\lambda=3\): \((0,0,1)\); \(\lambda=6\): \(-2x+y=0\), \((1,2,0)\).
+Gli autospazi sono rette e, per (ii) del teorema spettrale, ortogonali tra loro (ad esempio \(2-2=0\)): basta normalizzare. \(Q={{e22_Q}}\), \(D={{e22_D}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Autovalore doppio, Gram-Schmidt a mano</div>
+<div class="testo">Sia \(A={{e31_A}}\). Trova una base ortonormale di \(\R^3\) formata da autovettori di \(A\) e scrivi \(Q\), \(D\) con \(A=QDQ^T\).</div>
+<div class="auto" data-chiede="autovalore diverso da 0:" data-val="9"></div>
+<div class="hint">\(A\) ha rango \(1\). L'autospazio di \(0\) è un piano: usa Gram-Schmidt. L'altro autospazio è ortogonale a quel piano.</div>
+<div class="sol">\(A\) è simmetrica. \(\ker A\) è il piano \(2x+y-2z=0\) (autovalore \(0\) doppio, \(\rk(A)=1\)). Base: \(\vv v_1={{e31_g1}}\), \(\vv v_2={{e31_g2}}\), con \(\langle\vv v_1,\vv v_2\rangle=-1\neq0\).
+Gram-Schmidt: \(\vv w_1=\vv v_1\), \(\vv w_2=\vv v_2+\frac15\vv w_1=\frac15{{e31_w2}}\), cioè si prende \({{e31_w2}}\) (norma al quadrato \(45\)).
+L'altro autospazio è la retta ortogonale al piano, generata da \(\vv m={{e31_m}}\): \(A\vv m=9\vv m\) (la traccia è \(9\)). Normalizzando: \(\vv u_1={{e31_u1}}\), \(\vv u_2={{e31_u2}}\), \(\vv u_3=\frac13{{e31_m}}\).
+\(Q={{e31_Q}}\), \(D={{e31_D}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema finale</div>
+<div class="testo">Sia \(A_x={{eF_Ax}}\), con \(x\in\R\).
+(a) Determinare i valori di \(x\) per cui \(A_x\) è ortogonalmente diagonalizzabile.
+(b) Per tali valori, determinare gli autovalori di \(A_x\) e una base di ciascun autospazio.
+(c) Determinare una matrice ortogonale \(Q\) e una matrice diagonale \(D\) tali che \(A_x=QDQ^T\).
+(d) Calcolare \(\det A_x\) e stabilire se \(A_x\) è invertibile.</div>
+<div class="auto" data-chiede="valore di x in (a):" data-val="-1"></div>
+<div class="hint">(a) Teorema spettrale: serve la simmetria. Controlla \(a_{13}=a_{31}\) e \(a_{23}=a_{32}\).</div>
+<div class="hint">(b) Con il valore trovato \(A=2I+\vv n\vv n^T\) per un vettore \(\vv n\): l'autospazio di \(2\) è un piano, quello dell'altro autovalore è la retta ortogonale.</div>
+<div class="sol">(a) \(A_x\) è simmetrica se e solo se \(2x+1=-1\) e \(x=-1\): in entrambi i casi \(x=-1\), e allora \(A:=A_{-1}={{eF_A}}\). Per il teorema spettrale \(A_x\) è ortogonalmente diagonalizzabile se e solo se \(x=-1\).
+(b) \(\det(A-\lambda I)=-(\lambda-2)^2(\lambda-5)\): autovalori \(2\) (doppio) e \(5\). Autospazio di \(2\): \(A-2I\) ha rango \(1\), equazione \(x+y-z=0\), base \(\vv v_1={{eF_v1}}\), \(\vv v_2={{eF_v2}}\). Autospazio di \(5\): ortogonale a quel piano, \(\vv v_3={{eF_v3}}\); infatti \(A\vv v_3=5\vv v_3\).
+(c) \(\langle\vv v_1,\vv v_2\rangle=1\neq0\): Gram-Schmidt. \(\vv w_1=\vv v_1\), \(\vv w_2=\vv v_2-\frac12\vv w_1=\frac12{{eF_w2}}\), si prende \({{eF_w2}}\), di norma al quadrato \(6\).
+\(\vv u_1={{eF_u1}}\), \(\vv u_2={{eF_u2}}\), \(\vv u_3={{eF_u3}}\). \(Q={{eF_Q}}\), \(D={{eF_D}}\).
+(d) \(\det A=2\cdot2\cdot5=20\neq0\) (il determinante è il prodotto degli autovalori contati con molteplicità): \(A\) è invertibile e \(A^{-1}=QD^{-1}Q^T\).</div>
+<p class="fonte">Esercizio nello stile delle Parti B, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso (tappa 11)</div>
+<div class="testo">\(B={{eR_B}}\) è diagonalizzabile? È ortogonalmente diagonalizzabile? Giustifica.</div>
+<div class="sol">Gli autovalori \(1\) e \(2\) sono distinti, quindi \(B\) è diagonalizzabile (autovalori distinti, tappa 11). Gli autovettori sono \((1,0)\) per \(1\) e \((1,1)\) per \(2\): \(\langle(1,0),(1,1)\rangle=1\neq0\).
+Più in generale \(B\) non è simmetrica (\(b_{12}=1\neq0=b_{21}\)), quindi non è ortogonalmente diagonalizzabile.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<h2>Crocette</h2>
+<div class="mc" data-id="13.c.1" data-ans="B" data-sim><div class="q">Se \(Q\) è una matrice ortogonale, allora \(Q^{-1}\) è</div>
+<ol><li>\(Q\)</li><li>\(Q^T\)</li><li>\(-Q^T\)</li><li>\(Q^TQ\)</li></ol>
+<div class="spieg">\(Q^TQ=I\) e \(Q\) è quadrata, quindi \(Q^T\) è l'inversa. \(Q^TQ\) è \(I\), non l'inversa.</div></div>
+
+<div class="mc" data-id="13.c.2" data-ans="D" data-sim><div class="q">\(A\) è una matrice reale \(3\times3\) ortogonalmente diagonalizzabile. Allora</div>
+<ol><li>\(A\) ha tre autovalori distinti</li><li>\(A\) è invertibile</li><li>\(A\) è ortogonale</li><li>\(A\) è simmetrica</li></ol>
+<div class="spieg">Teorema spettrale (o la proposizione \(A=QDQ^T\Rightarrow A^T=A\)). Gli autovalori possono essere ripetuti, anche nulli, e \(D\) non è in generale ortogonale.</div></div>
+
+<div class="mc" data-id="13.c.3" data-ans="A" data-sim><div class="q">\(B={{eR_B}}\) non è simmetrica; ha gli autovalori \(1\) e \(2\). Quindi \(B\)</div>
+<ol><li>è diagonalizzabile ma non ortogonalmente diagonalizzabile</li><li>è ortogonalmente diagonalizzabile</li><li>non è diagonalizzabile</li><li>è simmetrica perché ha autovalori reali</li></ol>
+<div class="spieg">Due autovalori distinti danno la diagonalizzabilità; la diagonalizzazione ortogonale richiede la simmetria.</div></div>
+
+<div class="mc" data-id="13.c.4" data-ans="C" data-sim><div class="q">Gram-Schmidt applicato a \(\vv v_1,\vv v_2,\vv v_3\) dà \(\vv w_3=\vv0\). Allora</div>
+<ol><li>\(\vv v_1,\vv v_2,\vv v_3\) sono ortogonali</li><li>\(\vv v_3\) è ortogonale a \(\vv v_1\) e \(\vv v_2\)</li><li>\(\vv v_3\in\span\{\vv v_1,\vv v_2\}\)</li><li>\(\vv v_1,\vv v_2,\vv v_3\) sono indipendenti</li></ol>
+<div class="spieg">\(\vv w_3=\vv0\) significa che \(\vv v_3\) coincide con la sua proiezione su \(\span\{\vv w_1,\vv w_2\}=\span\{\vv v_1,\vv v_2\}\): è una loro combinazione lineare.</div></div>
+
+<div class="mc" data-id="13.c.5" data-ans="B" data-sim><div class="q">\(A\) simmetrica ha gli autovalori \(1\) (doppio) e \(4\). Sia \(\vv v\) un autovettore per \(4\) e \(W_1\) l'autospazio di \(1\). Allora</div>
+<ol><li>\(\dim W_1=1\)</li><li>\(\vv v\perp\vv w\) per ogni \(\vv w\in W_1\)</li><li>ogni base di \(W_1\) è ortogonale</li><li>\(\vv v\in W_1\)</li></ol>
+<div class="spieg">Autospazi diversi di una matrice simmetrica sono ortogonali. \(\dim W_1=2\) (molteplicità algebrica uguale alla geometrica per le simmetriche), e una base di \(W_1\) non è ortogonale in generale: serve Gram-Schmidt.</div></div>
+
+<h2>Esempi (Parte C)</h2>
+<div class="esc" data-id="13.e.1"><div class="testo">Si dia un esempio di matrice ortogonale \(3\times3\) che non sia simmetrica. Si giustifichi.</div>
+<div class="sol">\(Q={{x_Q}}\), cioè il blocco \(\frac1{13}\begin{bmatrix}5&-12\\12&5\end{bmatrix}\) e un \(1\). Le colonne sono \(\frac1{13}(5,12,0)\), \(\frac1{13}(-12,5,0)\), \((0,0,1)\): norma \(\frac{25+144}{169}=1\), a due a due ortogonali (\(\frac{-60+60}{169}=0\)). Per la proposizione sulle matrici ortogonali \(Q\) è ortogonale, cioè \(Q^TQ=I\).
+Non è simmetrica: \(q_{12}=-\frac{12}{13}\neq\frac{12}{13}=q_{21}\).</div></div>
+
+<div class="esc" data-id="13.e.2"><div class="testo">Si dia un esempio di matrice \(2\times2\) diagonalizzabile ma non ortogonalmente diagonalizzabile. Si giustifichi.</div>
+<div class="sol">\(B={{eR_B}}\): ha autovalori distinti \(1\) e \(2\) (diagonalizzabile). Non è simmetrica (\(b_{12}\neq b_{21}\)), quindi per il teorema spettrale non è ortogonalmente diagonalizzabile. Verifica diretta: i suoi autovettori \((1,0)\) e \((1,1)\) non sono ortogonali, e gli autospazi sono rette, quindi ogni base di autovettori ha questi due vettori (a meno di multipli).</div></div>
+
+<div class="esc" data-id="13.e.3"><div class="testo">Si dia un esempio di matrice simmetrica con un autovalore doppio e due autovettori relativi a esso che non sono ortogonali. Si giustifichi.</div>
+<div class="sol">\(P={{x_P}}\) è simmetrica. \(\vv q_1={{x_q1}}\) e \(\vv q_2={{x_q2}}\) sono autovettori per \(\lambda=1\) (\(P\vv q_i=\vv q_i\)) e \(\langle\vv q_1,\vv q_2\rangle=1\neq0\).
+Non c'è contraddizione con il teorema spettrale: (ii) riguarda autovettori di autovalori <i>diversi</i> (qui l'altro autovalore è \(4\), con autovettore \((1,1,1)\), ortogonale a entrambi). Con Gram-Schmidt si ottiene \(\vv q_2-\frac12\vv q_1\), proporzionale a \({{x_qw}}\), che è ortogonale a \(\vv q_1\) ed è ancora un autovettore per \(1\).</div></div>
+</section>
