@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAL a piramide</title>
+<style>/*KATEX*/</style>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header class="top">
+  <a href="#home" class="logo">GAL a piramide</a>
+  <nav>
+    <a href="#home">Percorso</a>
+    <a href="#schede">Schede</a>
+    <a href="#dimostrazioni">Dimostrazioni</a>
+    <a href="#palestra">Palestra</a>
+    <a href="#esame">Esame</a>
+  </nav>
+</header>
+
+<main id="app">
+  <section id="v-home" class="view" hidden>
+    <h1>Geometria e Algebra Lineare</h1>
+    <p class="lead">Percorso di studio per l'esame (Politecnico di Milano, sezione del prof. P. Gumenyuk).
+      Ogni tappa usa solo ciò che è stato spiegato nelle precedenti.</p>
+    <p><a class="btn" id="continua" href="#">Continua da qui</a></p>
+    <ol class="percorso" id="percorso"></ol>
+    <div class="riquadri">
+      <a href="#schede" class="box"><b>Schede</b><span id="home-schede"></span></a>
+      <a href="#dimostrazioni" class="box"><b>Dimostrazioni</b><span id="home-dim"></span></a>
+      <a href="#palestra" class="box"><b>Palestra</b><span>esercizi e crocette di tutte le tappe</span></a>
+      <a href="#esame" class="box"><b>Esame</b><span>formato, simulazioni a tempo, errata</span></a>
+    </div>
+    <p class="piccolo">I progressi restano in questo browser (localStorage).
+      <button class="link" id="azzera">Azzera i progressi</button></p>
+  </section>
+
+  <section id="v-tappa" class="view" hidden>
+    <p class="briciole"><a href="#home">Percorso</a> › <span id="tappa-titolo"></span></p>
+    <div class="tabs" id="tappa-tabs"></div>
+    <div id="tappa-corpo"></div>
+    <p class="avanti"><a class="btn" id="tappa-avanti" href="#">Avanti</a></p>
+  </section>
+
+  <section id="v-schede" class="view" hidden>
+    <h1>Schede: definizioni ed enunciati</h1>
+    <p>Le schede che sbagli tornano subito; quelle giuste tornano dopo 1, 3, 7 e 16 giorni.</p>
+    <p><label>Tappe fino a <select id="schede-fino"></select></label>
+      <span id="schede-stato" class="piccolo"></span></p>
+    <div id="scheda"></div>
+  </section>
+
+  <section id="v-dimostrazioni" class="view" hidden>
+    <h1>Dimostrazioni</h1>
+    <p>Quattro gradini per ogni teorema: <b>0</b> leggere con il perché di ogni passo,
+      <b>1</b> riordinare i passi, <b>2</b> completare i passi mancanti, <b>3</b> scriverla da solo.
+      Il simbolo ⊛ indica i teoremi che il docente segna come possibili all'esame.</p>
+    <div id="dim-lista"></div>
+  </section>
+
+  <section id="v-dim" class="view" hidden>
+    <p class="briciole"><a href="#dimostrazioni">Dimostrazioni</a> › <span id="dim-titolo"></span></p>
+    <div class="tabs" id="dim-tabs"></div>
+    <div id="dim-corpo"></div>
+  </section>
+
+  <section id="v-palestra" class="view" hidden>
+    <h1>Palestra</h1>
+    <div class="filtri">
+      <label>Tappa <select id="f-tappa"></select></label>
+      <label>Tipo <select id="f-tipo">
+        <option value="ex">Esercizi</option><option value="mc">Crocette</option><option value="esc">Esempi (Parte C)</option>
+      </select></label>
+      <label>Gradino <select id="f-g">
+        <option value="">tutti</option><option>0</option><option>1</option><option>2</option><option>3</option><option>F</option><option>R</option>
+      </select></label>
+      <label>Stato <select id="f-stato">
+        <option value="">tutti</option><option value="nuovo">da fare</option><option value="ko">sbagliati</option><option value="ok">risolti</option>
+      </select></label>
+    </div>
+    <p id="palestra-n" class="piccolo"></p>
+    <div id="palestra-lista"></div>
+  </section>
+
+  <section id="v-esame" class="view" hidden>
+    <!--ESAME-->
+  </section>
+
+  <section id="v-sim" class="view" hidden>
+    <p class="briciole"><a href="#esame">Esame</a> › <span id="sim-titolo"></span></p>
+    <div class="timer" id="sim-timer"></div>
+    <div id="sim-corpo"></div>
+  </section>
+
+  <div id="sorgenti" hidden>
+<!--TAPPE-->
+  </div>
+</main>
+
+<script>const META = /*META*/;</script>
+<script>/*APP*/</script>
+</body>
+</html>
