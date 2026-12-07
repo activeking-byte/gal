@@ -120,20 +120,28 @@ La parte lineare sparisce, e \(S\) è simmetrica rispetto a \(\vv x_0\): \(\vv x
 </table></div>
 <p class="dim-titolo">Dimostrazione</p>
 <ol class="dim">
-<li>Caso I: nelle coordinate \(\vv z\) l'equazione è \(\lambda_1z_1^2+\lambda_2z_2^2+\tilde c=0\).
-<span class="why">Forma canonica metrica (proposizione precedente).</span></li>
-<li>Se \(\lambda_1\lambda_2&gt;0\), \(\lambda_1z_1^2+\lambda_2z_2^2\) ha il segno comune dei \(\lambda_i\) o è \(0\). Vale \(-\tilde c\) solo se \(-\tilde c\) ha quel segno o è nullo: se \(\tilde c\) ha il segno dei \(\lambda_i\), nessuna soluzione (Ia); se \(\tilde c=0\), solo \(\vv z=\vv0\) (Ib); altrimenti \(\frac{z_1^2}{-\tilde c/\lambda_1}+\frac{z_2^2}{-\tilde c/\lambda_2}=1\), un'ellisse (Ic).
-<span class="why">Somma di quadrati con coefficienti dello stesso segno: non ha il segno opposto, ed è nulla solo nell'origine.</span></li>
-<li>Se \(\lambda_1\lambda_2&lt;0\): con \(\tilde c=0\), \(\lambda_1z_1^2=-\lambda_2z_2^2\) cioè \(z_2=\pm\sqrt{|\lambda_1/\lambda_2|}\,z_1\) (Id); con \(\tilde c\neq0\), \(\frac{z_1^2}{-\tilde c/\lambda_1}+\frac{z_2^2}{-\tilde c/\lambda_2}=1\) con un denominatore negativo: iperbole (Ie).
-<span class="why">Uno dei due termini quadratici è positivo e l'altro negativo; con \(\tilde c=0\) i due sono uguali in valore assoluto.</span></li>
-<li>Caso II: nelle coordinate \(\vv z=Q^T\vv x\) (\(\vv u_1\) di autovalore \(\lambda_1\), \(\vv u_2\in\ker A\)) con \(\vv b'=Q^T\vv b\): \(\lambda_1z_1^2+2b'_1z_1+2b'_2z_2+c=0\).
-<span class="why">\(Q\) conserva il prodotto scalare: \(\langle\vv x,\vv b\rangle=\langle\vv z,Q^T\vv b\rangle\) e \(\langle\vv x,A\vv x\rangle=\lambda_1z_1^2\).</span></li>
-<li>Il sistema \(A\vv x=-\vv b\) è \(\lambda_1z_1=-b'_1\), \(0=-b'_2\): S è a centro se e solo se \(b'_2=0\), cioè \(\vv b\perp\vv u_2\).
-<span class="why">Il sistema nelle coordinate \(\vv z\) ha una riga nulla a sinistra, compatibile solo con termine noto nullo.</span></li>
-<li>Se \(b'_2=0\): con \(\tilde z_1=z_1+b'_1/\lambda_1\), \(\lambda_1\tilde z_1^2+\tilde c=0\), \(\tilde c=c-b_1'^2/\lambda_1\). Se \(\tilde c=0\): \(\tilde z_1=0\), una retta; se \(\tilde c\) ha il segno di \(\lambda_1\): vuota; altrimenti \(\tilde z_1=\pm\sqrt{|\tilde c/\lambda_1|}\), due rette parallele (IIa).
-<span class="why">Si completa il quadrato; \(\tilde z_1\) differisce da \(z_1\) per una traslazione.</span></li>
-<li>Se \(b'_2\neq0\): con \(\tilde z_2:=z_2+\frac{c-b_1'^2/\lambda_1}{2b'_2}\) l'equazione è \(\lambda_1\tilde z_1^2+2b'_2\tilde z_2=0\), cioè \(\tilde z_2=-\frac{\lambda_1}{2b'_2}\tilde z_1^2\): una parabola (IIb).
-<span class="why">Un'altra traslazione assorbe il termine noto nel termine lineare in \(z_2\), che ora ha coefficiente non nullo.</span></li>
+<li>Caso I: scegliendo un nuovo riferimento cartesiano (centro in \(\vv x_0\), assi lungo una base ortonormale di autovettori) l'equazione è \(\lambda_1z_1^2+\lambda_2z_2^2+\tilde c=0\), con \(\lambda_1,\lambda_2\neq0\).
+<span class="why">Forma canonica metrica per \(A\) invertibile (proposizione precedente).</span></li>
+<li>Ia: se \(\tilde c\neq0\) e \(\lambda_1,\lambda_2,\tilde c\) hanno tutti lo stesso segno, \(\lambda_1z_1^2+\lambda_2z_2^2+\tilde c\) è somma di termini dello stesso segno e non si annulla mai: \(S=\emptyset\).
+<span class="why">Un quadrato è \(\ge0\), quindi ogni addendo ha il segno comune e non nullo di \(\tilde c\).</span></li>
+<li>Ib: se \(\tilde c=0\) e \(\lambda_1,\lambda_2\) hanno lo stesso segno, \(\lambda_1z_1^2+\lambda_2z_2^2=0\) solo per \(z_1=z_2=0\): \(S\) è l'unico punto, il centro.
+<span class="why">Somma di due termini dello stesso segno è nulla solo se entrambi lo sono.</span></li>
+<li>Restano due sottocasi con \(\lambda_1,\lambda_2\) di segno opposto. Senza perdita di generalità \(\lambda_1&gt;0\), \(\lambda_2&lt;0\), \(\tilde c\le0\).
+<span class="why">Se \(\tilde c&gt;0\) si moltiplica l'equazione per \(-1\); se \(\lambda_1&lt;0&lt;\lambda_2\) si scambiano \(z_1\) e \(z_2\).</span></li>
+<li>Ic: se \(\lambda_1,\lambda_2\) hanno lo stesso segno e \(\tilde c\neq0\) è di segno opposto, dividendo per \(-\tilde c\) e ponendo \(w_i=\sqrt{|\lambda_i/\tilde c|}\,z_i\) si ottiene \(w_1^2+w_2^2-1=0\), la circonferenza unitaria nel piano \((w_1,w_2)\). Tornando alle coordinate \(\vv z\), \(S\) è un'ellisse di semiassi \(\sqrt{|\tilde c/\lambda_1|}\), \(\sqrt{|\tilde c/\lambda_2|}\).
+<span class="why">È una dilatazione degli assi: manda la circonferenza unitaria nell'ellisse (circonferenza se \(\lambda_1=\lambda_2\)).</span></li>
+<li>Id: se \(\lambda_1&gt;0&gt;\lambda_2\) e \(\tilde c=0\), l'equazione è \(\lambda_1z_1^2=-\lambda_2z_2^2\), cioè \(|\lambda_1|z_1^2=|\lambda_2|z_2^2\), e quindi \(S\) è l'unione delle rette \(z_2=\pm\sqrt{|\lambda_1/\lambda_2|}\,z_1\) (incidenti nel centro). La conclusione è la stessa se \(\lambda_1&lt;0&lt;\lambda_2\).
+<span class="why">Si estrae la radice da entrambi i membri, che sono quadrati: due scelte di segno, due rette.</span></li>
+<li>Ie: se \(\lambda_1&gt;0&gt;\lambda_2\) e \(\tilde c&lt;0\), con \(\alpha:=\sqrt{|\tilde c/\lambda_1|}\), \(\beta:=\sqrt{|\tilde c/\lambda_2|}\) l'equazione si scrive \(z_1=\pm\alpha\sqrt{1+(z_2/\beta)^2}\). Per \(u\) grande \(\sqrt{1+u^2}=|u|\sqrt{1+1/u^2}\approx|u|+\frac1{2|u|}\), quindi \(S\) è l'unione di due rami di iperbole, con asintoti le rette dell'equazione di Id.
+<span class="why">Il termine \(1/(2|u|)\) tende a \(0\): i rami si avvicinano a \(z_1=\pm(\alpha/\beta)z_2\), le rette ottenute per \(\tilde c=0\).</span></li>
+<li>Caso II: \(A\neq0\) (altrimenti l'equazione non sarebbe di secondo grado) e non è invertibile, quindi un autovalore \(\lambda:=\lambda_1\) è non nullo e l'altro è nullo.
+<span class="why">Per definizione di conica \(A\neq0\); \(\det A=0\) significa che \(0\) è autovalore.</span></li>
+<li>IIa: se \(S\) è a centro, spostando l'origine in un centro e passando a una base ortonormale di autovettori l'equazione è \(\lambda\tilde z_1^2+\tilde c=0\). Se \(\tilde c=0\): \(S\) è la retta \(\tilde z_1=0\). Se \(\tilde c\lambda&gt;0\): \(S=\emptyset\). Se \(\tilde c\lambda&lt;0\): \(S\) è l'unione delle rette parallele \(\tilde z_1=\pm\sqrt{|\tilde c/\lambda|}\).
+<span class="why">Rispetto a un centro non compare il termine lineare; nella variabile \(z_2\) il coefficiente è nullo, quindi l'equazione non dipende da \(z_2\) e dà rette parallele a \(\ker A\).</span></li>
+<li>IIb: se \(S\) non è a centro, in una base ortonormale \(\{\vv u_1,\vv u_2\}\) di autovettori (\(\vv u_2\in\ker A\)) l'equazione è \(\lambda z_1^2+2b'_1z_1+2b'_2z_2+c=0\), con \((b'_1,b'_2)=Q^T\vv b\). Con \(\tilde z_1:=z_1+b'_1/\lambda\), \(\tilde z_2:=z_2\) diventa \(\lambda\tilde z_1^2+2b'_2\tilde z_2+\tilde c=0\), \(\tilde c=c-b_1'^2/\lambda\).
+<span class="why">Si completa il quadrato in \(z_1\); è una traslazione.</span></li>
+<li>Poiché \(S\) non è a centro, \(b'_2\neq0\): il sistema \(A\vv x=-\vv b\) in coordinate \(\vv z\) ha la seconda equazione \(0=-b'_2\), compatibile solo se \(b'_2=0\). Quindi \(\tilde z_2=-\frac{\tilde c}{2b'_2}-\frac{\lambda}{2b'_2}\tilde z_1^2\): una parabola.
+<span class="why">Si risolve rispetto a \(\tilde z_2\), che ha coefficiente non nullo; \(\tilde c/(2b'_2)\) è una costante (una traslazione lungo \(\tilde z_2\)).</span></li>
 </ol>
 <ul class="falsi"><li data-perche="\(\lambda_1\lambda_2&gt;0\) non basta: serve il segno di \(\tilde c\). Con \(\tilde c\) dello stesso segno degli autovalori l'insieme è vuoto (es. \(x^2+y^2+1=0\)).">Se \(\det A&gt;0\) la conica è sempre un'ellisse.</li></ul></div>
 

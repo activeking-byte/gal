@@ -135,15 +135,7 @@ Per la proposizione precedente, gli autovalori di \(A\) sono le radici di \(p\).
 
 <div class="thm" id="t-triangolari" data-tipo="prop" data-req="d-pol-caratteristico t-laplace"><span class="nome">Autovalori di una matrice triangolare</span>
 <div class="enunciato">Se \(A\) è triangolare (alta o bassa), i suoi autovalori sono gli elementi sulla diagonale principale.</div>
-<p class="dim-titolo">Dimostrazione</p>
-<ol class="dim">
-<li>Se \(A\) è triangolare, anche \(A-\lambda I\) lo è, con elementi diagonali \(a_{11}-\lambda,\dots,a_{nn}-\lambda\).
-<span class="why">Sottrarre \(\lambda I\) cambia solo la diagonale e lascia nulli gli elementi sopra (o sotto) di essa.</span></li>
-<li>Il determinante di una matrice triangolare è il prodotto degli elementi diagonali: \(p(\lambda)=(a_{11}-\lambda)\cdots(a_{nn}-\lambda)\).
-<span class="why">Sviluppo di Laplace lungo la prima colonna (o riga), ripetuto: ogni volta resta un solo termine non nullo.</span></li>
-<li>Le radici di \(p\) sono \(a_{11},\dots,a_{nn}\): sono gli autovalori di \(A\).
-<span class="why">Gli autovalori sono le radici del polinomio caratteristico.</span></li>
-</ol>
+<p class="senza">Senza dimostrazione negli appunti. Il docente lo osserva dopo l'esempio \(A=\begin{bmatrix}2&1&1\\0&3&0\\0&0&-1\end{bmatrix}\): \(p(\lambda)=(2-\lambda)(3-\lambda)(-1-\lambda)\), perché la matrice \(A-\lambda I\) è triangolare, e ne conclude che per ogni matrice triangolare (alta o bassa) gli autovalori sono gli elementi sulla diagonale principale.</p>
 <ul class="falsi"><li data-perche="Gli autovalori NON sono invarianti per MEG: le operazioni elementari cambiano gli autovalori. Il fatto vale per una matrice che è già triangolare, non per quella ridotta.">Si riduce \(A\) a scala con il MEG e gli autovalori di \(A\) sono gli elementi diagonali della matrice ridotta.</li></ul></div>
 
 <div class="qq" data-id="q10-triang"><div class="d">Autovalori di \(A={{autovalori.c_T}}\)?</div>

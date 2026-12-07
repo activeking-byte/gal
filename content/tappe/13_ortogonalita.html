@@ -250,19 +250,7 @@ Siano \(\vv u,\vv v\) due vettori dello spazio euclideo tridimensionale. Il <i>p
 <div class="thm" id="t-proprieta-vettoriale" data-tipo="prop" data-req="d-prodotto-vettoriale t-laplace t-det-invertibilita"><span class="nome">Proprietà del prodotto vettoriale</span>
 <div class="enunciato">Per \(\vv u,\vv v,\vv z\in\R^3\), con \(D(\vv z,\vv u,\vv v)\) il determinante della matrice con righe \(\vv z^T,\vv u^T,\vv v^T\):
 (i) \(\langle\vv u\times\vv v,\vv z\rangle=D(\vv z,\vv u,\vv v)\); (ii) \(\vv u\times\vv v\perp\vv u,\vv v\); (iii) \(\vv v\times\vv u=-\vv u\times\vv v\); (iv) \(\vv u\times\vv v=\vv0\) se e solo se \(\vv u,\vv v\) sono linearmente dipendenti.</div>
-<p class="dim-titolo">Dimostrazione</p>
-<ol class="dim">
-<li>(i) Con \(\vv u=(u_1,u_2,u_3)\), \(\vv v=(v_1,v_2,v_3)\), lo sviluppo sulla prima riga dà \(D=z_1(u_2v_3-u_3v_2)-z_2(u_1v_3-u_3v_1)+z_3(u_1v_2-u_2v_1)\), cioè \(\langle\vv z,\vv u\times\vv v\rangle\).
-<span class="why">È lo sviluppo di Laplace sulla prima riga: i cofattori sono i minori \(2\times2\) con i segni \(+,-,+\) della formula analitica.</span></li>
-<li>(ii) Con \(\vv z=\vv u\) (o \(\vv z=\vv v\)) la matrice ha due righe uguali: \(\langle\vv u\times\vv v,\vv u\rangle=0\).
-<span class="why">Righe dipendenti: rango minore di \(3\), determinante nullo.</span></li>
-<li>(iii) \(D(\vv z,\vv v,\vv u)=-D(\vv z,\vv u,\vv v)\) per ogni \(\vv z\), cioè \(\langle\vv v\times\vv u+\vv u\times\vv v,\vv z\rangle=0\) per ogni \(\vv z\); con \(\vv z\) uguale a quel vettore si ha \(\vv v\times\vv u+\vv u\times\vv v=\vv0\).
-<span class="why">Lo scambio di due righe cambia il segno del determinante; un vettore ortogonale a se stesso è nullo.</span></li>
-<li>(iv) Se \(\vv u,\vv v\) sono dipendenti, \(D(\vv z,\vv u,\vv v)=0\) per ogni \(\vv z\), quindi \(\vv u\times\vv v\) è ortogonale a ogni \(\vv z\) e dunque nullo.
-<span class="why">Righe dipendenti danno determinante nullo; si sceglie \(\vv z=\vv u\times\vv v\).</span></li>
-<li>Se \(\vv u,\vv v\) sono indipendenti, si completano a una base \(\{\vv u,\vv v,\vv z\}\) di \(\R^3\): \(D(\vv z,\vv u,\vv v)\neq0\), quindi \(\vv u\times\vv v\neq\vv0\).
-<span class="why">Tre righe indipendenti: matrice invertibile, determinante non nullo; e vale (i).</span></li>
-</ol>
+<p class="senza">Senza dimostrazione negli appunti. Il prodotto vettoriale è definito geometricamente (lunghezza, ortogonalità, orientazione) e la formula con il determinante è data senza giustificarla; queste proprietà si leggono dalla definizione e dalle proprietà del determinante.</p>
 <ul class="falsi"><li data-perche="Lo scambio delle righe del determinante cambia il segno: il prodotto vettoriale è anticommutativo, non commutativo.">\(\vv u\times\vv v=\vv v\times\vv u\), perché il prodotto di numeri è commutativo.</li></ul></div>
 
 <div class="note"><b>Due usi geometrici.</b> L'area del triangolo di lati \(\vv u,\vv v\) è \(\tfrac12\|\vv u\times\vv v\|\). Un vettore direzione della retta ortogonale al piano generato da \(\vv w_1,\vv w_2\) è \(\vv w_1\times\vv w_2\)

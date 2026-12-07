@@ -86,6 +86,31 @@ def calc():
     assert q1 == p1 - p2
     assert dimsum(M.hstack(p1, p2), M.hstack(q1, q2)) == 3
 
+    # ---- Capire: complemento ortogonale di un piano di R^3 (appunti p. 70-73)
+    o1, o2 = M([1, 0, 2]), M([0, 1, -1])
+    Ao = M.hstack(o1, o2).T  # i generatori scritti come righe
+    on = Ao.nullspace()
+    assert len(on) == 1 and 3 - Ao.rank() == 1  # dim W^perp = n - dim W
+    on = clear(on[0])
+    on = on if on[0] > 0 else -on
+    assert list(on) == [2, -1, -1]
+    assert (o1.T * on)[0] == 0 and (o2.T * on)[0] == 0
+    # equazione cartesiana di W: i coefficienti sono le coordinate di un vettore ortogonale
+    xs, ys, zs = sp.symbols('x y z')
+    assert sp.expand((M([xs, ys, zs]).T * on)[0] - (2 * xs - ys - zs)) == 0
+    assert M.hstack(o1, o2, on).det() != 0  # W + W^perp = R^3, somma diretta
+    R['o_w1'], R['o_w2'], R['o_A'], R['o_n'] = vec(*o1), vec(*o2), L(Ao), vec(*on)
+
+    # ---- Capire: K^n + ... + K^n (m volte) isomorfo a M(n,m): (x1,..,xm) -> [x1|...|xm]
+    nn, mm = 2, 3
+    imgs = []
+    for j in range(mm):
+        for i in range(nn):
+            X = [sp.zeros(nn, 1) for _ in range(mm)]
+            X[j][i] = 1
+            imgs.append(list(M.hstack(*X)))
+    assert M(imgs).rank() == nn * mm
+
     # ---- Vedere 1: R^4, W1 = span{a1,a2}, W2 = span{b1,b2}
     a1, a2 = M([1, 0, 1, 2]), M([0, 1, 1, 1])
     b1, b2 = M([1, 1, 2, 3]), M([0, 0, 1, 0])
