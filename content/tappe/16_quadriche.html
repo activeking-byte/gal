@@ -12,8 +12,8 @@ Per \(n=3\) si parla di <i>superficie quadriche</i>; per \(n=2\) di <i>coniche</
 <div class="qq" data-id="q16-A-nonnulla"><div class="d">Perché si chiede \(A\neq[0]\)?</div>
 <div class="r">Se \(A=[0]\) l'equazione è \(2\langle\vv x,\vv b\rangle+c=0\), di primo grado: un iperpiano (o l'insieme vuoto, o tutto \(\R^n\)), non una quadrica.</div></div>
 
-<p><b>Esempio.</b> \(x^2+y^2+z^2+2(x-z)-2=0\) ha \(A=I_3\), \(\vv b={{quadriche.c_sf_b}}\), \(c=-2\). Completando i quadrati diventa \((x+1)^2+y^2+(z-1)^2=4\):
-la sfera di centro \({{quadriche.c_sf_x0}}\) e raggio \(2\).</p>
+<p><b>Esempio.</b> \(x^2+y^2+z^2-4x+2y-4=0\) ha \(A=I_3\), \(\vv b={{quadriche.c_sf_b}}\), \(c=-4\). Completando i quadrati diventa \((x-2)^2+(y+1)^2+z^2=9\):
+la sfera di centro \({{quadriche.c_sf_x0}}\) e raggio \(3\).</p>
 <p>Una quadrica può ridursi a un punto (\(x^2+y^2+z^2=0\)) o essere vuota (\(x^2+y^2+z^2+1=0\)). Le quadriche non vuote di \(\R^2\) sono
 sezioni di un cono con un piano: ellisse (o circonferenza, o punto), iperbole (o due rette incidenti), parabola (o due rette parallele).</p>
 
@@ -93,12 +93,12 @@ La parte lineare sparisce, e \(S\) è simmetrica rispetto a \(\vv x_0\): \(\vv x
 <ul class="falsi"><li data-perche="Il cambio \(w_i=\sqrt{|\lambda_i/\tilde c|}\,z_i\) dilata gli assi in modo diverso: non è un'isometria. Cambia le lunghezze dei semiassi, quindi vale solo per la classificazione affine.">La forma affine \(w_1^2+w_2^2=1\) vale anche per la classificazione metrica: ogni ellisse è metricamente una circonferenza.</li>
 <li data-perche="Il centro risolve \(A\vv x_0=-\vv b\), con il segno meno: \(\vv x_0=-A^{-1}\vv b\). Per \(x^2+2x\) il centro è \(-1\), non \(+1\).">Il centro è \(\vv x_0=A^{-1}\vv b\).</li></ul></div>
 
-<div class="qq" data-id="q16-xy"><div class="d">Trova le forme canoniche metrica e affine di \(xy=1\).</div>
-<div class="r">È già centrata (\(\vv b=\vv0\), centro \(\vv0\), \(\tilde c=-1\)). \(A={{quadriche.c_xy_A}}\) ha autovalori \({{quadriche.c_xy_ev}}\); con la base ortonormale \(\{\frac1{\sqrt2}(1,-1),\frac1{\sqrt2}(1,1)\}\) (colonne di \(Q={{quadriche.c_xy_Q}}\) in ordine di autovalore) si ha
-\(x=\frac1{\sqrt2}(z_1+z_2)\), \(y=\frac1{\sqrt2}(z_2-z_1)\) e \(xy=\frac12z_2^2-\frac12z_1^2\). Forma metrica: \(\frac12z_2^2-\frac12z_1^2-1=0\). Con \(w_1=z_2/\sqrt2\), \(w_2=z_1/\sqrt2\): \(w_1^2-w_2^2-1=0\), forma affine dell'iperbole.</div></div>
+<div class="qq" data-id="q16-xy"><div class="d">Trova le forme canoniche metrica e affine di \(xy=4\).</div>
+<div class="r">È già centrata (\(\vv b=\vv0\), centro \(\vv0\), \(\tilde c=-4\)). \(A={{quadriche.c_xy_A}}\) ha autovalori \({{quadriche.c_xy_ev}}\); con la base ortonormale \(\{\frac1{\sqrt2}(1,-1),\frac1{\sqrt2}(1,1)\}\) (colonne di \(Q={{quadriche.c_xy_Q}}\) in ordine di autovalore) si ha
+\(x=\frac1{\sqrt2}(z_1+z_2)\), \(y=\frac1{\sqrt2}(z_2-z_1)\) e \(xy=\frac12z_2^2-\frac12z_1^2\). Forma metrica: \(\frac12z_2^2-\frac12z_1^2-4=0\). Con \(w_1=z_2/(2\sqrt2)\), \(w_2=z_1/(2\sqrt2)\): \(w_1^2-w_2^2-1=0\), forma affine dell'iperbole.</div></div>
 
 <div class="qq" data-id="q16-semiassi"><div class="d">Come si leggono i semiassi di un ellissoide dalla forma canonica metrica?</div>
-<div class="r">Da \(\lambda_1z_1^2+\lambda_2z_2^2+\lambda_3z_3^2+\tilde c=0\) con tutti i \(\lambda_i\) dello stesso segno opposto a \(\tilde c\): i semiassi sono \(\sqrt{|\tilde c/\lambda_i|}\), lungo gli autovettori. Esempio: \(57x^2+43y^2+48xy+50z^2=900\) ha \(A={{quadriche.c_el_A}}\), autovalori \(25,50,75\), semiassi \(\sqrt{900/25}=6\), \(\sqrt{900/50}=3\sqrt2\), \(\sqrt{900/75}=2\sqrt3\).</div></div>
+<div class="r">Da \(\lambda_1z_1^2+\lambda_2z_2^2+\lambda_3z_3^2+\tilde c=0\) con tutti i \(\lambda_i\) dello stesso segno opposto a \(\tilde c\): i semiassi sono \(\sqrt{|\tilde c/\lambda_i|}\), lungo gli autovettori. Esempio: \(13x^2+13y^2-10xy+16z^2=144\) ha \(A={{quadriche.c_el_A}}\), autovalori \(8,16,18\), semiassi \(\sqrt{144/8}=3\sqrt2\), \(\sqrt{144/16}=3\), \(\sqrt{144/18}=2\sqrt2\).</div></div>
 
 <h2>Classificazione delle coniche</h2>
 <div class="thm" id="t-classificazione-coniche" data-tipo="teo" data-req="t-forma-canonica d-autovalore"><span class="nome">Classificazione delle coniche</span>
@@ -144,8 +144,8 @@ La parte lineare sparisce, e \(S\) è simmetrica rispetto a \(\vv x_0\): \(\vv x
 Nel caso IIb, nelle coordinate \(\tilde{\vv z}\) la parabola è \(\tilde z_2=-\frac{\lambda_1}{2b'_2}\tilde z_1^2\). L'<i>asse</i> è la retta \(\tilde z_1=0\): parallela a \(\ker A\), cioè
 \(\{\vv x:\ \langle\vv u_1,\vv x\rangle+\langle\vv u_1,\vv b\rangle/\lambda_1=0\}\). Il <i>vertice</i> è il punto in cui l'asse incontra la parabola, \(\tilde{\vv z}=\vv0\).</div>
 
-<p><b>Esempio.</b> \((x-y)^2+x+2y=0\): \(A={{quadriche.c_par_A}}\), \(\vv b={{quadriche.c_par_b}}\). Autovalore \(2\) con \(\vv u_1=\frac1{\sqrt2}(1,-1)\), nucleo \(\span\{(1,1)\}\); \(\langle\vv b,(1,1)\rangle=\frac32\neq0\): parabola.
-Asse: \(\frac{x-y}{\sqrt2}+\frac{\langle\vv u_1,\vv b\rangle}{2}=0\), cioè \(y=x-\frac14\). Sostituendo nell'equazione: \(\frac1{16}+3x-\frac12=0\), vertice \({{quadriche.c_par_V}}\).</p>
+<p><b>Esempio.</b> \((x-y)^2+4x-2y=0\): \(A={{quadriche.c_par_A}}\), \(\vv b={{quadriche.c_par_b}}\). Autovalore \(2\) con \(\vv u_1=\frac1{\sqrt2}(1,-1)\), nucleo \(\span\{(1,1)\}\); \(\langle\vv b,(1,1)\rangle=1\neq0\): parabola.
+Asse: \(\frac{x-y}{\sqrt2}+\frac{\langle\vv u_1,\vv b\rangle}{2}=0\), cioè \(y=x+\frac32\). Sostituendo nell'equazione: \(\frac94+4x-2x-3=0\), vertice \({{quadriche.c_par_V}}\).</p>
 <div class="qq" data-id="q16-asse"><div class="d">Perché l'asse è parallelo a \(\ker A\) e non a \(\vv u_1\)?</div>
 <div class="r">L'asse è \(\tilde z_1=0\), cioè \(z_1\) costante: \(\vv u_1\) è la direzione in cui \(z_1\) varia (perpendicolare all'asse), mentre lungo \(\vv u_2\in\ker A\) \(z_1\) non cambia. La parabola è simmetrica rispetto a questa retta (\(\tilde z_1\mapsto-\tilde z_1\)).</div></div>
 
