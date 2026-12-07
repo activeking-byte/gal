@@ -1,0 +1,223 @@
+<!--meta {"id":"spazi","n":3,"t":"Invertibilità del prodotto, spazi vettoriali, sottospazi, span","fonte":"Lezione 3 · ALG §1.3, §§4.1-4.2","req":["matrici"]}-->
+<section data-tappa="capire">
+<h2>Invertibilità del prodotto</h2>
+<div class="thm" id="t-inv-prodotto" data-tipo="teo" data-star data-req="t-invertibilita t-prop-prodotto"><span class="nome">Invertibilità del prodotto</span>
+<div class="enunciato">Siano \(A\) e \(B\) matrici quadrate dello stesso ordine. Allora \(AB\) è invertibile se e solo se sia \(A\) che \(B\)
+sono invertibili, e in tal caso \((AB)^{-1}=B^{-1}A^{-1}\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Necessità. Supponiamo \(AB\) invertibile e poniamo \(C:=(AB)^{-1}\). Allora \(I=(AB)C=A(BC)\).
+<span class="why">Definizione di inversa, poi proprietà associativa.</span></li>
+<li>Quindi \(A\) è invertibile e \(A^{-1}=BC\).
+<span class="why">Condizioni di invertibilità, (ii)⇒(i): basta un'inversa destra.</span></li>
+<li>Similmente \(I=C(AB)=(CA)B\), quindi anche \(B\) è invertibile e \(B^{-1}=CA\).
+<span class="why">Stesso teorema, (iii)⇒(i): basta un'inversa sinistra.</span></li>
+<li>Formula: \(B^{-1}A^{-1}=(CA)A^{-1}=C(AA^{-1})=CI=C=(AB)^{-1}\).
+<span class="why">Si moltiplica a destra per \(A^{-1}\) l'uguaglianza \(B^{-1}=CA\) e si usa l'associatività.</span></li>
+<li>Sufficienza. Se \(A\) e \(B\) sono invertibili, \((B^{-1}A^{-1})(AB)=B^{-1}(A^{-1}A)B=B^{-1}IB=B^{-1}B=I\).
+<span class="why">Associatività; \(A^{-1}A=I\) e \(I\) neutro.</span></li>
+<li>Per le condizioni di invertibilità \(AB\) è invertibile (con inversa \(B^{-1}A^{-1}\)).
+<span class="why">(iii)⇒(i): \(B^{-1}A^{-1}\) è un'inversa sinistra di \(AB\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="L'ordine si inverte: (AB)⁻¹ = B⁻¹A⁻¹, e il prodotto non è commutativo.">Se \(A\), \(B\) sono invertibili, \((A^{-1}B^{-1})(AB)=I\).</li></ul></div>
+
+<div class="pq"><b>PERCHÉ l'ordine si inverte?</b> Per annullare \(AB\) bisogna togliere prima la matrice più vicina:
+\(B^{-1}\) si appoggia a \(B\) solo se \(A^{-1}\) ha già annullato \(A\). Come togliersi calze e scarpe: in ordine inverso.</div>
+
+<div class="qq" data-id="q03-inv-prod"><div class="d">Nella necessità, quale teorema serve per dire che \(A\) è invertibile sapendo solo che \(A(BC)=I\)?</div>
+<div class="r">Le condizioni di invertibilità, (ii)⇒(i): per una matrice quadrata basta un'inversa destra. Senza quel teorema
+si saprebbe solo \(A(BC)=I\), non \((BC)A=I\).</div></div>
+
+<h2>Vettori in geometria</h2>
+<p>Un <i>segmento orientato</i> \(\overrightarrow{AB}\) (vettore applicato) è una coppia ordinata di punti. Due segmenti orientati sono
+<i>equivalenti</i> se hanno stessa lunghezza, direzione e verso; un <i>vettore libero</i> è una classe di equivalenza di segmenti
+orientati. Sui vettori liberi si definiscono la somma (regola del parallelogramma) e il prodotto per un numero reale.
+Le loro proprietà sono il modello della definizione seguente.</p>
+
+<h2>Spazi vettoriali</h2>
+<div class="def" id="d-spazio-vettoriale" data-req="d-somma-matrici"><span class="nome">Spazio vettoriale su \(\K\)</span>
+Un insieme \(V\neq\emptyset\) con una somma \(V\times V\to V\) e un prodotto per scalari \(\K\times V\to V\) è uno
+<i>spazio vettoriale su \(\K\)</i> se per ogni \(\vv u,\vv v,\vv w\in V\) e \(\lambda,\mu\in\K\):
+(i) \(\vv u+\vv v=\vv v+\vv u\); (ii) \((\vv u+\vv v)+\vv w=\vv u+(\vv v+\vv w)\);
+(iii) esiste \(\vv 0\in V\) con \(\vv v+\vv0=\vv v\); (iv) per ogni \(\vv v\) esiste \(-\vv v\) con \(\vv v+(-\vv v)=\vv0\);
+(v) \(\lambda(\vv u+\vv v)=\lambda\vv u+\lambda\vv v\); (vi) \((\lambda+\mu)\vv v=\lambda\vv v+\mu\vv v\);
+(vii) \((\lambda\mu)\vv v=\lambda(\mu\vv v)\); (viii) \(1\vv v=\vv v\).</div>
+
+<div class="esempio"><b>Esempi.</b> \(\K^n\); i vettori liberi del piano e dello spazio; \(\M_\K(m,n)\); le funzioni \(S\to\K\) con
+le operazioni punto per punto; le successioni; i polinomi.</div>
+
+<div class="def" id="d-sottospazio" data-req="d-spazio-vettoriale"><span class="nome">Sottospazio vettoriale</span>
+Un sottoinsieme \(W\subset V\) è un <i>sottospazio</i> di \(V\) se \(W\neq\emptyset\) ed è chiuso rispetto alle operazioni:
+(i) \(\vv u,\vv v\in W\Rightarrow\vv u+\vv v\in W\); (ii) \(\vv v\in W,\ \lambda\in\K\Rightarrow\lambda\vv v\in W\).</div>
+
+<div class="note">Ogni sottospazio contiene \(\vv 0\): preso \(\vv v\in W\), per (ii) \(0\vv v=\vv0\in W\). Quindi il primo controllo
+è sempre "\(\vv0\in W\)?": se no, \(W\) non è un sottospazio. \(\{\vv0\}\) è il <i>sottospazio banale</i>.</div>
+
+<div class="qq" data-id="q03-piano"><div class="d">Il piano \(ax+by+cz=d\) di \(\R^3\) è un sottospazio. Per quali \(d\)?</div>
+<div class="r">Solo per \(d=0\). Se \(d\neq0\), \(\vv0\) non soddisfa l'equazione. Se \(d=0\) le soluzioni sono chiuse per somma e
+prodotto per scalari (l'equazione è lineare omogenea).</div></div>
+
+<div class="qq" data-id="q03-sfera"><div class="d">\(W=\{(x,y,z): x^2+y^2+z^2\le1\}\) contiene \(\vv0\). È un sottospazio di \(\R^3\)?</div>
+<div class="r">No: \(\vv e_1\in W\) ma \(2\vv e_1\notin W\) (non è chiuso per il prodotto per scalari). Contenere \(\vv0\) è necessario,
+non sufficiente.</div></div>
+
+<h2>Combinazioni lineari e span</h2>
+<div class="def" id="d-comb-lineare" data-req="d-spazio-vettoriale"><span class="nome">Combinazione lineare</span>
+Dati \(\vv v_1,\dots,\vv v_n\in V\) e \(\alpha_1,\dots,\alpha_n\in\K\), il vettore \(\vv w=\alpha_1\vv v_1+\dots+\alpha_n\vv v_n\)
+si dice <i>combinazione lineare</i> di \(\vv v_1,\dots,\vv v_n\) con coefficienti \(\alpha_1,\dots,\alpha_n\).</div>
+
+<div class="thm" id="t-span" data-tipo="prop" data-req="d-comb-lineare d-sottospazio"><span class="nome">Lo span è un sottospazio</span>
+<div class="enunciato">Sia \(V\) uno spazio vettoriale su \(\K\) e siano \(\vv v_1,\dots,\vv v_n\in V\). L'insieme
+\(W:=\{\alpha_1\vv v_1+\dots+\alpha_n\vv v_n:\ \alpha_1,\dots,\alpha_n\in\K\}\) è un sottospazio di \(V\), detto
+<i>sottospazio generato</i> (o span lineare) e indicato con \(\span\{\vv v_1,\dots,\vv v_n\}\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>\(W\neq\emptyset\): \(\vv0=0\vv v_1+\dots+0\vv v_n\in W\).
+<span class="why">Si scelgono tutti i coefficienti nulli.</span></li>
+<li>Siano \(\vv u=\sum\alpha_j\vv v_j\) e \(\vv v=\sum\beta_j\vv v_j\) in \(W\). Allora \(\vv u+\vv v=\sum(\alpha_j+\beta_j)\vv v_j\in W\).
+<span class="why">Proprietà commutativa, associativa e distributiva (vi) dello spazio vettoriale.</span></li>
+<li>Per \(\lambda\in\K\): \(\lambda\vv u=\sum(\lambda\alpha_j)\vv v_j\in W\).
+<span class="why">Proprietà (v) e (vii).</span></li>
+</ol></div>
+
+<div class="qq" data-id="q03-omogeneo"><div class="d">Le soluzioni di \(A\vv x=\vv0\) formano un sottospazio di \(\K^n\). E quelle di \(A\vv x=\vv b\) con \(\vv b\neq\vv0\)? Perché?</div>
+<div class="r">No: \(\vv0\) non è soluzione, perché \(A\vv0=\vv0\neq\vv b\). Per Rouché-Capelli le soluzioni dell'omogeneo sono \(\{\vv0\}\)
+oppure \(\span\{\vv v_1,\dots,\vv v_{n-r}\}\): in entrambi i casi un sottospazio.</div></div>
+
+<div class="pq"><b>PERCHÉ "\(\vv w\in\span\{\vv v_1,\dots,\vv v_n\}\)" è un sistema lineare?</b> In \(\K^m\), cercare
+\(\alpha_1,\dots,\alpha_n\) con \(\sum\alpha_j\vv v_j=\vv w\) significa risolvere \(A\vv\alpha=\vv w\) con
+\(A=[\vv v_1|\dots|\vv v_n]\): le colonne di \(A\) sono i vettori. Quindi \(\vv w\in\span\iff\rk(A)=\rk([A|\vv w])\).</div>
+
+<h2>Applicazioni: terminologia</h2>
+<div class="def" id="d-applicazione"><span class="nome">Applicazione, immagine, controimmagine</span>
+Un'applicazione \(f:X\to Y\) associa a ogni \(x\in X\) (dominio) un unico \(f(x)\in Y\) (codominio). Per \(A\subset X\),
+\(f(A):=\{f(x):x\in A\}\); l'<i>immagine</i> di \(f\) è \(\im(f):=f(X)\). Per \(B\subset Y\), la <i>controimmagine</i> è
+\(f^{-1}(B):=\{x\in X: f(x)\in B\}\).</div>
+
+<div class="def" id="d-iniettiva" data-req="d-applicazione"><span class="nome">Iniettiva, suriettiva, biiettiva</span>
+\(f:X\to Y\) è <i>iniettiva</i> se \(x_1\neq x_2\Rightarrow f(x_1)\neq f(x_2)\) (ogni \(y\) ha al più una controimmagine);
+<i>suriettiva</i> se \(f(X)=Y\); <i>biiettiva</i> se è iniettiva e suriettiva.</div>
+
+<div class="qq" data-id="q03-xquadro"><div class="d">\(f:\R\to\R\), \(f(x)=x^2\). Quanto vale \(f^{-1}([1,4])\)? \(f\) è iniettiva? suriettiva?</div>
+<div class="r">\(f^{-1}([1,4])=[-2,-1]\cup[1,2]\). Non è iniettiva (\(f(-2)=f(2)\)) né suriettiva (\(\im f=[0,+\infty)\)).</div></div>
+</section>
+
+<section data-tappa="vedere">
+<h2>Un vettore sta nello span?</h2>
+<p>Siano \(\vv v_1={{v_v1}}\), \(\vv v_2={{v_v2}}\). Stabiliamo se \(\vv w={{v_w}}\) e \(\vv u={{v_u}}\) stanno in
+\(\span\{\vv v_1,\vv v_2\}\).</p>
+<p><b>Passo 1.</b> \(\vv w\in\span\) se e solo se esistono \(\alpha_1,\alpha_2\) con \(\alpha_1\vv v_1+\alpha_2\vv v_2=\vv w\): un
+sistema con matrice completa \({{v_Aw}}\).</p>
+<p><b>Passo 2.</b> \(R_3\to R_3-2R_1\), \(R_3\to R_3+R_2\): \({{v_Uw}}\). Compatibile: \(\alpha_2=1\), \(\alpha_1=2\), quindi
+\(\vv w=2\vv v_1+\vv v_2\).</p>
+<p><b>Passo 3.</b> Le stesse operazioni con \(\vv u\) danno \({{v_Uu}}\): un pivot nell'ultima colonna, quindi \(\vv u\notin\span\{\vv v_1,\vv v_2\}\).</p>
+<p class="sympy">Verificato con SymPy.</p>
+
+<h2>Tocca a te: un sottospazio scritto come span</h2>
+<p>\(W=\{\vv x\in\R^4: x_1+x_2-x_3=0,\ x_2+2x_4=0\}\) è un sottospazio (soluzioni di un omogeneo). Scriviamolo come span.</p>
+<div class="qq tuo"><div class="d">Passo 1: la matrice è già a scala. Quali variabili sono libere?</div>
+<div class="r">Pivot nelle colonne di \(x_1\) e \(x_2\): libere \(x_3=s\), \(x_4=t\).</div></div>
+<div class="qq tuo"><div class="d">Passo 2: esprimi \(x_1\), \(x_2\) in funzione di \(s,t\) e scrivi \(\vv x\) come \(s\,\vv g_1+t\,\vv g_2\).</div>
+<div class="r">\(x_2=-2t\), \(x_1=-x_2+x_3=s+2t\). Quindi \(\vv x=s{{v2_g1}}+t{{v2_g2}}\) e \(W=\span\{\vv g_1,\vv g_2\}\).</div></div>
+<div class="qq tuo"><div class="d">Passo 3: controlla che \(\vv g_2\) soddisfi entrambe le equazioni.</div>
+<div class="r">\(2+(-2)-0=0\) e \(-2+2\cdot1=0\).</div></div>
+<p class="sympy">Verificato con SymPy.</p>
+</section>
+
+<section data-tappa="allenarsi">
+<h2>Esercizi</h2>
+
+<div class="ex" data-id="03.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Sottospazio o no</div>
+<div class="testo">Quali di questi sottoinsiemi di \(\R^3\) sono sottospazi? \(W_1=\{z=0\}\), \(W_2=\{x+y+z=1\}\),
+\(W_3=\{y=x^2\}\), \(W_4=\{x=y=z\}\).</div>
+<div class="auto" data-chiede="quanti sono sottospazi?" data-val="2"></div>
+<div class="hint">Prima controlla se contengono \(\vv0\); poi la chiusura.</div>
+<div class="sol">\(W_1\) e \(W_4\) sì (soluzioni di sistemi omogenei). \(W_2\) no: \(\vv0\notin W_2\). \(W_3\) no: \((1,1,0)\in W_3\) ma
+\(2(1,1,0)=(2,2,0)\notin W_3\) perché \(2\neq4\).</div></div>
+
+<div class="ex" data-id="03.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Combinazione lineare</div>
+<div class="testo">Scrivi \(\vv t={{e11_t}}\) come combinazione lineare di \(\vv a_1={{e11_a1}}\), \(\vv a_2={{e11_a2}}\), \(\vv a_3={{e11_a3}}\).</div>
+<div class="auto" data-chiede="coefficiente di a₃:" data-val="2"></div>
+<div class="hint">Matrice completa \([\vv a_1|\vv a_2|\vv a_3|\vv t]\), poi MEG.</div>
+<div class="sol">Il sistema \(\alpha_1+\alpha_3=3\), \(2\alpha_1+\alpha_2=3\), \(\alpha_2+\alpha_3=3\) ha l'unica soluzione
+\(\alpha=(1,1,2)\): \(\vv t=\vv a_1+\vv a_2+2\vv a_3\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="03.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Inversa del prodotto</div>
+<div class="testo">Con \(A={{e12_A}}\) e \(B={{e12_B}}\) calcola \((AB)^{-1}\) senza calcolare \(AB\). Confronta con \(A^{-1}B^{-1}\).</div>
+<div class="sol">\(A^{-1}={{e12_Ai}}\), \(B^{-1}={{e12_Bi}}\). \((AB)^{-1}=B^{-1}A^{-1}={{e12_ABi}}\), mentre
+\(A^{-1}B^{-1}={{e12_sbagliata}}\) è diversa.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="03.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Matrici simmetriche</div>
+<div class="testo">Dimostra che \(S=\{A\in\M_\R(2,2): A^T=A\}\) è un sottospazio di \(\M_\R(2,2)\) e scrivilo come span di tre matrici.</div>
+<div class="hint">\((A+B)^T=A^T+B^T\) e \((\lambda A)^T=\lambda A^T\).</div>
+<div class="sol">\(0^T=0\), quindi \(0\in S\). Se \(A,B\in S\): \((A+B)^T=A^T+B^T=A+B\) e \((\lambda A)^T=\lambda A^T=\lambda A\).
+Una simmetrica è \(\begin{bmatrix}a&b\\b&c\end{bmatrix}=a\begin{bmatrix}1&0\\0&0\end{bmatrix}+b\begin{bmatrix}0&1\\1&0\end{bmatrix}+c\begin{bmatrix}0&0\\0&1\end{bmatrix}\),
+quindi \(S\) è lo span di queste tre matrici.</div></div>
+
+<div class="ex" data-id="03.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Generatori delle soluzioni</div>
+<div class="testo">Scrivi l'insieme delle soluzioni di \({{e22_sis}}\) come span di due vettori di \(\R^4\).</div>
+<div class="hint">\(R_2\to R_2-2R_1\) e guarda quali colonne hanno un pivot.</div>
+<div class="sol">Dopo \(R_2\to R_2-2R_1\): \(x_3-x_4=0\). Pivot in \(x_1\), \(x_3\); libere \(x_2=s\), \(x_4=t\); \(x_3=t\),
+\(x_1=s-2t\). Soluzioni: \(\span\left\{{{e22_h1}},{{e22_h2}}\right\}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="03.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Span con un parametro</div>
+<div class="testo">Per quali \(k\in\R\) il vettore \(\vv w_k={{e31_w}}\) sta in \(\span\{{{e31_b1}},{{e31_b2}}\}\)? Per quei \(k\) scrivilo come combinazione.</div>
+<div class="auto" data-chiede="k =" data-val="-1"></div>
+<div class="hint">\(R_2\to R_2-R_1\), \(R_3\to R_3+R_2\) sulla matrice completa.</div>
+<div class="sol">\({{e31_U}}\): compatibile se e solo se \(k+1=0\), cioè \(k=-1\). Allora \(-\alpha_2=-2\Rightarrow\alpha_2=2\),
+\(\alpha_1=1-2\alpha_2=-3\): \(\vv w_{-1}=-3\vv b_1+2\vv b_2\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="03.F.1" data-g="F" data-esame data-pt="7"><div class="titolo"><span class="g">F</span>Problema finale</div>
+<div class="testo">Per \(k\in\R\) sia \(W_k=\{\vv x\in\R^4:\ x_1+x_2-kx_3=k-k^2,\ x_4=2x_2\}\).
+(a) Per quali \(k\) l'insieme \(W_k\) è un sottospazio di \(\R^4\)? Giustificare.
+(b) Per \(k=1\) scrivere \(W_1\) come span di due vettori.
+(c) Stabilire se \(\vv z=(1,2,3,4)\in W_1\) e, se sì, scriverlo come combinazione dei vettori trovati.</div>
+<div class="auto" data-chiede="(a) valori di k (separati da virgola, in ordine crescente):" data-val="0.1|0;1|0 1|0e1|0 e 1"></div>
+<div class="hint">Se \(\vv 0\notin W_k\) non è un sottospazio; se il termine noto è nullo, \(W_k\) è soluzione di un omogeneo.</div>
+<div class="sol">(a) \(\vv 0\in W_k\iff k-k^2=0\iff k\in\{0,1\}\). Per questi \(k\) le equazioni sono omogenee e \(W_k\) è l'insieme
+delle soluzioni di un sistema omogeneo, quindi un sottospazio; per gli altri \(k\) non contiene \(\vv0\).
+(b) \(k=1\): \(x_1+x_2-x_3=0\), \(x_4=2x_2\). Libere \(x_2=s\), \(x_3=t\): \(x_1=t-s\), \(x_4=2s\).
+\(W_1=\span\left\{{{eF_f1}},{{eF_f2}}\right\}\).
+(c) \(1+2-3=0\) e \(4=2\cdot2\): \(\vv z\in W_1\). Con \(s=x_2=2\), \(t=x_3=3\): \(\vv z=2\vv f_1+3\vv f_2\).</div>
+<p class="fonte">Esercizio nello stile delle Parti B, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="03.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso (tappa 2)</div>
+<div class="testo">\(A\) di ordine \(3\) soddisfa \(A^2=A+I\). Dimostra che \(A\) è invertibile e trova \(A^{-1}\) in funzione di \(A\).</div>
+<div class="hint">Raccogli \(A\): \(A(A-I)=?\)</div>
+<div class="sol">\(A^2-A=I\), cioè \(A(A-I)=I\). Per le condizioni di invertibilità ((ii)⇒(i)) \(A\) è invertibile e \(A^{-1}=A-I\).</div></div>
+
+<h2>Crocette</h2>
+<div class="mc" data-id="03.c.1" data-ans="C" data-sim><div class="q">Quale di questi è un sottospazio di \(\R^2\)?</div>
+<ol><li>\(\{(x,y): xy=0\}\)</li><li>\(\{(x,y): x\ge0\}\)</li><li>\(\{(x,y): 3x=2y\}\)</li><li>\(\{(x,y): x+y=1\}\)</li></ol>
+<div class="spieg">(A) unione di due assi: \((1,0)+(0,1)\notin\). (B) non chiuso per \(\lambda=-1\). (D) non contiene \(\vv0\).</div></div>
+
+<div class="mc" data-id="03.c.2" data-ans="B" data-sim><div class="q">Sia \(C={{mc_C}}\) e \(D={{mc_D}}\). Allora \(CD\)</div>
+<ol><li>è invertibile perché \(D\) lo è</li><li>è singolare</li><li>ha inversa \(D^{-1}C^{-1}\)</li><li>è uguale a \(DC\)</li></ol>
+<div class="spieg">\(C\) è singolare (\(ad-bc=0\)); per l'invertibilità del prodotto, \(CD\) è invertibile solo se lo sono entrambe.</div></div>
+
+<div class="mc" data-id="03.c.3" data-ans="A" data-sim><div class="q">\(\vv w\in\span\{\vv v_1,\vv v_2\}\subset\R^3\) se e solo se, posto \(A=[\vv v_1|\vv v_2]\),</div>
+<ol><li>\(\rk(A)=\rk([A|\vv w])\)</li><li>\(\rk(A)=2\)</li><li>\(\rk([A|\vv w])=3\)</li><li>\(\vv w\neq\vv 0\)</li></ol>
+<div class="spieg">È Rouché-Capelli sul sistema \(\alpha_1\vv v_1+\alpha_2\vv v_2=\vv w\).</div></div>
+
+<div class="mc" data-id="03.c.4" data-ans="D" data-sim><div class="q">\(f:\R\to\R\), \(f(x)=x^2\). Allora \(f^{-1}((-1,0))\) è</div>
+<ol><li>\((-1,1)\)</li><li>\(\{0\}\)</li><li>\((0,1)\)</li><li>\(\emptyset\)</li></ol>
+<div class="spieg">Nessun \(x\) ha \(x^2\) negativo, e \(0\notin(-1,0)\).</div></div>
+
+<h2>Esempi (Parte C)</h2>
+<div class="esc" data-id="03.e.1"><div class="testo">Si dia un esempio di sottoinsieme di \(\R^2\) chiuso rispetto alla somma ma non rispetto al prodotto per scalari. Si giustifichi.</div>
+<div class="sol">\(W=\{(x,y): x\ge0,\ y\ge0\}\). Somma: coordinate non negative sommate restano non negative. Prodotto: \((1,0)\in W\) ma
+\(-1\cdot(1,0)=(-1,0)\notin W\). Quindi \(W\) non è un sottospazio.</div></div>
+
+<div class="esc" data-id="03.e.2"><div class="testo">Si dia un esempio di due matrici \(A,B\in\M_\R(2,2)\) singolari con \(A+B\) invertibile. Si giustifichi.</div>
+<div class="sol">\(A=\begin{bmatrix}1&0\\0&0\end{bmatrix}\), \(B=\begin{bmatrix}0&0\\0&1\end{bmatrix}\): entrambe hanno rango \(1&lt;2\), quindi sono
+singolari; \(A+B=I_2\) è invertibile. L'insieme delle matrici singolari non è chiuso per la somma (non è un sottospazio).</div></div>
+
+<div class="esc" data-id="03.e.3"><div class="testo">Si dia un esempio di sottospazio di \(\R^3\) diverso da \(\{\vv0\}\) e da \(\R^3\), descritto come span. Si giustifichi.</div>
+<div class="sol">\(\span\{(1,1,0)\}\), la retta per l'origine di direzione \((1,1,0)\): è un sottospazio per la proposizione sullo span. Non è
+\(\{\vv0\}\) (contiene \((1,1,0)\)) né \(\R^3\) (\((0,0,1)\) non è multiplo di \((1,1,0)\)).</div></div>
+</section>

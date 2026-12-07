@@ -17,6 +17,10 @@ Una matrice \(m\times n\) (di tipo \((m,n)\)) a elementi in \(\K\) è una tabell
 Del sistema si considerano la <i>matrice dei coefficienti</i> \(A=[a_{ij}]\) e la <i>matrice completa</i>
 \([A\,|\,\vv{b}]\), ottenuta aggiungendo ad \(A\) la colonna dei termini noti.</div>
 
+<div class="qq"><div class="d">Senza guardare sopra: nel sistema \(\begin{cases}x+2y-z=3\\ 4y+z=0\end{cases}\) quanto valgono
+\(m\), \(n\), \(a_{12}\), \(a_{21}\)?</div>
+<div class="r">\(m=2\) equazioni, \(n=3\) incognite, \(a_{12}=2\) (riga 1, colonna 2), \(a_{21}=0\) (la seconda equazione non contiene \(x\)).</div></div>
+
 <h2>Le operazioni che non cambiano le soluzioni</h2>
 <div class="def" id="d-operazioni" data-req="d-matrice"><span class="nome">Operazioni elementari sulle righe</span>
 Sono le operazioni (i) sommare a una riga un multiplo di un'altra (\(R_2\to R_2+\lambda R_1\)) e
@@ -34,11 +38,17 @@ non cambiano l'insieme delle soluzioni del sistema.</div>
 <span class="why">\(R_2\to R_2+\lambda R_1\) si annulla con \(R_2\to R_2-\lambda R_1\); lo scambio con lo stesso scambio; la moltiplicazione per \(\lambda\neq0\) con quella per \(1/\lambda\). Qui serve \(\lambda\neq0\).</span></li>
 <li>Quindi ogni soluzione del sistema trasformato è soluzione di quello di partenza, e i due insiemi coincidono.
 <span class="why">Si applica il passo 1 al sistema trasformato con l'operazione inversa.</span></li>
-</ol></div>
+</ol>
+<ul class="falsi"><li data-perche="Il passo 1 dà solo un'inclusione; l'altra serve dall'invertibilità.">Quindi i due insiemi coincidono, perché ogni soluzione del sistema di partenza risolve quello trasformato.</li></ul></div>
 
 <div class="pq"><b>PERCHÉ \(\lambda\neq0\)?</b> Moltiplicare un'equazione per \(0\) la trasforma in \(0=0\):
 l'informazione persa non si recupera e l'insieme delle soluzioni può allargarsi. È il passo 2 della
 dimostrazione che si rompe: l'operazione non è più invertibile.</div>
+
+<div class="qq" data-id="q01-lambda0"><div class="d">Perché nell'operazione (iii) si chiede \(\lambda\neq0\)? Quale passo della dimostrazione
+dell'invarianza cade se \(\lambda=0\)?</div>
+<div class="r">Con \(\lambda=0\) l'equazione diventa \(0=0\) e l'operazione non si può annullare: cade il passo 2
+(invertibilità). Le soluzioni possono aumentare, per esempio \(\{x=1\}\) diventa \(\{0=0\}\), risolto da ogni \(x\).</div></div>
 
 <h2>Matrici a scala</h2>
 <div class="def" id="d-scala" data-req="d-matrice"><span class="nome">Matrice a scala</span>
@@ -47,6 +57,10 @@ se per ogni \(i=2,\dots,m\) vale \(l_i>l_{i-1}\) oppure \(l_i=l_{i-1}=n\). Il pr
 riga non nulla si chiama <i>pivot</i>.</div>
 
 <p>In parole: ogni riga comincia con più zeri della precedente, e le righe nulle stanno in fondo.</p>
+
+<div class="qq" data-id="q01-scala"><div class="d">\(\begin{bmatrix}1&2&3\\0&0&4\\0&0&5\end{bmatrix}\) è a scala? Calcola \(l_1,l_2,l_3\).</div>
+<div class="r">No: \(l_1=0\), \(l_2=2\), \(l_3=2\). Serve \(l_3>l_2\) (oppure \(l_3=l_2=n=3\)); qui \(l_3=l_2=2\neq3\).
+Controesempio tipico: due pivot nella stessa colonna.</div></div>
 
 <div class="thm" id="t-meg" data-tipo="teo" data-req="d-scala d-operazioni"><span class="nome">Metodo di eliminazione di Gauss (MEG)</span>
 <div class="enunciato">Ogni matrice si può ridurre a una matrice a scala con un numero finito di operazioni
@@ -63,6 +77,10 @@ Il rango \(\rk(A)\) di una matrice qualsiasi è il rango di una matrice a scala 
 \(\rk(A)\) è ben definito. Gli appunti lo usano qui senza dimostrarlo; lo si giustifica nella tappa 6
 (rango per righe e per colonne).</div>
 
+<div class="qq" data-id="q01-rango-max"><div class="d">Una matrice \(m\times n\) può avere rango maggiore di \(m\)? E di \(n\)?</div>
+<div class="r">No in entrambi i casi. I pivot stanno in righe diverse, quindi sono al più \(m\); e in colonne diverse,
+quindi al più \(n\). Dunque \(\rk(A)\le\min(m,n)\).</div></div>
+
 <h2>Leggere le soluzioni dalla forma a scala</h2>
 <p>Ridotta \([A\,|\,\vv b]\) a una matrice a scala \([U\,|\,\vv b']\), si legge la risposta.</p>
 <table>
@@ -75,6 +93,13 @@ Il rango \(\rk(A)\) di una matrice qualsiasi è il rango di una matrice a scala 
 Le incognite corrispondenti alle colonne con un pivot si dicono <i>dipendenti</i>, le altre <i>libere</i>.
 Alle libere si assegnano valori arbitrari (parametri) e le dipendenti si ricavano risalendo dal basso
 (sostituzione all'indietro).</div>
+
+<div class="qq" data-id="q01-lettura"><div class="d">Una matrice completa a scala \([U|\vv b']\) di un sistema in \(4\) incognite ha pivot
+nelle colonne \(1,2,4\) e nessuno nell'ultima. Quante soluzioni? Quali variabili sono libere?</div>
+<div class="r">Infinite: la colonna \(3\) non ha pivot, quindi \(x_3\) è libera (un parametro); \(x_1,x_2,x_4\) sono dipendenti.</div></div>
+
+<div class="qq" data-id="q01-omogeneo"><div class="d">Un sistema omogeneo (\(\vv b=\vv 0\)) può essere impossibile? Perché?</div>
+<div class="r">No: \(\vv x=\vv 0\) è sempre soluzione. Nella forma a scala l'ultima colonna resta nulla, quindi non contiene pivot.</div></div>
 <div class="pq"><b>PERCHÉ funziona la sostituzione all'indietro?</b> In una matrice a scala l'ultima riga non nulla
 contiene una sola variabile dipendente (quella del suo pivot) più variabili libere; risolta quella, la riga sopra
 contiene una sola dipendente nuova, e così via.</div>
@@ -96,6 +121,18 @@ Il rango è \(2\); i pivot stanno nelle colonne di \(x\) e \(z\), che sono dipen
 \[{{v_sol}}.\]
 <p class="sympy">Verificato con SymPy: il punto \((2,0,1,0)\) è soluzione, le due direzioni risolvono il sistema
 omogeneo, e i parametri sono \(4-\rk(A)=2\).</p>
+
+<h2>Ora tocca a te, un passo alla volta</h2>
+<p>Stesso procedimento sul sistema con matrice completa \[{{v2_A}}.\] I passi li fai tu; apri il controllo solo dopo.</p>
+<div class="qq tuo"><div class="d">Passo 1: annulla la prima colonna sotto il pivot. Quali operazioni, e che matrice ottieni?</div>
+<div class="r">\(R_2\to R_2-2R_1\), \(R_3\to R_3-3R_1\): \[{{v2_M1}}\]</div></div>
+<div class="qq tuo"><div class="d">Passo 2: completa la riduzione a scala.</div>
+<div class="r">\(R_3\to R_3-R_2\): \[{{v2_U}}\]</div></div>
+<div class="qq tuo"><div class="d">Passo 3: leggi la forma a scala. Ci sono soluzioni? Quante? Quali variabili sono libere?</div>
+<div class="r">Nessun pivot nell'ultima colonna e un pivot in ogni colonna dei coefficienti: soluzione unica, nessuna variabile libera.</div></div>
+<div class="qq tuo"><div class="d">Passo 4: trova la soluzione con la sostituzione all'indietro.</div>
+<div class="r">\(\vv x={{v2_sol}}\).</div></div>
+<p class="sympy">Verificato con SymPy.</p>
 <div class="pq"><b>PERCHÉ due parametri?</b> Ci sono \(4\) incognite e \(2\) pivot: ogni colonna senza pivot dà una
 variabile libera. Nella tappa 2 questo diventa il teorema di Rouché-Capelli: \(n-\rk(A)\) parametri.</div>
 </section>
@@ -113,6 +150,7 @@ nulle. La quarta sì: è la matrice nulla, \(l_1=l_2=n\).</div>
 
 <div class="ex" data-id="01.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Ridurre a scala</div>
 <div class="testo">Riduci a scala \(B={{e11_B}}\) e calcola \(\rk(B)\).</div>
+<div class="auto" data-chiede="rk(B) =" data-val="3"></div>
 <div class="hint">Il pivot della prima riga è \(1\): \(R_2\to R_2-2R_1\), \(R_3\to R_3-3R_1\).</div>
 <div class="sol">Dopo le due operazioni si ottiene già una matrice a scala:
 \[{{e11_U}}.\] Ci sono tre pivot, quindi \(\rk(B)=3\).</div>
@@ -120,6 +158,7 @@ nulle. La quarta sì: è la matrice nulla, \(l_1=l_2=n\).</div>
 
 <div class="ex" data-id="01.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Rango di una matrice rettangolare</div>
 <div class="testo">Calcola il rango di \(C={{e12_C}}\).</div>
+<div class="auto" data-chiede="rk(C) =" data-val="2"></div>
 <div class="hint">Dopo aver annullato la prima colonna, la seconda colonna non ha pivot: si passa alla terza.</div>
 <div class="sol">\(R_2\to R_2-2R_1\), \(R_3\to R_3-3R_1\), poi \(R_3\to R_3-R_2\):
 \[{{e12_U}}.\] Due righe non nulle: \(\rk(C)=2\).</div>
@@ -143,6 +182,7 @@ pivot: soluzione unica. Dal basso \(z=1\), \(y=-z=-1\), \(x=2-y=3\): \(\vv x={{e
 
 <div class="ex" data-id="01.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Un sistema impossibile</div>
 <div class="testo">Stabilisci se il sistema \({{e22_sis}}\) ha soluzioni.</div>
+<div class="auto" data-chiede="numero di soluzioni (0, 1 o inf):" data-val="0|nessuna"></div>
 <div class="hint">Riduci la matrice completa e guarda l'ultima colonna.</div>
 <div class="sol">\(R_2\to R_2-2R_1\), \(R_3\to R_3-4R_1\), \(R_3\to R_3-R_2\):
 \[{{e22_U}}.\] L'ultima riga è \(0=1\): nessuna soluzione. Si noti che \(\rk(A)=2\) mentre \(\rk([A|\vv b])=3\).</div>
@@ -162,6 +202,8 @@ Se \(k=1\) le ultime due righe sono nulle: resta \(x+y+z=1\), con infinite soluz
 <div class="testo">Si consideri il sistema in \(\R^4\) \[{{eF1_sis}}\] con \(c\in\R\).
 (a) Per quali \(c\) il sistema ha soluzioni? (b) Per tali \(c\) si scriva l'insieme delle soluzioni e si dica da quanti
 parametri dipende. Si costruisce da 01.2.1 e 01.3.1.</div>
+<div class="auto" data-chiede="c =" data-val="1/2|0.5"></div>
+<div class="auto" data-chiede="numero di parametri:" data-val="2"></div>
 <div class="hint">Riordina le righe mettendo per prima la quarta, che ha il coefficiente di \(x\) più semplice.</div>
 <div class="hint">La seconda equazione ha i coefficienti doppi della quarta.</div>
 <div class="sol">Con \(R_1\leftrightarrow R_4\), poi \(R_2\to R_2-2R_1\), \(R_4\to R_4+R_3\) e infine \(R_2\leftrightarrow R_3\):

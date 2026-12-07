@@ -133,3 +133,20 @@ td, th { border: 1px solid var(--bd); padding: .25rem .5rem; vertical-align: top
   main { padding: .6rem; }
   .top { gap: .2rem .8rem; }
 }
+
+/* domande di verifica dentro il testo e passi "tocca a te" */
+.qq { background: #102a2a; border: 1px solid #1f4d4a; border-radius: .5rem; padding: .6rem .9rem; margin: .9rem 0; }
+.qq > .d::before { content: "Prova a rispondere · "; color: var(--ok); font-weight: 600; }
+.qq.tuo > .d::before { content: "Tocca a te · "; }
+.qq > .r { display: none; margin-top: .5rem; }
+.qq.aperta > .r { display: block; }
+.qq textarea { margin-top: .4rem; }
+.auto { margin: .6rem 0; }
+.auto input { width: 12rem; max-width: 60%; font: inherit; padding: .2rem .4rem; background: var(--pan2); color: inherit; border: 1px solid var(--bd); border-radius: .3rem; }
+.svela { display: none; }
+.st-ok .svela, .st-ko .svela, .mc.risposta .svela, .ex:has(.sol.vis) .svela { display: block; }
+.passi li.scartato { text-decoration: line-through; opacity: .5; }
+.thm .falsi { display: none; }
+.qq textarea { min-height: 3rem; }
+select { max-width: 100%; }
+.filtri label, #v-schede label { max-width: 100%; }

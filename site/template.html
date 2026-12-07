@@ -30,6 +30,7 @@
       <a href="#schede" class="box"><b>Schede</b><span id="home-schede"></span></a>
       <a href="#dimostrazioni" class="box"><b>Dimostrazioni</b><span id="home-dim"></span></a>
       <a href="#palestra" class="box"><b>Palestra</b><span>esercizi e crocette di tutte le tappe</span></a>
+      <a href="#misto" class="box"><b>Ripasso misto</b><span>8 problemi da tappe diverse, prima gli sbagliati</span></a>
       <a href="#esame" class="box"><b>Esame</b><span>formato, simulazioni a tempo, errata</span></a>
     </div>
     <p class="piccolo">I progressi restano in questo browser (localStorage).
@@ -44,8 +45,8 @@
   </section>
 
   <section id="v-schede" class="view" hidden>
-    <h1>Schede: definizioni ed enunciati</h1>
-    <p>Le schede che sbagli tornano subito; quelle giuste tornano dopo 1, 3, 7 e 16 giorni.</p>
+    <h1>Schede</h1>
+    <p>Definizioni, enunciati e domande su ipotesi e controesempi. Le schede che sbagli tornano subito; quelle giuste tornano dopo 1, 3, 7 e 16 giorni.</p>
     <p><label>Tappe fino a <select id="schede-fino"></select></label>
       <span id="schede-stato" class="piccolo"></span></p>
     <div id="scheda"></div>
@@ -67,6 +68,7 @@
 
   <section id="v-palestra" class="view" hidden>
     <h1>Palestra</h1>
+    <p><a class="btn sec" href="#misto">Ripasso misto</a></p>
     <div class="filtri">
       <label>Tappa <select id="f-tappa"></select></label>
       <label>Tipo <select id="f-tipo">
@@ -81,6 +83,13 @@
     </div>
     <p id="palestra-n" class="piccolo"></p>
     <div id="palestra-lista"></div>
+  </section>
+
+  <section id="v-misto" class="view" hidden>
+    <h1>Ripasso misto</h1>
+    <p id="misto-n" class="piccolo"></p>
+    <div id="misto-lista"></div>
+    <p><a class="btn" href="#misto" onclick="setTimeout(route)">Altri 8</a></p>
   </section>
 
   <section id="v-esame" class="view" hidden>
@@ -98,6 +107,7 @@
   </div>
 </main>
 
+<script>/*KATEXJS*/</script>
 <script>const META = /*META*/;</script>
 <script>/*APP*/</script>
 </body>
