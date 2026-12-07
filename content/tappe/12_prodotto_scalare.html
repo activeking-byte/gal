@@ -1,0 +1,396 @@
+<!--meta {"id":"prodotto-scalare","n":12,"t":"Prodotti scalari, spazi euclidei, basi ortogonali","fonte":"Lezione 11bis · ALG cap. 7 §§2-3 pp. 348-362, §4 pp. 363-367","req":["diagonalizzazione"]}-->
+<section data-tappa="capire">
+<h2>Forme bilineari e prodotti scalari</h2>
+<div class="def" id="d-prodotto-cartesiano"><span class="nome">Prodotto cartesiano</span>
+Dati due insiemi \(X\) e \(Y\), il <i>prodotto cartesiano</i> è l'insieme delle coppie ordinate \(X\times Y:=\{(x,y): x\in X,\ y\in Y\}\).
+Per esempio \(\R\times\R=\R^2\) e \([0,1]\times[0,2]\) è il rettangolo \(\{(x,y):0\le x\le1,\ 0\le y\le2\}\).</div>
+
+<div class="def" id="d-forma-bilineare" data-req="d-prodotto-cartesiano d-spazio-vettoriale d-lineare"><span class="nome">Forma bilineare, simmetrica, definita positiva</span>
+Sia \(V\) uno spazio vettoriale su \(\R\). Una <i>forma bilineare</i> in \(V\) è una mappa \(\mathcal L:V\times V\to\R\) tale che, per ogni \(\vv v_0\in V\), le due mappe
+\(\vv v\mapsto\mathcal L(\vv v,\vv v_0)\) e \(\vv v\mapsto\mathcal L(\vv v_0,\vv v)\) da \(V\) in \(\R\) sono lineari: \(\mathcal L\) è lineare in ciascuno dei due argomenti.
+È <i>simmetrica</i> se \(\mathcal L(\vv u,\vv v)=\mathcal L(\vv v,\vv u)\) per ogni \(\vv u,\vv v\in V\).
+È <i>definita positiva</i> se \(\mathcal L(\vv v,\vv v)\ge0\) per ogni \(\vv v\in V\), con \(\mathcal L(\vv v,\vv v)=0\) solo per \(\vv v=\vv0\).</div>
+
+<div class="note">Per la linearità, \(\mathcal L(\vv0,\vv v)=\mathcal L(\vv v,\vv0)=0\) per ogni \(\vv v\), in particolare \(\mathcal L(\vv0,\vv0)=0\).
+Esempio: \(\mathcal L(\vv x,\vv y):=\det[\vv x\,|\,\vv y]=x_1y_2-x_2y_1\) su \(\R^2\) è bilineare, perché il determinante è lineare in ogni colonna.
+Non è simmetrica: \(\det[\vv y\,|\,\vv x]=-\det[\vv x\,|\,\vv y]\).</div>
+
+<div class="def" id="d-prodotto-scalare" data-req="d-forma-bilineare"><span class="nome">Prodotto scalare</span>
+Sia \(V\) uno spazio vettoriale su \(\R\) (non necessariamente \(\R^n\)). Un <i>prodotto scalare</i> (o <i>prodotto interno</i>) in \(V\) è una forma
+bilineare \(\langle\cdot,\cdot\rangle:V\times V\to\R\) che soddisfa: (i) simmetria, \(\langle\vv u,\vv v\rangle=\langle\vv v,\vv u\rangle\);
+(ii) definita positività, \(\langle\vv v,\vv v\rangle\ge0\), e \(\langle\vv v,\vv v\rangle=0\) solo se \(\vv v=\vv0\).
+Il <i>prodotto scalare standard</i> di \(\R^n\) è \(\langle\vv x,\vv y\rangle:=\sum_{i=1}^nx_iy_i=\vv x^T\vv y\) (tappa 7).</div>
+
+<div class="note"><b>Cinque forme bilineari su \(\R^2\)</b>, scritte come \(\mathcal L(\vv x,\vv y)=\vv x^TG\vv y\):
+<ul>
+<li>\(G={{c_G1}}\), cioè \(\det[\vv x|\vv y]\): <b>no</b>, non è simmetrica.</li>
+<li>\(G={{c_G2}}\), il prodotto standard: <b>sì</b>.</li>
+<li>\(G={{c_G3}}\), cioè \(x_1y_1+x_2y_2+\tfrac12(x_1y_2+x_2y_1)\): <b>sì</b>. È simmetrica e \(\mathcal L(\vv x,\vv x)={{c_f3sq}}\gt 0\) per \(\vv x\neq\vv0\).</li>
+<li>\(G={{c_G4}}\), cioè \(x_1y_1+x_2y_2+3(x_1y_2+x_2y_1)\): <b>no</b>, è simmetrica ma non definita positiva: \(\mathcal L((1,1),(1,1))={{c_f4a}}\), \(\mathcal L((1,-1),(1,-1))={{c_f4b}}\lt0\).</li>
+<li>\(G={{c_G5}}\), cioè \(x_1y_1+x_2y_2+(x_1y_2+x_2y_1)=(x_1+x_2)^2\) sulla diagonale: <b>no</b>. È \(\ge0\) ma \(\mathcal L((1,-1),(1,-1))={{c_f5}}\) con \((1,-1)\neq\vv0\): semidefinita, non definita.</li>
+</ul></div>
+
+<div class="qq" data-id="q12-simmetria"><div class="d">La forma \(\mathcal L(\vv x,\vv y)=\det[\vv x|\vv y]\) soddisfa \(\mathcal L(\vv x,\vv x)=0\) per ogni \(\vv x\). È un prodotto scalare?</div>
+<div class="r">No, per due motivi indipendenti: non è simmetrica (cambia segno scambiando gli argomenti) e non è definita positiva (\(\mathcal L(\vv x,\vv x)=0\) anche per \(\vv x\neq\vv0\)). Basta un solo motivo per escluderla.</div></div>
+
+<div class="qq" data-id="q12-semidef"><div class="d">Perché la forma con \(G={{c_G5}}\) non è un prodotto scalare, se \(\mathcal L(\vv x,\vv x)\ge0\) sempre?</div>
+<div class="r">La definita positività chiede \(\mathcal L(\vv v,\vv v)=0\) <i>solo</i> per \(\vv v=\vv0\). Qui \(\mathcal L((1,-1),(1,-1))={{c_f5}}\): un vettore non nullo ha "lunghezza" zero. Una forma così si dice semidefinita.</div></div>
+
+<div class="pq"><b>PERCHÉ chiedere la definita positività?</b> Perché \(\langle\vv v,\vv v\rangle\) deve poter fare da lunghezza al quadrato: non negativa, e nulla solo per il vettore nullo.
+Senza questa condizione la norma definita sotto non distinguerebbe i vettori non nulli dal vettore nullo (o non esisterebbe la radice).</div>
+
+<div class="def" id="d-spazio-euclideo" data-req="d-prodotto-scalare d-sottospazio"><span class="nome">Spazio euclideo</span>
+Uno <i>spazio euclideo</i> è uno spazio vettoriale \(V\) su \(\R\) dotato di un prodotto scalare: una coppia \((V,\langle\cdot,\cdot\rangle)\). Quando il prodotto è chiaro dal contesto si scrive solo \(V\).
+Ogni sottospazio di uno spazio euclideo, con il prodotto scalare ereditato, è a sua volta euclideo.</div>
+
+<div class="note"><b>Esempi.</b> \(\R^n\) con il prodotto standard. Lo spazio \(L^2[a,b]\) delle funzioni \(f:[a,b]\to\R\) a quadrato integrabile, con
+\(\langle f,g\rangle:=\int_a^bf(x)g(x)\,dx\), è euclideo di dimensione infinita. Il sottospazio \(P_n\) dei polinomi di grado \(\le n\), con lo stesso integrale,
+è uno spazio euclideo: per esempio, su \([0,1]\), \(\langle x,x^2\rangle={{c_pq}}\) e \(\langle x,x\rangle={{c_pp}}\). Valori diversi di \(a\) e \(b\) danno prodotti scalari diversi su \(P_n\).
+Il caso \(\K=\C\) porta agli spazi hermitiani, che non trattiamo.</div>
+
+<div class="qq" data-id="q12-integrale"><div class="d">Perché \(\langle p,q\rangle=\int_a^bp\,q\,dx\) su \(P_n\) è definita positiva?</div>
+<div class="r">\(\langle p,p\rangle=\int_a^bp(x)^2dx\ge0\) perché \(p^2\ge0\). Se vale \(0\), la funzione continua \(p^2\ge0\) ha integrale nullo, quindi \(p\equiv0\), cioè \(p=\vv0\) in \(P_n\).
+Bilinearità e simmetria vengono dalla linearità dell'integrale e dalla commutatività del prodotto di numeri.</div></div>
+
+<h2>Norma, distanza, ortogonalità</h2>
+<div class="def" id="d-norma" data-req="d-spazio-euclideo"><span class="nome">Norma e distanza</span>
+In uno spazio euclideo \(V\), la <i>norma</i> di \(\vv v\) è \(\|\vv v\|:=\sqrt{\langle\vv v,\vv v\rangle}\) (la lunghezza di \(\vv v\)); un <i>versore</i> è un vettore con \(\|\vv v\|=1\).
+La <i>distanza</i> tra \(\vv u\) e \(\vv v\) è \(\operatorname{dist}(\vv u,\vv v):=\|\vv v-\vv u\|\).
+Valgono, per ogni \(\vv u,\vv v\in V\) e \(\alpha\in\R\):
+<ul><li><i>definita positività</i>: \(\|\vv v\|\ge0\), e \(\|\vv v\|=0\) se e solo se \(\vv v=\vv0\);</li>
+<li><i>omogeneità</i>: \(\|\alpha\vv v\|=\sqrt{\langle\alpha\vv v,\alpha\vv v\rangle}=\sqrt{\alpha^2\langle\vv v,\vv v\rangle}=|\alpha|\,\|\vv v\|\); in particolare \(\|-\vv v\|=\|\vv v\|\);</li>
+<li><i>disuguaglianza triangolare</i>: \(\|\vv u+\vv v\|\le\|\vv u\|+\|\vv v\|\) (dimostrata sotto).</li></ul></div>
+
+<div class="qq" data-id="q12-dist"><div class="d">In \(\R^2\) con il prodotto standard, qual è la distanza tra \(\vv a={{c_da}}\) e \(\vv b={{c_db}}\)?</div>
+<div class="r">\(\vv b-\vv a={{c_dd}}\), \(\|\vv b-\vv a\|=\sqrt{3^2+4^2}=5\): è la distanza euclidea usuale tra i due punti.</div></div>
+
+<div class="def" id="d-ortogonali" data-req="d-prodotto-scalare"><span class="nome">Vettori ortogonali</span>
+In uno spazio euclideo, \(\vv v\) è <i>ortogonale</i> a \(\vv u\), e si scrive \(\vv v\perp\vv u\), se \(\langle\vv v,\vv u\rangle=0\).
+Il vettore nullo è ortogonale a ogni vettore.</div>
+
+<div class="qq" data-id="q12-nullo"><div class="d">Se \(\vv v\perp\vv v\), che cosa si può dire di \(\vv v\)?</div>
+<div class="r">\(\langle\vv v,\vv v\rangle=0\), quindi \(\vv v=\vv0\) per la definita positività. Questo non vale per un prodotto solo semidefinito: è un'altra ragione per cui serve la definita positività.</div></div>
+
+<div class="thm" id="t-pitagora-carnot" data-tipo="teo" data-star data-req="d-norma d-ortogonali"><span class="nome">Teorema 1 (di Pitagora e di Carnot)</span>
+<div class="enunciato">Sia \(V\) uno spazio euclideo e siano \(\vv u,\vv v\in V\). Allora
+(i) \(\|\vv u+\vv v\|^2=\|\vv u\|^2+\|\vv v\|^2+2\langle\vv u,\vv v\rangle\) (Carnot);
+(ii) se \(\vv u\perp\vv v\), allora \(\|\vv u+\vv v\|^2=\|\vv u\|^2+\|\vv v\|^2\) (Pitagora).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>(i) \(\|\vv u+\vv v\|^2=\langle\vv u+\vv v,\vv u+\vv v\rangle\).
+<span class="why">Definizione di norma.</span></li>
+<li>\(=\langle\vv u,\vv u+\vv v\rangle+\langle\vv v,\vv u+\vv v\rangle\).
+<span class="why">Linearità rispetto al primo argomento.</span></li>
+<li>\(=\langle\vv u,\vv u\rangle+\langle\vv u,\vv v\rangle+\langle\vv v,\vv u\rangle+\langle\vv v,\vv v\rangle\).
+<span class="why">Linearità rispetto al secondo argomento, applicata a ciascun addendo.</span></li>
+<li>\(=\|\vv u\|^2+2\langle\vv u,\vv v\rangle+\|\vv v\|^2\).
+<span class="why">Simmetria, \(\langle\vv v,\vv u\rangle=\langle\vv u,\vv v\rangle\), e definizione di norma. Questo prova (i).</span></li>
+<li>(ii) Se \(\vv u\perp\vv v\), allora \(\langle\vv u,\vv v\rangle=0\).
+<span class="why">Definizione di vettori ortogonali.</span></li>
+<li>Sostituendo in (i), il termine misto sparisce: \(\|\vv u+\vv v\|^2=\|\vv u\|^2+\|\vv v\|^2\).
+<span class="why">Il teorema di Carnot vale per ogni coppia, quindi in particolare per \(\vv u,\vv v\) ortogonali.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Il termine misto 2⟨u,v⟩ sparisce solo se u e v sono ortogonali; in generale non si può cancellare.">\(\|\vv u+\vv v\|^2=\|\vv u\|^2+\|\vv v\|^2\) per ogni \(\vv u,\vv v\), perché la norma è "additiva sui quadrati".</li></ul></div>
+
+<div class="qq" data-id="q12-carnot"><div class="d">In \(\R^2\), \(\vv u={{c_cu}}\), \(\vv v={{c_cv}}\). Verifica Carnot. Per \(\vv u={{c_pu}}\), \(\vv v={{c_pv}}\) in \(\R^3\) verifica Pitagora.</div>
+<div class="r">\(\vv u+\vv v={{c_cs}}\): \(\|\vv u+\vv v\|^2=10\) e \(\|\vv u\|^2+\|\vv v\|^2+2\langle\vv u,\vv v\rangle=2+4+2\cdot2=10\).
+Per la seconda coppia \(\langle\vv u,\vv v\rangle=2-2+0=0\), \(\vv u+\vv v={{c_ps}}\): \(\|\vv u+\vv v\|^2=19=5+14\).</div></div>
+
+<div class="note">Il punto (ii) generalizza il teorema di Pitagora classico \(c^2=a^2+b^2\) dei triangoli rettangoli; il punto (i) generalizza il teorema del coseno
+\(c^2=a^2+b^2-2ab\cos\alpha\) (per vettori del piano il prodotto scalare è \(\|\vv u\|\|\vv v\|\cos\alpha\)).</div>
+
+<h2>Proiezione ortogonale su una retta</h2>
+<div class="thm" id="t-proiezione-retta" data-tipo="teo" data-req="t-pitagora-carnot d-norma"><span class="nome">Proiezione ortogonale su una retta</span>
+<div class="enunciato">Sia \(V\) uno spazio euclideo, \(W=\span\{\vv w\}\) con \(\vv w\neq\vv0\), e \(\vv v\in V\). Tra i vettori di \(W\), quello più vicino a \(\vv v\), cioè che rende minima \(\|\vv v-\vv v_0\|\), è
+\[\vv v_0=t_0\vv w,\qquad t_0=\frac{\langle\vv v,\vv w\rangle}{\|\vv w\|^2}.\]
+\(\vv v_0\) è la <i>proiezione ortogonale</i> di \(\vv v\) su \(W\) e \(t_0\) il <i>coefficiente di Fourier</i> di \(\vv v\) rispetto a \(\vv w\). Inoltre \(\vv v-\vv v_0\perp\vv w\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>I vettori di \(W\) sono i \(t\vv w\), con \(t\in\R\). Per Carnot, \(\|\vv v-t\vv w\|^2=\|\vv v\|^2+\|{-t\vv w}\|^2+2\langle\vv v,-t\vv w\rangle\).
+<span class="why">\(W=\span\{\vv w\}\), e Teorema 1 (i) con \(\vv u=\vv v\) e \(\vv v\) sostituito da \(-t\vv w\).</span></li>
+<li>Quindi \(\|\vv v-t\vv w\|^2=\|\vv w\|^2t^2-2\langle\vv v,\vv w\rangle t+\|\vv v\|^2\).
+<span class="why">Omogeneità della norma, \(\|-t\vv w\|^2=t^2\|\vv w\|^2\), e linearità del prodotto nel secondo argomento.</span></li>
+<li>È un polinomio di secondo grado in \(t\) con coefficiente di \(t^2\) uguale a \(\|\vv w\|^2&gt;0\); il minimo è nel vertice, \(t_0=\langle\vv v,\vv w\rangle/\|\vv w\|^2\).
+<span class="why">\(\vv w\neq\vv0\), quindi \(\|\vv w\|&gt;0\) (definita positività) e la parabola è rivolta verso l'alto.</span></li>
+<li>\(\langle\vv v-\vv v_0,\vv w\rangle=\langle\vv v,\vv w\rangle-t_0\langle\vv w,\vv w\rangle=\langle\vv v,\vv w\rangle-\dfrac{\langle\vv v,\vv w\rangle}{\|\vv w\|^2}\|\vv w\|^2=0\).
+<span class="why">Linearità nel primo argomento, \(\vv v_0=t_0\vv w\) e \(\langle\vv w,\vv w\rangle=\|\vv w\|^2\). Quindi \(\vv v-\vv v_0\perp\vv w\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Il vertice di at^2 + bt + c è in -b/(2a): qui a = ||w||^2, quindi bisogna dividere per ||w||^2; senza la divisione è sbagliato se w non è un versore.">Il minimo si ha per \(t_0=\langle\vv v,\vv w\rangle\).</li></ul></div>
+
+<div class="qq" data-id="q12-proiezione"><div class="d">In \(\R^2\), proietta \(\vv v={{c_prv}}\) sulla retta \(\span\{\vv w\}\), \(\vv w={{c_prw}}\).</div>
+<div class="r">\(\langle\vv v,\vv w\rangle={{c_pr_ip}}\), \(\|\vv w\|^2={{c_pr_nw}}\), \(t_0={{c_prt}}\), \(\vv v_0={{c_prv0}}\). Controllo: \(\vv v-\vv v_0={{c_prr}}\) e \(\langle\vv v-\vv v_0,\vv w\rangle=0\).
+Come polinomio in \(t\): \(\|\vv v-t\vv w\|^2={{c_prpoly}}\), minimo in \(t={{c_prt}}\).</div></div>
+
+<div class="pq"><b>PERCHÉ la proiezione è ortogonale?</b> Il punto di \(W\) più vicino a \(\vv v\) è il piede della "perpendicolare": se \(\vv v-\vv v_0\) non fosse ortogonale a \(\vv w\), si potrebbe
+spostare \(\vv v_0\) lungo \(W\) e avvicinarsi ancora. Il teorema 1 (ii) con \(\vv v=\vv v_0+(\vv v-\vv v_0)\) darà la disuguaglianza di Cauchy-Schwarz.</div>
+
+<h2>Cauchy-Schwarz, angolo, disuguaglianza triangolare</h2>
+<div class="thm" id="t-cauchy-schwarz" data-tipo="teo" data-req="t-proiezione-retta"><span class="nome">Teorema 2 (disuguaglianza di Cauchy-Schwarz-Bunyakovskii)</span>
+<div class="enunciato">Per ogni \(\vv v,\vv w\) in uno spazio euclideo vale \(|\langle\vv v,\vv w\rangle|\le\|\vv v\|\,\|\vv w\|\). L'uguaglianza vale se e solo se \(\vv v\) e \(\vv w\) sono linearmente dipendenti.</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li><i>Caso \(\vv w=\vv0\).</i> Allora \(\vv v,\vv w\) sono linearmente dipendenti e \(\langle\vv v,\vv w\rangle=0=\|\vv v\|\,\|\vv w\|\): l'enunciato vale.
+<span class="why">Un insieme contenente il vettore nullo è dipendente, e \(\langle\vv v,\vv0\rangle=0\) per la bilinearità.</span></li>
+<li><i>Caso \(\vv w\neq\vv0\).</i> Sia \(\vv v_0\) la proiezione di \(\vv v\) su \(W=\span\{\vv w\}\) e \(\vv v_1:=\vv v-\vv v_0\). Allora \(\vv v=\vv v_0+\vv v_1\), con \(\vv v_0\in W\) e \(\vv v_1\perp\vv w\).
+<span class="why">Teorema sulla proiezione ortogonale.</span></li>
+<li>\(\vv v_0\perp\vv v_1\), perché \(\vv v_0\) è un multiplo di \(\vv w\). Per Pitagora, (1) \(\|\vv v\|^2=\|\vv v_0\|^2+\|\vv v_1\|^2\ge\|\vv v_0\|^2\), quindi \(\|\vv v\|\ge\|\vv v_0\|\).
+<span class="why">Teorema 1 (ii), e \(\|\vv v_1\|^2\ge0\).</span></li>
+<li>\(\|\vv v_0\|=\left\|\dfrac{\langle\vv v,\vv w\rangle}{\|\vv w\|^2}\vv w\right\|=\dfrac{|\langle\vv v,\vv w\rangle|}{\|\vv w\|}\).
+<span class="why">Omogeneità della norma.</span></li>
+<li>Da (1): \(\dfrac{|\langle\vv v,\vv w\rangle|}{\|\vv w\|}\le\|\vv v\|\); moltiplicando per \(\|\vv w\|&gt;0\) si ottiene \(|\langle\vv v,\vv w\rangle|\le\|\vv v\|\,\|\vv w\|\).
+<span class="why">Si moltiplicano i due membri per un numero positivo.</span></li>
+<li><i>Uguaglianza.</i> Vale se e solo se vale in (1), cioè se e solo se \(\|\vv v_1\|=0\), cioè \(\vv v_1=\vv0\).
+<span class="why">Pitagora dà \(\|\vv v\|^2-\|\vv v_0\|^2=\|\vv v_1\|^2\); la definita positività della norma dà \(\|\vv v_1\|=0\iff\vv v_1=\vv0\).</span></li>
+<li>\(\vv v_1=\vv0\iff\vv v=\vv v_0\in W\iff\vv v\) e \(\vv w\) sono linearmente dipendenti.
+<span class="why">\(\vv w\neq\vv0\): \(\vv v\) sta in \(\span\{\vv w\}\) se e solo se \(\vv v,\vv w\) sono dipendenti.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="La proiezione v0 ha norma |<v,w>|/||w||, non |<v,w>|: manca la divisione per ||w||, e così la disuguaglianza finale non è quella cercata.">Da \(\|\vv v\|\ge\|\vv v_0\|=|\langle\vv v,\vv w\rangle|\) segue \(|\langle\vv v,\vv w\rangle|\le\|\vv v\|\) e basta.</li></ul></div>
+
+<div class="qq" data-id="q12-cs-esempio"><div class="d">Su \([0,1]\), con \(\langle f,g\rangle=\int_0^1fg\), verifica Cauchy-Schwarz per \(f=x\), \(g=x^2\). Si ha uguaglianza?</div>
+<div class="r">\(\langle f,g\rangle^2=({{c_pq}})^2={{c_cs_l}}\) e \(\|f\|^2\|g\|^2={{c_pp}}\cdot{{c_qq}}={{c_cs_r}}\): \({{c_cs_cmp}}\), disuguaglianza stretta. Infatti \(x\) e \(x^2\) sono indipendenti.</div></div>
+
+<div class="def" id="d-angolo" data-req="t-cauchy-schwarz"><span class="nome">Angolo tra due vettori</span>
+Siano \(\vv v,\vv w\) vettori non nulli di uno spazio euclideo. L'<i>angolo</i> da essi formato è
+\(\widehat{(\vv v,\vv w)}:=\arccos\dfrac{\langle\vv v,\vv w\rangle}{\|\vv v\|\,\|\vv w\|}\in[0,\pi]\).</div>
+
+<div class="qq" data-id="q12-angolo"><div class="d">Perché l'arcocoseno nella definizione dell'angolo ha senso? Quanto vale l'angolo tra \(\vv v={{c_au}}\) e \(\vv w={{c_av}}\)?</div>
+<div class="r">L'arcocoseno è definito su \([-1,1]\): per Cauchy-Schwarz \(|\langle\vv v,\vv w\rangle|/(\|\vv v\|\|\vv w\|)\le1\). Qui \(\langle\vv v,\vv w\rangle=1\), \(\|\vv v\|=\|\vv w\|=\sqrt2\), coseno \(\tfrac12\), angolo \(\pi/3\).
+Due vettori non nulli sono ortogonali se e solo se l'angolo è \(\pi/2\).</div></div>
+
+<div class="thm" id="t-triangolare" data-tipo="prop" data-req="t-pitagora-carnot t-cauchy-schwarz"><span class="nome">Disuguaglianza triangolare</span>
+<div class="enunciato">Per ogni \(\vv u,\vv v\) in uno spazio euclideo, \(\|\vv u+\vv v\|\le\|\vv u\|+\|\vv v\|\) e \(\|\vv u-\vv v\|\le\|\vv u\|+\|\vv v\|\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>\(\|\vv u+\vv v\|^2=\|\vv u\|^2+\|\vv v\|^2+2\langle\vv u,\vv v\rangle\).
+<span class="why">Teorema di Carnot.</span></li>
+<li>\(\langle\vv u,\vv v\rangle\le|\langle\vv u,\vv v\rangle|\le\|\vv u\|\,\|\vv v\|\).
+<span class="why">Disuguaglianza di Cauchy-Schwarz.</span></li>
+<li>Quindi \(\|\vv u+\vv v\|^2\le\|\vv u\|^2+\|\vv v\|^2+2\|\vv u\|\|\vv v\|=(\|\vv u\|+\|\vv v\|)^2\).
+<span class="why">Sostituzione di (2) in (1).</span></li>
+<li>Poiché le norme sono \(\ge0\), estraendo la radice \(\|\vv u+\vv v\|\le\|\vv u\|+\|\vv v\|\).
+<span class="why">La radice quadrata è crescente sui numeri non negativi.</span></li>
+<li>La versione con la differenza: \(\|\vv u-\vv v\|=\|\vv u+(-\vv v)\|\le\|\vv u\|+\|-\vv v\|=\|\vv u\|+\|\vv v\|\).
+<span class="why">Si applica quanto già provato a \(\vv u\) e \(-\vv v\); omogeneità: \(\|-\vv v\|=\|\vv v\|\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Il segno è sbagliato: Cauchy-Schwarz dà un maggiorante di <u,v>, non vale ⟨u,v⟩ = ||u|| ||v|| in generale; e non c'è nessun motivo per un'uguaglianza.">\(\langle\vv u,\vv v\rangle=\|\vv u\|\,\|\vv v\|\), quindi \(\|\vv u+\vv v\|=\|\vv u\|+\|\vv v\|\) sempre.</li></ul></div>
+
+<h2>Sistemi ortogonali e basi ortogonali</h2>
+<div class="def" id="d-sistema-ortogonale" data-req="d-ortogonali"><span class="nome">Sistema ortogonale</span>
+Un sistema di vettori \(S=\{\vv v_1,\dots,\vv v_k\}\) di uno spazio euclideo è <i>ortogonale</i> se \(\vv v_i\perp\vv v_j\) per ogni \(i\neq j\).</div>
+
+<div class="qq" data-id="q12-sistema"><div class="d">In \(\R^4\), \(\vv v_1={{c_s1}}\), \(\vv v_2={{c_s2}}\), \(\vv v_3={{c_s3}}\). È un sistema ortogonale? È una base di \(\R^4\)?</div>
+<div class="r">\(\langle\vv v_1,\vv v_2\rangle=1-1=0\), \(\langle\vv v_1,\vv v_3\rangle=0\), \(\langle\vv v_2,\vv v_3\rangle=1-1=0\): sistema ortogonale di vettori non nulli. Non è una base di \(\R^4\): sono 3 vettori e \(\dim\R^4=4\).
+Sono comunque indipendenti (teorema seguente).</div></div>
+
+<div class="thm" id="t-ortogonali-indip" data-tipo="teo" data-req="d-sistema-ortogonale d-norma d-dipendenza"><span class="nome">Teorema 3 (indipendenza lineare di un sistema ortogonale)</span>
+<div class="enunciato">Ogni sistema ortogonale composto da vettori non nulli è linearmente indipendente.</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Sia \(S=\{\vv v_1,\dots,\vv v_k\}\) ortogonale, con \(\vv v_i\neq\vv0\), e supponiamo per assurdo che sia linearmente dipendente. Allora esistono \(c_1,\dots,c_k\), non tutti nulli, con \(\sum_{i=1}^kc_i\vv v_i=\vv0\) (3).
+<span class="why">Definizione di dipendenza lineare.</span></li>
+<li>Sia \(j\) con \(c_j\neq0\). Calcoliamo \(\langle\sum_ic_i\vv v_i,\vv v_j\rangle\): per (3) è \(\langle\vv0,\vv v_j\rangle=0\).
+<span class="why">\(\langle\vv0,\vv v\rangle=0\) per bilinearità.</span></li>
+<li>Per la linearità nel primo argomento, \(\langle\sum_ic_i\vv v_i,\vv v_j\rangle=\sum_ic_i\langle\vv v_i,\vv v_j\rangle=c_j\langle\vv v_j,\vv v_j\rangle=c_j\|\vv v_j\|^2\).
+<span class="why">Il sistema è ortogonale: \(\langle\vv v_i,\vv v_j\rangle=0\) per \(i\neq j\), resta solo il termine \(i=j\).</span></li>
+<li>Quindi \(c_j\|\vv v_j\|^2=0\). Poiché \(c_j\neq0\), \(\|\vv v_j\|^2=0\), cioè \(\vv v_j=\vv0\).
+<span class="why">Prodotto di due numeri nullo: uno dei due è nullo; poi definita positività della norma.</span></li>
+<li>Ma i vettori di \(S\) sono non nulli: contraddizione. Quindi \(S\) è linearmente indipendente.
+<span class="why">La contraddizione nasce dall'ipotesi di dipendenza.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Ortogonali e non nulli sono ipotesi essenziali; ma l'indipendenza non porta ad ortogonalità: ad esempio (1,0) e (1,1) sono indipendenti ma non ortogonali. Il teorema vale in un solo verso.">Vale anche il viceversa: ogni sistema linearmente indipendente è ortogonale.</li></ul></div>
+
+<div class="qq" data-id="q12-nonnulli"><div class="d">Perché nel Teorema 3 si chiede che i vettori siano non nulli? Che cosa succede se uno è nullo?</div>
+<div class="r">Il vettore nullo è ortogonale a tutto, quindi un sistema ortogonale può contenerlo; ma \(\{\vv0,\vv v\}\) è dipendente (\(1\cdot\vv0+0\cdot\vv v=\vv0\)). Nella dimostrazione serve \(\|\vv v_j\|\neq0\) per concludere \(c_j=0\).</div></div>
+
+<div class="thm" id="t-ortogonale-base" data-tipo="cor" data-req="t-ortogonali-indip t-condizioni-base t-dimensione"><span class="nome">Corollario</span>
+<div class="enunciato">Se \(\dim V=n\), ogni sistema ortogonale di \(n\) vettori non nulli è una base di \(V\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>I \(n\) vettori sono linearmente indipendenti.
+<span class="why">Teorema 3.</span></li>
+<li>Sono una base di \(V\).
+<span class="why">Un sistema di \(n=\dim V\) vettori linearmente indipendenti è una base.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Il corollario richiede esattamente n vettori: con meno vettori il sistema è indipendente ma non genera V.">Un sistema ortogonale di \(k&lt;n\) vettori non nulli è una base di \(V\).</li></ul></div>
+
+<div class="def" id="d-base-ortogonale" data-req="t-ortogonale-base d-norma d-base"><span class="nome">Base ortogonale e ortonormale</span>
+Una base \(\mathcal B=\{\vv v_1,\dots,\vv v_n\}\) di uno spazio euclideo è <i>ortogonale</i> se è un sistema ortogonale. È <i>ortonormale</i> se inoltre \(\|\vv v_i\|=1\) per ogni \(i\), cioè
+\(\langle\vv v_i,\vv v_j\rangle=\delta_{ij}\) (\(0\) se \(i\neq j\), \(1\) se \(i=j\)).
+Da una base ortogonale si ottiene una ortonormale <i>normalizzando</i>: \(\vv u_i:=\dfrac1{\|\vv v_i\|}\vv v_i\), perché \(\|\vv u_i\|=\dfrac1{\|\vv v_i\|}\|\vv v_i\|=1\) (omogeneità) e
+\(\langle\vv u_i,\vv u_j\rangle\) è un multiplo di \(\langle\vv v_i,\vv v_j\rangle=0\). La base canonica di \(\R^n\) è ortonormale per il prodotto standard.</div>
+
+<div class="qq" data-id="q12-normalizza"><div class="d">Normalizzare cambia la direzione dei vettori? E il sistema resta ortogonale?</div>
+<div class="r">La direzione no: \(\vv u_i\) è un multiplo positivo di \(\vv v_i\), con lo stesso span. Il sistema resta ortogonale perché \(\langle\alpha\vv v_i,\beta\vv v_j\rangle=\alpha\beta\langle\vv v_i,\vv v_j\rangle=0\). Cambia solo la lunghezza.</div></div>
+
+<div class="thm" id="t-coordinate-ortogonale" data-tipo="teo" data-star data-req="d-base-ortogonale t-proiezione-retta"><span class="nome">Teorema 4 (coordinate rispetto a una base ortogonale)</span>
+<div class="enunciato">Sia \(\mathcal B=\{\vv v_1,\dots,\vv v_n\}\) una base ortogonale di uno spazio euclideo \(V\). Le coordinate \(\vv c=(c_1,\dots,c_n)\) di \(\vv v\in V\) rispetto a \(\mathcal B\) coincidono con i coefficienti di Fourier di \(\vv v\) rispetto a \(\vv v_1,\dots,\vv v_n\):
+\[c_i=\frac{\langle\vv v,\vv v_i\rangle}{\|\vv v_i\|^2}.\]
+Se \(\mathcal B\) è ortonormale, \(c_i=\langle\vv v,\vv v_i\rangle\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Se \(\vv c\) è il vettore delle coordinate di \(\vv v\) rispetto a \(\mathcal B\), allora \(\vv v=\sum_{i=1}^nc_i\vv v_i\).
+<span class="why">Definizione di coordinate rispetto a una base.</span></li>
+<li>Fissato \(j\in\{1,\dots,n\}\): \(\langle\vv v,\vv v_j\rangle=\langle\sum_ic_i\vv v_i,\vv v_j\rangle=\sum_{i=1}^nc_i\langle\vv v_i,\vv v_j\rangle\).
+<span class="why">Linearità rispetto al primo argomento.</span></li>
+<li>Poiché la base è ortogonale, l'unico termine non nullo della somma è quello con \(i=j\): \(\langle\vv v,\vv v_j\rangle=c_j\langle\vv v_j,\vv v_j\rangle=c_j\|\vv v_j\|^2\).
+<span class="why">\(\langle\vv v_i,\vv v_j\rangle=0\) per \(i\neq j\), per ipotesi.</span></li>
+<li>I vettori di una base sono non nulli, quindi \(\|\vv v_j\|^2\neq0\); dividendo, \(c_j=\dfrac{\langle\vv v,\vv v_j\rangle}{\|\vv v_j\|^2}\) per ogni \(j\).
+<span class="why">Un vettore di una base non è mai nullo; definita positività della norma.</span></li>
+<li>Se la base è ortonormale, \(\|\vv v_j\|=1\) e quindi \(c_j=\langle\vv v,\vv v_j\rangle\).
+<span class="why">Si sostituisce \(\|\vv v_j\|^2=1\) nella formula.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Senza la divisione per ||v_j||^2 la formula vale solo per basi ortonormali; per una base solo ortogonale i coefficienti sarebbero sbagliati (si ottiene ⟨v,v_j⟩ = c_j ||v_j||^2).">Per ogni base ortogonale \(c_j=\langle\vv v,\vv v_j\rangle\).</li></ul></div>
+
+<div class="qq" data-id="q12-coordinate"><div class="d">Qual è il vantaggio di una base ortogonale per trovare le coordinate?</div>
+<div class="r">Non serve risolvere un sistema lineare (MEG): ogni coordinata si calcola da sola con due prodotti scalari, \(c_j=\langle\vv v,\vv v_j\rangle/\|\vv v_j\|^2\). Conta molto in dimensione alta, per esempio nelle compressioni di segnali audio.</div></div>
+
+<div class="pq"><b>PERCHÉ funziona?</b> Prendere il prodotto scalare con \(\vv v_j\) "isola" la componente di \(\vv v\) lungo \(\vv v_j\): le altre componenti sono ortogonali a \(\vv v_j\) e spariscono.
+Ogni \(c_j\vv v_j\) è proprio la proiezione ortogonale di \(\vv v\) sulla retta \(\span\{\vv v_j\}\): \(c_j\) è il coefficiente di Fourier del teorema sulla proiezione.</div>
+</section>
+
+<section data-tappa="vedere">
+<h2>Coordinate in una base ortogonale di \(\R^3\)</h2>
+<p>In \(\R^3\) con il prodotto standard, \(\vv v_1={{v_v1}}\), \(\vv v_2={{v_v2}}\), \(\vv v_3={{v_v3}}\). Trova le coordinate di \(\vv x={{v_x}}\) rispetto a \(\{\vv v_1,\vv v_2,\vv v_3\}\).</p>
+<p><b>Passo 1. Ortogonalità.</b> \(\langle\vv v_1,\vv v_2\rangle=1-1+0=0\), \(\langle\vv v_1,\vv v_3\rangle=1+1-2=0\), \(\langle\vv v_2,\vv v_3\rangle=1-1+0=0\). Sono ortogonali e non nulli.</p>
+<p><b>Passo 2. Base.</b> Tre vettori ortogonali non nulli in \(\R^3\), \(\dim\R^3=3\): per il Corollario del Teorema 3 sono una base.</p>
+<p><b>Passo 3. Norme.</b> \(\|\vv v_1\|^2={{v_n1}}\), \(\|\vv v_2\|^2={{v_n2}}\), \(\|\vv v_3\|^2={{v_n3}}\).</p>
+<p><b>Passo 4. Coordinate (Teorema 4).</b> \(\langle\vv x,\vv v_1\rangle={{v_ip1}}\), \(\langle\vv x,\vv v_2\rangle={{v_ip2}}\), \(\langle\vv x,\vv v_3\rangle={{v_ip3}}\); quindi
+\(c_1={{v_ip1}}/{{v_n1}}={{v_c1}}\), \(c_2={{v_ip2}}/{{v_n2}}={{v_c2}}\), \(c_3={{v_ip3}}/{{v_n3}}={{v_c3}}\): \(\vv c={{v_c}}\).</p>
+<p><b>Passo 5. Controllo.</b> \({{v_c1}}\vv v_1+{{v_c2}}\vv v_2+{{v_c3}}\vv v_3={{v_comb}}=\vv x\).</p>
+<p><b>Passo 6. Base ortonormale.</b> Si normalizza: \(\vv u_1={{v_u1}}\), \(\vv u_2={{v_u2}}\), \(\vv u_3={{v_u3}}\). Le coordinate di \(\vv x\) sono \(\langle\vv x,\vv u_j\rangle\): \(\vv c'={{v_cn}}\).</p>
+<p><b>Passo 7. Pitagora.</b> Con la base ortogonale \(\|\vv x\|^2=\sum c_j^2\|\vv v_j\|^2\) (Pitagora ripetuto): \({{v_parseval}}={{v_nx}}\), e \(\|\vv x\|^2=16+1+4={{v_nx}}\). Con la base ortonormale: \(\|\vv x\|^2=\sum c'^2_j\).</p>
+<p class="sympy">Verificato con SymPy.</p>
+<div class="pq"><b>PERCHÉ conviene?</b> Per le coordinate rispetto a una base qualsiasi serve risolvere \([\vv v_1|\vv v_2|\vv v_3]\vv c=\vv x\). Qui bastano tre prodotti scalari.</div>
+
+<h2>Tocca a te: polinomi con l'integrale</h2>
+<p>In \(P_2\) (polinomi di grado \(\le2\)) con \(\langle p,q\rangle=\int_{-1}^1p(x)q(x)\,dx\) considera \(p_0=1\), \(p_1=x\), \(p_2={{v2_p2}}\), e \(q={{v2_q}}\).</p>
+<div class="qq tuo"><div class="d">Passo 1: calcola la matrice \(\big(\langle p_i,p_j\rangle\big)_{i,j=0,1,2}\). Che cosa ne deduci per \(\{p_0,p_1,p_2\}\)?</div>
+<div class="r">\({{v2_gram}}\): fuori dalla diagonale tutto è nullo (per parità, \(\int_{-1}^1\) di una funzione dispari è \(0\); \(\langle p_0,p_2\rangle=\tfrac23-\tfrac13\cdot2=0\)). È un sistema ortogonale di tre vettori non nulli in \(P_2\), \(\dim P_2=3\): una base ortogonale.</div></div>
+<div class="qq tuo"><div class="d">Passo 2: quali sono le norme al quadrato \(\|p_j\|^2\)?</div>
+<div class="r">Sono gli elementi della diagonale: \(\|p_0\|^2={{v2_n0}}\), \(\|p_1\|^2={{v2_n1}}\), \(\|p_2\|^2={{v2_n2}}\).</div></div>
+<div class="qq tuo"><div class="d">Passo 3: trova le coordinate di \(q\) con il Teorema 4.</div>
+<div class="r">\(\langle q,p_0\rangle={{v2_i0}}\), \(\langle q,p_1\rangle={{v2_i1}}\), \(\langle q,p_2\rangle={{v2_i2}}\). Quindi \(c_0={{v2_c0}}\), \(c_1={{v2_c1}}\), \(c_2={{v2_c2}}\): \(\vv c={{v2_c}}\).</div></div>
+<div class="qq tuo"><div class="d">Passo 4: controlla il risultato.</div>
+<div class="r">\({{v2_c0}}\cdot1+{{v2_c1}}\cdot x+{{v2_c2}}\left({{v2_p2}}\right)=3x^2+2x+1=q\).</div></div>
+<p class="sympy">Verificato con SymPy.</p>
+</section>
+
+<section data-tappa="allenarsi">
+<h2>Esercizi</h2>
+
+<div class="ex" data-id="12.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Norma e distanza</div>
+<div class="testo">In \(\R^4\) con il prodotto standard, \(\vv u={{e01_u}}\) e \(\vv w={{e01_w}}\). Calcola \(\|\vv u\|\), \(\langle\vv u,\vv w\rangle\) e \(\operatorname{dist}(\vv u,\vv w)\).</div>
+<div class="auto" data-chiede="norma di u:" data-val="5"></div>
+<div class="hint">\(\|\vv u\|=\sqrt{\langle\vv u,\vv u\rangle}\): somma dei quadrati delle componenti, poi radice.</div>
+<div class="sol">\(\|\vv u\|^2={{e01_sum}}=25\), \(\|\vv u\|=5\). \(\langle\vv u,\vv w\rangle={{e01_ip}}\). \(\vv u-\vv w\) ha norma al quadrato \({{e01_d2}}\), quindi \(\operatorname{dist}(\vv u,\vv w)=\sqrt{21}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="12.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Quali forme sono prodotti scalari?</div>
+<div class="testo">Per ciascuna forma su \(\R^2\) stabilisci se è un prodotto scalare, giustificando.
+(a) \({{e11_fa}}\); (b) \({{e11_fb}}\); (c) \({{e11_fc}}\).</div>
+<div class="hint">Controlla nell'ordine: bilinearità (ovvia, sono somme di prodotti \(x_iy_j\)), simmetria (scambia \(x\) e \(y\)), definita positività (\(\mathcal L(\vv x,\vv x)\)).</div>
+<div class="sol">(a) È simmetrica, con \(G={{e11_Ga}}\). \(\mathcal L(\vv x,\vv x)={{e11_qa}}\ge0\), e \(=0\) solo se \(x_1=0\) e \(x_1+x_2=0\), cioè \(\vv x=\vv0\): <b>sì</b>.
+(b) Simmetrica, ma \(\mathcal L((0,1),(0,1))=-1&lt;0\): non è definita positiva, <b>no</b>.
+(c) \(\mathcal L(\vv e_1,\vv e_2)=2\) mentre \(\mathcal L(\vv e_2,\vv e_1)=0\): non è simmetrica, <b>no</b>.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="12.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Teorema di Carnot con i numeri</div>
+<div class="testo">In uno spazio euclideo \(\|\vv u\|=2\), \(\|\vv v\|=3\), \(\langle\vv u,\vv v\rangle=-1\). Calcola \(\|\vv u+\vv v\|^2\) e \(\|\vv u-\vv v\|^2\).</div>
+<div class="auto" data-chiede="‖u+v‖² =" data-val="11"></div>
+<div class="hint">Carnot: \(\|\vv u\pm\vv v\|^2=\|\vv u\|^2+\|\vv v\|^2\pm2\langle\vv u,\vv v\rangle\).</div>
+<div class="sol">\(\|\vv u+\vv v\|^2=4+9+2(-1)=11\). \(\|\vv u-\vv v\|^2=4+9-2(-1)=15\) (Carnot con \(-\vv v\), perché \(\langle\vv u,-\vv v\rangle=+1\)). I due numeri sono coerenti con la disuguaglianza triangolare: \(\sqrt{11}\le5\), \(\sqrt{15}\le5\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="12.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Proiezione su una retta</div>
+<div class="testo">In \(\R^3\) con il prodotto standard, \(\vv v={{e13_v}}\) e \(\vv w={{e13_w}}\). Trova il coefficiente di Fourier \(t_0\) di \(\vv v\) rispetto a \(\vv w\), la proiezione ortogonale \(\vv v_0\) di \(\vv v\) sulla retta \(\span\{\vv w\}\) e verifica che \(\vv v-\vv v_0\perp\vv w\).</div>
+<div class="auto" data-chiede="t₀ =" data-val="5/3"></div>
+<div class="hint">\(t_0=\langle\vv v,\vv w\rangle/\|\vv w\|^2\).</div>
+<div class="sol">\(\langle\vv v,\vv w\rangle={{e13_ip}}\), \(\|\vv w\|^2={{e13_nw}}\), \(t_0={{e13_t}}\). \(\vv v_0=t_0\vv w={{e13_v0}}\), \(\vv v-\vv v_0={{e13_r}}\), e \(\langle\vv v-\vv v_0,\vv w\rangle=\langle\vv v,\vv w\rangle-t_0\|\vv w\|^2=15-\tfrac53\cdot9=0\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="12.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Un parametro</div>
+<div class="testo">Su \(\R^2\) sia \(\mathcal L(\vv x,\vv y)=x_1y_1+k(x_1y_2+x_2y_1)+4x_2y_2\), con \(k\in\R\), cioè \(G={{e21_G}}\). Per quali \(k\) è un prodotto scalare? Si scriva la risposta come \(|k|&lt;c\) e si dia \(c\).</div>
+<div class="auto" data-chiede="c =" data-val="2"></div>
+<div class="hint">\(\mathcal L(\vv x,\vv x)\) si completa a quadrato in \(x_1\): \((x_1+kx_2)^2+\dots\)</div>
+<div class="sol">\(\mathcal L\) è bilineare e simmetrica per ogni \(k\). Inoltre \(\mathcal L(\vv x,\vv x)={{e21_q}}\).
+Se \(|k|&lt;2\), \({{e21_det}}&gt;0\): somma di due quadrati con il secondo coefficiente positivo, nulla solo per \(x_2=0\) e poi \(x_1=0\): definita positiva.
+Se \(|k|\ge2\), \(\vv x={{e21_vec}}\) (per \(k=2\)) dà \(\mathcal L(\vv x,\vv x)=0\) con \(\vv x\neq\vv0\), e per \(|k|&gt;2\) il secondo coefficiente è negativo (con \(x_1=-kx_2\) si ha \(\mathcal L&lt;0\)).
+Risposta: \(|k|&lt;2\), \(c=2\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="12.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Base ortogonale e coordinate</div>
+<div class="testo">In \(\R^3\) (prodotto standard) siano \(\vv b_1={{e22_b1}}\), \(\vv b_2={{e22_b2}}\), \(\vv b_3={{e22_b3}}\).
+(a) Mostra che formano una base ortogonale. (b) Trova le coordinate di \(\vv x={{e22_x}}\) rispetto a questa base. (c) Verifica il risultato.</div>
+<div class="auto" data-chiede="c₃ =" data-val="-2/3"></div>
+<div class="hint">(a) Tre prodotti scalari e il Corollario del Teorema 3. (b) Teorema 4: \(c_j=\langle\vv x,\vv b_j\rangle/\|\vv b_j\|^2\).</div>
+<div class="sol">(a) \(\langle\vv b_1,\vv b_2\rangle=1-1+0=0\), \(\langle\vv b_1,\vv b_3\rangle=1-1+0=0\), \(\langle\vv b_2,\vv b_3\rangle=1+1-2=0\): sistema ortogonale di tre vettori non nulli in \(\R^3\), quindi una base.
+(b) \(\|\vv b_1\|^2={{e22_n1}}\), \(\|\vv b_2\|^2={{e22_n2}}\), \(\|\vv b_3\|^2={{e22_n3}}\); \(\langle\vv x,\vv b_1\rangle={{e22_i1}}\), \(\langle\vv x,\vv b_2\rangle={{e22_i2}}\), \(\langle\vv x,\vv b_3\rangle={{e22_i3}}\).
+Quindi \(\vv c={{e22_c}}\). (c) \({{e22_c1}}\vv b_1+{{e22_c2}}\vv b_2+{{e22_c3}}\vv b_3={{e22_chk}}=\vv x\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="12.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Angolo tra funzioni</div>
+<div class="testo">In \(P_1\) con \(\langle p,q\rangle=\int_0^1p(x)q(x)\,dx\) siano \(p=1\) e \(q=x\).
+(a) Calcola l'angolo tra \(p\) e \(q\). (b) Trova un polinomio non nullo di \(P_1\) ortogonale a \(q=x\).</div>
+<div class="auto" data-chiede="angolo (rad):" data-val="pi/6|π/6"></div>
+<div class="hint">(a) \(\cos\alpha=\langle p,q\rangle/(\|p\|\|q\|)\). (b) Cerca \(a+bx\) con \(\int_0^1x(a+bx)\,dx=0\).</div>
+<div class="sol">(a) \(\langle1,x\rangle={{e31_x1}}\), \(\|1\|^2={{e31_n1}}\), \(\|x\|^2={{e31_nx}}\): \(\cos\alpha={{e31_cos}}\), quindi \(\alpha=\pi/6\).
+(b) \(\langle x,a+bx\rangle={{e31_gen}}\) dà \(b=-\tfrac32a\); con \(a=2\): \(r={{e31_q}}\). Controllo: \({{e31_xq}}\). Inoltre \(\|r\|^2={{e31_nq}}\). Le soluzioni sono tutti i multipli di \(r\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="12.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema finale</div>
+<div class="testo">Su \(\R^3\) si consideri la forma \(\langle\vv x,\vv y\rangle:=\vv x^TG\vv y\), con \(G={{eF_G}}\).
+(a) Si dimostri che \(\langle\cdot,\cdot\rangle\) è un prodotto scalare.
+(b) Si calcolino \(\|\vv e_1\|\), \(\|\vv e_2\|\) e l'angolo tra \(\vv e_1\) e \(\vv e_2\) rispetto a questo prodotto.
+(c) Si trovi una base ortogonale \(\{\vv e_1,\vv w_2,\vv w_3\}\) di \(\R^3\) rispetto a questo prodotto, con \(\vv w_3=\vv e_3\).
+(d) Si trovino le coordinate di \(\vv x=(1,1,1)\) rispetto a tale base.</div>
+<div class="hint">(a) \(G\) è simmetrica; per la definita positività scrivi \(\langle\vv x,\vv x\rangle\) come somma di quadrati.</div>
+<div class="hint">(c) \(\langle\vv e_1,\vv w\rangle=\vv e_1^TG\vv w\) è uguale a \((G\vv e_1)^T\vv w\), con \(G\vv e_1={{eF_Ge1}}\). (d) Usa il Teorema 4 con questo prodotto.</div>
+<div class="sol">(a) \(G=G^T\), quindi la forma è simmetrica; è bilineare perché \(\vv x^TG\vv y\) è lineare in \(\vv x\) e in \(\vv y\). \(\langle\vv x,\vv x\rangle={{eF_q}}\ge0\), e \(=0\) solo se \(x_1=x_2=x_3=0\) (da \(x_1=x_2=0\) e \(x_3=0\)): definita positiva.
+(b) \(\|\vv e_1\|^2=\|\vv e_2\|^2={{eF_n1}}\), quindi \(\|\vv e_1\|=\|\vv e_2\|=\sqrt2\); \(\langle\vv e_1,\vv e_2\rangle=G_{12}=1\). \(\cos\alpha=1/(\sqrt2\sqrt2)=\tfrac12\), \(\alpha=\pi/3\).
+(c) \(G\vv e_1={{eF_Ge1}}\): \(\vv w\perp\vv e_1\) se \(2w_1+w_2=0\). Si prende \(\vv w_2={{eF_w2}}\) e \(\vv w_3=\vv e_3\). Controlli: \(\langle\vv e_1,\vv w_2\rangle=(2,1,0)\cdot(1,-2,0)=0\); \(\langle\vv e_1,\vv e_3\rangle=0\);
+\(G\vv w_2={{eF_Gw2v}}\), \(\langle\vv w_2,\vv e_3\rangle=0\). Sono tre vettori non nulli ortogonali in \(\R^3\): una base (Corollario del Teorema 3).
+(d) \(\|\vv e_1\|^2={{eF_n1}}\), \(\|\vv w_2\|^2={{eF_n2}}\), \(\|\vv e_3\|^2={{eF_n3}}\); \(\langle\vv x,\vv e_1\rangle={{eF_ip1}}\), \(\langle\vv x,\vv w_2\rangle={{eF_ip2}}\), \(\langle\vv x,\vv e_3\rangle={{eF_ip3}}\).
+Quindi \(\vv c={{eF_c}}\). Controllo: \(\tfrac32\vv e_1-\tfrac12\vv w_2+\vv e_3={{eF_chk}}\).</div>
+<p class="fonte">Esercizio nello stile delle Parti B, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="12.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso (tappa 11)</div>
+<div class="testo">Sia \(A={{eR_A}}\). Calcola gli autovalori e due autovettori di \(A\); verifica che sono ortogonali per il prodotto standard e usali per trovare le coordinate di \(\vv x={{eR_x}}\) rispetto alla base di autovettori.</div>
+<div class="hint">Autovalori: \(\det(A-\lambda I)=0\). Poi Teorema 4 per le coordinate.</div>
+<div class="sol">\(\det(A-\lambda I)=(2-\lambda)^2-1=0\): \(\lambda=3,1\). Autovettori \(\vv r_1=(1,1)\) per \(3\) e \(\vv r_2=(1,-1)\) per \(1\) (\(A\vv r_1=3\vv r_1\), \(A\vv r_2=\vv r_2\)).
+\(\langle\vv r_1,\vv r_2\rangle=1-1=0\): base ortogonale di \(\R^2\). Coordinate: \(c_1=\dfrac{3+1}{2}=2\), \(c_2=\dfrac{3-1}{2}=1\), \(\vv c={{eR_c}}\); controllo \(2(1,1)+(1,-1)=(3,1)\).
+Questa ortogonalità non è un caso: la matrice è simmetrica (tappa 13).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<h2>Crocette</h2>
+<div class="mc" data-id="12.c.1" data-ans="B" data-sim><div class="q">Quale delle seguenti forme su \(\R^2\) è un prodotto scalare?</div>
+<ol><li>\(x_1y_1+2(x_1y_2+x_2y_1)+x_2y_2\)</li><li>\(3x_1y_1+x_1y_2+x_2y_1+x_2y_2\)</li><li>\(x_1y_1+x_1y_2+x_2y_1+x_2y_2\)</li><li>\(x_1y_2-x_2y_1\)</li></ol>
+<div class="spieg">(B): \(G=\begin{bmatrix}3&amp;1\\1&amp;1\end{bmatrix}\) simmetrica, \(\det=2&gt;0\), \(\mathcal L(\vv x,\vv x)=2x_1^2+(x_1+x_2)^2\gt0\). (A) ha \(\det G=-3&lt;0\), non è definita positiva. (C) è semidefinita: \(\mathcal L(\vv x,\vv x)=(x_1+x_2)^2\). (D) non è simmetrica.</div></div>
+
+<div class="mc" data-id="12.c.2" data-ans="C" data-sim><div class="q">In uno spazio euclideo \(\|\vv u+\vv v\|^2=\|\vv u\|^2+\|\vv v\|^2\) se e solo se</div>
+<ol><li>\(\vv u=\vv v\)</li><li>\(\vv u\) e \(\vv v\) sono linearmente dipendenti</li><li>\(\langle\vv u,\vv v\rangle=0\)</li><li>\(\|\vv u\|=\|\vv v\|\)</li></ol>
+<div class="spieg">Per Carnot \(\|\vv u+\vv v\|^2=\|\vv u\|^2+\|\vv v\|^2+2\langle\vv u,\vv v\rangle\): l'uguaglianza vale se e solo se \(\langle\vv u,\vv v\rangle=0\) (Pitagora e suo inverso).</div></div>
+
+<div class="mc" data-id="12.c.3" data-ans="A" data-sim><div class="q">Se \(|\langle\vv v,\vv w\rangle|=\|\vv v\|\,\|\vv w\|\), allora</div>
+<ol><li>\(\vv v\) e \(\vv w\) sono linearmente dipendenti</li><li>\(\vv v\perp\vv w\)</li><li>\(\|\vv v\|=\|\vv w\|\)</li><li>\(\vv v=\vv w\)</li></ol>
+<div class="spieg">Caso di uguaglianza nel Teorema 2. Per vettori ortogonali non nulli \(\langle\vv v,\vv w\rangle=0\) e \(\|\vv v\|\|\vv w\|\neq0\): (B) è l'opposto.</div></div>
+
+<div class="mc" data-id="12.c.4" data-ans="D" data-sim><div class="q">In \(\R^3\) con il prodotto standard, quale affermazione è <i>falsa</i>?</div>
+<ol><li>Tre vettori non nulli a due a due ortogonali sono una base</li><li>Un sistema ortogonale di vettori non nulli è linearmente indipendente</li><li>La base canonica è ortonormale</li><li>Quattro vettori non nulli a due a due ortogonali formano una base ortogonale</li></ol>
+<div class="spieg">(D) è falsa: quattro vettori non nulli ortogonali sarebbero indipendenti (Teorema 3), ma in \(\R^3\) non esistono quattro vettori indipendenti (\(\dim\R^3=3\)): un tale sistema non esiste. (A) è il Corollario, (B) il Teorema 3, (C) vero.</div></div>
+
+<div class="mc" data-id="12.c.5" data-ans="B"><div class="q">Le coordinate di \(\vv x=(3,1)\) rispetto alla base ortogonale \(\{(1,1),(1,-1)\}\) di \(\R^2\) sono</div>
+<ol><li>\((4,2)\)</li><li>\((2,1)\)</li><li>\((3,1)\)</li><li>\((1,2)\)</li></ol>
+<div class="spieg">Teorema 4: \(c_1=\langle\vv x,(1,1)\rangle/2=4/2=2\), \(c_2=\langle\vv x,(1,-1)\rangle/2=2/2=1\). (A) dimentica di dividere per \(\|\vv v_j\|^2\): vale solo per basi ortonormali.</div></div>
+
+<h2>Esempi (Parte C)</h2>
+<div class="esc" data-id="12.e.1"><div class="testo">Si dia un esempio di forma bilineare simmetrica su \(\R^2\) che non sia un prodotto scalare. Si giustifichi.</div>
+<div class="sol">\(\mathcal L(\vv x,\vv y)=x_1y_1\). È bilineare e simmetrica, ma \(\mathcal L(\vv e_2,\vv e_2)=0\) con \(\vv e_2\neq\vv0\): non è definita positiva (è solo semidefinita). Quindi non è un prodotto scalare.</div></div>
+
+<div class="esc" data-id="12.e.2"><div class="testo">Si dia un esempio di prodotto scalare su \(\R^2\) rispetto al quale i vettori \((1,0)\) e \((1,1)\) siano ortogonali. Si giustifichi.</div>
+<div class="sol">\(\langle\vv x,\vv y\rangle=\vv x^TG\vv y\) con \(G={{ec_G}}\), cioè \(x_1y_1-x_1y_2-x_2y_1+2x_2y_2\). È bilineare e simmetrica (\(G=G^T\)); \(\langle\vv x,\vv x\rangle={{ec_q}}\ge0\), e \(=0\) solo se \(x_2=0\) e \(x_1=x_2\), cioè \(\vv x=\vv0\): definita positiva, quindi un prodotto scalare.
+Inoltre \(\langle(1,0),(1,1)\rangle=(1,-1)\cdot(1,1)=0\). Per il prodotto standard invece \(\langle(1,0),(1,1)\rangle=1\neq0\): l'ortogonalità dipende dal prodotto scalare scelto.</div></div>
+
+<div class="esc" data-id="12.e.3"><div class="testo">Si dia un esempio di vettori non nulli \(\vv u,\vv v\) di \(\R^2\) (prodotto standard) con \(\|\vv u+\vv v\|=\|\vv u\|+\|\vv v\|\). Si giustifichi.</div>
+<div class="sol">\(\vv u=(1,0)\), \(\vv v=(2,0)\): \(\|\vv u+\vv v\|=\|(3,0)\|=3=1+2\). In generale, nella dimostrazione della disuguaglianza triangolare l'uguaglianza richiede \(\langle\vv u,\vv v\rangle=\|\vv u\|\|\vv v\|\), che per Cauchy-Schwarz (caso di uguaglianza) impone che i vettori siano dipendenti, con \(\vv v\) multiplo positivo di \(\vv u\); con \(\vv v=-2\vv u\) si avrebbe invece \(\|\vv u+\vv v\|=1&lt;3\).</div></div>
+</section>
