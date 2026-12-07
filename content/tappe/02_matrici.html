@@ -1,0 +1,305 @@
+<!--meta {"id":"matrici","n":2,"t":"Matrici, Rouché-Capelli, Cramer, inversa","fonte":"Lezioni 2, 2bis, 2tres · ALG cap. 2-3","req":["sistemi"]}-->
+<section data-tappa="capire">
+<h2>Operazioni sulle matrici</h2>
+<p>\(\M_\K(m,n)\) indica l'insieme delle matrici \(m\times n\) a elementi in \(\K\). Un vettore di \(\K^n\) si scrive
+come matrice colonna \(\vv x=(x_1,\dots,x_n)^T\).</p>
+
+<div class="def" id="d-somma-matrici" data-req="d-matrice"><span class="nome">Somma e prodotto per uno scalare</span>
+Per \(A=[a_{ij}]\), \(B=[b_{ij}]\) dello stesso tipo e \(\lambda\in\K\): \(A+B:=[a_{ij}+b_{ij}]\) e
+\(\lambda A:=[\lambda a_{ij}]\). La matrice nulla \(0\) ha tutti gli elementi nulli; l'opposta è \(-A:=(-1)A\).</div>
+
+<div class="def" id="d-trasposta" data-req="d-matrice"><span class="nome">Trasposta</span>
+La trasposta di \(A=[a_{ij}]\in\M_\K(m,n)\) è \(A^T=[a'_{ij}]\in\M_\K(n,m)\) con \(a'_{ij}:=a_{ji}\): le righe di
+\(A\) diventano le colonne di \(A^T\). Vale \((A^T)^T=A\).</div>
+
+<div class="def" id="d-prodotto" data-req="d-matrice"><span class="nome">Prodotto righe per colonne</span>
+Se \(A\) è \(m\times n\) e \(B\) è \(n\times k\), il prodotto \(AB\) è la matrice \(m\times k\) con
+\[c_{ij}:=\sum_{l=1}^{n}a_{il}b_{lj},\] cioè l'elemento \((i,j)\) è la riga \(i\) di \(A\) per la colonna \(j\) di \(B\).
+Il prodotto è definito solo se il numero di colonne di \(A\) è uguale al numero di righe di \(B\).</div>
+
+<div class="qq"><div class="d">\(A\) è \(2\times3\) e \(B\) è \(3\times4\). Sono definiti \(AB\) e \(BA\)? Di che tipo?</div>
+<div class="r">\(AB\) sì, di tipo \(2\times4\). \(BA\) no: \(B\) ha \(4\) colonne e \(A\) ha \(2\) righe.</div></div>
+
+<div class="thm" id="t-prop-prodotto" data-tipo="prop" data-req="d-prodotto d-somma-matrici d-trasposta"><span class="nome">Proprietà del prodotto</span>
+<div class="enunciato">Quando i prodotti sono definiti: \(A(B+C)=AB+AC\), \((A+B)C=AC+BC\), \((\lambda A)B=\lambda(AB)=A(\lambda B)\),
+\((AB)C=A(BC)\) (proprietà associativa) e \((XY)^T=Y^TX^T\).</div>
+<p class="senza">La proprietà associativa è dimostrata in ALG p. 114; le altre seguono dalla definizione.</p></div>
+
+<div class="pq"><b>PERCHÉ \(AB\neq BA\) in generale?</b> Anche quando entrambi i prodotti esistono e sono dello stesso tipo, i
+conti sono diversi: con \(A={{c_A}}\) e \(B={{c_B}}\) si ha \(AB={{c_AB}}\) ma \(BA={{c_BA}}\). Non si può "portare a sinistra"
+una matrice cambiando il lato.</div>
+
+<div class="qq" data-id="q02-ab0"><div class="d">Se \(AB=0\), allora \(A=0\) oppure \(B=0\)? Dai un controesempio o una ragione.</div>
+<div class="r">Falso: \({{c_N1}}{{c_N2}}=0\) con entrambe le matrici non nulle. Per le matrici non vale la legge
+di annullamento del prodotto (vale se una delle due è invertibile).</div></div>
+
+<p>Un sistema si scrive in <b>forma matriciale</b> \(A\vv x=\vv b\), con \(A\) la matrice dei coefficienti.</p>
+
+<h2>Il teorema di Rouché-Capelli</h2>
+<div class="thm" id="t-rouche-capelli" data-tipo="teo" data-req="d-rango d-variabili t-meg"><span class="nome">Rouché-Capelli</span>
+<div class="enunciato">Sia \(A\vv x=\vv b\) un sistema con \(A\in\M_\K(m,n)\).
+(a) Il sistema ammette soluzioni se e solo se \(\rk(A)=\rk([A\,|\,\vv b])\).
+(b) In tal caso, posto \(r=\rk(A)\): se \(r=n\) la soluzione è unica; se \(r&lt;n\) le soluzioni sono infinite e dipendono
+da \(n-r\) parametri: \(\vv x=\vv v_0+t_1\vv v_1+\dots+t_{n-r}\vv v_{n-r}\).
+(c) Il sistema omogeneo \(A\vv x=\vv 0\) ha solo la soluzione banale se \(r=n\), altrimenti infinite soluzioni con \(n-r\) parametri.</div>
+<p class="senza">Senza dimostrazione negli appunti: è la tabella di lettura della tappa 1 scritta con i ranghi.</p></div>
+
+<div class="note">\(\vv v_1,\dots,\vv v_{n-r}\) dipendono solo da \(A\) (sono soluzioni del sistema omogeneo); \(\vv v_0\) dipende da
+\(A\) e da \(\vv b\). Si trova \(\vv v_0\) ponendo a zero tutte le variabili libere.</div>
+
+<div class="qq" data-id="q02-rc-ab"><div class="d">Perché \(\rk([A|\vv b])\) è sempre \(\rk(A)\) oppure \(\rk(A)+1\)?</div>
+<div class="r">Riducendo \([A|\vv b]\) a scala si riduce anche \(A\) (stesse operazioni). L'unica riga in più che può avere un pivot
+è una riga nulla in \(U\) con termine noto non nullo, e al più una sola di queste può essere pivot (sono nella stessa colonna).</div></div>
+
+<div class="thm" id="t-cramer" data-tipo="teo" data-req="t-rouche-capelli"><span class="nome">Cramer</span>
+<div class="enunciato">Un sistema quadrato \(A\vv x=\vv b\), con \(A\) di tipo \(n\times n\), ha una e una sola soluzione se e solo se
+\(\rk(A)=n\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Se \(\rk(A)=n\), allora \(n\ge\rk([A|\vv b])\ge\rk(A)=n\).
+<span class="why">\([A|\vv b]\) ha \(n\) righe, quindi rango al più \(n\); e aggiungere una colonna non fa scendere il rango.</span></li>
+<li>Quindi \(\rk([A|\vv b])=\rk(A)=n\): per Rouché-Capelli la soluzione esiste ed è unica.
+<span class="why">Parte (a) per l'esistenza, parte (b) con \(r=n\) per l'unicità.</span></li>
+<li>Viceversa, se la soluzione esiste ed è unica, Rouché-Capelli (b) dà \(\rk(A)=n\).
+<span class="why">Se fosse \(r&lt;n\) le soluzioni sarebbero infinite.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="L'esistenza non è automatica: serve anche il rango della completa.">Se \(\rk(A)=n\), il sistema ha soluzione perché ogni sistema quadrato ne ha.</li></ul></div>
+
+<h2>Matrici quadrate e diagonali</h2>
+<div class="def" id="d-diagonale" data-req="d-matrice"><span class="nome">Matrice diagonale e identità</span>
+Una matrice quadrata \(A=[a_{ij}]\) di ordine \(n\) è <i>diagonale</i> se \(a_{ij}=0\) per \(i\neq j\); si scrive
+\(\diag(\lambda_1,\dots,\lambda_n)\). La <i>matrice identità</i> è \(I_n:=\diag(1,\dots,1)\).</div>
+
+<div class="thm" id="t-diagonale" data-tipo="prop" data-req="d-diagonale t-prop-prodotto"><span class="nome">Prodotto per una matrice diagonale</span>
+<div class="enunciato">Sia \(C=\diag(\lambda_1,\dots,\lambda_n)\), \(A\) di tipo \(m\times n\), \(B\) di tipo \(n\times k\).
+Allora \(AC\) si ottiene moltiplicando la colonna \(j\) di \(A\) per \(\lambda_j\), e \(CB\) moltiplicando la riga
+\(i\) di \(B\) per \(\lambda_i\). In particolare \(AI_n=A\) e \(I_nB=B\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>L'elemento \((i,j)\) di \(CB\) è la riga \(i\) di \(C\) per la colonna \(j\) di \(B\), cioè \(\lambda_ib_{ij}\).
+<span class="why">La riga \(i\) di \(C\) ha un solo elemento non nullo, \(\lambda_i\), al posto \(i\).</span></li>
+<li>Per \(AC\) si usa la trasposta: \(AC=(A^T)^TC^T=(CA^T)^T\).
+<span class="why">\(C^T=C\) perché \(C\) è diagonale, e \((XY)^T=Y^TX^T\).</span></li>
+<li>\(CA^T\) moltiplica le righe di \(A^T\) per i \(\lambda_j\); trasponendo, si moltiplicano le colonne di \(A\).
+<span class="why">Passo 1 applicato a \(B=A^T\); le righe di \(A^T\) sono le colonne di \(A\).</span></li>
+<li>Con \(C=I_n\) tutti i \(\lambda\) valgono \(1\): \(AI_n=A\), \(I_nB=B\).
+<span class="why">Caso particolare.</span></li>
+</ol></div>
+
+<h2>L'inversa</h2>
+<div class="def" id="d-inversa" data-req="d-diagonale d-prodotto"><span class="nome">Inversa di una matrice quadrata</span>
+Siano \(A\), \(B\) matrici quadrate di ordine \(n\). \(B\) si dice <i>inversa</i> di \(A\) se \(AB=BA=I_n\).
+\(A\) si dice <i>invertibile</i> (o non singolare) se ammette un'inversa, <i>singolare</i> altrimenti.</div>
+
+<div class="thm" id="t-unicita-inversa" data-tipo="teo" data-star data-req="d-inversa t-prop-prodotto"><span class="nome">Unicità dell'inversa</span>
+<div class="enunciato">Ogni matrice quadrata ammette al massimo un'inversa.</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Sia \(A\) di ordine \(n\) e siano \(B_1\), \(B_2\) due inverse di \(A\): \(AB_1=B_1A=AB_2=B_2A=I_n\).
+<span class="why">Definizione di inversa applicata a entrambe.</span></li>
+<li>\((B_2A)B_1=I_nB_1=B_1\).
+<span class="why">\(B_2A=I_n\) e \(I_n\) è l'elemento neutro del prodotto (proposizione sulle diagonali).</span></li>
+<li>D'altra parte \((B_2A)B_1=B_2(AB_1)=B_2I_n=B_2\).
+<span class="why">Proprietà associativa, poi \(AB_1=I_n\).</span></li>
+<li>Quindi \(B_1=B_2\).
+<span class="why">Le due espressioni sono la stessa matrice \((B_2A)B_1\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Il prodotto non è commutativo: non si può scambiare l'ordine.">\(B_1=B_1I_n=B_1AB_2=AB_1B_2=B_2\), scambiando \(B_1\) e \(A\).</li></ul></div>
+<p>L'unica inversa di \(A\) si indica con \(A^{-1}\).</p>
+
+<div class="qq" data-id="q02-inv-unicita-dove"><div class="d">Nella dimostrazione dell'unicità dell'inversa, quale proprietà del prodotto è indispensabile?</div>
+<div class="r">La proprietà associativa: \((B_2A)B_1=B_2(AB_1)\). Senza di essa non si collegano le due inverse.</div></div>
+
+<div class="thm" id="t-invertibilita" data-tipo="teo" data-star data-req="t-unicita-inversa t-cramer t-rouche-capelli"><span class="nome">Condizioni di invertibilità</span>
+<div class="enunciato">Sia \(A\) una matrice di ordine \(n\). Le seguenti condizioni sono equivalenti:
+(i) \(A\) è invertibile; (ii) esiste \(B\) tale che \(AB=I_n\); (iii) esiste \(C\) tale che \(CA=I_n\);
+(iv) \(\rk(A)=n\); (v) per ogni \(\vv b\in\K^n\) il sistema \(A\vv x=\vv b\) ha un'unica soluzione;
+(vi) il sistema omogeneo \(A\vv x=\vv0\) ha solo la soluzione banale; (vii) esiste \(\vv b\in\K^n\) tale che
+\(A\vv x=\vv b\) ha un'unica soluzione. Se valgono, \(C=B=A^{-1}\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Si salta la dimostrazione che (i), (ii), (iii) sono equivalenti tra loro (gruppo 1).
+<span class="why">Così dicono gli appunti: all'esame si dimostra il resto.</span></li>
+<li>(v) \(\Rightarrow\) (vi) \(\Rightarrow\) (vii) sono ovvie.
+<span class="why">(vi) è (v) con \(\vv b=\vv 0\); (vii) è (vi) con \(\vv b=\vv0\) come esempio.</span></li>
+<li>(iv) \(\Rightarrow\) (v) e (vii) \(\Rightarrow\) (iv) per il teorema di Cramer; quindi (iv)-(vii) sono equivalenti (gruppo 2).
+<span class="why">Cramer: unica soluzione \(\iff\rk(A)=n\), per qualsiasi \(\vv b\). Il giro (iv)⇒(v)⇒(vi)⇒(vii)⇒(iv) chiude il cerchio.</span></li>
+<li>(i) \(\Rightarrow\) (v), esistenza: \(\vv x:=A^{-1}\vv b\) è soluzione, perché \(A(A^{-1}\vv b)=(AA^{-1})\vv b=I_n\vv b=\vv b\).
+<span class="why">Proprietà associativa e \(AA^{-1}=I_n\).</span></li>
+<li>(i) \(\Rightarrow\) (v), unicità: se \(A\vv x=\vv b\), moltiplicando a sinistra per \(A^{-1}\) si ottiene \(\vv x=A^{-1}\vv b\).
+<span class="why">\(A^{-1}(A\vv x)=(A^{-1}A)\vv x=I_n\vv x=\vv x\): ogni soluzione coincide con quella trovata.</span></li>
+<li>(v) \(\Rightarrow\) (ii): sia \(\vv u_j\) una soluzione di \(A\vv x=\vv e_j\), con \(\vv e_j\) la \(j\)-esima colonna di \(I_n\).
+<span class="why">Esiste per (v); in realtà serve solo l'esistenza, non l'unicità.</span></li>
+<li>Posto \(B:=[\vv u_1|\dots|\vv u_n]\), si ha \(AB=[A\vv u_1|\dots|A\vv u_n]=[\vv e_1|\dots|\vv e_n]=I_n\).
+<span class="why">La colonna \(j\) di \(AB\) è \(A\) per la colonna \(j\) di \(B\). Con il gruppo 1, \(A\) è invertibile e \(A^{-1}=B\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Questo è il punto che si salta (gruppo 1), non una conseguenza di (iv)-(vii).">(ii) ⇒ (iii) perché \(AB=I_n\) implica \(BA=I_n\) per la proprietà commutativa.</li></ul></div>
+
+<div class="pq"><b>PERCHÉ basta (i)⇒(v) e (v)⇒(ii)?</b> Il gruppo 1 [(i),(ii),(iii)] e il gruppo 2 [(iv)-(vii)] sono già
+equivalenti al loro interno. Basta un ponte in ciascuna direzione: (i)⇒(v) va dal gruppo 1 al 2, (v)⇒(ii) torna indietro.</div>
+
+<div class="qq" data-id="q02-inv-rango"><div class="d">\(A\) quadrata di ordine \(4\) con \(\rk(A)=3\). Che cosa si può dire del sistema \(A\vv x=\vv 0\)?</div>
+<div class="r">Ha infinite soluzioni (un parametro, \(4-3\)): (iv) e (vi) sono equivalenti, quindi se \(\rk(A)\neq n\) l'omogeneo
+ha soluzioni non banali. E \(A\) è singolare.</div></div>
+
+<div class="thm" id="t-inversa-2x2" data-tipo="teo" data-req="t-invertibilita"><span class="nome">Inversa di una matrice \(2\times2\)</span>
+<div class="enunciato">\(A=\begin{bmatrix}a&b\\c&d\end{bmatrix}\) è invertibile se e solo se \(ad-bc\neq0\), e in tal caso
+\[A^{-1}=\frac1{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}.\]</div>
+<p class="senza">Senza dimostrazione negli appunti. Verifica diretta: il prodotto con \(A\) dà \(I_2\).</p></div>
+
+<h2>Gauss-Jordan (MEG-J)</h2>
+<div class="def" id="d-totalmente-ridotta" data-req="d-scala d-operazioni"><span class="nome">Matrice totalmente ridotta</span>
+Una matrice a scala è <i>totalmente ridotta</i> se ogni pivot vale \(1\) e sopra ogni pivot ci sono solo zeri.
+Due matrici sono <i>equivalenti per righe</i> se si passa dall'una all'altra con le operazioni (i), (ii), (iii).</div>
+
+<div class="thm" id="t-meg-j" data-tipo="prop" data-req="d-totalmente-ridotta t-invertibilita"><span class="nome">Inversa con MEG-J</span>
+<div class="enunciato">Ogni matrice è equivalente per righe a un'unica matrice totalmente ridotta. Una matrice quadrata \(A\) di
+ordine \(n\) è invertibile se e solo se la totalmente ridotta di \([A\,|\,I_n]\) è della forma \([I_n\,|\,B]\), e allora
+\(A^{-1}=B\).</div>
+<p class="senza">Senza dimostrazione negli appunti. MEG-J in tre parti: MEG (a scala), normalizzazione (pivot \(=1\)),
+seconda eliminazione (zeri sopra i pivot, dal basso verso l'alto).</p></div>
+
+<div class="note">Per scoprire che \(A\) è singolare basta il MEG: se una forma a scala di \(A\) ha meno di \(n\) pivot,
+\(\rk(A)&lt;n\) e non serve proseguire.</div>
+
+<h2>Equazioni di matrici</h2>
+<p>Se \(A\) è invertibile: \(AX=B\iff X=A^{-1}B\), e \(YA=B\iff Y=BA^{-1}\) (il lato conta). Se \(A\) è singolare,
+\(AX=B\) si risolve colonna per colonna: la colonna \(j\) di \(X\) risolve \(A\vv x=\vv b_j\), e conviene ridurre una volta
+sola \([A\,|\,B]\).</p>
+
+<div class="qq" data-id="q02-lato"><div class="d">\(A\) invertibile. La soluzione di \(XA=B\) è \(A^{-1}B\)?</div>
+<div class="r">No: è \(X=BA^{-1}\). Si moltiplica a destra per \(A^{-1}\): \(XAA^{-1}=X\). In generale \(A^{-1}B\neq BA^{-1}\).</div></div>
+</section>
+
+<section data-tappa="vedere">
+<h2>Inversa colonna per colonna</h2>
+<p>Sia \(A={{v_A}}\). È a scala con \(3\) pivot: \(\rk(A)=3\), quindi \(A\) è invertibile (condizioni di invertibilità, (iv)).</p>
+<p><b>Passo 1.</b> Si risolvono \(A\vv x=\vv e_1\), \(A\vv x=\vv e_2\), \(A\vv x=\vv e_3\) con la sostituzione all'indietro:
+\(\vv u_1={{v_u1}}\), \(\vv u_2={{v_u2}}\), \(\vv u_3={{v_u3}}\).</p>
+<p><b>Passo 2.</b> \(A^{-1}=[\vv u_1|\vv u_2|\vv u_3]={{v_Ai}}\). Controllo: \(AA^{-1}=I_3\).</p>
+<p><b>Passo 3.</b> Ora ogni sistema con matrice \(A\) si risolve con un prodotto: per \(\vv b={{v_b}}\),
+\(\vv x=A^{-1}\vv b={{v_x}}\).</p>
+<p class="sympy">Verificato con SymPy.</p>
+
+<h2>Tocca a te: MEG-J su \([A\,|\,I_3]\)</h2>
+<p>Partenza: \[{{v2_AI}}\]</p>
+<div class="qq tuo"><div class="d">Passo 1 (MEG): porta il blocco di sinistra a scala. Una sola operazione basta.</div>
+<div class="r">\(R_3\to R_3-R_1\): \[{{v2_G1}}\] Tre pivot, tutti uguali a \(1\): \(A\) è invertibile e la normalizzazione non serve.</div></div>
+<div class="qq tuo"><div class="d">Passo 2 (seconda eliminazione): annulla gli elementi sopra i pivot, dal basso.</div>
+<div class="r">\(R_2\to R_2-R_3\), poi \(R_1\to R_1-2R_2\): \[{{v2_G3}}\]</div></div>
+<div class="qq tuo"><div class="d">Passo 3: leggi \(A^{-1}\) e controlla un elemento di \(AA^{-1}\).</div>
+<div class="r">\(A^{-1}={{v2_inv}}\). Per esempio la riga 1 di \(A\), \((1,2,0)\), per la colonna 1 di \(A^{-1}\), \((-1,1,-1)\), dà \(-1+2+0=1\).</div></div>
+<p class="sympy">Verificato con SymPy.</p>
+</section>
+
+<section data-tappa="allenarsi">
+<h2>Esercizi</h2>
+
+<div class="ex" data-id="02.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Quali prodotti esistono</div>
+<div class="testo">Siano \(P={{e01_P}}\) e \(Q={{e01_Q}}\). Di che tipo sono \(PQ\) e \(QP\)? Calcola l'elemento \((1,1)\) di \(PQ\).</div>
+<div class="auto" data-chiede="(PQ)₁₁ =" data-val="{{e01_PQ11}}"></div>
+<div class="hint">\(2\times3\) per \(3\times2\) dà \(2\times2\).</div>
+<div class="sol">\(PQ\) è \(2\times2\), \(QP\) è \(3\times3\): \(PQ={{e01_PQ}}\), \(QP={{e01_QP}}\). L'elemento \((1,1)\) è
+\(1\cdot2+0\cdot0+2\cdot1=4\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="02.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Trasposta di un prodotto</div>
+<div class="testo">Con \(P\), \(Q\) di 02.0.1, calcola \((PQ)^T\) e \(Q^TP^T\). Perché \(P^TQ^T\) non va bene?</div>
+<div class="hint">\(P^T\) è \(3\times2\), \(Q^T\) è \(2\times3\): che tipo ha \(P^TQ^T\)?</div>
+<div class="sol">\((PQ)^T={{e11_PQT}}=Q^TP^T\). Invece \(P^TQ^T\) è \(3\times3\): non può essere uguale a una \(2\times2\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="02.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Rouché-Capelli</div>
+<div class="testo">Usa Rouché-Capelli per dire se \({{e12_sis}}\) ha soluzioni e da quanti parametri dipendono; poi scrivile.</div>
+<div class="auto" data-chiede="numero di parametri:" data-val="2"></div>
+<div class="hint">\(R_2\to R_2-2R_1\), \(R_3\to R_3-R_1\), poi \(R_3\to R_3-R_2\).</div>
+<div class="sol">\[{{e12_U}}\] \(\rk(A)=\rk([A|\vv b])=2\): soluzioni con \(4-2=2\) parametri. Libere \(x_2=s\), \(x_4=t\):
+\(x_3=1-t\), \(x_1=1-2s+x_3=2-2s-t\). \[{{e12_sol}}\]</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="02.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Inversa \(2\times2\)</div>
+<div class="testo">Calcola l'inversa di \(M={{e13_M}}\) con la formula e verifica \(MM^{-1}=I_2\).</div>
+<div class="auto" data-chiede="ad − bc =" data-val="1"></div>
+<div class="sol">\(ad-bc=6-5=1\neq0\): \(M^{-1}={{e13_Mi}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="02.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Inversa \(3\times3\) con MEG-J</div>
+<div class="testo">Calcola \(H^{-1}\) per \(H={{e21_H}}\).</div>
+<div class="hint">\(R_3\to R_3-R_1\), poi \(R_3\to R_3+R_2\): l'ultimo pivot vale \(3\).</div>
+<div class="hint">Normalizza \(R_3\to\tfrac13R_3\), poi \(R_2\to R_2-R_3\), \(R_1\to R_1-R_2\).</div>
+<div class="sol">Con le operazioni degli indizi su \([H|I_3]\) si arriva a \([I_3|H^{-1}]\): \[H^{-1}={{e21_Hi}}.\]</div>
+<p class="sympy">Verificato con SymPy: \(HH^{-1}=I_3\).</p></div>
+
+<div class="ex" data-id="02.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Equazioni di matrici</div>
+<div class="testo">Siano \(A={{e22_A}}\), \(B={{e22_B}}\), \(B'={{e22_B2}}\). Risolvi \(AX=B\) e \(YA=B'\).</div>
+<div class="hint">\(A\) è invertibile; attenzione al lato su cui moltiplicare.</div>
+<div class="sol">\(A^{-1}={{e22_Ai}}\). \(X=A^{-1}B={{e22_X}}\) (di tipo \(2\times3\)); \(Y=B'A^{-1}={{e22_Y}}\).</div>
+<p class="sympy">Verificato con SymPy: \(AX=B\), \(YA=B'\).</p></div>
+
+<div class="ex" data-id="02.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Invertibilità al variare di \(k\)</div>
+<div class="testo">Per quali \(k\in\R\) la matrice \(A_k={{e31_A}}\) è invertibile?</div>
+<div class="hint">\(R_3\to R_3-R_1\) e guarda i possibili pivot.</div>
+<div class="hint">Il caso \(k=0\) va trattato a parte: il secondo "pivot" si annulla.</div>
+<div class="sol">\(R_3\to R_3-R_1\): \(U={{e31_U}}\). Se \(k\neq0\) e \(k\neq2\) i pivot sono \(1,k,2-k\): rango \(3\), invertibile.
+Se \(k=2\) l'ultima riga è nulla: rango \(2\). Se \(k=0\) la seconda e la terza riga sono \((0,0,1)\) e \((0,0,2)\):
+dopo \(R_3\to R_3-2R_2\) il rango è \(2\). Quindi \(A_k\) è invertibile se e solo se \(k\notin\{0,2\}\).</div>
+<p class="sympy">Verificato con SymPy per \(k=0,2\) e valori di prova.</p></div>
+
+<div class="ex" data-id="02.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema finale</div>
+<div class="testo">Sia \(A_k={{eF_A}}\), \(k\in\R\).
+(a) Determinare per quali \(k\) la matrice \(A_k\) è invertibile.
+(b) Per \(k=0\) calcolare \(A_0^{-1}\).
+(c) Per \(k=1\) stabilire se le equazioni \(A_1X={{eF_B1}}\) e \(A_1X={{eF_B2}}\) hanno soluzioni \(X\in\M_\R(3,2)\) e, se sì, trovarle tutte.</div>
+<div class="auto" data-chiede="(a) A_k singolare per k =" data-val="1"></div>
+<div class="hint">(a) \(R_2\to R_2-2R_1\), \(R_3\to R_3-R_1\), \(R_3\to R_3-R_2\).</div>
+<div class="hint">(c) \(A_1\) è singolare: risolvi colonna per colonna, riducendo \([A_1|B]\) una volta sola.</div>
+<div class="sol">(a) La riduzione dà \(U={{eF_U}}\): pivot \(1,1,1-k\). Invertibile se e solo se \(k\neq1\).
+(b) \(A_0^{-1}={{eF_A0i}}\) (MEG-J su \([A_0|I_3]\); controlla \(A_0A_0^{-1}=I_3\)).
+(c) Con \(\vv c=(1,3,2)^T\): la riduzione di \([A_1|\vv c]\) è \({{eF_U1}}\), compatibile, soluzioni
+\((1,1,0)+t(-1,1,1)\). La prima equazione ha colonne \(\vv c\) e \(2\vv c\): soluzioni
+\(X=\begin{bmatrix}1-t&2-u\\1+t&2+u\\t&u\end{bmatrix}\), \(t,u\in\R\). La seconda ha come seconda colonna \((1,0,0)^T\), e
+\(\rk([A_1|(1,0,0)^T])=3\neq2\): nessuna soluzione.</div>
+<p class="fonte">Esercizio nello stile delle Parti B degli appelli, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy: ranghi, inversa, insieme delle soluzioni.</p></div>
+
+<div class="ex" data-id="02.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso (tappa 1)</div>
+<div class="testo">Riduci a scala \({{e31_A0}}\) (è \(A_k\) di 02.3.1 con \(k=0\)) e verifica che il rango è \(2\).</div>
+<div class="auto" data-chiede="rango =" data-val="2"></div>
+<div class="sol">\(R_3\to R_3-R_1\) dà le righe \((1,2,0)\), \((0,0,1)\), \((0,0,2)\); poi \(R_3\to R_3-2R_2\): due righe non nulle, rango \(2\).</div></div>
+
+<h2>Crocette</h2>
+<div class="mc" data-id="02.c.1" data-ans="B" data-sim><div class="q">Sia \(A\in\M_\R(3,5)\) con \(\rk(A)=3\). Il sistema \(A\vv x=\vv b\):</div>
+<ol><li>non ha soluzioni per qualche \(\vv b\)</li><li>ha infinite soluzioni per ogni \(\vv b\)</li>
+<li>ha un'unica soluzione per ogni \(\vv b\)</li><li>ha infinite soluzioni solo se \(\vv b=\vv0\)</li></ol>
+<div class="spieg">\([A|\vv b]\) ha \(3\) righe, quindi rango \(\le3=\rk(A)\): sempre compatibile. Le soluzioni dipendono da \(5-3=2\) parametri.</div></div>
+
+<div class="mc" data-id="02.c.2" data-ans="A" data-sim><div class="q">La matrice \({{mc_C}}\):</div>
+<ol><li>è singolare</li><li>ha inversa \(\tfrac12\begin{bmatrix}2&-4\\-1&2\end{bmatrix}\)</li><li>ha rango \(2\)</li><li>è invertibile perché non ha righe nulle</li></ol>
+<div class="spieg">\(ad-bc=4-4=0\): singolare. La seconda riga è metà della prima, rango \(1\).</div></div>
+
+<div class="mc" data-id="02.c.3" data-ans="D" data-sim><div class="q">\(A\), \(B\) invertibili di ordine \(n\). Quale uguaglianza è vera <b>sempre</b>?</div>
+<ol><li>\(AB=BA\)</li><li>\((A+B)^{-1}=A^{-1}+B^{-1}\)</li><li>\((AB)^T=A^TB^T\)</li><li>\((A^T)^T=A\)</li></ol>
+<div class="spieg">(A) il prodotto non è commutativo; (B) falso già per \(A=B=I\); (C) l'ordine si inverte: \((AB)^T=B^TA^T\).</div></div>
+
+<div class="mc" data-id="02.c.4" data-ans="C" data-sim><div class="q">Sia \(D={{mc_D}}\). Allora \(D^2\) è</div>
+<ol><li>\(I_2\)</li><li>\(\begin{bmatrix}1&1\\0&1\end{bmatrix}\)</li><li>\({{mc_D2}}\)</li><li>\(\begin{bmatrix}1&1\\0&2\end{bmatrix}\)</li></ol>
+<div class="spieg">Riga per colonna: l'elemento \((1,2)\) è \(1\cdot1+1\cdot1=2\).</div></div>
+
+<div class="mc" data-id="02.c.5" data-ans="A" data-sim><div class="q">\(A\) quadrata di ordine \(n\), e il sistema \(A\vv x=\vv 0\) ha una soluzione non nulla. Allora</div>
+<ol><li>\(A\vv x=\vv b\) non ha un'unica soluzione per nessun \(\vv b\)</li><li>\(A\) è invertibile</li><li>\(\rk(A)=n\)</li><li>\(A\vv x=\vv b\) ha soluzioni per ogni \(\vv b\)</li></ol>
+<div class="spieg">Non vale (vi), quindi non vale nessuna delle condizioni di invertibilità, in particolare (vii). (D) è (v) senza unicità ed è falsa, per esempio, per \(A=0\).</div></div>
+
+<h2>Esempi (Parte C)</h2>
+<div class="esc" data-id="02.e.1"><div class="testo">Si diano due matrici \(A,B\in\M_\R(2,2)\) non nulle con \(AB=0\). Si giustifichi, e si spieghi perché nessuna delle due può essere invertibile.</div>
+<div class="hint">Se \(A\) fosse invertibile, moltiplica \(AB=0\) a sinistra per \(A^{-1}\).</div>
+<div class="sol">\(A={{c_N1}}\), \(B={{c_N2}}\): il prodotto riga per colonna dà \(0\) in ogni posto. Se \(A\) fosse invertibile,
+\(B=A^{-1}(AB)=A^{-1}0=0\), assurdo; analogamente per \(B\) moltiplicando a destra per \(B^{-1}\).</div></div>
+
+<div class="esc" data-id="02.e.2"><div class="testo">Si dia un esempio di matrice \(3\times3\) singolare senza elementi nulli. Si giustifichi.</div>
+<div class="sol">\(\begin{bmatrix}1&2&3\\2&4&6\\1&1&1\end{bmatrix}\): \(R_2\to R_2-2R_1\) dà una riga nulla, quindi il rango è al più \(2&lt;3\)
+e per le condizioni di invertibilità ((iv)) la matrice è singolare.</div></div>
+
+<div class="esc" data-id="02.e.3"><div class="testo">Si dia un esempio di sistema \(3\times3\) che ha un'unica soluzione e si giustifichi usando il teorema di Cramer.</div>
+<div class="sol">\(x+y=1,\ y+z=0,\ z=2\). La matrice dei coefficienti \(\begin{bmatrix}1&1&0\\0&1&1\\0&0&1\end{bmatrix}\) è a scala con \(3\) pivot:
+rango \(3=n\), quindi per Cramer la soluzione esiste ed è unica (\(z=2\), \(y=-2\), \(x=3\)).</div></div>
+</section>

@@ -26,13 +26,44 @@ const TAPPE = META;
 const art = id => $(`#sorgenti article[data-id="${id}"]`);
 const tappaDi = el => el.closest('article.tappa').dataset.id;
 const nTappa = id => TAPPE.findIndex(t => t.id === id);
-const voci = () => $$('#sorgenti .def, #sorgenti .thm');      // schede
+const voci = () => $$('#sorgenti .def, #sorgenti .thm, #sorgenti .qq[data-id]'); // schede
+const chiave = v => v.id || v.dataset.id;
 const teoremiConDim = () => $$('#sorgenti .thm').filter(t => $('.dim', t));
 const TABS = [['capire', 'Capire'], ['vedere', 'Vedere'], ['allenarsi', 'Allenarsi']];
 
+/* ---------- formule: KaTeX nel browser, solo per cio' che entra in una vista ---------- */
+const RE_F = /\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)/g;
+function formule(root) {
+  if (typeof katex === 'undefined') return;
+  if (root.nodeType === 3) root = root.parentNode;
+  if (!root || root.nodeType !== 1 || root.closest('#sorgenti, .katex')) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: n => /\\[([]/.test(n.nodeValue) && !n.parentNode.closest('#sorgenti, .katex, textarea, script, style')
+      ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
+  });
+  const nodi = [];
+  while (w.nextNode()) nodi.push(w.currentNode);
+  for (const t of nodi) {
+    const s = t.nodeValue, frag = document.createDocumentFragment();
+    let last = 0;
+    for (const m of s.matchAll(RE_F)) {
+      frag.append(s.slice(last, m.index));
+      const span = document.createElement('span');
+      const display = m[1] !== undefined;
+      katex.render(display ? m[1] : m[2], span, { displayMode: display, macros: Object.assign({}, MACROS), throwOnError: false, strict: 'ignore' });
+      frag.append(span);
+      last = m.index + m[0].length;
+    }
+    frag.append(s.slice(last));
+    t.replaceWith(frag);
+  }
+}
+new MutationObserver(rs => rs.forEach(r => r.addedNodes.forEach(formule)))
+  .observe(document.documentElement, { childList: true, subtree: true });
+
 /* ---------- router ---------- */
 window.addEventListener('hashchange', route);
-document.addEventListener('DOMContentLoaded', () => { initStatico(); route(); });
+document.addEventListener('DOMContentLoaded', () => { initStatico(); formule($('#v-esame')); route(); });
 
 function mostra(id) {
   $$('.view').forEach(v => { v.hidden = v.id !== id; });
@@ -47,6 +78,7 @@ function route() {
   if (a === 'dimostrazioni') return vistaDimLista();
   if (a === 'dim' && $(`#sorgenti #${CSS.escape(b)}`)) return vistaDim(b, +(c || 0));
   if (a === 'palestra') return vistaPalestra();
+  if (a === 'misto') return vistaMisto();
   if (a === 'esame') return mostra('v-esame');
   if (a === 'sim' && (b === 'ab' || b === 'c' || b === 'itinere')) return vistaSim(b);
   return vistaHome();
@@ -79,7 +111,7 @@ function vistaHome() {
     return `<li class="${cls}"><a href="#t/${t.id}/${S.tappa[t.id] || 'capire'}">${t.n}. ${t.t}</a>
       <span class="sotto">${t.fonte} · esercizi risolti ${ok}/${ex.length}</span></li>`;
   }).join('');
-  const dovute = voci().filter(v => scadenza(v.id) <= Date.now()).length;
+  const dovute = voci().filter(v => scadenza(chiave(v)) <= Date.now()).length;
   $('#home-schede').textContent = `${dovute} da ripassare oggi`;
   const tot = teoremiConDim().length;
   const fatte = teoremiConDim().filter(t => (S.dim[t.id] || {})[3]).length;
@@ -117,6 +149,14 @@ function vistaTappa(id, tab) {
 /* Aggiunge pulsanti e stato a esercizi, crocette, teoremi di un frammento clonato. */
 function prepara(root) {
   $$('.ex, .esc', root).forEach(prepEx);
+  $$('.qq', root).forEach(q => {
+    if ($('.azioni', q)) return;
+    $('.r', q).insertAdjacentHTML('beforebegin', '<textarea rows="2" placeholder="la tua risposta (facoltativa)"></textarea><div class="azioni"><button class="sec" data-q="mostra">Controlla</button></div>');
+  });
+  $$('.auto', root).forEach(a => {
+    if ($('input', a)) return;
+    a.innerHTML = `<label>${a.dataset.chiede || 'Risposta'} <input type="text" autocomplete="off" spellcheck="false"></label> <button class="sec" data-q="auto">Verifica</button> <span class="esito"></span>`;
+  });
   $$('.mc', root).forEach(m => prepMc(m, false));
   $$('.thm', root).forEach(t => {
     if ($('.dim', t)) {
@@ -149,6 +189,9 @@ function prepMc(m, sim) {
 }
 
 document.addEventListener('click', ev => {
+  const q = ev.target.closest('button[data-q]');
+  if (q && q.dataset.q === 'mostra') { const b = q.closest('.qq'); b.classList.add('aperta'); q.parentNode.remove(); return; }
+  if (q && q.dataset.q === 'auto') { verificaAuto(q.closest('.auto')); return; }
   const b = ev.target.closest('button[data-a]');
   if (b && b.closest('.ex, .esc')) {
     const e = b.closest('.ex, .esc');
@@ -175,6 +218,24 @@ document.addEventListener('click', ev => {
     if (m.dataset.sim) { $$('li', m).forEach(x => x.classList.remove('sel')); li.classList.add('sel'); m.dataset.scelta = scelta; return; }
     correggiMc(m, scelta, true);
   }
+});
+/* Risposta breve controllata: data-val elenca le forme accettate separate da | */
+const norma = x => x.toLowerCase().replace(/\s+/g, '').replace(/,/g, '.').replace(/[−–]/g, '-').replace(/^\{|\}$/g, '');
+function verificaAuto(a) {
+  const v = norma($('input', a).value);
+  if (!v) return;
+  const ok = a.dataset.val.split('|').map(norma).includes(v);
+  const es = $('.esito', a);
+  es.className = 'esito ' + (ok ? 'ok' : 'ko');
+  es.textContent = ok ? 'Giusto.' : 'No: ricontrolla i conti, poi usa gli indizi.';
+  const e = a.closest('.ex');
+  if (e && ok && $$('.auto', e).every(x => $('.esito', x).classList.contains('ok'))) {
+    S.ex[e.dataset.id] = 'ok'; salva();
+    e.classList.remove('st-ko'); e.classList.add('st-ok');
+  }
+}
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'Enter' && ev.target.closest('.auto input')) verificaAuto(ev.target.closest('.auto'));
 });
 function correggiMc(m, scelta, registra) {
   const giusta = m.dataset.ans;
@@ -206,26 +267,32 @@ function schedeAttive() {
 function prossimaScheda() {
   const att = schedeAttive();
   const ora = Date.now();
-  const dovute = att.filter(v => scadenza(v.id) <= ora)
-    .sort((a, b) => scadenza(a.id) - scadenza(b.id) || (S.schede[a.id] ? 0 : 1) - (S.schede[b.id] ? 0 : 1));
-  const viste = att.filter(v => S.schede[v.id]).length;
+  const dovute = att.filter(v => scadenza(chiave(v)) <= ora)
+    .sort((a, b) => scadenza(chiave(a)) - scadenza(chiave(b)) || (S.schede[chiave(a)] ? 0 : 1) - (S.schede[chiave(b)] ? 0 : 1));
+  const viste = att.filter(v => S.schede[chiave(v)]).length;
   $('#schede-stato').textContent = `${dovute.length} da ripassare · ${viste}/${att.length} viste`;
   const box = $('#scheda');
   if (!dovute.length) {
-    const pross = att.map(v => scadenza(v.id)).filter(d => d > ora).sort((a, b) => a - b)[0];
+    const pross = att.map(v => scadenza(chiave(v))).filter(d => d > ora).sort((a, b) => a - b)[0];
     box.innerHTML = `<div class="card"><p>Nessuna scheda da ripassare ora.</p>
       ${pross ? `<p class="piccolo">La prossima torna il ${new Date(pross).toLocaleDateString('it-IT')}.</p>` : ''}</div>`;
     return;
   }
-  const v = dovute[0];
-  const nome = $('.nome', v).innerHTML;
-  const dom = v.classList.contains('def') ? `Dai la definizione: ${nome}` : `Enuncia: ${nome}`;
-  const risp = v.cloneNode(true);
-  $$('.dim, .dim-titolo, .senza', risp).forEach(x => x.remove());
-  $('.nome', risp).remove();
-  risp.removeAttribute('id');
+  const v = dovute[0], id = chiave(v);
+  let dom, risp;
+  if (v.classList.contains('qq')) {
+    dom = $('.d', v).innerHTML;
+    risp = $('.r', v).cloneNode(true);
+  } else {
+    const nome = $('.nome', v).innerHTML;
+    dom = v.classList.contains('def') ? `Dai la definizione: ${nome}` : `Enuncia: ${nome}`;
+    risp = v.cloneNode(true);
+    $$('.dim, .dim-titolo, .senza, .falsi', risp).forEach(x => x.remove());
+    $('.nome', risp).remove();
+    risp.removeAttribute('id');
+  }
   const t = TAPPE[nTappa(tappaDi(v))];
-  box.innerHTML = `<div class="card"><div class="piccolo">Tappa ${t.n} · scatola ${(S.schede[v.id] || {}).box || 0}</div>
+  box.innerHTML = `<div class="card"><div class="piccolo">Tappa ${t.n} · scatola ${(S.schede[id] || {}).box || 0}</div>
     <div class="dom">${dom}</div>
     <p class="piccolo">Rispondi a voce o su carta, poi controlla.</p>
     <div class="risp" hidden></div>
@@ -234,8 +301,8 @@ function prossimaScheda() {
   $('#sc-mostra').onclick = () => {
     $('.risp', box).hidden = false;
     $('.azioni', box).innerHTML = '<button class="sec" id="sc-ko">Sbagliata o incompleta</button><button id="sc-ok">Giusta</button>';
-    $('#sc-ok').onclick = () => valuta(v.id, true);
-    $('#sc-ko').onclick = () => valuta(v.id, false);
+    $('#sc-ok').onclick = () => valuta(id, true);
+    $('#sc-ko').onclick = () => valuta(id, false);
   };
 }
 function valuta(id, giusta) {
@@ -286,11 +353,13 @@ function vistaDim(id, lv) {
       <button id="dim-fine">Ho capito ogni passo</button>`;
     div.onclick = e => { const b = e.target.closest('[data-why]'); if (b) { b.nextElementSibling.hidden = false; b.remove(); } };
   } else if (lv === 1) {
-    const ordine = mescola(ps.map((_, i) => i));
+    const falsi = $$('.falsi > li', thm);
+    const ordine = mescola(ps.map((_, i) => i).concat(falsi.map((_, j) => -1 - j)));
+    const voce = i => i >= 0 ? testo(ps[i]) : falsi[-1 - i].innerHTML;
     let attesi = 0, errori = 0;
-    div.innerHTML = `<p>Clicca i passi nell'ordine giusto.</p>
+    div.innerHTML = `<p>Clicca i passi nell'ordine giusto.${falsi.length ? ` Attenzione: ${falsi.length === 1 ? 'un passo è sbagliato' : falsi.length + ' passi sono sbagliati'} e non va usato.` : ''}</p>
       <ol class="passi" id="fatti"></ol><p class="esito" id="dim-esito"></p>
-      <ol class="passi" id="mescolati">${ordine.map(i => `<li class="mescola" data-i="${i}">${testo(ps[i])}</li>`).join('')}</ol>`;
+      <ol class="passi" id="mescolati">${ordine.map(i => `<li class="mescola" data-i="${i}">${voce(i)}</li>`).join('')}</ol>`;
     $('#mescolati', div).onclick = e => {
       const li = e.target.closest('li.mescola');
       if (!li || li.classList.contains('preso')) return;
@@ -308,7 +377,11 @@ function vistaDim(id, lv) {
         errori++;
         li.classList.add('ko'); setTimeout(() => li.classList.remove('ko'), 600);
         $('#dim-esito', div).className = 'esito ko';
-        $('#dim-esito', div).textContent = `Non è il passo ${attesi + 1}. Errori: ${errori}.`;
+        if (i < 0) {
+          const f = falsi[-1 - i];
+          $('#dim-esito', div).innerHTML = `Questo passo è falso. ${f.dataset.perche || ''} Errori: ${errori}.`;
+          li.classList.add('preso', 'scartato');
+        } else $('#dim-esito', div).textContent = `Non è il passo ${attesi + 1}. Errori: ${errori}.`;
       }
     };
   } else if (lv === 2) {
@@ -393,6 +466,26 @@ function riempiPalestra() {
     c.insertAdjacentHTML('afterbegin', `<div class="fonte">Tappa ${t.n} · ${t.t}</div>`);
     box.appendChild(c);
   });
+}
+
+/* ---------- ripasso misto: esercizi e crocette di tappe diverse, senza dire di quale tappa ---------- */
+function vistaMisto() {
+  const fino = Math.max(0, ...TAPPE.map((t, i) => (S.fatte[t.id] || S.tappa[t.id]) ? i : 0));
+  const pool = $$('#sorgenti .ex, #sorgenti .mc').filter(e => nTappa(tappaDi(e)) <= fino && e.dataset.g !== '0');
+  // prima quelli sbagliati o mai fatti, poi gli altri; dentro ogni gruppo a caso
+  const peso = e => e.classList.contains('mc') ? ((S.mc[e.dataset.id] || {}).ko > (S.mc[e.dataset.id] || {}).ok ? 0 : S.mc[e.dataset.id] ? 2 : 1)
+    : (S.ex[e.dataset.id] === 'ko' ? 0 : S.ex[e.dataset.id] ? 2 : 1);
+  const scelti = mescola(pool).sort((a, b) => peso(a) - peso(b)).slice(0, 8);
+  const box = $('#misto-lista');
+  box.innerHTML = '';
+  mescola(scelti).forEach(e => {
+    const c = prepara(e.cloneNode(true));
+    const t = TAPPE[nTappa(tappaDi(e))];
+    c.insertAdjacentHTML('beforeend', `<p class="fonte svela">Era della tappa ${t.n} · ${t.t}</p>`);
+    box.appendChild(c);
+  });
+  $('#misto-n').textContent = `${scelti.length} problemi dalle tappe 1-${TAPPE[fino].n}. Prima di risolvere, decidi quale metodo serve.`;
+  mostra('v-misto');
 }
 
 /* ---------- simulazioni ---------- */

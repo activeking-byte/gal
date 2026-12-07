@@ -1,7 +1,7 @@
 node_modules/
 __pycache__/
 build/
-# materiale del corso: solo in locale, mai nel repository
+dist/
 materiali/
 *.pdf
 *.zip

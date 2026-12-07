@@ -25,6 +25,16 @@ def calc():
     assert A.rank() == 2 and M.rank() == 2
     R['v_sol'] = r'\{(2-2s-2t,\ s,\ 1-t,\ t) : s,t\in\K\}'
 
+    # Vedere, secondo esempio (passi "tocca a te"): soluzione unica
+    A2v = sp.Matrix([[1, 1, 1], [2, 3, 1], [3, 4, 3]]); b2v = sp.Matrix([2, 3, 7])
+    M = A2v.row_join(b2v)
+    M1 = M.copy(); M1[1, :] = M[1, :] - 2 * M[0, :]; M1[2, :] = M[2, :] - 3 * M[0, :]
+    M2 = M1.copy(); M2[2, :] = M1[2, :] - M1[1, :]
+    assert is_echelon(M2) and A2v.rank() == 3
+    sol2 = A2v.LUsolve(b2v)
+    R['v2_A'] = aug(A2v, b2v); R['v2_M1'] = aug(M1[:, :3], M1[:, 3]); R['v2_U'] = aug(M2[:, :3], M2[:, 3])
+    R['v2_sol'] = vec(*sol2)
+
     # 01.0.1 riconoscere matrici a scala
     m1 = sp.Matrix([[1, 3, 0], [0, 0, 2], [0, 0, 0]])
     m2 = sp.Matrix([[0, 1, 4], [2, 0, 1], [0, 0, 3]])
