@@ -7,7 +7,7 @@ Due rette \(l_1\), \(l_2\) (nel piano o nello spazio) sono: <i>incidenti</i> se 
 Nello spazio due rette distinte sono parallele se sono contenute in uno stesso piano e non hanno punti comuni. Nel piano esistono solo i primi due casi.</div>
 
 <div class="qq" data-id="q07-vuota"><div class="d">Due rette dello spazio con intersezione vuota sono sghembe?</div>
-<div class="r">Non necessariamente: devono anche essere non complanari. Per esempio \(l_1=\{{{q2_r1}}+t{{q2_u}}\}\) e \(l_2=\{{{q2_r2}}+s{{q2_v}}\}\)
+<div class="r">Non necessariamente: devono anche essere non complanari. Per esempio \(l_1=\{{{posizione.q2_r1}}+t{{posizione.q2_u}}\}\) e \(l_2=\{{{posizione.q2_r2}}+s{{posizione.q2_v}}\}\)
 hanno direzioni proporzionali, non hanno punti comuni e sono parallele distinte.</div></div>
 
 <div class="thm" id="t-rette-nel-piano" data-tipo="prop" data-req="d-posizione-rette t-cramer"><span class="nome">Rette nel piano</span>
@@ -28,8 +28,8 @@ indipendenti, e sono parallele se e solo se \(\vv u,\vv v\) sono dipendenti (\(\
 <ul class="falsi"><li data-perche="Nel piano due rette non incidenti sono parallele; l'intersezione vuota non basta nello spazio, ma qui non ci sono rette sghembe.">Nel piano, se \(l_1\cap l_2=\emptyset\), le rette sono sghembe.</li></ul></div>
 
 <div class="qq" data-id="q07-parametri"><div class="d">Perché nel sistema \(\vv r_1+t\vv u=\vv r_2+s\vv v\) si usano due parametri diversi? Che cosa succede se si usa lo stesso \(t\)?</div>
-<div class="r">Un punto comune corrisponde in generale a due valori diversi dei parametri. Esempio: \(l_1=\{{{q1_r1}}+t{{q1_u}}\}\), \(l_2=\{{{q1_r2}}+s{{q1_v}}\}\).
-Con lo stesso \(t\) non c'è soluzione, ma le rette si incontrano in \({{q1_P}}\), per \(t=-1\) su \(l_1\) e \(s=-2\) su \(l_2\).</div></div>
+<div class="r">Un punto comune corrisponde in generale a due valori diversi dei parametri. Esempio: \(l_1=\{{{posizione.q1_r1}}+t{{posizione.q1_u}}\}\), \(l_2=\{{{posizione.q1_r2}}+s{{posizione.q1_v}}\}\).
+Con lo stesso \(t\) non c'è soluzione, ma le rette si incontrano in \({{posizione.q1_P}}\), per \(t=-1\) su \(l_1\) e \(s=-2\) su \(l_2\).</div></div>
 
 <h2>Rette nello spazio: forma parametrica</h2>
 <div class="thm" id="t-rette-spazio" data-tipo="teo" data-req="d-posizione-rette t-rouche-capelli d-dipendenza t-rango-righe-colonne"><span class="nome">Teorema 1 (rette nello spazio, forma parametrica)</span>
@@ -107,7 +107,7 @@ parallele distinte, oppure \(\Pi_1=\Pi_2\), oppure incidenti (si intersecano in 
 </ol>
 <ul class="falsi"><li data-perche="Anche i coefficienti proporzionali con termini noti non proporzionali danno piani paralleli distinti.">Se la seconda riga di \(A\) è multiplo della prima, i piani coincidono.</li></ul></div>
 
-<div class="qq" data-id="q07-cart-piani"><div class="d">\(\Pi_1:{{q3_e1}}\) e \(\Pi_2:{{q3_e2}}\) coincidono? E se in \(\Pi_2\) il termine noto fosse \(7\) (\({{q3_e2b}}\))?</div>
+<div class="qq" data-id="q07-cart-piani"><div class="d">\(\Pi_1:{{posizione.q3_e1}}\) e \(\Pi_2:{{posizione.q3_e2}}\) coincidono? E se in \(\Pi_2\) il termine noto fosse \(7\) (\({{posizione.q3_e2b}}\))?</div>
 <div class="r">I coefficienti sono proporzionali (\(-3\) volte) e anche i termini noti: \(\rk(A)=\rk([A|\vv d])=1\), \(\Pi_1=\Pi_2\). Con \(7\) al posto di \(-9\) la completa ha rango \(2\): paralleli distinti.</div></div>
 
 <div class="thm" id="t-retta-cartesiana" data-tipo="prop" data-req="t-piani-cartesiani t-rango-nullita"><span class="nome">Una retta di \(\R^3\) come due equazioni</span>
@@ -221,7 +221,7 @@ Per \(\vv x=(x_1,\dots,x_n)\), \(\vv y=(y_1,\dots,y_n)\in\R^n\): \(\langle\vv x,
 <div class="note">In geometria euclidea il prodotto scalare si definisce con \(\vv u\cdot\vv v:=|\vv u||\vv v|\cos\alpha\), e \(|\vv u|=\sqrt{\vv u\cdot\vv u}\). In un sistema di riferimento cartesiano \((O,\vec\imath,\vec\jmath,\vec k)\)
 (versori ortogonali) coincide con il prodotto scalare standard delle coordinate. Non è il prodotto per uno scalare \(\lambda\vv u\).</div>
 
-<div class="esempio"><b>Esempio.</b> In \(\R^4\), \(\vv x={{e01_x}}\) e \(\vv y={{e01_y}}\): \(\langle\vv x,\vv y\rangle={{e01_terms}}={{e01_ps}}\neq0\), non ortogonali.</div>
+<div class="esempio"><b>Esempio.</b> In \(\R^4\), \(\vv x={{posizione.e01_x}}\) e \(\vv y={{posizione.e01_y}}\): \(\langle\vv x,\vv y\rangle={{posizione.e01_terms}}={{posizione.e01_ps}}\neq0\), non ortogonali.</div>
 
 <div class="thm" id="t-normale-piano" data-tipo="prop" data-req="d-ortogonalita-std t-controimmagini"><span class="nome">Vettore normale di un piano</span>
 <div class="enunciato">I coefficienti \(\vv a=(a,b,c)\) nell'equazione \(ax+by+cz=d\) di un piano \(\Pi\) sono le coordinate di un vettore ortogonale a \(\Pi\), cioè ortogonale ad ogni vettore \(\overrightarrow{P_0P}\) con \(P_0,P\in\Pi\).
@@ -237,8 +237,8 @@ Il piano per \(P_0=(x_0,y_0,z_0)\) ortogonale a \(\vv a\) ha equazione \(a(x-x_0
 </ol>
 <ul class="falsi"><li data-perche="Il vettore (a,b,c) è ortogonale al piano, non contenuto nella sua giacitura: non è una direzione del piano.">Il vettore \((a,b,c)\) è parallelo al piano \(ax+by+cz=d\).</li></ul></div>
 
-<div class="qq" data-id="q07-normale"><div class="d">Il vettore \((a,b,c)\) dei coefficienti è un vettore della giacitura del piano? Controlla con il piano \({{q4_eq}}\).</div>
-<div class="r">No: \(\vv n={{q4_n}}\) ha \(\langle\vv n,\vv n\rangle={{q4_nn}}\neq0\), quindi non è ortogonale a se stesso e non sta nella giacitura (che è formata dai vettori ortogonali a \(\vv n\)).</div></div>
+<div class="qq" data-id="q07-normale"><div class="d">Il vettore \((a,b,c)\) dei coefficienti è un vettore della giacitura del piano? Controlla con il piano \({{posizione.q4_eq}}\).</div>
+<div class="r">No: \(\vv n={{posizione.q4_n}}\) ha \(\langle\vv n,\vv n\rangle={{posizione.q4_nn}}\neq0\), quindi non è ortogonale a se stesso e non sta nella giacitura (che è formata dai vettori ortogonali a \(\vv n\)).</div></div>
 
 <p>Nel piano: il vettore \((a,b)\) è ortogonale alla retta \(ax+by=d\), e \((-b,a)\) è ortogonale ad \((a,b)\) perché \(-ba+ab=0\); è quindi una direzione della retta.</p>
 
@@ -261,30 +261,30 @@ Per trovare un piano del fascio si impone una condizione (passare per un punto, 
 
 <section data-tappa="vedere">
 <h2>Due rette parametriche nello spazio</h2>
-<p>\(l_1:\ \vv r={{v1_r1}}+t{{v1_u}}\) e \(l_2:\ \vv r={{v1_r2}}+s{{v1_v}}\). Stabilire la posizione reciproca.</p>
-<p><b>Passo 1. Direzioni.</b> \(\vv u={{v1_u}}\) e \(\vv v={{v1_v}}\) non sono proporzionali: \(\rk([\vv u|\vv v])=2\). Le rette non sono parallele.</p>
-<p><b>Passo 2.</b> \(\vv b=\vv r_2-\vv r_1={{v1_b}}\). Si riduce \([A|\vv b]\) con \(A=[\vv u|-\vv v]\) (parametri diversi per le due rette):</p>
-\[{{v1_s1}}\]
-\[{{v1_s2}}\]
+<p>\(l_1:\ \vv r={{posizione.v1_r1}}+t{{posizione.v1_u}}\) e \(l_2:\ \vv r={{posizione.v1_r2}}+s{{posizione.v1_v}}\). Stabilire la posizione reciproca.</p>
+<p><b>Passo 1. Direzioni.</b> \(\vv u={{posizione.v1_u}}\) e \(\vv v={{posizione.v1_v}}\) non sono proporzionali: \(\rk([\vv u|\vv v])=2\). Le rette non sono parallele.</p>
+<p><b>Passo 2.</b> \(\vv b=\vv r_2-\vv r_1={{posizione.v1_b}}\). Si riduce \([A|\vv b]\) con \(A=[\vv u|-\vv v]\) (parametri diversi per le due rette):</p>
+\[{{posizione.v1_s1}}\]
+\[{{posizione.v1_s2}}\]
 <p><b>Passo 3.</b> \(\rk(A)=2\) e \(\rk([A|\vv b])=3\): il sistema non ha soluzioni, \(\vv u,\vv v,\vv b\) sono indipendenti. Le rette sono <b>sghembe</b>.</p>
-<p><b>Controllo.</b> \(\det[\vv u|\vv v|\vv b]={{v1_det}}\neq0\): i tre vettori sono indipendenti.</p>
+<p><b>Controllo.</b> \(\det[\vv u|\vv v|\vv b]={{posizione.v1_det}}\neq0\): i tre vettori sono indipendenti.</p>
 <p class="sympy">Verificato con SymPy.</p>
-<p><b>Variante.</b> Se si sposta \(l_2\) in \(\vv r_2'={{v1_r2b}}\) (stessa direzione \(\vv v\)), \(\vv b'={{v1_bb}}\):</p>
-\[{{v1_s1b}}\]
-\[{{v1_s2b}}\]
-<p>\(\rk(A)=\rk([A|\vv b'])=2\): incidenti. Dal sistema ridotto \(t-s=0\), \(s=1\): \(t=s=1\), e il punto comune è \({{v1_P}}\).</p>
+<p><b>Variante.</b> Se si sposta \(l_2\) in \(\vv r_2'={{posizione.v1_r2b}}\) (stessa direzione \(\vv v\)), \(\vv b'={{posizione.v1_bb}}\):</p>
+\[{{posizione.v1_s1b}}\]
+\[{{posizione.v1_s2b}}\]
+<p>\(\rk(A)=\rk([A|\vv b'])=2\): incidenti. Dal sistema ridotto \(t-s=0\), \(s=1\): \(t=s=1\), e il punto comune è \({{posizione.v1_P}}\).</p>
 <div class="pq"><b>PERCHÉ una sola retta spostata cambia tutto?</b> La direzione resta la stessa (\(\rk(A)=2\) nei due casi): cambia solo \(\vv b\), cioè la posizione.</div>
 
 <h2>Tocca a te: due rette da equazioni cartesiane</h2>
-<p>\(l_1:\ {{v2_l1}}\qquad l_2:\ {{v2_l2}}\)</p>
+<p>\(l_1:\ {{posizione.v2_l1}}\qquad l_2:\ {{posizione.v2_l2}}\)</p>
 <div class="qq tuo"><div class="d">Passo 1: scrivi la matrice completa \([A|\vv d]\) delle quattro equazioni.</div>
-<div class="r">\([A|\vv d]={{v2_M0}}\).</div></div>
+<div class="r">\([A|\vv d]={{posizione.v2_M0}}\).</div></div>
 <div class="qq tuo"><div class="d">Passo 2: riducila a scala (usa la prima riga per azzerare la prima colonna; poi la seconda riga).</div>
-<div class="r">\({{v2_s1}}\)<br>poi \({{v2_s2}}\)<br>infine \({{v2_s3}}\), cioè \({{v2_Mf}}\).</div></div>
+<div class="r">\({{posizione.v2_s1}}\)<br>poi \({{posizione.v2_s2}}\)<br>infine \({{posizione.v2_s3}}\), cioè \({{posizione.v2_Mf}}\).</div></div>
 <div class="qq tuo"><div class="d">Passo 3: ranghi di \(A\) e di \([A|\vv d]\), e conclusione.</div>
 <div class="r">\(\rk(A)=2\), \(\rk([A|\vv d])=3\): nessun punto comune, ma l'omogeneo ha una variabile libera, quindi le rette spostate nell'origine coincidono: <b>parallele distinte</b>.</div></div>
-<div class="qq tuo"><div class="d">Passo 4: controllo con la direzione. Verifica che \(\vv w={{v2_w}}\) risolve \(A\vv w=\vv0\).</div>
-<div class="r">\(A\vv w=\vv0\) per ogni riga di \(A={{v2_A}}\): \(\vv w\) è la direzione comune. Le righe 3 e 4 sono combinazioni delle prime due (riga 1 \(\pm\) riga 2) ma i termini noti no: \({{v2_d3}}\neq{{v2_d3c}}\).</div></div>
+<div class="qq tuo"><div class="d">Passo 4: controllo con la direzione. Verifica che \(\vv w={{posizione.v2_w}}\) risolve \(A\vv w=\vv0\).</div>
+<div class="r">\(A\vv w=\vv0\) per ogni riga di \(A={{posizione.v2_A}}\): \(\vv w\) è la direzione comune. Le righe 3 e 4 sono combinazioni delle prime due (riga 1 \(\pm\) riga 2) ma i termini noti no: \({{posizione.v2_d3}}\neq{{posizione.v2_d3c}}\).</div></div>
 <p class="sympy">Verificato con SymPy.</p>
 </section>
 
@@ -292,21 +292,21 @@ Per trovare un piano del fascio si impone una condizione (passare per un punto, 
 <h2>Esercizi</h2>
 
 <div class="ex" data-id="07.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Prodotto scalare</div>
-<div class="testo">In \(\R^4\) siano \(\vv x={{e01_x}}\) e \(\vv y={{e01_y}}\). Calcola \(\langle\vv x,\vv y\rangle\).</div>
+<div class="testo">In \(\R^4\) siano \(\vv x={{posizione.e01_x}}\) e \(\vv y={{posizione.e01_y}}\). Calcola \(\langle\vv x,\vv y\rangle\).</div>
 <div class="auto" data-chiede="⟨x,y⟩ =" data-val="4"></div>
 <div class="hint">Somma dei prodotti delle componenti corrispondenti.</div>
-<div class="sol">\(\langle\vv x,\vv y\rangle={{e01_terms}}={{e01_ps}}\). Non sono ortogonali.</div>
+<div class="sol">\(\langle\vv x,\vv y\rangle={{posizione.e01_terms}}={{posizione.e01_ps}}\). Non sono ortogonali.</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="07.0.2" data-g="0"><div class="titolo"><span class="g">0</span>Piano parallelo per un punto</div>
-<div class="testo">Il piano \(\Pi:\ {{e02_eq}}\) e il punto \(P={{e02_P}}\). Il piano parallelo a \(\Pi\) per \(P\) ha equazione \(2x-3y+z=d\): trova \(d\).</div>
+<div class="testo">Il piano \(\Pi:\ {{posizione.e02_eq}}\) e il punto \(P={{posizione.e02_P}}\). Il piano parallelo a \(\Pi\) per \(P\) ha equazione \(2x-3y+z=d\): trova \(d\).</div>
 <div class="auto" data-chiede="d =" data-val="-1"></div>
 <div class="hint">I piani paralleli a \(\Pi\) formano il fascio con gli stessi coefficienti: sostituisci le coordinate di \(P\).</div>
-<div class="sol">\(d={{e02_calc}}=-1\): \({{e02_Peq}}\).</div>
+<div class="sol">\(d={{posizione.e02_calc}}=-1\): \({{posizione.e02_Peq}}\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="07.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Piani con un parametro</div>
-<div class="testo">\(\Pi_1:\ {{e11_e1}}\) e \(\Pi_2:\ {{e11_e2}}\). Per quale \(k\) i piani coincidono? Per gli altri valori che posizione hanno?</div>
+<div class="testo">\(\Pi_1:\ {{posizione.e11_e1}}\) e \(\Pi_2:\ {{posizione.e11_e2}}\). Per quale \(k\) i piani coincidono? Per gli altri valori che posizione hanno?</div>
 <div class="auto" data-chiede="k =" data-val="6"></div>
 <div class="hint">I coefficienti sono proporzionali: \(\rk(A)=1\). Poi guarda il rango della completa.</div>
 <div class="sol">La seconda riga dei coefficienti è il doppio della prima, \(\rk(A)=1\). La completa \(\begin{bmatrix}1&2&-1&3\\2&4&-2&k\end{bmatrix}\) ha rango \(1\) se e solo se \(k=2\cdot3=6\): coincidenti.
@@ -314,61 +314,61 @@ Per \(k\neq6\) il rango è \(2\): paralleli distinti.</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="07.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Rette parametriche</div>
-<div class="testo">\(l_1:\ \vv r={{e12_r1}}+t{{e12_u}}\), \(l_2:\ \vv r={{e12_r2}}+s{{e12_v}}\). Calcola \(\rk([\vv u|-\vv v|\vv b])\) e stabilisci la posizione.</div>
+<div class="testo">\(l_1:\ \vv r={{posizione.e12_r1}}+t{{posizione.e12_u}}\), \(l_2:\ \vv r={{posizione.e12_r2}}+s{{posizione.e12_v}}\). Calcola \(\rk([\vv u|-\vv v|\vv b])\) e stabilisci la posizione.</div>
 <div class="auto" data-chiede="rango di [u|-v|b]:" data-val="1"></div>
-<div class="hint">\(\vv b=\vv r_2-\vv r_1={{e12_b}}\). Confronta \(\vv b\) e \(\vv v\) con \(\vv u\).</div>
-<div class="sol">\([\vv u|-\vv v|\vv b]={{e12_M}}\): le colonne sono multipli di \(\vv u\) (\(-\vv v=2\vv u\), \(\vv b=2\vv u\)), rango \(1\). Quindi \(\rk(A)=\rk([A|\vv b])=1\): le rette <b>coincidono</b>.</div>
+<div class="hint">\(\vv b=\vv r_2-\vv r_1={{posizione.e12_b}}\). Confronta \(\vv b\) e \(\vv v\) con \(\vv u\).</div>
+<div class="sol">\([\vv u|-\vv v|\vv b]={{posizione.e12_M}}\): le colonne sono multipli di \(\vv u\) (\(-\vv v=2\vv u\), \(\vv b=2\vv u\)), rango \(1\). Quindi \(\rk(A)=\rk([A|\vv b])=1\): le rette <b>coincidono</b>.</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="07.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Piano ortogonale a una retta</div>
-<div class="testo">Scrivi il piano per \(P={{e13_P}}\) ortogonale alla retta \(l:\ \vv r={{e13_r0}}+t{{e13_u}}\), nella forma \(2x-y+3z=d\) e dai \(d\).</div>
+<div class="testo">Scrivi il piano per \(P={{posizione.e13_P}}\) ortogonale alla retta \(l:\ \vv r={{posizione.e13_r0}}+t{{posizione.e13_u}}\), nella forma \(2x-y+3z=d\) e dai \(d\).</div>
 <div class="auto" data-chiede="d =" data-val="-3"></div>
 <div class="hint">Un vettore normale al piano è la direzione di \(l\). Sostituisci \(P\).</div>
-<div class="sol">Normale \(\vv n={{e13_u}}\), \(d={{e13_calc}}=-3\): \({{e13_eq}}\).</div>
+<div class="sol">Normale \(\vv n={{posizione.e13_u}}\), \(d={{posizione.e13_calc}}=-3\): \({{posizione.e13_eq}}\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="07.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Retta e piano con un parametro</div>
-<div class="testo">\(l:\ {{e21_l}}\) e \(\Pi_k:\ {{e21_pi}}\). Per quale \(k\) la retta \(l\) non è incidente a \(\Pi_k\)? Per quel valore, \(l\subset\Pi_k\) o \(l\cap\Pi_k=\emptyset\)?</div>
+<div class="testo">\(l:\ {{posizione.e21_l}}\) e \(\Pi_k:\ {{posizione.e21_pi}}\). Per quale \(k\) la retta \(l\) non è incidente a \(\Pi_k\)? Per quel valore, \(l\subset\Pi_k\) o \(l\cap\Pi_k=\emptyset\)?</div>
 <div class="auto" data-chiede="k =" data-val="0"></div>
 <div class="hint">\(l\) e \(\Pi_k\) sono incidenti se e solo se la matrice \(3\times3\) dei coefficienti è invertibile.</div>
-<div class="sol">\(A_k={{e21_Ak}}\), \(\det A_k=-3k\) (sviluppo), nullo se e solo se \(k=0\). Per \(k\neq0\) incidenti.
-Per \(k=0\): \([A|\vv d]={{e21_M0}}\), la terza riga è la somma delle prime due (anche nei termini noti: \(1+0=1\)), quindi \(\rk(A)=\rk([A|\vv d])=2\) e \(l\subset\Pi_0\).
+<div class="sol">\(A_k={{posizione.e21_Ak}}\), \(\det A_k=-3k\) (sviluppo), nullo se e solo se \(k=0\). Per \(k\neq0\) incidenti.
+Per \(k=0\): \([A|\vv d]={{posizione.e21_M0}}\), la terza riga è la somma delle prime due (anche nei termini noti: \(1+0=1\)), quindi \(\rk(A)=\rk([A|\vv d])=2\) e \(l\subset\Pi_0\).
 (Con termine noto \(3\) al posto di \(1\), la completa avrebbe rango \(3\): \(l\) parallela in senso stretto.)</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="07.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Fascio per una retta</div>
-<div class="testo">\(l:\ {{e22_l}}\) e \(P={{e22_P}}\). Scrivi il fascio dei piani per \(l\) e trova il piano del fascio passante per \(P\). Con \(\beta=1\), quanto vale \(\alpha\)?</div>
+<div class="testo">\(l:\ {{posizione.e22_l}}\) e \(P={{posizione.e22_P}}\). Scrivi il fascio dei piani per \(l\) e trova il piano del fascio passante per \(P\). Con \(\beta=1\), quanto vale \(\alpha\)?</div>
 <div class="auto" data-chiede="α =" data-val="2"></div>
-<div class="hint">Il fascio è \({{e22_f}}\). Sostituisci \(P\) per ottenere una condizione su \(\alpha,\beta\).</div>
-<div class="sol">Nel punto \(P\) i due primi membri valgono \({{e22_L}}\). La condizione è \({{e22_cond}}\), cioè \({{e22_cond2}}\): \(\alpha=2\beta\). Con \(\beta=1\), \(\alpha=2\): il piano è \({{e22_pi}}\). Controllo: passa per \(P\).</div>
+<div class="hint">Il fascio è \({{posizione.e22_f}}\). Sostituisci \(P\) per ottenere una condizione su \(\alpha,\beta\).</div>
+<div class="sol">Nel punto \(P\) i due primi membri valgono \({{posizione.e22_L}}\). La condizione è \({{posizione.e22_cond}}\), cioè \({{posizione.e22_cond2}}\): \(\alpha=2\beta\). Con \(\beta=1\), \(\alpha=2\): il piano è \({{posizione.e22_pi}}\). Controllo: passa per \(P\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="07.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Rette dipendenti da un parametro</div>
-<div class="testo">\(l_1:\ \vv r={{e31_r1}}+t{{e31_u}}\), \(l_2:\ \vv r={{e31_r2h}}+s{{e31_v}}\). Al variare di \(h\in\R\) studia la posizione. Per quale \(h\) sono incidenti?</div>
+<div class="testo">\(l_1:\ \vv r={{posizione.e31_r1}}+t{{posizione.e31_u}}\), \(l_2:\ \vv r={{posizione.e31_r2h}}+s{{posizione.e31_v}}\). Al variare di \(h\in\R\) studia la posizione. Per quale \(h\) sono incidenti?</div>
 <div class="auto" data-chiede="h =" data-val="-3"></div>
 <div class="hint">Le direzioni non sono mai proporzionali. Le rette sono incidenti se e solo se \(\vv u,\vv v,\vv b\) sono dipendenti: \(\det[\vv u|\vv v|\vv b]=0\).</div>
-<div class="sol">\(\vv b={{e31_bh}}\) e \(\det[\vv u|\vv v|\vv b]={{e31_det}}\), nullo se e solo se \(h=-3\). Le direzioni sono indipendenti, quindi non sono mai parallele.
-Per \(h=-3\): incidenti, con \({{e31_ts}}\) e punto comune \({{e31_P}}\). Per \(h\neq-3\): sghembe.</div>
+<div class="sol">\(\vv b={{posizione.e31_bh}}\) e \(\det[\vv u|\vv v|\vv b]={{posizione.e31_det}}\), nullo se e solo se \(h=-3\). Le direzioni sono indipendenti, quindi non sono mai parallele.
+Per \(h=-3\): incidenti, con \({{posizione.e31_ts}}\) e punto comune \({{posizione.e31_P}}\). Per \(h\neq-3\): sghembe.</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="07.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema finale</div>
-<div class="testo">Sia \(r:\ \vv r={{eF_P0}}+t{{eF_u}}\) e per \(k\in\R\) sia \(\Pi_k:\ {{eF_pik}}\).
+<div class="testo">Sia \(r:\ \vv r={{posizione.eF_P0}}+t{{posizione.eF_u}}\) e per \(k\in\R\) sia \(\Pi_k:\ {{posizione.eF_pik}}\).
 (a) Scrivere \(r\) con due equazioni cartesiane.
 (b) Al variare di \(k\) determinare la posizione reciproca di \(r\) e \(\Pi_k\).
-(c) Scrivere l'equazione del piano \(\Pi'\) del fascio di piani passanti per \(r\) che contiene il punto \(Q={{eF_Q}}\).
+(c) Scrivere l'equazione del piano \(\Pi'\) del fascio di piani passanti per \(r\) che contiene il punto \(Q={{posizione.eF_Q}}\).
 (d) Sia \(s\) la retta per \(Q\) ortogonale a \(\Pi'\). Determinare la posizione reciproca di \(r\) e \(s\).</div>
 <div class="hint">(a) Due vettori indipendenti ortogonali a \(\vv u\) danno le righe; i termini noti si trovano sostituendo il punto.</div>
 <div class="hint">(b) Matrice \(3\times3\) dei coefficienti, determinante in \(k\); poi il caso eccezionale con Rouché-Capelli.</div>
-<div class="sol">(a) \(\vv n_1={{eF_n1}}\) e \(\vv n_2={{eF_n2}}\) sono ortogonali a \(\vv u\) e indipendenti. Con \(P_0\): \(r:\ {{eF_cart}}\).
-(b) \(A_k={{eF_Ak}}\), \(\det A_k=k-3\). Per \(k\neq3\): \(\rk(A)=3\), \(r\) e \(\Pi_k\) incidenti. Per \(k=3\): \(A_3={{eF_A3}}\), \(\rk(A_3)=2\) (terza riga = \(3\cdot\)riga 1 \(-\) riga 2) e anche il termine noto: \({{eF_comb}}\), quindi \(\rk([A|\vv d])=2\) e \(r\subset\Pi_3\).
-(c) Fascio: \({{eF_fascio}}\). Con \(Q\): \({{eF_condc}}\), cioè \(\alpha=-2\beta\). Con \(\beta=1\): \(\Pi':\ {{eF_pic}}\). Controllo: \(r\) è contenuta in \(\Pi'\) (il punto \(P_0\) la verifica e \(\vv u\) è ortogonale a \({{eF_nc}}\)).
-(d) \(s:\ \vv r={{eF_s}}\) (direzione \({{eF_sdir}}\), normale di \(\Pi'\)). Direzioni indipendenti. \(\vv b=Q-P_0={{eF_b}}\) e \(\det[\vv u|\vv v|\vv b]=\det{{eF_Mu}}={{eF_det}}\neq0\): \(r\) e \(s\) sono sghembe.</div>
+<div class="sol">(a) \(\vv n_1={{posizione.eF_n1}}\) e \(\vv n_2={{posizione.eF_n2}}\) sono ortogonali a \(\vv u\) e indipendenti. Con \(P_0\): \(r:\ {{posizione.eF_cart}}\).
+(b) \(A_k={{posizione.eF_Ak}}\), \(\det A_k=k-3\). Per \(k\neq3\): \(\rk(A)=3\), \(r\) e \(\Pi_k\) incidenti. Per \(k=3\): \(A_3={{posizione.eF_A3}}\), \(\rk(A_3)=2\) (terza riga = \(3\cdot\)riga 1 \(-\) riga 2) e anche il termine noto: \({{posizione.eF_comb}}\), quindi \(\rk([A|\vv d])=2\) e \(r\subset\Pi_3\).
+(c) Fascio: \({{posizione.eF_fascio}}\). Con \(Q\): \({{posizione.eF_condc}}\), cioè \(\alpha=-2\beta\). Con \(\beta=1\): \(\Pi':\ {{posizione.eF_pic}}\). Controllo: \(r\) è contenuta in \(\Pi'\) (il punto \(P_0\) la verifica e \(\vv u\) è ortogonale a \({{posizione.eF_nc}}\)).
+(d) \(s:\ \vv r={{posizione.eF_s}}\) (direzione \({{posizione.eF_sdir}}\), normale di \(\Pi'\)). Direzioni indipendenti. \(\vv b=Q-P_0={{posizione.eF_b}}\) e \(\det[\vv u|\vv v|\vv b]=\det{{posizione.eF_Mu}}={{posizione.eF_det}}\neq0\): \(r\) e \(s\) sono sghembe.</div>
 <p class="fonte">Esercizio nello stile delle Parti B, costruito per il sito.</p>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="07.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso (tappa 6)</div>
-<div class="testo">In \(\R^4\) il piano \(\{\vv r_0+t\vv u+s\vv v\}\) ha \(\vv u={{eR_u}}\), \(\vv v={{eR_v}}\). Verifica che \(\vv u,\vv v\) sono indipendenti e, con rango più nullità, dimmi quante equazioni cartesiane servono.</div>
-<div class="sol">\([\vv u|\vv v]\) ha rango \(2\) (due colonne non proporzionali). Le equazioni sono le righe di una matrice \(A\) con \(\ker(A)=\span\{\vv u,\vv v\}\), di dimensione \(2\): per rango più nullità \(\rk(A)=4-2={{eR_r}}\), cioè 2 equazioni indipendenti. I vettori normali sono le soluzioni di \({{eR_UV}}\vv n=\vv0\).</div>
+<div class="testo">In \(\R^4\) il piano \(\{\vv r_0+t\vv u+s\vv v\}\) ha \(\vv u={{posizione.eR_u}}\), \(\vv v={{posizione.eR_v}}\). Verifica che \(\vv u,\vv v\) sono indipendenti e, con rango più nullità, dimmi quante equazioni cartesiane servono.</div>
+<div class="sol">\([\vv u|\vv v]\) ha rango \(2\) (due colonne non proporzionali). Le equazioni sono le righe di una matrice \(A\) con \(\ker(A)=\span\{\vv u,\vv v\}\), di dimensione \(2\): per rango più nullità \(\rk(A)=4-2={{posizione.eR_r}}\), cioè 2 equazioni indipendenti. I vettori normali sono le soluzioni di \({{posizione.eR_UV}}\vv n=\vv0\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <h2>Crocette</h2>

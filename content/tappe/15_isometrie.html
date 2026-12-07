@@ -26,11 +26,11 @@ Sono equivalenti:
 <div class="pq"><b>PERCHÉ la matrice è ortogonale?</b> Le colonne di \(Q\) sono le coordinate di \(L(\vv b_j)\) in una base ortonormale, dove il prodotto scalare è quello standard.
 \(L\) preserva \(\langle\,,\rangle\) e la base \(\mathcal B\) è ortonormale: i vettori \(L(\vv b_j)\) restano ortonormali, quindi le colonne di \(Q\) sono ortonormali, cioè \(Q^TQ=I\) (tappa 13).</div>
 
-<p><b>Esempio 1 (rotazione).</b> La rotazione di angolo \(\theta\) ha matrice \(A_\theta={{c_rot}}\), ortogonale, con \(\det A_\theta=\cos^2\theta+\sin^2\theta=1\).
-<b>Esempio 2 (riflessione).</b> La riflessione rispetto all'asse \(y\) ha matrice \(Q={{c_ref}}\), ortogonale, con \(\det Q=-1\). La differenza principale tra i due esempi è il segno del determinante.</p>
+<p><b>Esempio 1 (rotazione).</b> La rotazione di angolo \(\theta\) ha matrice \(A_\theta={{isometrie.c_rot}}\), ortogonale, con \(\det A_\theta=\cos^2\theta+\sin^2\theta=1\).
+<b>Esempio 2 (riflessione).</b> La riflessione rispetto all'asse \(y\) ha matrice \(Q={{isometrie.c_ref}}\), ortogonale, con \(\det Q=-1\). La differenza principale tra i due esempi è il segno del determinante.</p>
 
-<div class="qq" data-id="q15-controes"><div class="d">\(L:\R^2\to\R^2\) ha matrice \(N={{c_N}}\) rispetto alla base canonica. Ha determinante \(1\): è una isometria?</div>
-<div class="r">No: \(N^TN={{c_NTN}}\neq I\). Infatti \(N\vv e_2=(1,1)\) ha norma \(\sqrt2\neq1\). Il determinante \(\pm1\) è necessario per essere isometria, non sufficiente.</div></div>
+<div class="qq" data-id="q15-controes"><div class="d">\(L:\R^2\to\R^2\) ha matrice \(N={{isometrie.c_N}}\) rispetto alla base canonica. Ha determinante \(1\): è una isometria?</div>
+<div class="r">No: \(N^TN={{isometrie.c_NTN}}\neq I\). Infatti \(N\vv e_2=(1,1)\) ha norma \(\sqrt2\neq1\). Il determinante \(\pm1\) è necessario per essere isometria, non sufficiente.</div></div>
 
 <h2>Orientazione</h2>
 <div class="def" id="d-orientazione" data-req="d-determinante d-simili d-isometria t-passaggio-basi"><span class="nome">Automorfismo e orientazione</span>
@@ -41,7 +41,7 @@ Si chiama <i>determinante dell'automorfismo</i>, \(\det(L)\).
 (b) Due basi \(\mathcal B\), \(\tilde{\mathcal B}\) di \(V\) hanno la <i>stessa orientazione</i> se la matrice di passaggio \(S\) da \(\mathcal B\) a \(\tilde{\mathcal B}\) ha \(\det(S)&gt;0\); hanno <i>orientazioni contrarie</i> se \(\det(S)&lt;0\).</div>
 
 <p><b>Mano destra e mano sinistra.</b> In \(\R^3\) sia \(\mathcal B=\{\vv i,\vv j,\vv k\}\) la base dei versori degli assi di un sistema di riferimento "a mano destra". Il sistema che si ottiene scambiando gli assi \(x\) e \(y\)
-ha base \(\tilde{\mathcal B}=\{\vv j,\vv i,\vv k\}\), con \(S={{c_S}}\) e \(\det(S)=-\det(I)=-1\) (scambio delle prime due colonne). Quindi la base "a mano sinistra" ha orientazione contraria a quella "a mano destra".</p>
+ha base \(\tilde{\mathcal B}=\{\vv j,\vv i,\vv k\}\), con \(S={{isometrie.c_S}}\) e \(\det(S)=-\det(I)=-1\) (scambio delle prime due colonne). Quindi la base "a mano sinistra" ha orientazione contraria a quella "a mano destra".</p>
 
 <div class="qq" data-id="q15-orient"><div class="d">La rotazione e la riflessione degli Esempi 1 e 2: quale preserva l'orientazione? E cosa succede ai versori degli assi?</div>
 <div class="r">La rotazione (\(\det=1&gt;0\)); la riflessione (\(\det=-1&lt;0\)) inverte l'orientazione: manda la base \(\{\vv e_1,\vv e_2\}\) in \(\{-\vv e_1,\vv e_2\}\), che ha orientazione contraria.</div></div>
@@ -173,22 +173,22 @@ Siano \(\vv u,\vv v\) due vettori dello spazio euclideo tridimensionale. Il <i>p
 
 <section data-tappa="vedere">
 <h2>La retta per un punto ortogonale a un piano</h2>
-<p>Scrivere le equazioni parametriche e cartesiane della retta \(\ell\) per \(P_0={{v_P0}}\), ortogonale al piano \(W=\span\{\vv w_1,\vv w_2\}\) con \(\vv w_1={{v_w1}}\), \(\vv w_2={{v_w2}}\). Calcolare anche l'area del triangolo formato da \(\vv w_1\) e \(\vv w_2\).</p>
-<p><b>Passo 1.</b> La direzione di \(\ell\) è \(W^\perp\). Per la Proposizione 3, \(W^\perp=\ker(A)\) con \(A={{v_A}}\) (le righe sono \(\vv w_1^T,\vv w_2^T\)). La matrice è già a scala.</p>
-<p><b>Passo 2.</b> Variabile libera \(z=t\): \(y=-3t\), \(x=-2y=6t\). Quindi \(W^\perp=\span\{\vv n\}\), \(\vv n={{v_n}}\) (dimensione \(3-2=1\), come previsto).</p>
-<p><b>Passo 3. Controllo con il prodotto vettoriale.</b> \(\vv w_1\times\vv w_2={{v_det}}={{v_det1}}=\vv n\): stessa direzione.</p>
-<p><b>Passo 4.</b> Equazione parametrica: \(\ell:\ \vv r=P_0+t\,\vv n\). Cartesiane: \(\ell\) è parallela a \(\ker(A)\) e passa per \(P_0\), quindi \(A\vv x=AP_0={{v_d1}}\), cioè
-\({{v_cartx}}\).</p>
-<p><b>Passo 5. Area.</b> \(\|\vv w_1\times\vv w_2\|^2={{v_norm2}}\), quindi il parallelogramma ha area \(\sqrt{46}\) e il triangolo ha area \({{v_area}}\).</p>
+<p>Scrivere le equazioni parametriche e cartesiane della retta \(\ell\) per \(P_0={{isometrie.v_P0}}\), ortogonale al piano \(W=\span\{\vv w_1,\vv w_2\}\) con \(\vv w_1={{isometrie.v_w1}}\), \(\vv w_2={{isometrie.v_w2}}\). Calcolare anche l'area del triangolo formato da \(\vv w_1\) e \(\vv w_2\).</p>
+<p><b>Passo 1.</b> La direzione di \(\ell\) è \(W^\perp\). Per la Proposizione 3, \(W^\perp=\ker(A)\) con \(A={{isometrie.v_A}}\) (le righe sono \(\vv w_1^T,\vv w_2^T\)). La matrice è già a scala.</p>
+<p><b>Passo 2.</b> Variabile libera \(z=t\): \(y=-3t\), \(x=-2y=6t\). Quindi \(W^\perp=\span\{\vv n\}\), \(\vv n={{isometrie.v_n}}\) (dimensione \(3-2=1\), come previsto).</p>
+<p><b>Passo 3. Controllo con il prodotto vettoriale.</b> \(\vv w_1\times\vv w_2={{isometrie.v_det}}={{isometrie.v_det1}}=\vv n\): stessa direzione.</p>
+<p><b>Passo 4.</b> Equazione parametrica: \(\ell:\ \vv r=P_0+t\,\vv n\). Cartesiane: \(\ell\) è parallela a \(\ker(A)\) e passa per \(P_0\), quindi \(A\vv x=AP_0={{isometrie.v_d1}}\), cioè
+\({{isometrie.v_cartx}}\).</p>
+<p><b>Passo 5. Area.</b> \(\|\vv w_1\times\vv w_2\|^2={{isometrie.v_norm2}}\), quindi il parallelogramma ha area \(\sqrt{46}\) e il triangolo ha area \({{isometrie.v_area}}\).</p>
 <p class="sympy">Verificato con SymPy.</p>
 <div class="pq"><b>PERCHÉ funziona?</b> Un vettore ortogonale a \(\vv w_1\) e \(\vv w_2\) è ortogonale a tutto \(W\): \(W^\perp\) è una retta (dimensione \(3-2\)) e il prodotto vettoriale ne è un generatore.</div>
 
 <h2>Tocca a te: un complemento ortogonale in \(\R^4\)</h2>
-<p>\(W=\span\{\vv u_1,\vv u_2\}\subseteq\R^4\), con \(\vv u_1={{v2_u1}}\), \(\vv u_2={{v2_u2}}\). Trova una base di \(W^\perp\).</p>
+<p>\(W=\span\{\vv u_1,\vv u_2\}\subseteq\R^4\), con \(\vv u_1={{isometrie.v2_u1}}\), \(\vv u_2={{isometrie.v2_u2}}\). Trova una base di \(W^\perp\).</p>
 <div class="qq tuo"><div class="d">Passo 1: quale sistema deve risolvere un vettore di \(W^\perp\)?</div>
-<div class="r">\(A\vv x=\vv0\), dove \(A\) ha righe \(\vv u_1^T,\vv u_2^T\): \(A={{v2_A}}\) (già a scala).</div></div>
+<div class="r">\(A\vv x=\vv0\), dove \(A\) ha righe \(\vv u_1^T,\vv u_2^T\): \(A={{isometrie.v2_A}}\) (già a scala).</div></div>
 <div class="qq tuo"><div class="d">Passo 2: risolvi con le variabili libere.</div>
-<div class="r">Libere \(x_3=a\), \(x_4=b\): \(x_1=-a\), \(x_2=-a-b\). Con \((a,b)=(1,0)\) e \((0,1)\): \(\vv b_1={{v2_b1}}\), \(\vv b_2={{v2_b2}}\).</div></div>
+<div class="r">Libere \(x_3=a\), \(x_4=b\): \(x_1=-a\), \(x_2=-a-b\). Con \((a,b)=(1,0)\) e \((0,1)\): \(\vv b_1={{isometrie.v2_b1}}\), \(\vv b_2={{isometrie.v2_b2}}\).</div></div>
 <div class="qq tuo"><div class="d">Passo 3: controlla la dimensione e l'ortogonalità.</div>
 <div class="r">\(\dim W^\perp=4-2=2\), e i due vettori sono indipendenti. \(\vv u_1\cdot\vv b_1=-1+1=0\), \(\vv u_2\cdot\vv b_1=-1+1=0\), \(\vv u_1\cdot\vv b_2=0\), \(\vv u_2\cdot\vv b_2=-1+1=0\).</div></div>
 <p class="sympy">Verificato con SymPy.</p>
@@ -198,58 +198,58 @@ Siano \(\vv u,\vv v\) due vettori dello spazio euclideo tridimensionale. Il <i>p
 <h2>Esercizi</h2>
 
 <div class="ex" data-id="15.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Matrice ortogonale e determinante</div>
-<div class="testo">Verifica che \(Q={{e01_Q}}\) è ortogonale e calcolane il determinante. Preserva l'orientazione?</div>
+<div class="testo">Verifica che \(Q={{isometrie.e01_Q}}\) è ortogonale e calcolane il determinante. Preserva l'orientazione?</div>
 <div class="auto" data-chiede="det(Q):" data-val="-1"></div>
 <div class="hint">Controlla che le colonne abbiano norma \(1\) e siano ortogonali tra loro, poi \(\det=ad-bc\).</div>
-<div class="sol">Norme: \(\frac{25+144}{169}=1\) per entrambe le colonne; prodotto scalare: \(\frac{5\cdot12+12\cdot(-5)}{169}=0\). Quindi \(Q^TQ={{e01_QTQ}}\). \(\det Q=\frac{-25-144}{169}=-1\): non preserva l'orientazione (è una riflessione).</div>
+<div class="sol">Norme: \(\frac{25+144}{169}=1\) per entrambe le colonne; prodotto scalare: \(\frac{5\cdot12+12\cdot(-5)}{169}=0\). Quindi \(Q^TQ={{isometrie.e01_QTQ}}\). \(\det Q=\frac{-25-144}{169}=-1\): non preserva l'orientazione (è una riflessione).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="15.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Un parametro per essere ortogonale</div>
-<div class="testo">Determina \(a\in\R\) tale che \(Q={{e11_Q}}\) con le prime righe \(\left(\tfrac35,\tfrac45\right)\) e \(\left(a,\tfrac35\right)\) sia ortogonale. Quanto vale \(\det Q\)?</div>
+<div class="testo">Determina \(a\in\R\) tale che \(Q={{isometrie.e11_Q}}\) con le prime righe \(\left(\tfrac35,\tfrac45\right)\) e \(\left(a,\tfrac35\right)\) sia ortogonale. Quanto vale \(\det Q\)?</div>
 <div class="auto" data-chiede="a =" data-val="-4/5|-0.8"></div>
 <div class="hint">Imponi che le colonne siano ortogonali: \(\tfrac35\cdot\tfrac45+a\cdot\tfrac35=0\).</div>
-<div class="sol">Colonne \(\left(\tfrac35,a\right)\) e \(\left(\tfrac45,\tfrac35\right)\). Ortogonali: \(\tfrac{12}{25}+\tfrac35a=0\), cioè \(a=-\tfrac45\). Controllo sulla norma: \(\tfrac9{25}+\tfrac{16}{25}=1\) e \(\tfrac{16}{25}+\tfrac9{25}=1\). Allora \(Q={{e11_Q1}}\), \(\det Q=\tfrac9{25}+\tfrac{16}{25}=1\): è una rotazione.</div>
+<div class="sol">Colonne \(\left(\tfrac35,a\right)\) e \(\left(\tfrac45,\tfrac35\right)\). Ortogonali: \(\tfrac{12}{25}+\tfrac35a=0\), cioè \(a=-\tfrac45\). Controllo sulla norma: \(\tfrac9{25}+\tfrac{16}{25}=1\) e \(\tfrac{16}{25}+\tfrac9{25}=1\). Allora \(Q={{isometrie.e11_Q1}}\), \(\det Q=\tfrac9{25}+\tfrac{16}{25}=1\): è una rotazione.</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="15.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Norma e isometria</div>
-<div class="testo">\(Q={{e12_Q}}\) è ortogonale. Calcola \(\|Q\vv v\|\) per \(\vv v={{e12_v}}\) senza usare altro che la teoria, e poi con il calcolo diretto.</div>
+<div class="testo">\(Q={{isometrie.e12_Q}}\) è ortogonale. Calcola \(\|Q\vv v\|\) per \(\vv v={{isometrie.e12_v}}\) senza usare altro che la teoria, e poi con il calcolo diretto.</div>
 <div class="auto" data-chiede="‖Qv‖ =" data-val="5"></div>
-<div class="sol">\(Q\) è ortogonale, quindi \(L_Q\) è un'isometria (Proposizione 1) e \(\|Q\vv v\|=\|\vv v\|=\sqrt{9+16}=5\). Controllo: \(Q\vv v={{e12_Qv}}\), \(\|Q\vv v\|^2={{e12_nQv}}\).</div>
+<div class="sol">\(Q\) è ortogonale, quindi \(L_Q\) è un'isometria (Proposizione 1) e \(\|Q\vv v\|=\|\vv v\|=\sqrt{9+16}=5\). Controllo: \(Q\vv v={{isometrie.e12_Qv}}\), \(\|Q\vv v\|^2={{isometrie.e12_nQv}}\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="15.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Complemento di un nucleo</div>
-<div class="testo">Sia \(W=\ker(C)\) con \(C={{e13_C}}\). Trova una base di \(W\) e una base di \(W^\perp\).</div>
+<div class="testo">Sia \(W=\ker(C)\) con \(C={{isometrie.e13_C}}\). Trova una base di \(W\) e una base di \(W^\perp\).</div>
 <div class="auto" data-chiede="dim W^⊥:" data-val="2"></div>
 <div class="hint">\(W^\perp=\operatorname{Row}(C)\): servono le righe di \(C\).</div>
 <div class="sol">\(C\) è a scala di rango \(2\): \(z=t\), \(y=z=t\), \(x=2y-z=t\): \(W=\span\{(1,1,1)\}\). \(W^\perp=\operatorname{Row}(C)=\span\{(1,-2,1),(0,1,-1)\}\), di dimensione \(2=3-1\). Controllo: entrambi sono ortogonali a \((1,1,1)\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="15.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Area e piano per tre punti</div>
-<div class="testo">Siano \(A={{e21_A}}\), \(B={{e21_B}}\), \(C={{e21_C}}\) tre punti di \(\R^3\). Calcola l'area del triangolo \(ABC\) e scrivi l'equazione cartesiana del piano che li contiene.</div>
+<div class="testo">Siano \(A={{isometrie.e21_A}}\), \(B={{isometrie.e21_B}}\), \(C={{isometrie.e21_C}}\) tre punti di \(\R^3\). Calcola l'area del triangolo \(ABC\) e scrivi l'equazione cartesiana del piano che li contiene.</div>
 <div class="auto" data-chiede="quadrato dell'area:" data-val="7/2|3.5"></div>
 <div class="hint">Usa \(\overrightarrow{AB}\times\overrightarrow{AC}\): serve sia per l'area sia come vettore normale.</div>
-<div class="sol">\(\overrightarrow{AB}={{e21_ab}}\), \(\overrightarrow{AC}={{e21_ac}}\), \(\overrightarrow{AB}\times\overrightarrow{AC}={{e21_cr}}\), di norma \(\sqrt{14}\). Area del triangolo \({{e21_ar}}\), il cui quadrato è \(\tfrac{14}4=\tfrac72\).
+<div class="sol">\(\overrightarrow{AB}={{isometrie.e21_ab}}\), \(\overrightarrow{AC}={{isometrie.e21_ac}}\), \(\overrightarrow{AB}\times\overrightarrow{AC}={{isometrie.e21_cr}}\), di norma \(\sqrt{14}\). Area del triangolo \({{isometrie.e21_ar}}\), il cui quadrato è \(\tfrac{14}4=\tfrac72\).
 Il vettore normale al piano è \((-1,3,2)\): \(-x+3y+2z=d\), con \(A\): \(d=-1\), cioè \(x-3y-2z=1\). Controllo: \(B\): \(2+3-4=1\); \(C\): \(3-0-2=1\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="15.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Intersezione di due piani</div>
 <div class="testo">Siano \(\pi_1:\ x+2y-z=3\) e \(\pi_2:\ 2x-y+z=1\). Scrivi la retta \(\pi_1\cap\pi_2\) in forma parametrica, usando il prodotto vettoriale.</div>
 <div class="auto" data-chiede="prima componente di n₁×n₂:" data-val="1"></div>
-<div class="hint">I vettori normali sono i coefficienti \(\vv n_1={{e22_n1}}\), \(\vv n_2={{e22_n2}}\). Il vettore direzione è ortogonale a entrambi.</div>
-<div class="sol">\(\vv n_1\times\vv n_2={{e22_d}}\) (componenti: \(2\cdot1-(-1)(-1)=1\); \(-(1\cdot1-(-1)\cdot2)=-3\); \(1\cdot(-1)-2\cdot2=-5\)). Un punto: con \(z=0\), \(x+2y=3\), \(2x-y=1\) danno \((1,1,0)\).
-\(r=\{{{e22_p0}}+t{{e22_d}}\}\). Controllo: \(\vv n_1\cdot\vv d=1-6+5=0\), \(\vv n_2\cdot\vv d=2+3-5=0\).</div>
+<div class="hint">I vettori normali sono i coefficienti \(\vv n_1={{isometrie.e22_n1}}\), \(\vv n_2={{isometrie.e22_n2}}\). Il vettore direzione è ortogonale a entrambi.</div>
+<div class="sol">\(\vv n_1\times\vv n_2={{isometrie.e22_d}}\) (componenti: \(2\cdot1-(-1)(-1)=1\); \(-(1\cdot1-(-1)\cdot2)=-3\); \(1\cdot(-1)-2\cdot2=-5\)). Un punto: con \(z=0\), \(x+2y=3\), \(2x-y=1\) danno \((1,1,0)\).
+\(r=\{{{isometrie.e22_p0}}+t{{isometrie.e22_d}}\}\). Controllo: \(\vv n_1\cdot\vv d=1-6+5=0\), \(\vv n_2\cdot\vv d=2+3-5=0\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="15.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Autospazi con il complemento ortogonale</div>
-<div class="testo">Sia \(A={{e31_A}}\), simmetrica. Trova gli autovalori di \(A\) e le basi dei suoi autospazi, evitando di risolvere \((A-3I)\vv x=\vv0\).</div>
+<div class="testo">Sia \(A={{isometrie.e31_A}}\), simmetrica. Trova gli autovalori di \(A\) e le basi dei suoi autospazi, evitando di risolvere \((A-3I)\vv x=\vv0\).</div>
 <div class="auto" data-chiede="autovalore non nullo:" data-val="3"></div>
 <div class="hint">Trova prima \(W_0=\ker(A)\); poi, siccome \(A\) è simmetrica e diagonalizzabile, l'altro autospazio è \(W_0^\perp\).</div>
-<div class="sol">\(W_0=\ker(A)=\span\{{{e31_k0}}\}\) (le righe sommano a zero: \(A(1,1,1)=\vv0\)). \(p_A(\lambda)={{e31_pc}}\): autovalori \(0\) (molteplicità \(1\)) e \(3\) (molteplicità \(2\)).
-Per il teorema spettrale gli autospazi sono ortogonali e \(V=W_0\oplus W_3\), quindi \(W_3=W_0^\perp\), cioè \(x+y+z=0\): base \(\{{{e31_f1}},{{e31_f2}}\}\), di dimensione \(2=m_a(3)\). Controllo: \(A(-1,1,0)=(-3,3,0)=3(-1,1,0)\).</div>
+<div class="sol">\(W_0=\ker(A)=\span\{{{isometrie.e31_k0}}\}\) (le righe sommano a zero: \(A(1,1,1)=\vv0\)). \(p_A(\lambda)={{isometrie.e31_pc}}\): autovalori \(0\) (molteplicità \(1\)) e \(3\) (molteplicità \(2\)).
+Per il teorema spettrale gli autospazi sono ortogonali e \(V=W_0\oplus W_3\), quindi \(W_3=W_0^\perp\), cioè \(x+y+z=0\): base \(\{{{isometrie.e31_f1}},{{isometrie.e31_f2}}\}\), di dimensione \(2=m_a(3)\). Controllo: \(A(-1,1,0)=(-3,3,0)=3(-1,1,0)\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="15.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema finale</div>
-<div class="testo">Sia \(Q={{eF_Q}}\) e sia \(L:\R^3\to\R^3\) la mappa \(L(\vv x)=Q\vv x\).
+<div class="testo">Sia \(Q={{isometrie.eF_Q}}\) e sia \(L:\R^3\to\R^3\) la mappa \(L(\vv x)=Q\vv x\).
 (a) Verificare che \(Q\) è ortogonale; stabilire se \(L\) preserva l'orientazione.
 (b) Determinare autovalori e autospazi di \(Q\), e verificare che l'autospazio relativo a \(-1\) è il complemento ortogonale di quello relativo a \(1\).
 (c) Determinare una base ortogonale di \(W_1\) (autospazio relativo a \(1\)).
@@ -257,15 +257,15 @@ Per il teorema spettrale gli autospazi sono ortogonali e \(V=W_0\oplus W_3\), qu
 <div class="hint">(b) \(Q\) è simmetrica: l'ortogonalità degli autospazi viene dal teorema spettrale.</div>
 <div class="hint">(c) Gram-Schmidt su una base di \(W_1\).</div>
 <div class="sol">(a) Le colonne hanno norma \(\tfrac{1+4+4}{9}=1\) e sono ortogonali a due a due, quindi \(Q^TQ=I\). \(\det Q=-1\): \(L\) è un'isometria che inverte l'orientazione.
-(b) Autovalori \(\pm1\) (modulo \(1\)): \(-1\) con \(W_{-1}=\span\{{{eF_m1}}\}\), \(1\) con \(W_1=\{-x+y+z=0\}=\span\{{{eF_g1}},{{eF_g2}}\}\) (dimensione \(2\), traccia \(1=-1+1+1\)). Si ha \({{eF_m1}}\cdot{{eF_g1}}=0\) e \({{eF_m1}}\cdot{{eF_g2}}=0\), e \(\dim W_1=3-1\): quindi \(W_{-1}=W_1^\perp\). \(L\) è la riflessione rispetto al piano \(W_1\).
-(c) \(\vv h_1={{eF_g1}}\), \(\vv h_2={{eF_g2}}-\tfrac{\langle{{eF_g2}},{{eF_g1}}\rangle}{\|{{eF_g1}}\|^2}{{eF_g1}}={{eF_h2}}\), proporzionale a \({{eF_hh}}\). Controllo: \(\langle(1,1,0),(1,-1,2)\rangle=0\), e \(-1-1+2=0\).
-(d) \((1,1,0)\times(1,0,1)={{eF_cg}}\), che è \(-\vv m\) con \(\vv m=(-1,1,1)\): genera \(W_1^\perp=W_{-1}\). L'area è \(\|{{eF_cg}}\|=\sqrt3\).</div>
+(b) Autovalori \(\pm1\) (modulo \(1\)): \(-1\) con \(W_{-1}=\span\{{{isometrie.eF_m1}}\}\), \(1\) con \(W_1=\{-x+y+z=0\}=\span\{{{isometrie.eF_g1}},{{isometrie.eF_g2}}\}\) (dimensione \(2\), traccia \(1=-1+1+1\)). Si ha \({{isometrie.eF_m1}}\cdot{{isometrie.eF_g1}}=0\) e \({{isometrie.eF_m1}}\cdot{{isometrie.eF_g2}}=0\), e \(\dim W_1=3-1\): quindi \(W_{-1}=W_1^\perp\). \(L\) è la riflessione rispetto al piano \(W_1\).
+(c) \(\vv h_1={{isometrie.eF_g1}}\), \(\vv h_2={{isometrie.eF_g2}}-\tfrac{\langle{{isometrie.eF_g2}},{{isometrie.eF_g1}}\rangle}{\|{{isometrie.eF_g1}}\|^2}{{isometrie.eF_g1}}={{isometrie.eF_h2}}\), proporzionale a \({{isometrie.eF_hh}}\). Controllo: \(\langle(1,1,0),(1,-1,2)\rangle=0\), e \(-1-1+2=0\).
+(d) \((1,1,0)\times(1,0,1)={{isometrie.eF_cg}}\), che è \(-\vv m\) con \(\vv m=(-1,1,1)\): genera \(W_1^\perp=W_{-1}\). L'area è \(\|{{isometrie.eF_cg}}\|=\sqrt3\).</div>
 <p class="fonte">Esercizio nello stile delle Parti B, costruito per il sito.</p>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <div class="ex" data-id="15.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso (tappa 13)</div>
-<div class="testo">Con \(Q\) del problema finale e \(\vv v={{eR_v}}\), calcola la proiezione ortogonale \(\vv p\) di \(\vv v\) su \(W_{-1}=\span\{(-1,1,1)\}\) e verifica che \(Q\vv v=\vv v-2\vv p\).</div>
-<div class="sol">\(\langle\vv v,\vv m\rangle=-3+4=1\), \(\|\vv m\|^2=3\): \(\vv p=\tfrac13\vv m={{eR_pr}}\). \(\vv v-2\vv p=(3+\tfrac23,\,-\tfrac23,\,4-\tfrac23)=(\tfrac{11}3,-\tfrac23,\tfrac{10}3)=Q\vv v\): la riflessione toglie due volte la componente lungo \(W_{-1}\).</div>
+<div class="testo">Con \(Q\) del problema finale e \(\vv v={{isometrie.eR_v}}\), calcola la proiezione ortogonale \(\vv p\) di \(\vv v\) su \(W_{-1}=\span\{(-1,1,1)\}\) e verifica che \(Q\vv v=\vv v-2\vv p\).</div>
+<div class="sol">\(\langle\vv v,\vv m\rangle=-3+4=1\), \(\|\vv m\|^2=3\): \(\vv p=\tfrac13\vv m={{isometrie.eR_pr}}\). \(\vv v-2\vv p=(3+\tfrac23,\,-\tfrac23,\,4-\tfrac23)=(\tfrac{11}3,-\tfrac23,\tfrac{10}3)=Q\vv v\): la riflessione toglie due volte la componente lungo \(W_{-1}\).</div>
 <p class="sympy">Verificato con SymPy.</p></div>
 
 <h2>Crocette</h2>
@@ -277,7 +277,7 @@ Per il teorema spettrale gli autospazi sono ortogonali e \(V=W_0\oplus W_3\), qu
 <ol><li>\(2\)</li><li>\(5\)</li><li>\(3\)</li><li>dipende da \(W\)</li></ol>
 <div class="spieg">\(\R^5=W\oplus W^\perp\), quindi \(\dim W^\perp=5-2=3\).</div></div>
 
-<div class="mc" data-id="15.c.3" data-ans="D" data-sim><div class="q">\(\vv u\times\vv v\) con \(\vv u={{c3_u}}\) e \(\vv v={{c3_v}}\) vale</div>
+<div class="mc" data-id="15.c.3" data-ans="D" data-sim><div class="q">\(\vv u\times\vv v\) con \(\vv u={{isometrie.c3_u}}\) e \(\vv v={{isometrie.c3_v}}\) vale</div>
 <ol><li>\((0,0,1)\)</li><li>\((0,0,0)\)</li><li>\((1,1,0)\)</li><li>\((0,0,-1)\)</li></ol>
 <div class="spieg">\(\vv j\times\vv i=-\vv k\), per l'anticommutatività (\(\vv i\times\vv j=\vv k\)). Con la formula: la sola componente \(\vv k\) è \(0\cdot0-1\cdot1=-1\).</div></div>
 
@@ -292,7 +292,7 @@ Per il teorema spettrale gli autospazi sono ortogonali e \(V=W_0\oplus W_3\), qu
 <h2>Esempi (Parte C)</h2>
 <div class="esc" data-id="15.e.1"><div class="testo">Si dia un esempio di isometria \(L:\R^2\to\R^2\) che inverte l'orientazione e che non sia la riflessione rispetto a un asse coordinato. Si giustifichi.</div>
 <div class="hint">Prendi la riflessione rispetto alla retta \(y=x\): scambia le coordinate.</div>
-<div class="sol">\(L(x,y)=(y,x)\), con \(Q={{c_Rf}}\). \(Q^TQ=I\) (colonne ortonormali), quindi \(L\) è un'isometria (Proposizione 1), e \(\det Q=-1&lt;0\): inverte l'orientazione.</div></div>
+<div class="sol">\(L(x,y)=(y,x)\), con \(Q={{isometrie.c_Rf}}\). \(Q^TQ=I\) (colonne ortonormali), quindi \(L\) è un'isometria (Proposizione 1), e \(\det Q=-1&lt;0\): inverte l'orientazione.</div></div>
 
 <div class="esc" data-id="15.e.2"><div class="testo">Si dia un esempio di sottospazio \(W\) di \(\R^3\) di dimensione \(2\), diverso dai piani coordinati, e si scriva una base di \(W^\perp\). Si giustifichi.</div>
 <div class="hint">Scegli \(W\) con una sola equazione cartesiana.</div>
@@ -300,5 +300,5 @@ Per il teorema spettrale gli autospazi sono ortogonali e \(V=W_0\oplus W_3\), qu
 
 <div class="esc" data-id="15.e.3"><div class="testo">Si dia un esempio di matrice \(2\times2\) con determinante \(1\) che non sia ortogonale. Si giustifichi.</div>
 <div class="hint">Cerca una matrice triangolare con \(1\) sulla diagonale.</div>
-<div class="sol">\(N={{c_N}}\): \(\det N=1\), ma \(N^TN={{c_NTN}}\neq I\); equivalentemente la seconda colonna ha norma \(\sqrt2\neq1\). Quindi \(\det=\pm1\) è necessario (ogni ortogonale ha \(\det=\pm1\)) ma non sufficiente.</div></div>
+<div class="sol">\(N={{isometrie.c_N}}\): \(\det N=1\), ma \(N^TN={{isometrie.c_NTN}}\neq I\); equivalentemente la seconda colonna ha norma \(\sqrt2\neq1\). Quindi \(\det=\pm1\) è necessario (ogni ortogonale ha \(\det=\pm1\)) ma non sufficiente.</div></div>
 </section>

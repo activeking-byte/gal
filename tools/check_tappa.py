@@ -2,7 +2,7 @@
 """Controlla una sola tappa senza toccare la build comune.
 
 Uso: python3 tools/check_tappa.py N
-Esegue content/calc/tNN.py (asserzioni SymPy), sostituisce i segnaposto, valida tutte le formule
+Esegue i moduli di content/calc citati (asserzioni SymPy), sostituisce i segnaposto, valida tutte le formule
 con KaTeX e riporta gli errori di tools/checks.py che riguardano quella tappa.
 """
 import glob
@@ -19,7 +19,7 @@ trovate = [t for t in build.tappe() if t[1]['n'] == n]
 if not trovate:
     sys.exit('tappa %d non trovata in content/tappe' % n)
 path, meta, body = trovate[0]
-body = build.fill(path, body, build.load_calc(n))
+body = build.fill(path, body)
 os.makedirs(os.path.join(ROOT, 'build'), exist_ok=True)
 raw = os.path.join(ROOT, 'build', 'tappa%02d.html' % n)
 with open(raw, 'w', encoding='utf-8') as f:

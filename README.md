@@ -31,7 +31,7 @@ make all
 
 Il risultato è `dist/GAL.html`. Gli altri comandi sono elencati da `make help`.
 
-Ogni risultato numerico mostrato nel sito viene da `content/calc/tNN.py`, che lo calcola e lo verifica con SymPy. Nella tappa compare come segnaposto `{{nome}}`.
+Ogni risultato numerico mostrato nel sito viene da `content/calc/<argomento>.py`, che lo calcola e lo verifica con SymPy. Nella tappa compare come segnaposto `{{argomento.nome}}`.
 
 Quando si fa push su `main`, il workflow `.github/workflows/pages.yml` ricostruisce il sito, esegue i test e lo pubblica su GitHub Pages.
 Per attivarlo: **Settings → Pages → Source: GitHub Actions**.
