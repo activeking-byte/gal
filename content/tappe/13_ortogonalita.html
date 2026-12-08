@@ -113,8 +113,8 @@ si dice <i>isomorfismo di spazi euclidei</i>; la mappa \(L\) si dice <i>isometri
 \(\|L(\vv v_2)-L(\vv v_1)\|_U=\|L(\vv v_2-\vv v_1)\|_U=\|\vv v_2-\vv v_1\|_V\): la distanza tra le immagini è uguale alla distanza tra i punti.</p>
 <div class="qq" data-id="q15-iniettiva"><div class="d">Perché una mappa lineare che preserva la norma è iniettiva?</div>
 <div class="r">Se \(L(\vv v)=\vv0\), allora \(\|\vv v\|=\|L(\vv v)\|=0\), quindi \(\vv v=\vv0\) (la norma è nulla solo sul vettore nullo). Dunque \(\ker(L)=\{\vv0\}\).</div></div>
-<p>In termini di matrici, la caratterizzazione è esattamente quella vista sopra: rispetto a basi ortonormali, le isometrie sono le mappe con matrice ortogonale. Il motivo è che le colonne della matrice sono le coordinate
-di \(L(\vv b_j)\) in una base ortonormale, dove il prodotto scalare è quello standard. Poiché \(L\) preserva \(\langle\,,\rangle\) e la base \(\mathcal B\) è ortonormale, i vettori \(L(\vv b_j)\) restano ortonormali, quindi le colonne di \(Q\) sono ortonormali, cioè \(Q^TQ=I\).</p>
+<p>In termini di matrici, la caratterizzazione è esattamente quella vista sopra: rispetto a basi ortonormali, le isometrie sono le mappe con matrice ortogonale. Il motivo è che, se \(\mathcal B=\{\vv b_1,\dots,\vv b_n\}\), le colonne della matrice sono le coordinate
+di \(L(\vv b_j)\) nella base ortonormale \(\mathcal C\), dove il prodotto scalare è quello standard. Poiché \(L\) preserva \(\langle\,,\rangle\) e la base \(\mathcal B\) è ortonormale, i vettori \(L(\vv b_j)\) restano ortonormali, quindi le colonne di \(Q\) sono ortonormali, cioè \(Q^TQ=I\).</p>
 <div class="thm" id="t-isometria-equiv" data-tipo="prop" data-req="d-isometria d-matrice-ortogonale d-base-ortogonale t-rappresentazione"><span class="nome">Proposizione 1 (caratterizzazione delle isometrie)</span>
 <div class="enunciato">Siano \(V\), \(U\) spazi euclidei con \(\dim V=\dim U&lt;\infty\), \(\mathcal B\) e \(\mathcal C\) basi ortonormali di \(V\) e di \(U\), e \(L:V\to U\) lineare.
 Sono equivalenti:
@@ -139,7 +139,7 @@ Si chiama <i>determinante dell'automorfismo</i>, \(\det(L)\).
 (b) Due basi \(\mathcal B\), \(\tilde{\mathcal B}\) di \(V\) hanno la <i>stessa orientazione</i> se la matrice di passaggio \(S\) da \(\mathcal B\) a \(\tilde{\mathcal B}\) ha \(\det(S)&gt;0\); hanno <i>orientazioni contrarie</i> se \(\det(S)&lt;0\).</div>
 <p>Mano destra e mano sinistra. In \(\R^3\) sia \(\mathcal B=\{\vv i,\vv j,\vv k\}\) la base dei versori degli assi di un sistema di riferimento "a mano destra". Il sistema che si ottiene scambiando gli assi \(x\) e \(y\)
 ha base \(\tilde{\mathcal B}=\{\vv j,\vv i,\vv k\}\), con \(S={{isometrie.c_S}}\) e \(\det(S)=-\det(I)=-1\) (scambio delle prime due colonne). Quindi la base "a mano sinistra" ha orientazione contraria a quella "a mano destra".</p>
-<div class="qq" data-id="q15-orient"><div class="d">La rotazione e la riflessione degli Esempi 1 e 2: quale preserva l'orientazione? E cosa succede ai versori degli assi?</div>
+<div class="qq" data-id="q15-orient"><div class="d">La rotazione e la riflessione dei due esempi visti sopra: quale preserva l'orientazione? E cosa succede ai versori degli assi?</div>
 <div class="r">La rotazione (\(\det=1&gt;0\)); la riflessione (\(\det=-1&lt;0\)) inverte l'orientazione: manda la base \(\{\vv e_1,\vv e_2\}\) in \(\{-\vv e_1,\vv e_2\}\), che ha orientazione contraria.</div></div>
 <p>Ora il collegamento con le isometrie: il determinante di un'isometria non può valere altro che \(1\) o \(-1\). Si vede da \(Q^TQ=I\) e da Binet.</p>
 <div class="thm" id="t-det-isometria" data-tipo="cor" data-req="t-isometria-equiv t-binet t-det-trasposta d-orientazione"><span class="nome">Determinante di un endomorfismo isometrico</span>
@@ -213,7 +213,7 @@ allora \(\mathcal B_W\cup\mathcal B_{W^\perp}\) è una base ortogonale (ortonorm
 <h2>Come trovare una base di \(W^\perp\)</h2>
 <p>In pratica \(W\) arriva descritto in due modi: con dei generatori oppure con delle equazioni. Fissata una base ortonormale di \(V\) si identifica \(V\) con \(\R^n\) con il prodotto scalare standard.
 Nel primo caso, essere ortogonale a \(W\) vuol dire essere ortogonale ai generatori, cioè risolvere un sistema omogeneo: basta testare i generatori, perché per linearità, \(\langle\vv v,\sum c_i\vv w_i\rangle=\sum c_i\langle\vv v,\vv w_i\rangle=0\).
-Le \(m\) condizioni sono proprio il sistema \(A\vv v=\vv0\).</p>
+Le \(m\) condizioni \(\langle\vv v,\vv w_i\rangle=0\) formano il sistema omogeneo \(A\vv v=\vv0\), dove \(A\) ha per righe \(\vv w_1^T,\dots,\vv w_m^T\).</p>
 <div class="thm" id="t-ortogonale-span" data-tipo="prop" data-req="d-complemento-ortogonale d-comb-lineare"><span class="nome">Proposizione 3 (\(W\) dato da generatori)</span>
 <div class="enunciato">Se \(W=\span\{\vv w_1,\dots,\vv w_m\}\), allora \(W^\perp=\{\vv v:\langle\vv v,\vv w_1\rangle=\dots=\langle\vv v,\vv w_m\rangle=0\}\), cioè \(W^\perp=\ker(A)\), dove \(A\) è la matrice che ha i vettori \(\vv w_1^T,\dots,\vv w_m^T\) come righe.</div>
 <p class="senza">Senza dimostrazione negli appunti.</p></div>

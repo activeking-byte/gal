@@ -68,7 +68,7 @@ Una matrice quadrata \(A\) si dice <i>simmetrica</i> se \(A^T=A\), cioè \(a_{ij
 <div class="r">No. Per il teorema spettrale serve la simmetria. \(B\) qui sopra ha due autovalori distinti, quindi è diagonalizzabile, ma non è simmetrica, quindi non è ortogonalmente diagonalizzabile.</div></div>
 <p>Rimane un dettaglio sulla seconda proprietà. Autospazi <i>diversi</i> sono ortogonali, ma dentro lo <i>stesso</i> autospazio i vettori di una base non lo sono automaticamente. Per esempio la matrice identità \(I_2\) è simmetrica e ha un solo autovalore \(1\) con autospazio tutto \(\R^2\): \((1,0)\) e \((1,1)\) sono una base di autovettori, ma non perpendicolari.</p>
 <div class="qq" data-id="q13-molt"><div class="d">Se \(A\) è simmetrica e ha un autovalore doppio, la base di autovettori trovata con il metodo standard della diagonalizzazione è ortogonale?</div>
-<div class="r">Non necessariamente. Gli autovettori di autospazi diversi sono ortogonali per (ii), ma due vettori della base di uno stesso autospazio di dimensione \(\ge2\) possono non esserlo. Il risultato è garantito solo se tutti gli autovalori sono <i>semplici</i>; altrimenti in ogni autospazio di dimensione \(\ge2\) si usa Gram-Schmidt.</div></div>
+<div class="r">Non necessariamente. Gli autovettori di autospazi diversi sono ortogonali per (ii), ma due vettori della base di uno stesso autospazio di dimensione \(\ge2\) possono non esserlo. L'ortogonalità è garantita quando tutti gli autovalori sono <i>semplici</i> (ogni autospazio è una retta); altrimenti in ogni autospazio di dimensione \(\ge2\) si applica Gram-Schmidt alla base trovata.</div></div>
 
 <h2>Come si diagonalizza ortogonalmente: la procedura</h2>
 <p>Mettiamo insieme tutto in un metodo operativo. Parti da una matrice simmetrica \(A\).</p>
@@ -82,7 +82,7 @@ Una matrice quadrata \(A\) si dice <i>simmetrica</i> se \(A^T=A\), cioè \(a_{ij
 </ol>
 <p>Nota che la risposta non è unica: puoi cambiare l'ordine dei vettori e moltiplicare alcuni di essi per \(-1\). Con il solito esempio \(A=\begin{bmatrix}2&1\\1&2\end{bmatrix}\): \(\det(A-\lambda I)=(2-\lambda)^2-1\) ha radici \(3\) e \(1\), gli autovettori sono \((1,1)\) e \((1,-1)\), e \(Q=\tfrac1{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix}\), \(D=\diag(3,1)\).</p>
 <p>Un trucco che fa risparmiare calcoli quando lavori in \(\R^3\):</p>
-<div class="qq" data-id="q13-ortog-trucco"><div class="d">\(A\) simmetrica di ordine \(3\) ha l'autovalore \(\lambda\) con autospazio di dimensione \(2\) (un piano di equazione \(ax+by+cz=0\)). Come trovi senza sistemi l'autospazio dell'altro autovalore?</div>
+<div class="qq" data-id="q13-ortog-trucco"><div class="d">\(A\) simmetrica di ordine \(3\) ha l'autovalore \(\lambda\) con autospazio di dimensione \(2\) (un piano di equazione \(ax+by+cz=0\)). Come trovi senza risolvere sistemi l'autospazio dell'altro autovalore?</div>
 <div class="r">Per (ii) è ortogonale al piano, quindi è la retta generata da \(\vv n=(a,b,c)\), il vettore dei coefficienti dell'equazione.</div></div>
 
 <h2>In sintesi</h2>
