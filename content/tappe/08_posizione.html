@@ -1,32 +1,54 @@
 <!--meta {"id": "posizione", "n": 8, "t": "Rette e piani, posizione reciproca, ortogonalità, fasci", "fonte": "Lezioni 5, 6, 7 e 7bis · ALG cap. 1 §§1-4, cap. 4 pp. 210-212", "req": ["grassmann"]}-->
 <section data-tappa="capire">
+<p class="apertura">Finora hai lavorato con vettori e sistemi lineari come oggetti algebrici. Questa tappa li usa per fare geometria: una retta, un piano, il modo in cui due di
+essi si incontrano (o non si incontrano) diventano questioni di rango e di sistemi, cioè cose che sai già decidere con il MEG. Le domande tipiche sono: come descrivo una retta
+o un piano? Un punto sta su questo piano? Due rette si tagliano, sono parallele o sono sghembe? E come si esprime la perpendicolarità con i numeri?
+La risposta è sempre la stessa: si scrive un sistema e si guardano i ranghi.</p>
+
 <h2>Sistemi di riferimento</h2>
-<p>Un sistema di riferimento nel piano è \((O,\vv u,\vv v)\): un'origine e una base. Si dice <i>cartesiano</i> se \(\vv u\perp\vv v\) e
-\(|\vv u|=|\vv v|=1\). Passando a \((O',\vv u',\vv v')\):
-\(\begin{bmatrix}x_P\\y_P\end{bmatrix}=\begin{bmatrix}x_{O'}\\y_{O'}\end{bmatrix}+S\begin{bmatrix}x'_P\\y'_P\end{bmatrix}\), con \(S\) la matrice di passaggio. La
-rotazione di angolo \(\theta\) ha \(S=\begin{bmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{bmatrix}\).</p>
+<p>Per parlare di punti servono coordinate, e le coordinate dipendono dal sistema di riferimento scelto. Un sistema nel piano è una terna \((O,\vv u,\vv v)\):
+un'origine \(O\) e una base \(\vv u,\vv v\) (la tappa 4 spiega perché una base dà coordinate uniche). Si dice <i>cartesiano</i> se i due vettori sono ortogonali, \(\vv u\perp\vv v\),
+e di lunghezza \(1\), \(|\vv u|=|\vv v|=1\): sono gli assi a cui sei abituato.</p>
+<p>Lo stesso punto \(P\) ha coordinate diverse in due sistemi diversi, e nella figura puoi vederlo: prova a trascinare la base e osserva come cambiano i due paia di numeri
+mentre \(P\) resta fermo.</p>
+<div class="viz" data-viz="cambio"><p class="cap">Trascina \(P\) e i vettori della seconda base.</p></div>
+<p>Passando da un sistema \((O',\vv u',\vv v')\) a quello di partenza, le coordinate si trasformano così:
+\(\begin{bmatrix}x_P\\y_P\end{bmatrix}=\begin{bmatrix}x_{O'}\\y_{O'}\end{bmatrix}+S\begin{bmatrix}x'_P\\y'_P\end{bmatrix}\), dove \(S\) è la matrice di passaggio, quella
+che ha per colonne \(\vv u',\vv v'\). Si legge: prima si trova dove sta la nuova origine, poi si aggiungono i passi lungo i nuovi assi. Un esempio importante è la rotazione di angolo \(\theta\), che ha
+\(S=\begin{bmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{bmatrix}\): la prima colonna è la nuova direzione dell'asse \(x\), la seconda quella dell'asse \(y\).
+D'ora in poi useremo sempre il sistema canonico e ci concentreremo sugli oggetti geometrici.</p>
 
 <h2>Rette e piani</h2>
+<p>Come si descrive una retta con i vettori? Pensa di camminare: parti da un punto \(\vv r_0\) e ti muovi nella direzione \(\vv a\), di quanto vuoi. Se \(\vv r_0=(1,2)\) e
+\(\vv a=(3,1)\), il parametro \(t=0\) ti dà \((1,2)\), \(t=1\) ti dà \((4,3)\), \(t=-1\) ti dà \((-2,1)\): tutti punti della stessa retta. Nella figura muovi \(\vv r_0\) e \(\vv a\) e fai scorrere \(t\).</p>
+<div class="viz" data-viz="retta"><p class="cap">Trascina \(\vv r_0\) e \(\vv a\), poi muovi il cursore \(t\).</p></div>
+<p>Per un piano serve un parametro in più: due direzioni indipendenti, e ci si può muovere liberamente lungo entrambe. Ecco le definizioni.</p>
 <div class="def" id="d-retta-piano" data-req="d-comb-lineare"><span class="nome">Equazioni parametriche di rette e piani</span>
 Una <i>retta</i> è \(\{\vv r_0+t\vv a: t\in\R\}\) con \(\vv a\neq\vv0\) (vettore direzione). Un <i>piano</i> è
 \(\{\vv r_0+t\vv u+s\vv v: t,s\in\R\}\) con \(\vv u,\vv v\) non multipli l'uno dell'altro. La retta per i punti \(A\), \(B\) ha
 \(\vv r_0=\overrightarrow{OA}\), \(\vv a=\overrightarrow{AB}\).</div>
-
+<p>Si legge così: \(\vv r_0\) è un punto di passaggio, i vettori \(\vv a\), \(\vv u\), \(\vv v\) sono le direzioni, e i parametri \(t,s\) dicono di quanto ci si muove.
+Le condizioni sulle direzioni sembrano pignolerie, ma servono.</p>
 <div class="qq" data-id="q05-retta-cond"><div class="d">Perché nella definizione di retta si chiede \(\vv a\neq\vv0\), e per il piano che \(\vv u,\vv v\) non siano multipli?</div>
 <div class="r">Con \(\vv a=\vv0\) l'insieme è il solo punto \(\vv r_0\). Se \(\vv v=\lambda\vv u\), allora \(t\vv u+s\vv v=(t+\lambda s)\vv u\) e si
 ottiene una retta, non un piano.</div></div>
-
-<p><b>Da cartesiane a parametriche.</b> Le equazioni cartesiane sono un sistema lineare: lo si risolve con il MEG (Rouché-Capelli).
-Un piano di \(\R^3\) è una sola equazione \(ax+by+cz=d\); una retta di \(\R^3\) è un sistema di due equazioni indipendenti.</p>
-
-<p><b>Da parametriche a cartesiane.</b> Bisogna scrivere \(\span\{\vv v_1,\dots,\vv v_k\}\) come nucleo di una matrice:
+<p>Le equazioni parametriche non sono l'unico modo di descrivere questi oggetti. Si possono dare anche con <b>equazioni cartesiane</b>, cioè con un sistema lineare che i punti devono soddisfare.
+Per esempio la retta di prima è \(x-3y=-5\): controlla che \((1,2)\) e \((4,3)\) la soddisfano. Le due forme servono entrambe, perché ciascuna rende facile una cosa diversa:
+la parametrica fa <i>generare</i> punti, la cartesiana fa <i>controllare</i> se un punto appartiene.</p>
+<p><b>Da cartesiane a parametriche.</b> Le equazioni cartesiane sono un sistema lineare, e lo risolvi con il MEG (Rouché-Capelli): le variabili libere diventano i parametri.
+Un piano di \(\R^3\) è una sola equazione \(ax+by+cz=d\); una retta di \(\R^3\) è un sistema di due equazioni indipendenti. Per esempio il sistema \(x+y+z=3\), \(x-y=0\)
+dà \(y=x\), \(z=3-2x\), cioè la retta \((1,1,1)+t(1,1,-2)\).</p>
+<p><b>Da parametriche a cartesiane.</b> Bisogna scrivere \(\span\{\vv v_1,\dots,\vv v_k\}\) come nucleo di una matrice (\(\ker\) è il nucleo, l'insieme dei vettori che la matrice manda in zero):
 si cercano i vettori \(\vv u\) con \(\vv v_j^T\vv u=0\) per ogni \(j\), cioè le soluzioni di \([\vv v_1|\dots|\vv v_k]^T\vv u=\vv0\). Se \(\vv u_1,\dots,\vv u_d\)
 generano queste soluzioni, la matrice con righe \(\vv u_i^T\) dà le equazioni. I termini noti si trovano sostituendo il punto \(\vv r_0\).</p>
-
+<p>Quante equazioni servono? Ognuna toglie un grado di libertà: il numero di equazioni è la dimensione dello spazio meno il numero di parametri.</p>
 <div class="qq" data-id="q05-quante-eq"><div class="d">Quante equazioni cartesiane servono per una retta in \(\R^3\)? E per un piano in \(\R^4\)?</div>
 <div class="r">Retta in \(\R^3\): \(3-1=2\). Piano in \(\R^4\): \(4-2=2\). Il numero di equazioni è \(n\) meno il numero di parametri.</div></div>
 
 <h2>Appartenenza a un piano ed equazione cartesiana</h2>
+<p>Prendi il piano che passa per \(\vv r_0=(1,1,1)\) con direzioni \(\vv u=(1,-1,0)\) e \(\vv v=(0,1,-1)\). Il punto \(P=(2,2,-1)\) sta nel piano? Sì: \(P-\vv r_0=(1,1,-2)=\vv u+2\vv v\).
+Invece \(Q=(1,1,2)\) no, perché \(Q-\vv r_0=(0,0,1)\) non si scrive come \(a\vv u+b\vv v\) (la prima componente impone \(a=0\), la seconda \(b=0\), e poi la terza non torna).
+Quello che abbiamo fatto è chiederci se un certo sistema \(A\vv x=\vv b\) ha soluzione, e per questo c'è Rouché-Capelli.</p>
 <div class="thm" id="t-appartenenza-colonna" data-tipo="prop" data-req="t-im-col t-rouche-capelli d-retta-piano"><span class="nome">Appartenenza allo spazio colonna</span>
 <div class="enunciato">Siano \(A\in\M_\K(m,n)\) e \(\vv b\in\K^m\). Allora \(\vv b\in\mathrm{Col}(A)\) se e solo se \(\rk([A\,|\,\vv b])=\rk(A)\).
 In particolare un punto \(P\) appartiene al piano \(\{\vv r_0+t\vv u+s\vv v\}\) se e solo se, con \(A=[\vv u|\vv v]\), \(\rk([A\,|\,P-\vv r_0])=\rk(A)\).</div>
@@ -40,24 +62,28 @@ In particolare un punto \(P\) appartiene al piano \(\{\vv r_0+t\vv u+s\vv v\}\) 
 <span class="why">Definizione di equazione parametrica del piano.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Va sottratto r0 prima: P deve avere differenza P-r0 nello span, non essere esso stesso nello span (il piano passa per r0, non per l'origine).">\(P\in\Pi\) se e solo se \(\rk([A\,|\,P])=\rk(A)\).</li></ul></div>
-
-<p><b>Equazione cartesiana di un piano.</b> Metodo 1: si cerca una base di \(\ker(A^T)\), con \(A=[\vv u|\vv v]\), e si trova il termine noto sostituendo \(\vv r_0\)
+<p>Nota il dettaglio: si controlla \(P-\vv r_0\) e non \(P\), perché il piano passa per \(\vv r_0\) e non per l'origine. È l'errore più comune.</p>
+<p>Questo criterio dà anche un modo per ottenere l'equazione cartesiana di un piano. Metodo 1: si cerca una base di \(\ker(A^T)\), con \(A=[\vv u|\vv v]\), e si trova il termine noto sostituendo \(\vv r_0\)
 (è il metodo visto sopra). Metodo 2: si prende un punto generico \(P(x,y,z)\) e si impone \(\rk([A\,|\,P-\vv r_0])=2\): dopo la riduzione la terza riga è \((0,0,\ast)\) e
-\(\ast=0\) è l'equazione. Il vantaggio è che non serve nessuna formula: basta il MEG con le lettere \(x,y,z\) come termini noti.</p>
-
+\(\ast=0\) è l'equazione. Il vantaggio è che non serve nessuna formula: basta il MEG con le lettere \(x,y,z\) come termini noti.
+Nel nostro esempio si trova \(x+y+z=3\): verifica che \(\vv r_0\), \(\vv r_0+\vv u\) e \(\vv r_0+\vv v\) la soddisfano.</p>
 <div class="qq" data-id="q06-metodo2"><div class="d">Nel metodo 2 perché si impone che il rango sia \(2\) e non \(3\)?</div>
 <div class="r">\(\rk(A)=2\) perché \(\vv u,\vv v\) sono indipendenti. \(P\in\Pi\) se e solo se \(\rk([A\,|\,\vv b])=\rk(A)=2\); il rango \(3\) corrisponde ai punti fuori dal piano.</div></div>
 
 <h2>Posizione di due rette</h2>
+<p>Due rette nel piano si incontrano in un punto o sono parallele. Nello spazio c'è una possibilità in più: possono non incontrarsi senza essere parallele, come una strada e un cavalcavia che la scavalca.
+Diamo i nomi.</p>
 <div class="def" id="d-posizione-rette" data-req="d-retta-piano"><span class="nome">Rette incidenti, parallele, sghembe</span>
 Due rette \(l_1\), \(l_2\) (nel piano o nello spazio) sono: <i>incidenti</i> se \(l_1\cap l_2\) è un solo punto; <i>parallele</i> se
 \(l_1\cap l_2=\emptyset\) oppure \(l_1=l_2\) (una retta è parallela a se stessa); <i>sghembe</i> se \(l_1\cap l_2=\emptyset\) e non sono complanari.
 Nello spazio due rette distinte sono parallele se sono contenute in uno stesso piano e non hanno punti comuni. Nel piano esistono solo i primi due casi.</div>
-
+<p>Attenzione al trabocchetto: avere intersezione vuota non basta per essere sghembe nello spazio.</p>
 <div class="qq" data-id="q07-vuota"><div class="d">Due rette dello spazio con intersezione vuota sono sghembe?</div>
 <div class="r">Non necessariamente: devono anche essere non complanari. Per esempio \(l_1=\{{{posizione.q2_r1}}+t{{posizione.q2_u}}\}\) e \(l_2=\{{{posizione.q2_r2}}+s{{posizione.q2_v}}\}\)
 hanno direzioni proporzionali, non hanno punti comuni e sono parallele distinte.</div></div>
-
+<p>Cominciamo dal piano, dove il problema si risolve con una matrice \(2\times2\). Prendi \(l_1:(0,0)+t(1,1)\) e \(l_2:(2,0)+s(0,1)\). Un punto comune ha
+\((t,t)=(2,s)\), quindi \(t=2\), \(s=2\): le rette si incontrano in \((2,2)\). Le direzioni \((1,1)\) e \((0,1)\) sono indipendenti. Se invece prendi
+\(l_2:(0,1)+s(2,2)\) la direzione è proporzionale a quella di \(l_1\) e non c'è nessun punto comune: parallele. In generale:</p>
 <div class="thm" id="t-rette-nel-piano" data-tipo="prop" data-req="d-posizione-rette t-cramer"><span class="nome">Rette nel piano</span>
 <div class="enunciato">Siano \(l_1:\vv r=\vv r_1+t\vv u\) e \(l_2:\vv r=\vv r_2+s\vv v\) due rette del piano. Sono incidenti se e solo se \(\vv u,\vv v\) sono linearmente
 indipendenti, e sono parallele se e solo se \(\vv u,\vv v\) sono dipendenti (\(\vv u=\lambda\vv v\)). Per rette \(a_1x+b_1y=d_1\), \(a_2x+b_2y=d_2\) la condizione di incidenza è
@@ -74,12 +100,22 @@ indipendenti, e sono parallele se e solo se \(\vv u,\vv v\) sono dipendenti (\(\
 <span class="why">Criterio di invertibilità per matrici \(2\times2\).</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Nel piano due rette non incidenti sono parallele; l'intersezione vuota non basta nello spazio, ma qui non ci sono rette sghembe.">Nel piano, se \(l_1\cap l_2=\emptyset\), le rette sono sghembe.</li></ul></div>
-
+<p>La dimostrazione dice come ragionare: si uguagliano le due parametrizzazioni e si guarda il sistema che ne esce. Nota un punto sottile.</p>
 <div class="qq" data-id="q07-parametri"><div class="d">Perché nel sistema \(\vv r_1+t\vv u=\vv r_2+s\vv v\) si usano due parametri diversi? Che cosa succede se si usa lo stesso \(t\)?</div>
 <div class="r">Un punto comune corrisponde in generale a due valori diversi dei parametri. Esempio: \(l_1=\{{{posizione.q1_r1}}+t{{posizione.q1_u}}\}\), \(l_2=\{{{posizione.q1_r2}}+s{{posizione.q1_v}}\}\).
 Con lo stesso \(t\) non c'è soluzione, ma le rette si incontrano in \({{posizione.q1_P}}\), per \(t=-1\) su \(l_1\) e \(s=-2\) su \(l_2\).</div></div>
-
+<p>Sul piano cartesiano vale lo stesso risultato: due rette \(x+y=2\) e \(x-y=0\) hanno \(a_1b_2-a_2b_1=1\cdot(-1)-1\cdot1=-2\neq0\), quindi si incontrano, e infatti in \((1,1)\).
+Prova a muovere i coefficienti nella figura: quando le due rette diventano parallele la soluzione unica sparisce.</p>
+<div class="viz" data-viz="sistema2"><p class="cap">Cambia i coefficienti con i cursori e guarda le due rette.</p></div>
 <h2>Rette nello spazio: forma parametrica</h2>
+<p>Nello spazio il sistema \(t\vv u-s\vv v=\vv b\) ha tre equazioni e due incognite: in generale non ha soluzione, ed è lì che nascono le rette sghembe.
+Con \(l_1:(0,0,0)+t(1,0,0)\) si possono fare tre esempi, cambiando \(l_2\):</p>
+<ul>
+<li>\(l_2:(2,0,0)+s(0,1,0)\): si incontrano in \((2,0,0)\). Qui \(\vv b=(2,0,0)\) è dipendente da \(\vv u,\vv v\): incidenti.</li>
+<li>\(l_2:(0,1,0)+s(2,0,0)\): direzioni proporzionali e \(\vv b=(0,1,0)\) non è multiplo di \(\vv u\): parallele distinte.</li>
+<li>\(l_2:(0,0,1)+s(0,1,0)\): non si incontrano e non sono parallele; \(\vv u,\vv v,\vv b=(0,0,1)\) sono indipendenti: sghembe.</li>
+</ul>
+<p>L'idea generale è questa: se i tre vettori \(\vv u,\vv v,\vv b\) sono indipendenti, non stanno in uno stesso piano, quindi le rette non sono complanari; se sono dipendenti, c'è un piano che le contiene. Il teorema lo scrive con i ranghi.</p>
 <div class="thm" id="t-rette-spazio" data-tipo="teo" data-req="d-posizione-rette t-rouche-capelli d-dipendenza t-rango-righe-colonne"><span class="nome">Teorema 1 (rette nello spazio, forma parametrica)</span>
 <div class="enunciato">Siano \(l_1:\vv r=\vv r_1+t\vv u\) e \(l_2:\vv r=\vv r_2+s\vv v\) rette di \(\R^3\), e \(\vv b:=\vv r_2-\vv r_1\). Allora:
 (i) se \(\vv u,\vv v\) sono dipendenti, \(l_1\parallel l_2\), e \(l_1\neq l_2\) se e solo se \(\vv u,\vv b\) sono indipendenti;
@@ -105,15 +141,15 @@ In termini di rango, con \(A:=[\vv u\,|-\vv v]\): \(\rk(A)=1\) e \(\rk([A|\vv b]
 <span class="why">Per tre vettori \(\vv u,\vv v,\vv b\), con \(\vv u,\vv v\) indipendenti, o sono tutti e tre indipendenti o dipendenti.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Anche due rette parallele distinte hanno intersezione vuota; per essere sghembe serve che u, v, b siano indipendenti.">Se il sistema \(t\vv u-s\vv v=\vv b\) non ha soluzioni, le rette sono sghembe.</li></ul></div>
-
-<div class="note">Il criterio si legge sui ranghi di \(A=[\vv u|-\vv v]\) e della completa \([A|\vv b]\):
-\((1,1)\) coincidenti, \((1,2)\) parallele distinte, \((2,2)\) incidenti, \((2,3)\) sghembe. Nel piano la matrice completa ha due righe: il caso \((2,3)\) è impossibile,
-per questo nel piano non ci sono rette sghembe.</div>
-
+<p>Il criterio si legge sui ranghi di \(A=[\vv u|-\vv v]\) e della completa \([A|\vv b]\):
+\((1,1)\) coincidenti, \((1,2)\) parallele distinte, \((2,2)\) incidenti, \((2,3)\) sghembe. Non serve imparare la tabella a memoria: basta saper impostare il sistema.
+Nel piano la matrice completa ha due righe, e il caso \((2,3)\) è impossibile.</p>
 <div class="qq" data-id="q07-sghembe-piano"><div class="d">Perché nel piano non esistono rette sghembe, in termini di rango?</div>
 <div class="r">La matrice completa \([\vv u|-\vv v|\vv b]\) ha solo due righe, quindi \(\rk\le2\); il caso \(\rk([A|\vv b])=3\) non può accadere.</div></div>
 
 <h2>Posizione di due piani: forma parametrica</h2>
+<p>Due piani di \(\R^3\) sono più semplici da immaginare: o sono paralleli (distinti o coincidenti) o si tagliano lungo una retta, come due pareti di una stanza. Non esiste il caso "sghembo", perché
+due piani non paralleli hanno sempre una retta in comune. Per vederlo con i numeri si uguagliano le parametrizzazioni: si ottiene un sistema di 3 equazioni in 4 incognite \(t,s,t',s'\).</p>
 <div class="thm" id="t-piani-posizione" data-tipo="teo" data-req="d-retta-piano t-rouche-capelli t-rango-righe-colonne d-generatori"><span class="nome">Posizione reciproca di piani (forma parametrica)</span>
 <div class="enunciato">Siano \(\Pi_1:\vv r=\vv r_1+t\vv u_1+s\vv v_1\) e \(\Pi_2:\vv r=\vv r_2+t'\vv u_2+s'\vv v_2\) piani di \(\R^3\) e sia
 \(A:=[\vv u_1|\vv v_1|-\vv u_2|-\vv v_2]\), \(\vv b:=\vv r_2-\vv r_1\). Vale una sola alternativa: \(\Pi_1,\Pi_2\) sono
@@ -133,11 +169,13 @@ parallele distinte, oppure \(\Pi_1=\Pi_2\), oppure incidenti (si intersecano in 
 <span class="why">Rouché-Capelli e il numero di variabili libere. I piani sono diversi perché le giaciture hanno somma di dimensione 3: \(\span\{\vv u_1,\vv v_1\}\neq\span\{\vv u_2,\vv v_2\}\).</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Due piani con r(A)=2 possono avere intersezione vuota: se r([A|b])=3 sono paralleli distinti.">Se \(\rk(A)=2\), i piani coincidono.</li></ul></div>
-
+<p>Il conto dice anche perché l'intersezione è proprio una retta.</p>
 <div class="qq" data-id="q07-piani-rango"><div class="d">Con tre equazioni e quattro incognite, perché due piani distinti che si incontrano si incontrano in una retta e non in un punto?</div>
 <div class="r">Con \(\rk(A)=3\) e 4 incognite resta \(4-3=1\) parametro libero: l'insieme dei punti comuni dipende da un parametro, è una retta.</div></div>
 
 <h2>Posizione da equazioni cartesiane</h2>
+<p>Se i piani sono dati con equazioni cartesiane il lavoro è ancora più corto, perché il sistema è già scritto. Per esempio \(x+y+z=3\) e \(x-y=0\) hanno righe non proporzionali (\(\rk(A)=2\)): incidenti, e la retta comune è quella vista sopra.
+Invece \(x+y+z=3\) e \(2x+2y+2z=6\) hanno righe proporzionali e termini noti proporzionali: lo stesso piano. Con \(2x+2y+2z=7\) i coefficienti sono ancora proporzionali ma i termini noti no: piani paralleli distinti.</p>
 <div class="thm" id="t-piani-cartesiani" data-tipo="teo" data-req="t-piani-posizione t-rango-nullita"><span class="nome">Due piani in forma cartesiana</span>
 <div class="enunciato">Un piano di \(\R^3\) ha equazione \(ax+by+cz=d\) con \((a,b,c)\neq\vv0\) (la condizione è anche necessaria). Siano
 \(\Pi_1:a_1x+b_1y+c_1z=d_1\), \(\Pi_2:a_2x+b_2y+c_2z=d_2\), \(A\) la matrice dei coefficienti. Allora: \(\rk(A)=2\): incidenti (si tagliano in una retta);
@@ -154,10 +192,10 @@ parallele distinte, oppure \(\Pi_1=\Pi_2\), oppure incidenti (si intersecano in 
 <span class="why">Rouché-Capelli: \(\rk([A|\vv d])&gt;\rk(A)\).</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Anche i coefficienti proporzionali con termini noti non proporzionali danno piani paralleli distinti.">Se la seconda riga di \(A\) è multiplo della prima, i piani coincidono.</li></ul></div>
-
+<p>Prova a fare un controllo sul caso concreto.</p>
 <div class="qq" data-id="q07-cart-piani"><div class="d">\(\Pi_1:{{posizione.q3_e1}}\) e \(\Pi_2:{{posizione.q3_e2}}\) coincidono? E se in \(\Pi_2\) il termine noto fosse \(7\) (\({{posizione.q3_e2b}}\))?</div>
 <div class="r">I coefficienti sono proporzionali (\(-3\) volte) e anche i termini noti: \(\rk(A)=\rk([A|\vv d])=1\), \(\Pi_1=\Pi_2\). Con \(7\) al posto di \(-9\) la completa ha rango \(2\): paralleli distinti.</div></div>
-
+<p>Un piano è dunque una sola equazione; una retta di \(\R^3\) ne richiede due. Il prossimo risultato lo conferma, ed è il ponte tra le due descrizioni di una retta.</p>
 <div class="thm" id="t-retta-cartesiana" data-tipo="prop" data-req="t-piani-cartesiani t-rango-nullita"><span class="nome">Una retta di \(\R^3\) come due equazioni</span>
 <div class="enunciato">Due equazioni \(a_1x+b_1y+c_1z=d_1\), \(a_2x+b_2y+c_2z=d_2\) con \((a_1,b_1,c_1),(a_2,b_2,c_2)\) linearmente indipendenti descrivono una retta.
 Viceversa, ogni retta di \(\R^3\) è descritta da un sistema di questo tipo.</div>
@@ -173,7 +211,8 @@ Viceversa, ogni retta di \(\R^3\) è descritta da un sistema di questo tipo.</di
 <span class="why">Struttura delle controimmagini: soluzione particolare più nucleo.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Con righe dipendenti le due equazioni definiscono un piano (o niente), non una retta.">Due equazioni qualunque di \(\R^3\) descrivono sempre una retta.</li></ul></div>
-
+<p>Ora si possono trattare due rette date in forma cartesiana: si scrive un sistema di quattro equazioni in tre incognite e si confrontano i ranghi. La novità rispetto ai casi precedenti è che con intersezione
+vuota si distinguono le rette sghembe da quelle parallele guardando il sistema omogeneo associato, cioè le rette spostate nell'origine.</p>
 <div class="thm" id="t-rette-cartesiane" data-tipo="teo" data-req="t-retta-cartesiana t-controimmagini t-rouche-capelli"><span class="nome">Due rette in forma cartesiana (4 equazioni)</span>
 <div class="enunciato">Siano \(l_1,l_2\) rette di \(\R^3\), ciascuna descritta da due equazioni con righe indipendenti, \(A\) la matrice \(4\times3\) dei coefficienti del sistema di tutte e
 quattro le equazioni, \(\vv d\) il vettore dei termini noti. Allora \(2\le\rk(A)\le3\) e:
@@ -195,15 +234,15 @@ quattro le equazioni, \(\vv d\) il vettore dei termini noti. Allora \(2\le\rk(A)
 <span class="why">Rouché-Capelli sul sistema non omogeneo e sul sistema omogeneo associato.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Con rk(A)=3 e rk([A|d])=4 le rette non hanno punti comuni, ma sono sghembe perché le direzioni sono diverse, non parallele.">Se \(l_1\cap l_2=\emptyset\) allora \(l_1\parallel l_2\).</li></ul></div>
-
-<div class="pq"><b>PERCHÉ non conviene ricordare la tabella?</b> Si analizza il sistema con Rouché-Capelli. Per distinguere sghembe da parallele distinte (intersezione vuota in entrambi i casi) si
-guarda il sistema omogeneo associato, cioè le rette spostate nell'origine: sghembe se e solo se le rette spostate sono incidenti (solo l'origine); parallele se e solo se le rette spostate coincidono.
-La direzione dipende dai coefficienti, la posizione dai termini noti.</div>
-
+<p>Perché conviene ragionare così invece di ricordare la tabella? Perché Rouché-Capelli analizza il sistema, e il sistema omogeneo associato separa direzione e posizione: la direzione dipende dai coefficienti, la posizione dai termini noti.
+Per distinguere sghembe da parallele distinte (intersezione vuota in entrambi i casi) si guardano le rette spostate nell'origine: le rette sono sghembe se e solo se quelle spostate sono incidenti (solo l'origine), parallele se e solo se quelle spostate coincidono.</p>
 <div class="qq" data-id="q07-termini-noti"><div class="d">Cambiando il termine noto di un'equazione di una retta, cambia la direzione della retta?</div>
 <div class="r">No: la direzione è il nucleo della matrice dei coefficienti, che non cambia. Cambia la posizione: la retta viene traslata.</div></div>
 
 <h2>Retta e piano</h2>
+<p>Resta la posizione di una retta rispetto a un piano. Nello spazio le possibilità sono tre: la retta buca il piano in un punto, giace nel piano, oppure gli è parallela senza toccarlo.
+Per esempio, con il piano \(z=0\): la retta \((0,0,0)+t(1,0,0)\) è contenuta nel piano, \((0,0,1)+t(1,0,0)\) è parallela senza toccarlo, \((0,0,1)+t(0,0,1)\) lo incontra nell'origine (per \(t=-1\)).
+Per trattare la forma parametrica servono due fatti sugli span, che conviene vedere prima. Il primo dice che per sapere se uno span sta in un sottospazio basta controllare i suoi generatori.</p>
 <div class="thm" id="t-span-contenuto" data-tipo="prop" data-req="d-generatori t-span d-sottospazio"><span class="nome">Proposizione 1 (inclusione di span)</span>
 <div class="enunciato">Sia \(W\) uno spazio vettoriale, \(U=\span\{\vv u_1,\dots,\vv u_k\}\) e \(V\) sottospazi di \(W\). Allora \(U\subset V\) se e solo se \(\vv u_j\in V\) per \(j=1,\dots,k\).</div>
 <p class="dim-titolo">Dimostrazione</p>
@@ -216,7 +255,7 @@ La direzione dipende dai coefficienti, la posizione dai termini noti.</div>
 <span class="why">Definizione di \(\span\).</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Bisogna controllare tutti i generatori: uno solo in V non basta.">\(U\subset V\) se almeno un generatore di \(U\) sta in \(V\).</li></ul></div>
-
+<p>Il secondo dice quando un vettore appartiene allo span di vettori indipendenti: esattamente quando aggiungerlo crea una dipendenza.</p>
 <div class="thm" id="t-span-dip" data-tipo="prop" data-req="t-span-contenuto d-dipendenza t-dipendenza-comb"><span class="nome">Proposizione 2 (appartenere allo span)</span>
 <div class="enunciato">Siano \(\vv v_1,\dots,\vv v_m\in W\) linearmente indipendenti e \(\vv u\in W\). Allora \(\vv u\in V:=\span\{\vv v_1,\dots,\vv v_m\}\) se e solo se \(\vv u,\vv v_1,\dots,\vv v_m\) sono linearmente dipendenti.</div>
 <p class="dim-titolo">Dimostrazione</p>
@@ -229,10 +268,10 @@ La direzione dipende dai coefficienti, la posizione dai termini noti.</div>
 <span class="why">Si divide per \(c\) e si porta il resto a destra.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Serve l'indipendenza dei v_i: altrimenti la dipendenza può venire solo dai v_i (anche se u non sta nello span).">Vale anche se \(\vv v_1,\dots,\vv v_m\) sono dipendenti.</li></ul></div>
-
+<p>L'ipotesi di indipendenza non è un dettaglio.</p>
 <div class="qq" data-id="q07-prop2-ipotesi"><div class="d">Perché nella Proposizione 2 si chiede che \(\vv v_1,\dots,\vv v_m\) siano indipendenti? Un controesempio senza l'ipotesi?</div>
 <div class="r">Se \(\vv v_1=\vv v_2\) (dipendenti), allora \(\vv u,\vv v_1,\vv v_2\) sono dipendenti per qualunque \(\vv u\), anche per \(\vv u\notin\span\{\vv v_1,\vv v_2\}\). Per esempio \(\vv v_1=\vv v_2=\vv e_1\), \(\vv u=\vv e_2\).</div></div>
-
+<p>Con questi due strumenti la posizione retta-piano si decide in poche righe. Intuitivamente: la retta è parallela al piano (in senso largo) quando la sua direzione sta nella giacitura del piano, cioè in \(\span\{\vv v_1,\vv v_2\}\); poi si guarda se la retta sta dentro o fuori.</p>
 <div class="thm" id="t-retta-piano" data-tipo="teo" data-req="t-span-dip t-rette-spazio t-piani-cartesiani t-cramer"><span class="nome">Posizione di una retta rispetto a un piano</span>
 <div class="enunciato"><i>Cartesiane.</i> Siano \(\Pi:ax+by+cz=d\) e \(l\) data da due equazioni (righe indipendenti), \(A\) la matrice \(3\times3\) dei coefficienti. Se \(\rk(A)=3\), \(l\) e \(\Pi\) sono incidenti
 (un punto). Se \(\rk(A)=2\): con \(\rk([A|\vv d])=2\) è \(l\subset\Pi\); con \(\rk([A|\vv d])=3\) è \(l\cap\Pi=\emptyset\) (\(l\) è parallela a \(\Pi\) in senso stretto).<br>
@@ -257,20 +296,22 @@ La direzione dipende dai coefficienti, la posizione dai termini noti.</div>
 <span class="why">Rouché-Capelli, come nel caso cartesiano.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Con rk(A)=2 c'è parallelismo in senso largo; l è contenuta in Π solo se anche rk([A|d])=2.">Se \(\rk(A)=2\) allora \(l\cap\Pi=\emptyset\).</li></ul></div>
-
+<p>Occhio alla parola "parallela", che ha due significati.</p>
 <div class="qq" data-id="q07-par-sensi"><div class="d">Una retta contenuta in un piano è parallela al piano? E quando si dice parallela in senso stretto?</div>
 <div class="r">In senso largo sì (\(\tilde l\subset\tilde\Pi\)). In senso stretto si intende \(l\cap\Pi=\emptyset\), cioè \(\rk(A)=2\) e \(\rk([A|\vv d])=3\).</div></div>
 
-<h2>Prodotto scalare standard e ortogonalità</h2>
+<h2>Prodotto scalare e ortogonalità</h2>
+<p>Come si dice con i numeri che due direzioni sono perpendicolari? Nel piano \((1,2)\) e \((2,-1)\) lo sono: ruotare di un quarto di giro \((a,b)\) dà \((-b,a)\). Il prodotto scalare cattura questa idea con un solo numero:
+\(1\cdot2+2\cdot(-1)=0\). Si moltiplicano le componenti corrispondenti e si sommano; il risultato è zero esattamente quando i vettori sono ortogonali.</p>
 <div class="def" id="d-ortogonalita-std" data-req="d-spazio-vettoriale"><span class="nome">Prodotto scalare standard e ortogonalità in \(\R^n\)</span>
 Per \(\vv x=(x_1,\dots,x_n)\), \(\vv y=(y_1,\dots,y_n)\in\R^n\): \(\langle\vv x,\vv y\rangle:=\sum_{i=1}^n x_iy_i\) (prodotto scalare standard). Due vettori sono
 <i>ortogonali</i>, \(\vv x\perp\vv y\), se \(\langle\vv x,\vv y\rangle=0\).</div>
-
-<div class="note">In geometria euclidea il prodotto scalare si definisce con \(\vv u\cdot\vv v:=|\vv u||\vv v|\cos\alpha\), e \(|\vv u|=\sqrt{\vv u\cdot\vv u}\). In un sistema di riferimento cartesiano \((O,\vec\imath,\vec\jmath,\vec k)\)
-(versori ortogonali) coincide con il prodotto scalare standard delle coordinate. Non è il prodotto per uno scalare \(\lambda\vv u\).</div>
-
-<div class="esempio"><b>Esempio.</b> In \(\R^4\), \(\vv x={{posizione.e01_x}}\) e \(\vv y={{posizione.e01_y}}\): \(\langle\vv x,\vv y\rangle={{posizione.e01_terms}}={{posizione.e01_ps}}\neq0\), non ortogonali.</div>
-
+<p>In geometria euclidea il prodotto scalare si definisce con \(\vv u\cdot\vv v:=|\vv u||\vv v|\cos\alpha\), dove \(|\vv u|=\sqrt{\vv u\cdot\vv u}\) è la lunghezza e \(\alpha\) l'angolo tra i vettori: se \(\alpha=90^\circ\) il coseno è zero.
+In un sistema di riferimento cartesiano \((O,\vec\imath,\vec\jmath,\vec k)\) (versori ortogonali) coincide con il prodotto scalare standard delle coordinate. Non confonderlo con il prodotto per uno scalare \(\lambda\vv u\):
+il prodotto scalare prende due vettori e restituisce un numero.</p>
+<p>Un esempio con quattro componenti: in \(\R^4\), \(\vv x={{posizione.e01_x}}\) e \(\vv y={{posizione.e01_y}}\) danno \(\langle\vv x,\vv y\rangle={{posizione.e01_terms}}={{posizione.e01_ps}}\neq0\), quindi non sono ortogonali.</p>
+<p>Il primo uso geometrico è sorprendente: i coefficienti dell'equazione di un piano sono un vettore perpendicolare al piano.
+Per esempio il piano \(x+y+z=3\) ha vettore \((1,1,1)\), ed è ortogonale a \(\vv u=(1,-1,0)\) e \(\vv v=(0,1,-1)\) perché \(1-1=0\) e \(1-1=0\).</p>
 <div class="thm" id="t-normale-piano" data-tipo="prop" data-req="d-ortogonalita-std t-controimmagini"><span class="nome">Vettore normale di un piano</span>
 <div class="enunciato">I coefficienti \(\vv a=(a,b,c)\) nell'equazione \(ax+by+cz=d\) di un piano \(\Pi\) sono le coordinate di un vettore ortogonale a \(\Pi\), cioè ortogonale ad ogni vettore \(\overrightarrow{P_0P}\) con \(P_0,P\in\Pi\).
 Il piano per \(P_0=(x_0,y_0,z_0)\) ortogonale a \(\vv a\) ha equazione \(a(x-x_0)+b(y-y_0)+c(z-z_0)=0\).</div>
@@ -284,28 +325,39 @@ Il piano per \(P_0=(x_0,y_0,z_0)\) ortogonale a \(\vv a\) ha equazione \(a(x-x_0
 <span class="why">Definizione di ortogonalità in \(\R^3\).</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Il vettore (a,b,c) è ortogonale al piano, non contenuto nella sua giacitura: non è una direzione del piano.">Il vettore \((a,b,c)\) è parallelo al piano \(ax+by+cz=d\).</li></ul></div>
-
+<p>Questo vettore si chiama <i>normale</i> al piano. Una domanda per fissarlo.</p>
 <div class="qq" data-id="q07-normale"><div class="d">Il vettore \((a,b,c)\) dei coefficienti è un vettore della giacitura del piano? Controlla con il piano \({{posizione.q4_eq}}\).</div>
 <div class="r">No: \(\vv n={{posizione.q4_n}}\) ha \(\langle\vv n,\vv n\rangle={{posizione.q4_nn}}\neq0\), quindi non è ortogonale a se stesso e non sta nella giacitura (che è formata dai vettori ortogonali a \(\vv n\)).</div></div>
-
-<p>Nel piano: il vettore \((a,b)\) è ortogonale alla retta \(ax+by=d\), e \((-b,a)\) è ortogonale ad \((a,b)\) perché \(-ba+ab=0\); è quindi una direzione della retta.</p>
+<p>Nel piano vale lo stesso discorso: il vettore \((a,b)\) è ortogonale alla retta \(ax+by=d\), e \((-b,a)\) è ortogonale ad \((a,b)\) perché \(-ba+ab=0\); è quindi una direzione della retta.
+Per esempio la retta \(x-3y=-5\) ha normale \((1,-3)\) e direzione \((3,1)\), proprio quella con cui l'abbiamo parametrizzata.</p>
 
 <h2>Fasci di piani</h2>
+<p>Quanti piani contengono una retta data? Infiniti, come le pagine di un libro aperto attorno alla costola. Un <i>fascio</i> è una famiglia di piani descritta da pochi parametri: quando serve un piano
+con una proprietà (passa per un punto, è perpendicolare a un vettore) si lascia la libertà nel fascio e si impone la condizione. Ecco la definizione.</p>
 <div class="def" id="d-fascio" data-req="t-normale-piano"><span class="nome">Fascio di piani</span>
 Un <i>fascio</i> è una famiglia di piani. Il fascio di piani paralleli a \(ax+by+cz=d_0\) è \(ax+by+cz=d\), con \(d\in\R\) parametro. Il <i>fascio di piani passanti per una retta</i> \(l:\ a_1x+b_1y+c_1z=d_1\), \(a_2x+b_2y+c_2z=d_2\) è
 \[\alpha(a_1x+b_1y+c_1z)+\beta(a_2x+b_2y+c_2z)=\alpha d_1+\beta d_2,\quad(\alpha,\beta)\neq(0,0).\]
 I parametri \(\alpha,\beta\) sono definiti a meno di un fattore non nullo.</div>
-
+<p>Leggi la formula così: si prende la prima equazione moltiplicata per \(\alpha\), la seconda moltiplicata per \(\beta\), e si sommano. Ogni punto che soddisfa entrambe le equazioni della retta soddisfa anche questa combinazione, quindi la retta è contenuta in ciascun piano del fascio.
+È vero anche il viceversa.</p>
 <div class="thm" id="t-fascio-retta" data-tipo="prop" data-req="d-fascio t-retta-cartesiana"><span class="nome">Piani contenenti una retta</span>
 <div class="enunciato">Sia \(l\) la retta delle due equazioni (a), (b) con righe indipendenti. Un piano \(\Pi\) contiene \(l\) se e solo se una sua equazione è combinazione lineare \(\alpha(a)+\beta(b)\) di (a) e (b).</div>
 <p class="senza">Senza dimostrazione negli appunti (ALG, fasci di rette e piani). Una direzione è ovvia: se \(P\) soddisfa (a) e (b), soddisfa ogni loro combinazione.</p></div>
-
-<div class="pq"><b>PERCHÉ \(\alpha,\beta\) sono definiti a meno di scalare?</b> Moltiplicare un'equazione per \(\lambda\neq0\) non cambia il piano. Il fascio ha quindi "un solo parametro essenziale", il rapporto \(\alpha:\beta\), come le rette per un punto del piano.
-Per trovare un piano del fascio si impone una condizione (passare per un punto, essere ortogonale a un vettore) che dà un'equazione omogenea in \(\alpha,\beta\).</div>
-
+<p>Perché \(\alpha,\beta\) sono definiti a meno di scalare? Moltiplicare un'equazione per \(\lambda\neq0\) non cambia il piano. Il fascio ha quindi "un solo parametro essenziale", il rapporto \(\alpha:\beta\), come le rette per un punto del piano.
+Per trovare un piano del fascio si impone una condizione che dà un'equazione omogenea in \(\alpha,\beta\). Esempio: tra i piani per la retta \(x+y+z=3\), \(x-y=0\), quello passante per \((1,0,0)\) si trova da
+\(\alpha\cdot1+\beta\cdot1=3\alpha\), cioè \(\beta=2\alpha\): prendendo \(\alpha=1\) si ottiene \(3x-y+z=3\), e controlli che contiene \((1,0,0)\) e \((1,1,1)\).</p>
 <div class="qq" data-id="q07-fascio-unico"><div class="d">Le equazioni \(2x+3y+z=3\) e \(4x+6y+2z=6\) sono due piani diversi del fascio dei piani paralleli?</div>
 <div class="r">No: sono lo stesso piano, la seconda equazione è il doppio della prima. Nel fascio si descrive un piano con il parametro \(d\), non con l'equazione.</div></div>
 
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li>Una retta è \(\vv r_0+t\vv a\), un piano \(\vv r_0+t\vv u+s\vv v\): un punto di passaggio più direzioni indipendenti. In forma cartesiana sono sistemi lineari (\(n\) meno il numero di parametri equazioni).</li>
+<li>Un punto \(P\) sta nel piano se e solo se \(\rk([A\,|\,P-\vv r_0])=\rk(A)\), con \(A=[\vv u|\vv v]\).</li>
+<li>La posizione reciproca di rette e piani si decide uguagliando le equazioni e confrontando \(\rk(A)\) e \(\rk([A|\vv b])\) con Rouché-Capelli; il sistema omogeneo associato dice se le direzioni sono uguali.</li>
+<li>Nel piano le rette sono incidenti o parallele; nello spazio esistono anche le sghembe. Due piani non paralleli si tagliano in una retta.</li>
+<li>Il prodotto scalare standard \(\langle\vv x,\vv y\rangle=\sum x_iy_i\) misura l'ortogonalità: i coefficienti di \(ax+by+cz=d\) sono un vettore normale al piano.</li>
+<li>Un fascio di piani per una retta si ottiene combinando le sue due equazioni: \(\alpha(\cdot)+\beta(\cdot)\), con \((\alpha,\beta)\) definiti a meno di scalare.</li>
+</ul>
 </section>
 
 <section data-tappa="vedere">
