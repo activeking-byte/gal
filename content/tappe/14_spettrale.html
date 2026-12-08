@@ -1,22 +1,24 @@
 <!--meta {"id": "spettrale", "n": 14, "t": "Teorema spettrale", "fonte": "Lezione 12 · ALG cap. 8 §2 pp. 418-421", "req": ["ortogonalita"]}-->
 <section data-tappa="capire">
-<h2>Diagonalizzazione ortogonale e teorema spettrale</h2>
-<p>Il problema della diagonalizzazione per un endomorfismo \(L:V\to V\) chiede una base rispetto a cui la matrice di \(L\) è diagonale. Se \(V\) è uno spazio euclideo di dimensione finita
-c'è una versione naturale: trovare una base <i>ortogonale</i> rispetto a cui la matrice di \(L\) è diagonale. Fissando una base ortonormale, il problema si riduce a un problema sulle matrici: ci si chiede
-quando in \(\R^n\) (con il prodotto scalare standard) esiste una base ortonormale di autovettori. La matrice di passaggio \(Q\) da quella canonica a una base ortonormale è ortogonale e \(\tilde A=Q^{-1}AQ=Q^TAQ\).</p>
+<p class="apertura">Diagonalizzare una matrice \(A\) vuol dire trovare una base di autovettori: in quella base \(A\) agisce in modo semplicissimo, stirando ogni direzione di un fattore (l'autovalore). Nel piano o nello spazio euclideo, però, una base qualunque è scomoda: gli assi possono essere storti, e distanze e angoli non si leggono più sulle coordinate. Sarebbe molto meglio una base di autovettori <b>ortonormale</b>, cioè con vettori di lunghezza \(1\) a due a due perpendicolari. Questa tappa risponde a una domanda precisa: per quali matrici questo è possibile? La risposta è sorprendentemente semplice e pulita, e prende il nome di teorema spettrale.</p>
 
+<h2>Che cosa vorremmo ottenere</h2>
+<p>Lavoriamo in \(\R^n\) con il prodotto scalare standard. Se \(\vv u_1,\dots,\vv u_n\) è una base ortonormale e \(Q=[\vv u_1|\dots|\vv u_n]\) è la matrice che le ha come colonne, \(Q\) è una matrice ortogonale (la conosci dalla tappa sull'ortogonalità), quindi \(Q^{-1}=Q^T\). Il cambio di base diventa allora \(\tilde A=Q^{-1}AQ=Q^TAQ\): per tornare indietro non serve invertire niente, basta trasporre. Questo è il vantaggio concreto di una base ortonormale.</p>
+<p>Un esempio piccolo: la matrice \(A=\begin{bmatrix}2&1\\1&2\end{bmatrix}\) manda \((1,1)\) in \((3,3)\), cioè \(A(1,1)=3\,(1,1)\), e manda \((1,-1)\) in \((1,-1)\), cioè \(A(1,-1)=1\,(1,-1)\). I due autovettori sono perpendicolari, perché \(\langle(1,1),(1,-1)\rangle=1-1=0\). Dividendo per la lunghezza \(\sqrt2\) si ottiene una base ortonormale di autovettori, e \(A\) diventa \(\diag(3,1)\) senza nessuno storcimento. Ci chiediamo se questo capita sempre o solo per fortuna.</p>
+<p>Diamo un nome a ciò che abbiamo appena visto.</p>
 <div class="def" id="d-ortog-diagonalizzabile" data-req="d-diagonalizzabile d-matrice-ortogonale"><span class="nome">Matrice ortogonalmente diagonalizzabile</span>
 Una matrice quadrata \(A\) a elementi in \(\R\) si dice <i>ortogonalmente diagonalizzabile</i> se esiste una matrice ortogonale \(Q\) tale che \(Q^TAQ\) è diagonale.
 Allora \(A=QDQ^T\) con \(D:=Q^TAQ\) diagonale.</div>
+<p>Leggila così: "ortogonalmente diagonalizzabile" significa che \(A\) è diagonalizzabile e per di più la base di autovettori si può scegliere ortonormale (le colonne di \(Q\)). Attenzione che tutto avviene su \(\R\): \(A\) rappresenta un endomorfismo dello spazio euclideo \(\R^n\), non di \(\C^n\).</p>
 
-<div class="note">La diagonalizzazione ortogonale è sempre su \(\R\): \(A\) è la matrice rappresentativa di un endomorfismo dello spazio euclideo \(\R^n\) (non di \(\C^n\)).</div>
-
+<h2>Un indizio: la simmetria</h2>
+<p>Quali matrici possono essere ortogonalmente diagonalizzabili? Se guardi l'esempio, \(A=\begin{bmatrix}2&1\\1&2\end{bmatrix}\) ha una caratteristica evidente: è uguale alla sua trasposta, cioè è "speculare" rispetto alla diagonale principale. Diamo un nome a questa proprietà.</p>
 <div class="def" id="d-simmetrica" data-req="d-trasposta"><span class="nome">Matrice simmetrica</span>
 Una matrice quadrata \(A\) si dice <i>simmetrica</i> se \(A^T=A\), cioè \(a_{ij}=a_{ji}\) per ogni \(i,j\).</div>
-
+<p>In parole: l'elemento nella riga \(i\) e colonna \(j\) è uguale a quello nella riga \(j\) e colonna \(i\). Prova a controllarlo su un esempio.</p>
 <div class="qq" data-id="q13-simm-ex"><div class="d">\(A_1=\begin{bmatrix}1&0&4\\0&2&5\\4&5&3\end{bmatrix}\) e \(A_2=\begin{bmatrix}0&-1\\1&1\end{bmatrix}\): quali sono simmetriche?</div>
 <div class="r">\(A_1\) sì (\(a_{13}=a_{31}=4\), \(a_{23}=a_{32}=5\), \(a_{12}=a_{21}=0\)). \(A_2\) no: \(a_{12}=-1\neq1=a_{21}\).</div></div>
-
+<p>Ora il legame con il nostro problema. Mostriamo che la simmetria è <i>necessaria</i>: una matrice che si diagonalizza con una base ortonormale è per forza simmetrica. L'idea è che \(A=QDQ^T\), e questa forma "si guarda allo specchio" quando la trasponi: \(Q\) e \(Q^T\) si scambiano e \(D\) resta uguale a se stessa perché è diagonale.</p>
 <div class="thm" id="t-ortog-diag-simmetrica" data-tipo="prop" data-req="d-ortog-diagonalizzabile d-simmetrica d-matrice-ortogonale"><span class="nome">Ortogonalmente diagonalizzabile implica simmetrica</span>
 <div class="enunciato">Se \(A\) è ortogonalmente diagonalizzabile, allora \(A\) è simmetrica.</div>
 <p class="dim-titolo">Dimostrazione</p>
@@ -31,7 +33,10 @@ Una matrice quadrata \(A\) si dice <i>simmetrica</i> se \(A^T=A\), cioè \(a_{ij
 <span class="why">È il passo 1.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="La trasposta inverte l'ordine dei fattori: \((QDQ^T)^T=(Q^T)^TD^TQ^T\), non \(Q^TD^TQ\).">\((QDQ^T)^T=Q^TD^TQ\), e poi si conclude come prima.</li></ul></div>
+<p>Questo risultato ti dice che, se \(A\) non è simmetrica, è inutile cercare una base ortonormale di autovettori. La domanda interessante è l'inverso: la simmetria basta?</p>
 
+<h2>Il teorema spettrale</h2>
+<p>La risposta è sì, ed è uno dei teoremi più belli dell'algebra lineare. In più, la simmetria regala altre due proprietà: gli autovalori sono sempre numeri reali (non c'è bisogno dei complessi) e gli autospazi relativi ad autovalori diversi sono perpendicolari fra loro. Quest'ultima è la proprietà che si dimostra, ed è anche quella che fa funzionare tutto: autovettori di autovalori diversi sono già ortogonali senza che tu debba fare niente.</p>
 <div class="thm" id="t-spettrale" data-tipo="teo" data-req="t-ortog-diag-simmetrica d-autovalore t-autospazio d-prodotto-scalare"><span class="nome">Teorema spettrale</span>
 <div class="enunciato">Una matrice quadrata \(A\) a elementi in \(\R\) è ortogonalmente diagonalizzabile se e solo se \(A\) è simmetrica. In particolare, se \(A\) è simmetrica:
 (i) tutti gli autovalori di \(A\) sono reali; (ii) gli autospazi di \(A\) sono ortogonali a due a due, cioè \(\vv v\perp\vv w\) per ogni coppia di autovettori \(\vv v,\vv w\) di \(A\) relativi ad autovalori diversi.</div>
@@ -50,30 +55,45 @@ Una matrice quadrata \(A\) si dice <i>simmetrica</i> se \(A^T=A\), cioè \(a_{ij
 <span class="why">Un prodotto di due numeri reali è nullo solo se lo è uno dei fattori, e il primo non lo è.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Indipendenti non vuol dire ortogonali: \((1,0)\) e \((1,1)\) sono indipendenti ma non ortogonali. L'ortogonalità si ottiene proprio dalla simmetria, come nel passo 3.">Poiché \(\lambda_1\neq\lambda_2\), \(\vv v\) e \(\vv w\) sono indipendenti, e quindi ortogonali.</li></ul></div>
+<p>Come leggerlo: "\(A\) simmetrica" e "\(A\) ha una base ortonormale di autovettori" sono due modi di dire la stessa cosa. Nella dimostrazione di (ii) il punto chiave è il passo 1, \(\langle A\vv x,\vv y\rangle=\langle\vv x,A^T\vv y\rangle\): una matrice simmetrica si può spostare da una parte all'altra del prodotto scalare senza cambiare niente.</p>
+<p>Guarda nella figura cosa significa geometricamente. Una matrice simmetrica \(2\times2\) trasforma il cerchio unitario in un'ellisse, e gli assi dell'ellisse sono proprio le direzioni degli autovettori, perpendicolari fra loro, con semiassi lunghi quanto il valore assoluto degli autovalori. Muovi i cursori \(a,b,c\) (la matrice è \(\begin{bmatrix}a&b\\b&c\end{bmatrix}\)) e osserva che gli assi restano sempre ortogonali.</p>
+<div class="viz" data-viz="spettrale"><p class="cap">Muovi i cursori \(a,b,c\) della matrice simmetrica.</p></div>
 
+<h2>Che cosa non dice il teorema</h2>
+<p>Conviene vedere gli esempi in cui l'ipotesi di simmetria manca, per capire che serve davvero.</p>
 <div class="qq" data-id="q13-simm-serve"><div class="d">\(B={{spettrale.s_B}}\) ha autovettori \((1,0)\) (autovalore \(2\)) e \((1,1)\) (autovalore \(3\)). Sono ortogonali? Cosa dice questo sul teorema spettrale?</div>
 <div class="r">\(\langle(1,0),(1,1)\rangle=1\neq0\): non sono ortogonali. Nessuna contraddizione: \(B\) <i>non è simmetrica</i>. L'ipotesi "\(A\) simmetrica" è necessaria. Per confronto, \(S={{spettrale.s_S}}\) è simmetrica e i suoi autovettori \((1,1)\) e \((1,-1)\) (autovalori \(3\) e \(1\)) sono ortogonali.</div></div>
-
+<p>La lezione è questa: autovettori ortogonali non sono un fatto generale delle matrici diagonalizzabili, vengono dalla simmetria. Questo porta a una domanda frequente.</p>
 <div class="qq" data-id="q13-ort-diag-no"><div class="d">Una matrice diagonalizzabile è sempre ortogonalmente diagonalizzabile?</div>
 <div class="r">No. Per il teorema spettrale serve la simmetria. \(B\) qui sopra ha due autovalori distinti, quindi è diagonalizzabile, ma non è simmetrica, quindi non è ortogonalmente diagonalizzabile.</div></div>
-
+<p>Rimane un dettaglio sulla seconda proprietà. Autospazi <i>diversi</i> sono ortogonali, ma dentro lo <i>stesso</i> autospazio i vettori di una base non lo sono automaticamente. Per esempio la matrice identità \(I_2\) è simmetrica e ha un solo autovalore \(1\) con autospazio tutto \(\R^2\): \((1,0)\) e \((1,1)\) sono una base di autovettori, ma non perpendicolari.</p>
 <div class="qq" data-id="q13-molt"><div class="d">Se \(A\) è simmetrica e ha un autovalore doppio, la base di autovettori trovata con il metodo standard della diagonalizzazione è ortogonale?</div>
 <div class="r">Non necessariamente. Gli autovettori di autospazi diversi sono ortogonali per (ii), ma due vettori della base di uno stesso autospazio di dimensione \(\ge2\) possono non esserlo. Il risultato è garantito solo se tutti gli autovalori sono <i>semplici</i>; altrimenti in ogni autospazio di dimensione \(\ge2\) si usa Gram-Schmidt.</div></div>
 
-<div class="note"><b>Procedura per diagonalizzare ortogonalmente una matrice simmetrica \(A\).</b>
+<h2>Come si diagonalizza ortogonalmente: la procedura</h2>
+<p>Mettiamo insieme tutto in un metodo operativo. Parti da una matrice simmetrica \(A\).</p>
 <ol>
-<li>Si controlla che \(A^T=A\): per il teorema spettrale la base ortonormale di autovettori esiste.</li>
-<li>Si calcolano gli autovalori, cioè le radici di \(\det(A-\lambda I)\) (sono reali).</li>
-<li>Per ogni autovalore \(\lambda\) si trova una base dell'autospazio \(\ker(A-\lambda I)\).</li>
-<li>Per gli autospazi di dimensione \(\ge2\) si applica Gram-Schmidt. Se la dimensione è \(1\), un vettore da solo è già una base ortogonale. Autospazi diversi sono già ortogonali tra loro.</li>
-<li>Si normalizzano tutti i vettori. Si mettono in colonna in una matrice \(Q=[\vv u_1|\dots|\vv u_n]\) e si mette \(D=\diag(\lambda_1,\dots,\lambda_n)\), con gli autovalori nello stesso ordine delle colonne di \(Q\).</li>
-<li>Controllo: \(Q^TQ=I\) e \(Q^TAQ=D\), cioè \(A=QDQ^T\).</li>
+<li>Controlla che \(A^T=A\): per il teorema spettrale la base ortonormale di autovettori esiste.</li>
+<li>Calcola gli autovalori, cioè le radici di \(\det(A-\lambda I)\) (sono reali).</li>
+<li>Per ogni autovalore \(\lambda\) trova una base dell'autospazio \(\ker(A-\lambda I)\), cioè i vettori che \(A-\lambda I\) manda in zero.</li>
+<li>Per gli autospazi di dimensione \(\ge2\) applica Gram-Schmidt (il procedimento che trasforma una base in una base ortogonale). Se la dimensione è \(1\), un vettore da solo è già una base ortogonale. Autospazi diversi sono già ortogonali tra loro.</li>
+<li>Normalizza tutti i vettori, cioè dividili per la loro lunghezza. Mettili in colonna in una matrice \(Q=[\vv u_1|\dots|\vv u_n]\) e costruisci \(D=\diag(\lambda_1,\dots,\lambda_n)\), con gli autovalori nello stesso ordine delle colonne di \(Q\).</li>
+<li>Controllo finale: \(Q^TQ=I\) e \(Q^TAQ=D\), cioè \(A=QDQ^T\).</li>
 </ol>
-La risposta non è unica: si può cambiare l'ordine dei vettori, e moltiplicare alcuni vettori per \(-1\).</div>
-
+<p>Nota che la risposta non è unica: puoi cambiare l'ordine dei vettori e moltiplicare alcuni di essi per \(-1\). Con il solito esempio \(A=\begin{bmatrix}2&1\\1&2\end{bmatrix}\): \(\det(A-\lambda I)=(2-\lambda)^2-1\) ha radici \(3\) e \(1\), gli autovettori sono \((1,1)\) e \((1,-1)\), e \(Q=\tfrac1{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix}\), \(D=\diag(3,1)\).</p>
+<p>Un trucco che fa risparmiare calcoli quando lavori in \(\R^3\):</p>
 <div class="qq" data-id="q13-ortog-trucco"><div class="d">\(A\) simmetrica di ordine \(3\) ha l'autovalore \(\lambda\) con autospazio di dimensione \(2\) (un piano di equazione \(ax+by+cz=0\)). Come trovi senza sistemi l'autospazio dell'altro autovalore?</div>
 <div class="r">Per (ii) è ortogonale al piano, quindi è la retta generata da \(\vv n=(a,b,c)\), il vettore dei coefficienti dell'equazione.</div></div>
 
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li>Una matrice è <b>ortogonalmente diagonalizzabile</b> se \(Q^TAQ=D\) con \(Q\) ortogonale e \(D\) diagonale: serve una base ortonormale di autovettori.</li>
+<li>Se è così, \(A\) è necessariamente <b>simmetrica</b> (\(A^T=A\)): basta trasporre \(QDQ^T\).</li>
+<li><b>Teorema spettrale</b>: vale anche il viceversa, quindi simmetrica \(\iff\) ortogonalmente diagonalizzabile.</li>
+<li>Per una simmetrica gli autovalori sono reali e gli autovettori di autovalori diversi sono ortogonali (passo chiave: \(\langle A\vv x,\vv y\rangle=\langle\vv x,A\vv y\rangle\)).</li>
+<li>Dentro un autospazio di dimensione \(\ge2\) serve Gram-Schmidt; poi si normalizza.</li>
+<li>Diagonalizzabile non basta: senza simmetria gli autovettori non sono ortogonali in generale.</li>
+</ul>
 </section>
 
 <section data-tappa="vedere">
