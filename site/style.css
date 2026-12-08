@@ -243,3 +243,13 @@ html { font-size: 18px; }
 ul.sintesi { list-style: none; padding: 0; } ul.sintesi li { padding-left: 1.2rem; position: relative; }
 ul.sintesi li::before { content: "→"; position: absolute; left: 0; color: var(--ac); }
 @media (max-width: 500px) { html { font-size: 16px; } }
+
+.viz-cur { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .2rem .8rem; margin: .5rem auto 0; max-width: 340px; font: .85rem var(--sans); }
+.viz-cur label { display: grid; grid-template-columns: 1.6rem 1fr 2.2rem; align-items: center; gap: .3rem; }
+.viz-cur input { width: 100%; padding: 0; } .viz-cur output { text-align: right; color: var(--mu); }
+.viz-svg .ker { stroke: var(--ko); stroke-width: 2.5; stroke-dasharray: 7 5; }
+.viz-svg .auto { stroke: var(--ok); stroke-width: 2; opacity: .7; }
+.viz-svg .liv { fill: none; stroke-width: 2; } .viz-svg .liv.pos { stroke: var(--ac); } .viz-svg .liv.neg { stroke: var(--ko); }
+.viz-svg .cerchio { fill: none; stroke: var(--mu); stroke-dasharray: 4 4; }
+.viz-svg .par.neg { fill: var(--ko); }
+.viz-svg .c0 { stroke: var(--mu); }

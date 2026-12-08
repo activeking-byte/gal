@@ -116,7 +116,7 @@ VIZ.dipendenza = el => {
 
 /* tre vettori del piano: sempre uno di troppo */
 VIZ.troppi = el => {
-  const a = [2, 0.5], b = [0.5, 2], c = [-2, 1.5], g = piano(el);
+  const a = [2, 0.5], b = [0.5, 2], c = [-1.5, 1.5], g = piano(el);
   const draw = () => {
     g.pulisci();
     const d = det2(a, b);
