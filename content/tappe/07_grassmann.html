@@ -1,28 +1,15 @@
 <!--meta {"id": "grassmann", "n": 7, "t": "Somma e intersezione di sottospazi, formula di Grassmann", "fonte": "Lezione 8 · ALG pp. 180-184, p. 197 (prop. 8.5-8.7), pp. 239-242", "req": ["cambio-base"]}-->
 <section data-tappa="capire">
-<h2>Completamento a base</h2>
-<p><b>Problema.</b> Sia \(V\) uno spazio vettoriale con \(n:=\dim V&lt;\infty\) e siano \(\vv v_1,\dots,\vv v_k\in V\), \(k&lt;n\), linearmente indipendenti.
-Trovare una base di \(V\) che contenga questi \(k\) vettori.</p>
-
-<div class="thm" id="t-completamento-base" data-tipo="teo" data-req="d-base t-dimensione t-base-Kn t-colonne-pivot"><span class="nome">Completamento a base (ricetta in \(\K^n\))</span>
-<div class="enunciato">Siano \(\vv v_1,\dots,\vv v_k\in\K^n\) linearmente indipendenti. Si scriva la matrice \([\vv v_1|\dots|\vv v_k|\vv e_1|\dots|\vv e_n]\) e la si riduca con il MEG.
-Le colonne della matrice di partenza che corrispondono ai pivot formano una base di \(\K^n\) che contiene \(\vv v_1,\dots,\vv v_k\).
-In uno spazio \(V\) qualsiasi di dimensione \(n\) si fissa una base e si lavora nelle coordinate, tramite l'isomorfismo \(V\cong\K^n\).</div>
-<p class="senza">Senza dimostrazione negli appunti: la ricetta si appoggia sul fatto che le colonne pivot di una matrice sono una base dello span delle sue colonne (tappa 4).</p></div>
-
-<div class="pq"><b>PERCHÉ i vettori dati vanno messi per primi?</b> Le colonne pivot si scelgono da sinistra a destra: una colonna è pivot se non è combinazione delle precedenti.
-I vettori \(\vv v_1,\dots,\vv v_k\) sono indipendenti, quindi sono tutti pivot, e le colonne \(\vv e_j\) vengono aggiunte solo se servono. Mettendo prima i \(\vv e_j\) si otterrebbe
-la base canonica, che in generale non contiene i vettori dati.</div>
-
-<div class="qq" data-id="q08-ordine"><div class="d">Perché la ricetta funziona solo se si parte da vettori \(\vv v_1,\dots,\vv v_k\) indipendenti? Che cosa si ottiene se uno dipende dagli altri?</div>
-<div class="r">Se \(\vv v_j\) dipende dai precedenti, la sua colonna non è pivot e viene scartata: la base ottenuta non lo contiene, quindi non può contenere tutti i vettori dati
-(un insieme dipendente non può stare in una base).</div></div>
-
-<p><b>Esempio.</b> In \(\R^3\), \(\vv v_1={{grassmann.c_v1}}\), \(\vv v_2={{grassmann.c_v2}}\) sono indipendenti (nessuno è multiplo dell'altro). La forma ridotta di
-\({{grassmann.c_C}}\) è \({{grassmann.c_Crref}}\), con pivot nelle colonne \(1,2,3\). Una base di \(\R^3\) è dunque \(\{\vv v_1,\vv v_2,\vv e_1\}\).
-La risposta non è unica: anche \(\vv e_2\) o \(\vv e_3\) al posto di \(\vv e_1\) possono andare bene, a seconda dei vettori dati.</p>
+<p class="apertura">Finora hai lavorato con un sottospazio alla volta. Ma i problemi veri ne coinvolgono spesso due: i punti che soddisfano <i>entrambe</i> le equazioni di un sistema,
+oppure i vettori che si ottengono <i>combinando</i> due famiglie di direzioni. Pensa a due piani nello spazio che passano per l'origine: dove si incontrano? e quanto grande è lo spazio che generano insieme?
+Questa tappa dà due operazioni sui sottospazi, l'<b>intersezione</b> e la <b>somma</b>, e arriva alla formula di Grassmann, che lega le loro dimensioni:</p>
+<p style="text-align:center">\(\dim(W_1+W_2)=\dim W_1+\dim W_2-\dim(W_1\cap W_2)\).</p>
+<p>Lungo la strada incontrerai la <i>somma diretta</i>, cioè il caso in cui due sottospazi non si sovrappongono, e il <i>complemento</i> di un sottospazio, cioè "il pezzo che manca" per arrivare all'intero spazio.</p>
 
 <h2>Intersezione di sottospazi</h2>
+<p>Cominciamo dall'operazione più naturale. Se \(W_1\) e \(W_2\) sono due piani per l'origine in \(\R^3\), i punti che stanno in entrambi formano di solito una retta per l'origine (se i due piani sono diversi).
+Se invece sono lo stesso piano, l'intersezione è il piano intero. In ogni caso, quello che si ottiene è ancora un sottospazio. Perché? Perché se due vettori stanno in tutti e due, anche le loro combinazioni
+ci stanno (ciascun sottospazio le contiene).</p>
 <div class="thm" id="t-intersezione" data-tipo="prop" data-req="d-sottospazio"><span class="nome">Proposizione 1 (intersezione di sottospazi)</span>
 <div class="enunciato">Sia \(V\) uno spazio vettoriale su \(\K\) e siano \(W_1,\dots,W_k\) sottospazi di \(V\). Allora \(W:=\bigcap_{i=1}^kW_i\) è un sottospazio di \(V\).</div>
 <p class="dim-titolo">Dimostrazione</p>
@@ -37,24 +24,28 @@ La risposta non è unica: anche \(\vv e_2\) o \(\vv e_3\) al posto di \(\vv e_1\
 <span class="why">Un elemento che sta in ogni \(W_i\) sta nell'intersezione; \(\vv0\) sta in ogni sottospazio, quindi \(W\neq\emptyset\).</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Un elemento dell'unione sta in almeno uno dei sottospazi, non in tutti: la chiusura vale solo se i due vettori stanno nello stesso \(W_i\).">Se \(\vv u,\vv v\in W_1\cup W_2\), allora \(\alpha\vv u+\beta\vv v\in W_1\cup W_2\), perché ognuno è un sottospazio.</li></ul></div>
-
-<p><b>Esempi.</b> (1) In \(\R^3\), i piani \(W_1:x+y+z=0\) e \(W_2:x-z=0\) hanno intersezione \(W_1\cap W_2\): il sistema di due equazioni con \(\rk=2\) ha una variabile
-libera, e \(W_1\cap W_2=\span\{{{grassmann.c_pd}}\}\), una retta per l'origine, di dimensione \(1\).
-(2) In \(\M_\K(n,n)\), le matrici simmetriche, le triangolari alte e le triangolari basse sono sottospazi, e la loro intersezione è formata dalle matrici diagonali.</p>
-
+<p>Ecco due esempi. (1) In \(\R^3\), i piani \(W_1:x+y+z=0\) e \(W_2:x-z=0\) hanno intersezione \(W_1\cap W_2\): il sistema formato dalle due equazioni ha rango \(2\) e quindi una variabile libera,
+e \(W_1\cap W_2=\span\{{{grassmann.c_pd}}\}\), una retta per l'origine, di dimensione \(1\). (2) In \(\M_\K(n,n)\) le matrici simmetriche, le triangolari alte e le triangolari basse sono sottospazi,
+e la loro intersezione è formata dalle matrici diagonali.</p>
+<p>Attenzione: per l'unione le cose vanno diversamente. Prova a pensare a due rette distinte per l'origine in \(\R^2\): se prendi un vettore sull'una e uno sull'altra, la loro somma esce da entrambe.</p>
 <div class="qq" data-id="q08-unione"><div class="d">L'analogo della Proposizione 1 per l'<i>unione</i> è falso. Trova un controesempio in \(\R^2\).</div>
 <div class="r">\(W_1=\span\{{{grassmann.c_r1}}\}\) (retta \(y=x\)) e \(W_2=\span\{{{grassmann.c_r2}}\}\) (retta \(y=-x\)). I due vettori stanno nell'unione, ma la somma \({{grassmann.c_r12}}\)
 non sta né in \(W_1\) né in \(W_2\). L'unione di due sottospazi è un sottospazio solo se uno dei due contiene l'altro.</div></div>
-
+<p>Questo è il motivo per cui l'unione non serve, e conviene introdurre un'altra operazione. Intanto un fatto semplice: \(W_1\cap W_2\) è contenuto sia in \(W_1\) sia in \(W_2\), quindi non può avere dimensione più grande di nessuno dei due.</p>
 <div class="qq" data-id="q08-dim-int"><div class="d">Se \(W_1,W_2\) hanno dimensione finita, che cosa si può dire di \(\dim(W_1\cap W_2)\) rispetto a \(\dim W_1\) e \(\dim W_2\)?</div>
 <div class="r">\(W_1\cap W_2\) è un sottospazio di \(W_1\) e di \(W_2\), quindi \(\dim(W_1\cap W_2)\le\min\{\dim W_1,\dim W_2\}\).</div></div>
 
 <h2>Somma di sottospazi</h2>
-<p>Poiché l'unione non va bene, si costruisce un sottospazio che contiene entrambi i sottospazi dati.</p>
+<p>Poiché l'unione non va bene, si cerca il sottospazio <i>più piccolo</i> che contiene sia \(W_1\) sia \(W_2\). Per ottenerlo bisogna poter sommare vettori dell'uno con vettori dell'altro:
+se \(\vv w_1\in W_1\) e \(\vv w_2\in W_2\), anche \(\vv w_1+\vv w_2\) deve starci. Nasce così la definizione.</p>
 <div class="def" id="d-somma-sottospazi" data-req="d-sottospazio"><span class="nome">Somma di due sottospazi</span>
 Siano \(W_1,W_2\) sottospazi di \(V\). La <i>somma</i> è \(W_1+W_2:=\{\vv v\in V:\ \exists\,\vv w_1\in W_1,\ \vv w_2\in W_2\ \text{tali che}\ \vv v=\vv w_1+\vv w_2\}\).
 È l'insieme dei vettori che si possono scrivere come somma di un elemento di \(W_1\) e uno di \(W_2\).</div>
-
+<p>Leggila così: \(W_1+W_2\) è fatto da tutti i vettori che si ottengono "prendendo un pezzo da \(W_1\) e un pezzo da \(W_2\) e sommandoli". Nell'esempio delle due rette \(y=x\) e \(y=-x\) di \(\R^2\), il vettore
+\((0,2)\) non sta in nessuna delle due, ma si scrive \((1,1)+(-1,1)\): sta nella somma. Nella figura, un caso particolare: due vettori \(\vv u\) e \(\vv v\), e il sottospazio \(\span\{\vv u,\vv v\}=\span\{\vv u\}+\span\{\vv v\}\).
+Prova a sovrapporli: la somma è una retta; appena li separi, la somma diventa tutto il piano.</p>
+<div class="viz" data-viz="span"><p class="cap">Trascina \(\vv u\) e \(\vv v\): lo span è la somma delle due rette.</p></div>
+<p>Questa osservazione è vera in generale: se conosci dei generatori di \(W_1\) e di \(W_2\), basta metterli insieme per avere dei generatori della somma.</p>
 <div class="thm" id="t-somma" data-tipo="prop" data-req="d-somma-sottospazi t-span"><span class="nome">Proposizione 2 (somma e generatori)</span>
 <div class="enunciato">\(W:=W_1+W_2\) è un sottospazio di \(V\). Inoltre, se \(W_1=\span\{\vv v_1,\dots,\vv v_k\}\) e \(W_2=\span\{\vv u_1,\dots,\vv u_m\}\), allora
 \(W_1+W_2=\span\{\vv v_1,\dots,\vv v_k,\vv u_1,\dots,\vv u_m\}\).</div>
@@ -78,22 +69,21 @@ Siano \(W_1,W_2\) sottospazi di \(V\). La <i>somma</i> è \(W_1+W_2:=\{\vv v\in 
 <span class="why">Si è dimostrata l'inclusione in entrambi i versi.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="La somma contiene vettori che non stanno in nessuno dei due: in \(\R^2\), \((1,1)+(-1,1)=(0,2)\) non sta né in \(y=x\) né in \(y=-x\).">\(W_1+W_2=W_1\cup W_2\), perché ogni somma \(\vv w_1+\vv w_2\) sta in uno dei due.</li></ul></div>
-
-<div class="note"><b>Osservazione.</b> \(W_1+W_2\) è il più piccolo sottospazio che contiene sia \(W_1\) sia \(W_2\): se \(W\) è un sottospazio con \(W_1,W_2\subset W\),
-ogni \(\vv w_1+\vv w_2\) sta in \(W\), quindi \(W_1+W_2\subset W\). Per trovare una base di \(W_1+W_2\): si uniscono i generatori e con il MEG si estrae
-un sottosistema indipendente massimale (colonne pivot).</div>
-
+<p>In pratica, per trovare una base di \(W_1+W_2\) si uniscono i generatori e con il metodo di Gauss si estrae un sottosistema indipendente massimale (le colonne pivot). Un'ultima osservazione:
+\(W_1+W_2\) è davvero il più piccolo sottospazio che contiene sia \(W_1\) sia \(W_2\): se \(W\) è un sottospazio con \(W_1,W_2\subset W\), ogni \(\vv w_1+\vv w_2\) sta in \(W\), quindi \(W_1+W_2\subset W\).</p>
 <div class="qq" data-id="q08-somma-dim"><div class="d">In \(\R^2\), \(W_1=\span\{{{grassmann.c_r1}}\}\), \(W_2=\span\{{{grassmann.c_r2}}\}\). Chi è \(W_1+W_2\)?</div>
 <div class="r">Per la Proposizione 2 è \(\span\{{{grassmann.c_r1}},{{grassmann.c_r2}}\}\). I due vettori sono indipendenti, quindi \(\dim(W_1+W_2)=2\) e \(W_1+W_2=\R^2\).</div></div>
 
-<h2>Somma diretta (esterna)</h2>
+<h2>Somma diretta esterna: incollare due spazi</h2>
+<p>Ci serve uno strumento per la dimostrazione di Grassmann. Finora \(W_1\) e \(W_2\) erano dentro uno stesso spazio \(V\). Ma si può anche prendere due spazi qualunque \(U\) e \(V\) e metterli "uno accanto all'altro",
+formando coppie \((\vv u,\vv v)\), proprio come \(\R^2\) è fatto di coppie di numeri reali. Si somma e si moltiplica per scalari componente per componente.</p>
 <div class="def" id="d-somma-diretta" data-req="d-spazio-vettoriale"><span class="nome">Somma diretta \(U\oplus V\)</span>
 Siano \(U,V\) spazi vettoriali su \(\K\). La <i>somma diretta</i> \(U\oplus V\) è l'insieme delle coppie ordinate \((\vv u,\vv v)\) con \(\vv u\in U\), \(\vv v\in V\), con le operazioni
 \((\vv u_1,\vv v_1)+(\vv u_2,\vv v_2):=(\vv u_1+\vv u_2,\vv v_1+\vv v_2)\) e \(\lambda(\vv u,\vv v):=(\lambda\vv u,\lambda\vv v)\). È uno spazio vettoriale su \(\K\).</div>
-
-<p>Esempi: \(\K^2\oplus\K^2\cong\M_\K(2,2)\) con \(L(\vv x,\vv y):=[\vv x\,|\,\vv y]\), e \(\K^2\oplus\K^2\cong\K^4\) con \(L(\vv x,\vv y):=(x_1,x_2,y_1,y_2)\);
-più in generale \(\K^n\oplus\K^m\cong\K^{n+m}\). Gli spazi \(U\oplus V\) e \(V\oplus U\) sono isomorfi tramite \((\vv u,\vv v)\mapsto(\vv v,\vv u)\).</p>
-
+<p>Nota la differenza con la somma di sottospazi: qui gli spazi sono qualsiasi, e il risultato è uno spazio nuovo. Per esempio \(\K^2\oplus\K^2\cong\M_\K(2,2)\) con \(L(\vv x,\vv y):=[\vv x\,|\,\vv y]\), e \(\K^2\oplus\K^2\cong\K^4\) con
+\(L(\vv x,\vv y):=(x_1,x_2,y_1,y_2)\); più in generale \(\K^n\oplus\K^m\cong\K^{n+m}\). Gli spazi \(U\oplus V\) e \(V\oplus U\) sono isomorfi tramite \((\vv u,\vv v)\mapsto(\vv v,\vv u)\).
+La mappa \(L_U:U\to U\oplus V\), \(L_U(\vv u):=(\vv u,\vv0)\), è lineare e iniettiva ma non suriettiva: è un isomorfismo di \(U\) sul sottospazio \(\{(\vv u,\vv v):\vv v=\vv0\}\) di \(U\oplus V\).</p>
+<p>Che dimensione ha? L'intuizione è la stessa di \(\R^2\) e \(\R^3\): per descrivere una coppia servono le coordinate di \(\vv u\) e quelle di \(\vv v\), quindi le dimensioni si sommano (si sommano, non si moltiplicano).</p>
 <div class="thm" id="t-base-somma-diretta" data-tipo="prop" data-req="d-somma-diretta d-base t-dimensione"><span class="nome">Proposizione 3 (base di una somma diretta)</span>
 <div class="enunciato">Siano \(\mathcal B_U=\{\vv u_1,\dots,\vv u_n\}\) una base di \(U\) e \(\mathcal B_V=\{\vv v_1,\dots,\vv v_m\}\) una base di \(V\). Allora
 \(\mathcal B:=\{(\vv u_1,\vv0),\dots,(\vv u_n,\vv0),(\vv0,\vv v_1),\dots,(\vv0,\vv v_m)\}\) è una base di \(U\oplus V\). In particolare \(\dim(U\oplus V)=\dim U+\dim V\).</div>
@@ -115,14 +105,14 @@ più in generale \(\K^n\oplus\K^m\cong\K^{n+m}\). Gli spazi \(U\oplus V\) e \(V\
 <span class="why">È un sistema indipendente di generatori.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="La base \(\mathcal B\) ha \(n+m\) elementi, non \(nm\): contiene le coppie \((\vv u_i,\vv0)\) e \((\vv0,\vv v_j)\), non tutte le coppie \((\vv u_i,\vv v_j)\).">\(\dim(U\oplus V)=\dim U\cdot\dim V\), perché la base è fatta dalle coppie \((\vv u_i,\vv v_j)\).</li></ul></div>
-
-<div class="note"><b>Osservazione.</b> La mappa \(L_U:U\to U\oplus V\), \(L_U(\vv u):=(\vv u,\vv0)\), è lineare e iniettiva ma non suriettiva: è un isomorfismo di \(U\) sul sottospazio
-\(\{(\vv u,\vv v):\vv v=\vv0\}\) di \(U\oplus V\).</div>
-
+<p>Un caso concreto: se \(\dim U=2\) e \(\dim V=3\), la base ha \(2+3\) elementi.</p>
 <div class="qq" data-id="q08-base-dir"><div class="d">\(U\) ha dimensione \(2\) e \(V\) ha dimensione \(3\). Quanti elementi ha la base di \(U\oplus V\) della Proposizione 3? Quale spazio \(\K^p\) è isomorfo a \(U\oplus V\)?</div>
 <div class="r">\(2+3={{grassmann.c_dimUV}}\) elementi, quindi \(U\oplus V\cong\K^{5}\) (due spazi della stessa dimensione finita sono isomorfi).</div></div>
 
 <h2>La formula di Grassmann</h2>
+<p>Ora il risultato principale. Parti da un'osservazione elementare: se \(W_1\) e \(W_2\) sono le due rette \(y=x\) e \(y=-x\), la somma è \(\R^2\), di dimensione \(2=1+1\), e l'intersezione è \(\{\vv0\}\).
+Se invece \(W_1\) e \(W_2\) sono due piani diversi di \(\R^3\), le dimensioni sommate danno \(2+2=4\), che supera \(\dim\R^3=3\): c'è un eccesso, e l'eccesso è l'intersezione (una retta, di dimensione \(1\)).
+Sommando \(\dim W_1+\dim W_2\) i vettori dell'intersezione vengono contati due volte, una in \(W_1\) e una in \(W_2\), e bisogna toglierli una volta.</p>
 <div class="thm" id="t-grassmann" data-tipo="teo" data-star data-req="t-somma t-intersezione t-base-somma-diretta t-rango-nullita d-isomorfismo d-lineare"><span class="nome">Teorema 1 (formula di Grassmann)</span>
 <div class="enunciato">Siano \(W_1,W_2\) sottospazi di uno spazio vettoriale \(V\) con \(\dim W_1,\dim W_2&lt;\infty\). Allora
 \[\dim(W_1+W_2)=\dim W_1+\dim W_2-\dim(W_1\cap W_2).\]</div>
@@ -151,17 +141,15 @@ più in generale \(\K^n\oplus\K^m\cong\K^{n+m}\). Gli spazi \(U\oplus V\) e \(V\
 </ol>
 <ul class="falsi"><li data-perche="È vero solo se \(W_1\cap W_2=\{\vv0\}\). Per due piani distinti di \(\R^3\) per l'origine, \(2+2=4&gt;3\).">\(\ker(L)=\{\vv0\}\), quindi \(\dim(W_1+W_2)=\dim W_1+\dim W_2\) sempre.</li>
 <li data-perche="Il nucleo contiene le coppie con somma nulla, cioè \((\vv v,-\vv v)\), non \((\vv v,\vv v)\).">\(\ker(L)=\{(\vv v,\vv v):\vv v\in W_1\cap W_2\}\).</li></ul></div>
-
-<div class="note"><b>Conseguenza.</b> Dalla formula, \(\dim(W_1+W_2)\le\dim W_1+\dim W_2\), con uguaglianza se e solo se \(W_1\cap W_2=\{\vv0\}\).
-Questo spiega perché \(\dim(U\oplus V)=\dim U+\dim V\) vale sempre, mentre per la somma interna serve l'ipotesi sull'intersezione.</div>
-
+<p>Nella dimostrazione questo si vede bene: l'idea è considerare la mappa \(L(\vv w_1,\vv w_2)=\vv w_1+\vv w_2\) dalla somma esterna a \(V\). La sua immagine è \(W_1+W_2\); il nucleo è fatto dalle coppie \((\vv v,-\vv v)\) con
+\(\vv v\in W_1\cap W_2\), che vengono tutte mandate in \(\vv0\) e fanno perdere esattamente \(\dim(W_1\cap W_2)\) dimensioni. Poi si applica il teorema di rango più nullità della tappa 5.</p>
+<p>Come si usa: la formula permette di calcolare una delle quattro dimensioni conoscendo le altre tre. Dalla formula segue anche \(\dim(W_1+W_2)\le\dim W_1+\dim W_2\), con uguaglianza se e solo se \(W_1\cap W_2=\{\vv0\}\).
+Questo spiega perché \(\dim(U\oplus V)=\dim U+\dim V\) vale sempre, mentre per la somma interna serve un'ipotesi sull'intersezione.</p>
 <div class="qq" data-id="q08-grassmann-segno"><div class="d">Due piani di \(\R^3\) per l'origine sono distinti. Calcola \(\dim(W_1+W_2)\) con la formula e conferma con l'intersezione dell'esempio precedente.</div>
 <div class="r">\(W_1\cap W_2\) è una retta: \(\dim(W_1+W_2)=2+2-1=3\), quindi \(W_1+W_2=\R^3\). Con \(\dim(W_1\cap W_2)\) sottratto, non sommato.</div></div>
 
-<div class="pq"><b>PERCHÉ si sottrae l'intersezione?</b> Sommando \(\dim W_1+\dim W_2\) i vettori dell'intersezione vengono contati due volte (una in \(W_1\) e una in \(W_2\)).
-Nella dimostrazione questo si vede nel nucleo di \(L\): le coppie \((\vv v,-\vv v)\) con \(\vv v\in W_1\cap W_2\) vengono tutte mandate in \(\vv0\) e fanno perdere esattamente \(\dim(W_1\cap W_2)\) dimensioni.</div>
-
-<h2>Somma diretta interna e complemento</h2>
+<h2>Somma diretta interna</h2>
+<p>Se l'intersezione è \(\{\vv0\}\) la formula dice che le dimensioni si sommano esattamente, cioè i due sottospazi "non si sovrappongono". In questo caso la somma \(W_1+W_2\) si comporta proprio come la somma esterna.</p>
 <div class="thm" id="t-corollario-diretta" data-tipo="cor" data-req="t-grassmann t-base-somma-diretta"><span class="nome">Corollario 1</span>
 <div class="enunciato">Se \(W_1,W_2\) sono sottospazi di \(V\) di dimensione finita e \(W_1\cap W_2=\{\vv0\}\), allora \(W_1+W_2\) è isomorfo alla somma diretta \(W_1\oplus W_2\).
 Viceversa, se \(W_1+W_2\cong W_1\oplus W_2\), allora \(W_1\cap W_2=\{\vv0\}\).</div>
@@ -176,59 +164,74 @@ Viceversa, se \(W_1+W_2\cong W_1\oplus W_2\), allora \(W_1\cap W_2=\{\vv0\}\).</
 <li>Per Grassmann \(\dim(W_1\cap W_2)=0\), cioè \(W_1\cap W_2=\{\vv0\}\).
 <span class="why">Un sottospazio di dimensione \(0\) è \(\{\vv0\}\).</span></li>
 </ol></div>
-
+<p>Ha senso allora dare un nome a questa situazione, che chiamiamo somma diretta interna.</p>
 <div class="def" id="d-somma-interna" data-req="t-corollario-diretta"><span class="nome">Somma diretta interna</span>
 Se \(W_1\cap W_2=\{\vv0\}\), il sottospazio \(W:=W_1+W_2\) si identifica con \(W_1\oplus W_2\) e si scrive \(W=W_1\oplus W_2\) (<i>\(W\) è somma diretta di \(W_1\) e \(W_2\)</i>).
 Per due sottospazi \(W_1,W_2\) di \(V\) il simbolo \(W_1\oplus W_2\) ha quindi due significati: la somma diretta <i>esterna</i> (lo spazio delle coppie)
 e quella <i>interna</i> (il sottospazio \(W_1+W_2\) di \(V\)). La somma interna è ben definita se e solo se \(W_1\cap W_2=\{\vv0\}\).
 Equivalentemente, ogni \(\vv w\in W_1\oplus W_2\) si scrive in modo <i>unico</i> come \(\vv w_1+\vv w_2\).</div>
-
+<p>L'ultima frase è la più utile in pratica: la somma è diretta quando ogni vettore si scrive in <i>un solo modo</i> come \(\vv w_1+\vv w_2\), senza ambiguità, come le coordinate in una base. Esempio: \(\R^2=\span\{\vv e_1\}\oplus\span\{\vv e_2\}\),
+perché \((3,2)=3\vv e_1+2\vv e_2\) in un solo modo.</p>
 <div class="qq" data-id="q08-interna-ipotesi"><div class="d">Due rette distinte per l'origine in \(\R^2\): la loro somma è diretta? E due piani distinti per l'origine in \(\R^3\)?</div>
 <div class="r">Le due rette sì: \(W_1\cap W_2=\{\vv0\}\) e \(\R^2=W_1\oplus W_2\). I due piani no: l'intersezione è una retta, quindi non si può scrivere \(\R^3=W_1\oplus W_2\)
 (anche se \(W_1+W_2=\R^3\)).</div></div>
 
+<h2>Complemento di un sottospazio</h2>
+<p>Dato un sottospazio \(W\), ci chiediamo quale sottospazio \(U\) ci manca per "completare" tutto lo spazio senza sovrapposizioni. Esempio: la retta \(W=\span\{\vv e_1\}\) in \(\R^2\);
+ogni altra retta non parallela a \(W\), insieme a \(W\), forma una somma diretta uguale a \(\R^2\).</p>
 <div class="def" id="d-complemento" data-req="d-somma-interna"><span class="nome">Complemento</span>
 Dato un sottospazio \(W\) di \(V\), un <i>complemento</i> di \(W\) è un sottospazio \(U\) di \(V\) tale che \(W\oplus U=V\) (somma diretta interna).</div>
-
+<p>Come si costruisce un complemento? Si prende una base di \(W\) e la si completa a una base di tutto lo spazio; i vettori aggiunti generano un complemento. Resta da vedere come si fa il completamento in pratica.
+Problema: dato \(V\) con \(n:=\dim V&lt;\infty\) e \(\vv v_1,\dots,\vv v_k\in V\) con \(k&lt;n\) linearmente indipendenti, trovare una base di \(V\) che li contenga.
+L'idea è mettere in fila prima i \(\vv v_i\) e poi i vettori della base canonica, e tenere solo quelli che aggiungono qualcosa di nuovo, cioè le colonne pivot.</p>
+<div class="thm" id="t-completamento-base" data-tipo="teo" data-req="d-base t-dimensione t-base-Kn t-colonne-pivot"><span class="nome">Completamento a base (ricetta in \(\K^n\))</span>
+<div class="enunciato">Siano \(\vv v_1,\dots,\vv v_k\in\K^n\) linearmente indipendenti. Si scriva la matrice \([\vv v_1|\dots|\vv v_k|\vv e_1|\dots|\vv e_n]\) e la si riduca con il MEG.
+Le colonne della matrice di partenza che corrispondono ai pivot formano una base di \(\K^n\) che contiene \(\vv v_1,\dots,\vv v_k\).
+In uno spazio \(V\) qualsiasi di dimensione \(n\) si fissa una base e si lavora nelle coordinate, tramite l'isomorfismo \(V\cong\K^n\).</div>
+<p class="senza">Senza dimostrazione negli appunti: la ricetta si appoggia sul fatto che le colonne pivot di una matrice sono una base dello span delle sue colonne (tappa 4).</p></div>
+<p>Perché i vettori dati vanno messi per primi? Le colonne pivot si scelgono da sinistra a destra: una colonna è pivot se non è combinazione delle precedenti. I vettori \(\vv v_1,\dots,\vv v_k\) sono indipendenti,
+quindi sono tutti pivot, e le colonne \(\vv e_j\) vengono aggiunte solo se servono. Mettendo prima i \(\vv e_j\) si otterrebbe la base canonica, che in generale non contiene i vettori dati.</p>
+<div class="qq" data-id="q08-ordine"><div class="d">Perché la ricetta funziona solo se si parte da vettori \(\vv v_1,\dots,\vv v_k\) indipendenti? Che cosa si ottiene se uno dipende dagli altri?</div>
+<div class="r">Se \(\vv v_j\) dipende dai precedenti, la sua colonna non è pivot e viene scartata: la base ottenuta non lo contiene, quindi non può contenere tutti i vettori dati
+(un insieme dipendente non può stare in una base).</div></div>
+<p>Un esempio: in \(\R^3\), \(\vv v_1={{grassmann.c_v1}}\), \(\vv v_2={{grassmann.c_v2}}\) sono indipendenti (nessuno è multiplo dell'altro). La forma ridotta di
+\({{grassmann.c_C}}\) è \({{grassmann.c_Crref}}\), con pivot nelle colonne \(1,2,3\). Una base di \(\R^3\) è dunque \(\{\vv v_1,\vv v_2,\vv e_1\}\).
+La risposta non è unica: anche \(\vv e_2\) o \(\vv e_3\) al posto di \(\vv e_1\) possono andare bene, a seconda dei vettori dati.</p>
+<p>Ora puoi garantire che i complementi esistono, e che ce ne sono molti.</p>
 <div class="thm" id="t-esistenza-complemento" data-tipo="prop" data-req="d-complemento t-completamento-base"><span class="nome">Esistenza del complemento</span>
 <div class="enunciato">Se \(\dim V&lt;\infty\), ogni sottospazio \(W\) di \(V\) ammette almeno un complemento. Se \(W\neq V,\{\vv0\}\), ne ammette infiniti.</div>
 <p class="senza">Senza dimostrazione negli appunti. Metodo: si trova una base \(\{\vv v_1,\dots,\vv v_k\}\) di \(W\), la si completa a una base \(\{\vv v_1,\dots,\vv v_k,\vv v_{k+1},\dots,\vv v_n\}\) di \(V\)
 e si prende \(U:=\span\{\vv v_{k+1},\dots,\vv v_n\}\). Per la Proposizione 2 \(W+U=V\) e, per l'indipendenza dei vettori della base, \(W\cap U=\{\vv0\}\).
 Ad esempio, ogni retta per l'origine non contenuta in un piano \(W\) è un complemento di \(W\) in \(\R^3\).</p></div>
-
 <div class="qq" data-id="q08-complemento-unico"><div class="d">Il complemento di \(W\) è unico? Trova due complementi diversi di \(W=\span\{\vv e_1\}\) in \(\R^2\).</div>
 <div class="r">No. \(U=\span\{\vv e_2\}\) e \(U'=\span\{(1,1)\}\): \(W\cap U=W\cap U'=\{\vv0\}\) e \(\dim W+\dim U=2\), quindi \(W\oplus U=W\oplus U'=\R^2\) (Grassmann), ma \(U\neq U'\).</div></div>
-
-<p><b>Complemento ortogonale.</b> In \(\R^n\) esiste un complemento privilegiato \(W^\perp:=\{\vv u\in\R^n:\forall\vv w\in W\ \ \vv u\perp\vv w\}\), con \(W\oplus W^\perp=\R^n\);
-se \(W=\span\{\vv w_1,\dots,\vv w_k\}\), allora \(W^\perp\) è l'insieme delle soluzioni del sistema omogeneo \(\langle\vv x,\vv w_i\rangle=0\), \(i=1,\dots,k\),
-la cui matrice dei coefficienti ha i vettori \(\vv w_i\) scritti <i>come righe</i>: \(W^\perp=\ker([\vv w_1|\dots|\vv w_k]^T)\). Se ne riparla nella tappa 13.</p>
-
-<div class="note"><b>Osservazione (dimensione di \(W^\perp\)).</b> Se \(\vv w_1,\dots,\vv w_k\) sono una base di \(W\), la matrice \(A=[\vv w_1|\dots|\vv w_k]^T\) ha rango \(k\) e \(n\) colonne,
+<p>Esiste però, in \(\R^n\), un complemento privilegiato: i vettori <i>ortogonali</i> a \(W\), cioè \(W^\perp:=\{\vv u\in\R^n:\forall\vv w\in W\ \ \vv u\perp\vv w\}\), con \(W\oplus W^\perp=\R^n\)
+(il prodotto scalare e l'ortogonalità si studiano nella tappa 12; per ora ti basta l'idea di "perpendicolare"). Se \(W=\span\{\vv w_1,\dots,\vv w_k\}\), allora \(W^\perp\) è l'insieme delle soluzioni del sistema omogeneo
+\(\langle\vv x,\vv w_i\rangle=0\), \(i=1,\dots,k\), la cui matrice dei coefficienti ha i vettori \(\vv w_i\) scritti <i>come righe</i>: \(W^\perp=\ker([\vv w_1|\dots|\vv w_k]^T)\).
+Se ne riparla nella tappa 13.</p>
+<p>Quanto è grande \(W^\perp\)? Se \(\vv w_1,\dots,\vv w_k\) sono una base di \(W\), la matrice \(A=[\vv w_1|\dots|\vv w_k]^T\) ha rango \(k\) e \(n\) colonne,
 quindi per rango più nullità \(\dim W^\perp=\dim\ker(A)=n-k=\dim\R^n-\dim W\). Dunque \(\dim W+\dim W^\perp=n\), in accordo con Grassmann e \(W\cap W^\perp=\{\vv0\}\).
 In \(\R^3\), il complemento ortogonale di un piano per l'origine è la retta per l'origine ortogonale al piano. Poiché un'equazione cartesiana \(ax+by+cz=0\) dice che \((x,y,z)\) è ortogonale a \((a,b,c)\),
-i coefficienti dell'equazione di un piano sono le coordinate di un vettore non nullo ortogonale al piano, e questo vettore genera \(W^\perp\).</div>
-
-<p><b>Esempio.</b> In \(\R^3\) sia \(W=\span\{{{grassmann.o_w1}},{{grassmann.o_w2}}\}\). La matrice dei coefficienti del sistema \(\langle\vv x,\vv w_i\rangle=0\) è \({{grassmann.o_A}}\), già a scala, di rango \(2\):
+i coefficienti dell'equazione di un piano sono le coordinate di un vettore non nullo ortogonale al piano, e questo vettore genera \(W^\perp\).</p>
+<p>Esempio. In \(\R^3\) sia \(W=\span\{{{grassmann.o_w1}},{{grassmann.o_w2}}\}\). La matrice dei coefficienti del sistema \(\langle\vv x,\vv w_i\rangle=0\) è \({{grassmann.o_A}}\), già a scala, di rango \(2\):
 le equazioni sono \(x+2z=0\) e \(y-z=0\), cioè \(x=-2t\), \(y=t\), \(z=t\) con \(t\in\R\). Quindi \(W^\perp=\span\{{{grassmann.o_n}}\}\), e \(\dim W^\perp=3-2=1\).
 Il piano \(W\) ha equazione cartesiana \(2x-y-z=0\), i cui coefficienti sono proprio le coordinate del generatore di \(W^\perp\). Controllo su \(\vv w_1\): \(2\cdot1-0-2=0\).</p>
-
 <div class="qq" data-id="q08-perp-dim"><div class="d">Se \(W\) è una retta di \(\R^4\), che dimensione ha \(W^\perp\)? Che equazioni lo descrivono?</div>
 <div class="r">\(\dim W^\perp=4-1=3\). Se \(W=\span\{\vv w\}\), \(W^\perp\) è l'iperpiano di equazione \(\langle\vv x,\vv w\rangle=0\): una sola equazione cartesiana, con coefficienti le coordinate di \(\vv w\).</div></div>
 
 <h2>Somma diretta di \(m\) spazi</h2>
+<p>Tutto si estende a più di due pezzi. Per la somma esterna basta usare \(m\)-uple invece di coppie.</p>
 <div class="def" id="d-somma-esterna-m" data-req="d-somma-diretta"><span class="nome">Somma diretta esterna di \(m\) spazi</span>
 Siano \(V_1,\dots,V_m\) spazi vettoriali su \(\K\). Si pone \(V_1\oplus\dots\oplus V_m:=\{(\vv v_1,\dots,\vv v_m):\ \vv v_1\in V_1,\dots,\vv v_m\in V_m\}\), con somma
 \((\vv u_1,\dots,\vv u_m)+(\vv v_1,\dots,\vv v_m):=(\vv u_1+\vv v_1,\dots,\vv u_m+\vv v_m)\) e prodotto per scalare \(\lambda(\vv v_1,\dots,\vv v_m):=(\lambda\vv v_1,\dots,\lambda\vv v_m)\). È uno spazio vettoriale su \(\K\).</div>
-
 <p>Esempio: \(\underbrace{\K^n\oplus\dots\oplus\K^n}_{m\text{ volte}}\cong\M_\K(n,m)\) con \(L(\vv x_1,\dots,\vv x_m):=[\vv x_1|\dots|\vv x_m]\): la mappa è lineare e manda la base canonica
-(i vettori \(\vv e_i\) in un solo blocco) nelle \(nm\) matrici elementari, quindi è biettiva. Ad esempio, con \(n=2\) e \(m=3\), \((\vv x_1,\vv x_2,\vv x_3)\mapsto[\vv x_1|\vv x_2|\vv x_3]\in\M_\K(2,3)\).
-La dimensione è \(\dim V_1+\dots+\dim V_m\) (si estende la Proposizione 3).</p>
-
+(i vettori \(\vv e_i\) in un solo blocco) nelle \(nm\) matrici elementari, quindi è biiettiva. Ad esempio, con \(n=2\) e \(m=3\), \((\vv x_1,\vv x_2,\vv x_3)\mapsto[\vv x_1|\vv x_2|\vv x_3]\in\M_\K(2,3)\).
+La dimensione è \(\dim V_1+\dots+\dim V_m\) (si estende la Proposizione 3). Per la somma interna con \(m\) sottospazi vale lo stesso principio: ogni vettore deve avere un'unica scrittura.</p>
 <div class="def" id="d-somma-m" data-req="d-somma-interna d-somma-esterna-m"><span class="nome">Somma diretta di \(m\) sottospazi</span>
 Uno spazio \(V\) è <i>somma diretta</i> di suoi sottospazi \(W_1,\dots,W_m\), e si scrive \(V=W_1\oplus\dots\oplus W_m\) (oppure \(V=\bigoplus_{i=1}^mW_i\)), se ogni \(\vv v\in V\)
 si rappresenta in uno e un solo modo come \(\vv v=\vv w_1+\dots+\vv w_m\) con \(\vv w_i\in W_i\) (somma diretta <i>interna</i>).
 Esempio: \(\R^m=\span\{\vv e_1\}\oplus\dots\oplus\span\{\vv e_m\}\), cioè \(\R^m\) è somma diretta delle \(m\) rette generate dai vettori della base canonica.</div>
-
+<p>Come si controlla? Con la mappa "somma" dalla somma esterna a \(V\): esistenza della scrittura significa suriettività, unicità significa iniettività.</p>
 <div class="thm" id="t-somma-m-biiettiva" data-tipo="prop" data-req="d-somma-m d-somma-esterna-m d-isomorfismo d-lineare"><span class="nome">Caratterizzazione con la mappa somma</span>
 <div class="enunciato">Siano \(W_1,\dots,W_m\) sottospazi di \(V\) e sia \(L:\bigoplus_{i=1}^mW_i\to V\) (somma esterna) definita da \(L(\vv w_1,\dots,\vv w_m):=\vv w_1+\dots+\vv w_m\). Allora \(L\) è lineare, e \(V=W_1\oplus\dots\oplus W_m\)
 (rappresentazione unica) se e solo se \(L\) è biettiva, cioè un isomorfismo.</div>
@@ -243,10 +246,19 @@ Esempio: \(\R^m=\span\{\vv e_1\}\oplus\dots\oplus\span\{\vv e_m\}\), cioè \(\R^
 <li>Quindi esistenza e unicità valgono insieme se e solo se \(L\) è biettiva, e una mappa lineare biettiva è un isomorfismo.
 <span class="why">Si combinano i passi 2 e 3; un isomorfismo è una mappa lineare biettiva.</span></li>
 </ol></div>
-
+<p>Attenzione al caso \(m\ge3\): non basta guardare le intersezioni a due a due.</p>
 <div class="qq" data-id="q08-m"><div class="d">Perché per \(m\ge3\) non basta chiedere che le intersezioni a coppie siano \(\{\vv0\}\)?</div>
 <div class="r">Tre rette distinte per l'origine in \(\R^2\) hanno intersezioni a coppie \(\{\vv0\}\), ma \(\dim\R^2=2&lt;1+1+1\): la scrittura non è unica. Serve l'unicità della scrittura (equivalentemente, che \(L\) sia iniettiva).</div></div>
 
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li>L'intersezione di sottospazi è un sottospazio; l'unione in generale no. Per questo si introduce la somma \(W_1+W_2\), il più piccolo sottospazio che li contiene entrambi.</li>
+<li>Se \(W_1,W_2\) sono generati da certi vettori, la somma è generata da tutti i vettori messi insieme; una base si estrae con le colonne pivot.</li>
+<li>Formula di Grassmann: \(\dim(W_1+W_2)=\dim W_1+\dim W_2-\dim(W_1\cap W_2)\); l'intersezione si sottrae perché è contata due volte.</li>
+<li>La somma è diretta (\(W_1\oplus W_2\)) quando \(W_1\cap W_2=\{\vv0\}\), cioè quando ogni vettore della somma si scrive in modo unico come \(\vv w_1+\vv w_2\).</li>
+<li>Ogni sottospazio ha un complemento (in generale non unico), che si costruisce completando una base; in \(\R^n\) c'è il complemento ortogonale \(W^\perp\), con \(\dim W+\dim W^\perp=n\).</li>
+<li>Per \(m\ge3\) sottospazi la somma è diretta se la scrittura è unica; non basta che le intersezioni a coppie siano \(\{\vv0\}\).</li>
+</ul>
 </section>
 
 <section data-tappa="vedere">

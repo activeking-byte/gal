@@ -1,22 +1,39 @@
 <!--meta {"id": "cambio-base", "n": 6, "t": "Cambio di base", "fonte": "Lezione 5 · ALG pp. 221-224", "req": ["applicazioni"]}-->
 <section data-tappa="capire">
+<p class="apertura">Nelle tappe 4 e 5 hai visto due fatti che ora vanno insieme. Le coordinate di un vettore dipendono dalla base scelta (tappa 4), e una mappa lineare si descrive con una matrice,
+ma quella matrice dipende dalle basi scelte (tappa 5). Cambia la base e cambiano sia le coordinate sia la matrice, anche se il vettore e la mappa sono sempre gli stessi.
+Questa tappa risponde a due domande molto pratiche: <i>come passo dalle coordinate in una base a quelle in un'altra?</i> e <i>come cambia la matrice di una mappa?</i>
+La seconda domanda è la chiave per la diagonalizzazione: spesso c'è una base in cui la matrice diventa molto più semplice.</p>
+
 <h2>Passaggio tra due basi</h2>
+<p>Un modo di fissare le idee: lo stesso punto \(P\) del piano può essere descritto da due "sistemi di riferimento". Con la base canonica \(P\) ha le coordinate \((3,1)\); con la base
+\(\tilde{\vv b}_1=(1,1)\), \(\tilde{\vv b}_2=(1,-1)\) ha le coordinate \((2,1)\), perché \(2(1,1)+1(1,-1)=(3,1)\). È il <i>punto</i> a essere lo stesso: cambiano solo i nomi dei numeri.
+Nella figura vedi i due sistemi a confronto: sposta il punto e le basi e osserva come i due modi di scrivere le coordinate si corrispondono.</p>
+<div class="viz" data-viz="cambio"><p class="cap">Trascina \(P\) e i vettori della nuova base.</p></div>
+<p>C'è una regola per passare da un linguaggio all'altro. Ragiona così: le coordinate "nuove" \(\tilde c_1,\tilde c_2\) dicono quanti passi fare lungo \(\tilde{\vv b}_1\) e \(\tilde{\vv b}_2\).
+Se scrivi ciascuno dei vettori nuovi nella base vecchia e metti i risultati come colonne di una matrice \(S\), allora \(S\tilde{\vv c}\) fa esattamente quella combinazione e restituisce le coordinate vecchie.
+Nell'esempio, \(S=\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}\) e \(S\binom{2}{1}=\binom{3}{1}\).</p>
 <div class="thm" id="t-passaggio-basi" data-tipo="teo" data-req="d-base t-base-Kn"><span class="nome">Passaggio tra due basi</span>
 <div class="enunciato">Siano \(\mathcal B=\{\vv v_1,\dots,\vv v_n\}\) e \(\tilde{\mathcal B}=\{\tilde{\vv v}_1,\dots,\tilde{\vv v}_n\}\) due basi di uno spazio
 vettoriale \(V\) di dimensione \(n&lt;\infty\). Se \(\vv c,\tilde{\vv c}\in\K^n\) sono le coordinate di uno stesso vettore \(\vv v\in V\)
 rispetto a \(\mathcal B\) e a \(\tilde{\mathcal B}\), allora \(\vv c=S\tilde{\vv c}\), dove la \(j\)-esima colonna di \(S\) è il vettore delle
 coordinate di \(\tilde{\vv v}_j\) rispetto a \(\mathcal B\). Inoltre \(S\) è invertibile e \(\tilde{\vv c}=S^{-1}\vv c\).</div>
 <p class="senza">Senza dimostrazione negli appunti. \(S\) si chiama <i>matrice di passaggio dalla base \(\mathcal B\) alla base \(\tilde{\mathcal B}\)</i>.</p></div>
-
-<div class="pq"><b>PERCHÉ \(S\) trasforma le coordinate nuove in quelle vecchie, e non il contrario?</b> Le colonne di \(S\) sono i vettori
-<i>nuovi</i> scritti nella base <i>vecchia</i>. Moltiplicare \(S\tilde{\vv c}\) fa la combinazione \(\sum\tilde c_j\tilde{\vv v}_j\), scritta
-in coordinate vecchie. In \(\K^n\) con \(\mathcal B\) canonica, \(S=[\tilde{\vv v}_1|\dots|\tilde{\vv v}_n]\).</div>
-
+<p>Si legge così: \(\vv c=S\tilde{\vv c}\) trasforma le coordinate <i>nuove</i> in quelle <i>vecchie</i>, e per fare il percorso inverso si usa \(S^{-1}\). Il verso confonde quasi tutti, quindi vale la pena capire il perché:
+le colonne di \(S\) sono i vettori <i>nuovi</i> scritti nella base <i>vecchia</i>. Moltiplicare \(S\tilde{\vv c}\) fa la combinazione \(\sum\tilde c_j\tilde{\vv v}_j\), scritta in coordinate vecchie.
+In \(\K^n\) con \(\mathcal B\) canonica, \(S=[\tilde{\vv v}_1|\dots|\tilde{\vv v}_n]\). Una regola pratica: se conosci le colonne di \(S\) è facile andare da nuove a vecchie, e per il verso opposto serve risolvere un sistema (ossia invertire \(S\)).</p>
 <div class="qq" data-id="q05-verso"><div class="d">In \(\R^2\), \(\mathcal B\) canonica e \(\tilde{\mathcal B}=\{(1,1),(1,-1)\}\). Le coordinate di \(\vv x\) rispetto a
 \(\tilde{\mathcal B}\) sono \(S\vv x\) o \(S^{-1}\vv x\)?</div>
 <div class="r">\(S={{cambio_base.c_S}}\) e \(\vv x=S\tilde{\vv c}\), quindi \(\tilde{\vv c}=S^{-1}\vv x\) con \(S^{-1}={{cambio_base.c_Si}}\).</div></div>
 
-<h2>La matrice rappresentativa cambia con le basi</h2>
+<h2>Come cambia la matrice di una mappa</h2>
+<p>Ora fai lavorare una mappa \(L\). Prendi \(L(x,y)=(y,x)\), che scambia le due coordinate: con la base canonica la sua matrice è \(A=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}\).
+Nella base \(\tilde{\vv b}_1=(1,1)\), \(\tilde{\vv b}_2=(1,-1)\) succede una cosa piacevole: \(L(1,1)=(1,1)=1\cdot\tilde{\vv b}_1+0\cdot\tilde{\vv b}_2\) e
+\(L(1,-1)=(-1,1)=0\cdot\tilde{\vv b}_1-1\cdot\tilde{\vv b}_2\). Quindi la matrice nella nuova base è \(\tilde A=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}\): diagonale, e molto più semplice di \(A\).
+La stessa mappa ha "due facce", e una delle due si legge a colpo d'occhio: lascia fisso \(\tilde{\vv b}_1\) e ribalta \(\tilde{\vv b}_2\).</p>
+<p>Si può ottenere \(\tilde A\) senza ripetere il ragionamento, componendo tre passaggi: dalle coordinate nuove alle vecchie (\(S\)), applico la mappa con la matrice vecchia (\(A\)), poi torno alle coordinate nuove (\(S^{-1}\)).
+Nell'esempio, \(S^{-1}AS=\tfrac12\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}\).
+Questa è la formula del teorema, nel caso più generale con basi diverse in partenza e in arrivo.</p>
 <div class="thm" id="t-cambio-base" data-tipo="teo" data-star data-req="t-passaggio-basi t-rappresentazione"><span class="nome">Trasformazione della matrice rappresentativa sotto cambiamento delle basi</span>
 <div class="enunciato">Sia \(L:V\to W\) lineare; siano \(\mathcal B\), \(\tilde{\mathcal B}\) basi di \(V\) e \(\mathcal C\), \(\tilde{\mathcal C}\) basi di \(W\).
 Se \(A\) è la matrice rappresentativa di \(L\) rispetto a \(\mathcal B\) e \(\mathcal C\), e \(\tilde A\) quella rispetto a \(\tilde{\mathcal B}\) e \(\tilde{\mathcal C}\),
@@ -37,18 +54,25 @@ allora \[\tilde A=S_W^{-1}AS_V,\] dove \(S_V\) è la matrice di passaggio da \(\
 <span class="why">Con \(\tilde{\vv b}=\vv e_j\) si ottiene che le \(j\)-esime colonne coincidono, per ogni \(j\).</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Dal teorema di passaggio è il contrario: le coordinate vecchie sono S per le nuove.">(3) \(\tilde{\vv b}=S_V\vv b\), perché \(S_V\) porta da \(\mathcal B\) a \(\tilde{\mathcal B}\).</li></ul></div>
-
-<div class="note">Notazione equivalente: \(M^{\mathcal B}_{\mathcal C}(L)\) è la matrice di \(L\) rispetto a \(\mathcal B\) (dominio) e \(\mathcal C\) (codominio).
-Con \(I\) l'identità, \(S_V=M^{\tilde{\mathcal B}}_{\mathcal B}(I)\) e la formula diventa
-\(M^{\tilde{\mathcal B}}_{\tilde{\mathcal C}}(L)=M^{\mathcal C}_{\tilde{\mathcal C}}(I)\,M^{\mathcal B}_{\mathcal C}(L)\,M^{\tilde{\mathcal B}}_{\mathcal B}(I)\): si leggono le basi da destra
-a sinistra come una catena.</div>
-
+<p>Come si legge la formula \(\tilde A=S_W^{-1}AS_V\)? Da destra a sinistra, come una catena: \(S_V\) traduce le coordinate nuove del dominio in quelle vecchie, \(A\) fa il lavoro, \(S_W^{-1}\) traduce il risultato nelle coordinate nuove del codominio.
+Notazione equivalente: \(M^{\mathcal B}_{\mathcal C}(L)\) è la matrice di \(L\) rispetto a \(\mathcal B\) (dominio) e \(\mathcal C\) (codominio). Con \(I\) l'identità, \(S_V=M^{\tilde{\mathcal B}}_{\mathcal B}(I)\) e la formula diventa
+\(M^{\tilde{\mathcal B}}_{\tilde{\mathcal C}}(L)=M^{\mathcal C}_{\tilde{\mathcal C}}(I)\,M^{\mathcal B}_{\mathcal C}(L)\,M^{\tilde{\mathcal B}}_{\mathcal B}(I)\): le basi si leggono da destra a sinistra come una catena.</p>
+<p>Due casi particolari capitano continuamente. Il primo è quello di una mappa da uno spazio in sé stesso, dove si usa la stessa nuova base in partenza e in arrivo.</p>
 <div class="qq" data-id="q05-endo"><div class="d">\(L:V\to V\) con la stessa base nuova in dominio e codominio. Come diventa la formula?</div>
 <div class="r">\(S_V=S_W=S\), quindi \(\tilde A=S^{-1}AS\). È la situazione della diagonalizzazione: si cerca \(S\) che renda \(\tilde A\) diagonale.</div></div>
-
+<p>Questa è proprio la situazione dell'esempio sopra, e delle tappe che seguono: si cerca una matrice \(S\) che renda \(\tilde A=S^{-1}AS\) diagonale, che è la diagonalizzazione.
+Il secondo caso è quello in cui si cambia soltanto la base del dominio e si lascia canonica quella del codominio.</p>
 <div class="qq" data-id="q05-canonica"><div class="d">Se nel codominio si tiene la base canonica e si cambia solo quella del dominio, quanto vale \(\tilde A\)?</div>
 <div class="r">\(S_W=I\), quindi \(\tilde A=AS_V\): le colonne sono \(L(\tilde{\vv v}_j)\) scritti in coordinate canoniche.</div></div>
 
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li>Lo stesso vettore ha coordinate diverse in basi diverse: cambia il "nome" dei numeri, non il vettore.</li>
+<li>La matrice di passaggio \(S\) ha per colonne i vettori della nuova base scritti nella vecchia; vale \(\vv c=S\tilde{\vv c}\) e quindi \(\tilde{\vv c}=S^{-1}\vv c\).</li>
+<li>Una mappa lineare ha una matrice diversa per ogni scelta di basi, e la formula \(\tilde A=S_W^{-1}AS_V\) collega le due.</li>
+<li>Per una mappa di uno spazio in sé la formula diventa \(\tilde A=S^{-1}AS\); l'obiettivo tipico è scegliere \(S\) in modo che \(\tilde A\) sia diagonale.</li>
+<li>Per ricordare l'ordine dei fattori, leggi la formula da destra a sinistra: nuove-in-vecchie, mappa, vecchie-in-nuove.</li>
+</ul>
 </section>
 
 <section data-tappa="vedere">
