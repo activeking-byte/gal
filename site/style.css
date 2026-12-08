@@ -153,3 +153,18 @@ td, th { border: 1px solid var(--bd); padding: .25rem .5rem; vertical-align: top
 select { max-width: 100%; }
 .filtri label, #v-schede label { max-width: 100%; }
 table { display: block; max-width: 100%; overflow-x: auto; }
+
+/* figure interattive */
+.viz { background: var(--pan2); border-radius: .5rem; padding: .6rem; margin: .4rem 0 1rem; }
+.viz > .cap { margin: 0 0 .4rem; font-weight: 600; }
+.viz-svg { display: block; width: 100%; max-width: 340px; margin: 0 auto; touch-action: none; background: #0d1826; border-radius: .4rem; }
+.viz-svg .gr { stroke: #1d2c40; stroke-width: 1; } .viz-svg .ax { stroke: #49607e; stroke-width: 1.2; }
+.viz-svg .gb { stroke: #2f6f4a; stroke-width: 1; opacity: .55; }
+.viz-svg .v { stroke-width: 3; } .viz-svg .tr { stroke-dasharray: 5 4; stroke-width: 2; opacity: .8; }
+.viz-svg .span { stroke: var(--ko); stroke-width: 3; opacity: .6; }
+.viz-svg .par { fill: var(--ac); opacity: .18; stroke: none; }
+.viz-svg .c1 { stroke: var(--ac); fill: var(--ac); } .viz-svg .c2 { stroke: var(--gi); fill: var(--gi); } .viz-svg .cp { stroke: #e58cff; fill: #e58cff; }
+.viz-svg .lb { stroke: none; font: 600 14px system-ui, sans-serif; }
+.viz-svg .mn { fill-opacity: .25; stroke-width: 2; cursor: grab; }
+.viz-out { margin: .5rem 0 0; text-align: center; } .viz-out .c1 { color: var(--ac); } .viz-out .c2 { color: var(--gi); }
+.viz-out .si { color: var(--ok); } .viz-out .no { color: var(--ko); }
