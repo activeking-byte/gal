@@ -1,15 +1,32 @@
 <!--meta {"id": "diagonalizzazione", "n": 11, "t": "Criterio di diagonalizzabilità", "fonte": "Lezione 11, parte 2 · ALG cap. 6 §§6.1-6.3", "req": ["autovalori"]}-->
 <section data-tappa="capire">
-<h2>Il problema</h2>
-<p>Ricordiamo (tappa 10): per ogni autovalore \(\lambda_0\) di una matrice quadrata \(A\) si ha \(1\le m_g(\lambda_0)\le m_a(\lambda_0)\), con
-\(m_g(\lambda_0)=\dim\ker(A-\lambda_0I)\). L'autovalore si dice <i>regolare</i> se \(m_g=m_a\), <i>irregolare</i> se \(m_g&lt;m_a\); un autovalore
-semplice è sempre regolare. Ci chiediamo: <b>quando \(A\) è diagonalizzabile</b>, e come si trovano una matrice invertibile \(S\) e una matrice
-diagonale \(D\) con \(A=SDS^{-1}\)?</p>
+<p class="apertura">Nella tappa 10 hai incontrato gli autovettori: i vettori che una matrice \(A\) non fa girare, ma soltanto allunga o accorcia. Hai anche visto che, se
+\(\K^n\) ha una base fatta di autovettori, rispetto a quella base la mappa \(\vv x\mapsto A\vv x\) ha una matrice diagonale \(D\), e scrivere \(A=SDS^{-1}\) è proprio dire questo.
+Con \(D\) diagonale i calcoli sono semplicissimi; con \(A\) no. Resta una domanda pratica, che è il problema di questa tappa:</p>
+<ul>
+<li><b>quando</b> una matrice \(A\) è diagonalizzabile, cioè quando una base di autovettori esiste davvero?</li>
+<li>e, se esiste, <b>come si trovano</b> la matrice invertibile \(S\) e la matrice diagonale \(D\) con \(A=SDS^{-1}\)?</li>
+</ul>
+<p>Per rispondere servono due numeri per ogni autovalore \(\lambda_0\), che conosci già: la molteplicità algebrica \(m_a(\lambda_0)\) (quante volte \(\lambda_0\) è radice del polinomio caratteristico)
+e quella geometrica \(m_g(\lambda_0)=\dim\ker(A-\lambda_0I)\) (quante direzioni indipendenti di autovettori ha \(\lambda_0\)). Sai che \(1\le m_g(\lambda_0)\le m_a(\lambda_0)\).
+Se \(m_g=m_a\) l'autovalore si dice <i>regolare</i>, se \(m_g&lt;m_a\) <i>irregolare</i>. Un autovalore semplice (\(m_a=1\)) è sempre regolare, perché \(1\le m_g\le1\).</p>
 
-<div class="pq"><b>PERCHÉ interessa?</b> Se \(A=SDS^{-1}\), la mappa \(L_A\) rispetto alla base formata dalle colonne di \(S\) ha matrice \(D\) (tappa 10):
-agisce su ogni vettore della base moltiplicandolo per uno scalare. Con \(D\) diagonale i calcoli diventano facili (potenze, tappa sotto), con \(A\) no.</div>
+<h2>L'idea: un autovalore irregolare "perde" direzioni</h2>
+<p>Servono \(n\) autovettori indipendenti per riempire \(\K^n\). Ogni autovalore ne fornisce \(m_g\), e non può fornirne più di \(m_a\). Se tutti gli autovalori sono regolari,
+la somma delle \(m_g\) è la somma delle \(m_a\), cioè \(n\): ce n'è esattamente quanti servono. Se uno è irregolare, ne manca almeno uno. Due esempi piccoli:</p>
+<ul>
+<li>\(A=\begin{bmatrix}2&1\\0&3\end{bmatrix}\) ha autovalori \(2\) e \(3\), distinti. Per \(2\): \((A-2I)\vv x=\vv0\) dà \(\vv x=(1,0)\). Per \(3\): \(A-3I=\begin{bmatrix}-1&1\\0&0\end{bmatrix}\) dà \(\vv x=(1,1)\).
+Due autovettori indipendenti: una base di \(\R^2\) e \(S=\begin{bmatrix}1&1\\0&1\end{bmatrix}\), \(D=\diag(2,3)\).</li>
+<li>\(J=\begin{bmatrix}1&1\\0&1\end{bmatrix}\) ha l'autovalore \(1\) con \(m_a=2\), ma \(J-I=\begin{bmatrix}0&1\\0&0\end{bmatrix}\) ha rango \(1\), quindi \(m_g=2-1=1\). C'è una sola direzione di autovettori: non bastano per una base di \(\R^2\), e \(J\) non è diagonalizzabile.</li>
+</ul>
+<p>Nella figura sono mostrati un vettore \(\vv v\) e il suo trasformato \(A\vv v\). Muovi \(\vv v\): quasi sempre \(A\vv v\) punta altrove, ma in certe direzioni resta parallelo a \(\vv v\), ed è lì che stanno gli autovettori.
+Cambia la matrice e guarda quante rette di autovettori compaiono: due rette distinte permettono di fare una base, una retta sola (come per \(J\)) no.</p>
+<div class="viz" data-viz="autovettori"><p class="cap">Trascina \(\vv v\) e cambia i coefficienti di \(A\) con i cursori.</p></div>
 
 <h2>Autovettori di autovalori distinti</h2>
+<p>Il primo ingrediente risponde a una domanda naturale: se prendo una base di autovettori per ogni autovalore e le metto tutte insieme, ottengo ancora vettori indipendenti?
+Nell'esempio sopra sì, e non per caso. Il lemma dice che, se gli autovalori sono distinti, un autovettore di uno non può "cancellarsi" con quelli degli altri.
+Per il \(W_{\lambda_j}:=\ker(A-\lambda_jI)\) si legge: l'autospazio di \(\lambda_j\), cioè tutti i vettori \(\vv x\) con \(A\vv x=\lambda_j\vv x\).</p>
 <div class="thm" id="t-lemma-autovettori" data-tipo="lemma" data-req="d-autovalore t-autospazio d-sottospazio"><span class="nome">Lemma sugli autovettori di autovalori distinti</span>
 <div class="enunciato">Siano \(\lambda_1,\dots,\lambda_k\) autovalori <u>distinti</u> di \(A\) e \(W_{\lambda_j}:=\ker(A-\lambda_jI)\), \(j=1,\dots,k\), i loro autospazi.
 Se \(\vv u_1\in W_{\lambda_1},\ \vv u_2\in W_{\lambda_2},\dots,\ \vv u_k\in W_{\lambda_k}\) e
@@ -38,15 +55,16 @@ allora \(\vv u_1=\vv u_2=\dots=\vv u_k=\vv0\).</div>
 <span class="why">Conclusione del primo passo.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Se due autovalori coincidono il lemma è falso: con λ₁=λ₂ gli autospazi coincidono e u₁=-u₂≠0 dà u₁+u₂=0.">Il lemma vale anche se alcuni dei \(\lambda_j\) sono uguali: la dimostrazione non cambia.</li></ul></div>
-
+<p>La dimostrazione moltiplica più volte per \(A-\lambda_jI\): ogni moltiplicazione fa sparire un autovettore e lascia gli altri moltiplicati per un numero diverso da zero.
+Vale la pena chiedersi dove serve davvero l'ipotesi "distinti".</p>
 <div class="qq" data-id="q11-ipotesi-lemma"><div class="d">Dove si usa che gli autovalori sono distinti? Trova un esempio in cui, senza questa ipotesi, la tesi è falsa.</div>
 <div class="r">Nel passo 7: il coefficiente \(\prod_{j\neq i_0}(\lambda_{i_0}-\lambda_j)\) deve essere non nullo. Controesempio: \(A=I_2\), \(\lambda_1=\lambda_2=1\), \(W_1=\R^2\);
 \(\vv u_1=\vv e_1\), \(\vv u_2=-\vv e_1\) stanno in \(W_1\), la loro somma è \(\vv0\), ma non sono nulli.</div></div>
-
-<div class="pq"><b>PERCHÉ conta?</b> Il lemma dice che gli autospazi di autovalori distinti sono "in posizione generale": se prendiamo una base in ogni autospazio e le uniamo
-otteniamo ancora vettori indipendenti. È l'ingrediente chiave del criterio.</div>
+<p>Il significato è questo: gli autospazi di autovalori distinti sono in posizione generale, e unendo le loro basi si ottengono ancora vettori indipendenti.
+È l'ingrediente chiave del criterio che segue.</p>
 
 <h2>Il criterio di diagonalizzabilità</h2>
+<p>Ora si può rispondere alla prima domanda. Raccogli una base di ogni autospazio: sono indipendenti per il lemma, e se tutti gli autovalori sono regolari sono esattamente \(n\), quindi una base di \(\K^n\) fatta di autovettori.</p>
 <div class="thm" id="t-criterio-diag" data-tipo="teo" data-req="t-lemma-autovettori d-molteplicita t-mg-ma d-diagonalizzabile t-diag-rappresentativa t-base-Kn"><span class="nome">Teorema 1 (criterio di diagonalizzabilità su \(\C\))</span>
 <div class="enunciato">Una matrice quadrata \(A\) (a elementi in \(\C\)) è diagonalizzabile se e solo se ogni autovalore di \(A\) è regolare.</div>
 <p class="dim-titolo">Dimostrazione della sufficienza: se ogni autovalore è regolare, \(A\) è diagonalizzabile</p>
@@ -70,18 +88,17 @@ otteniamo ancora vettori indipendenti. È l'ingrediente chiave del criterio.</di
 <span class="why">Per il teorema sulla matrice rappresentativa (tappa 10): \(A\) è diagonalizzabile se e solo se \(\K^n\) ha una base di autovettori di \(A\).</span></li>
 </ol>
 <ul class="falsi"><li data-perche="La somma delle molteplicità algebriche è n, ma i punti distinti sono k≤n: uguale a n solo se ci sono n autovalori distinti. Qui si sommano le dimensioni degli autospazi, uno per autovalore.">\(\mathcal B\) ha \(n\) elementi perché \(p_A\) ha grado \(n\) e quindi \(A\) ha \(n\) autovalori distinti.</li></ul></div>
-
+<p>Va letto così: "tutti regolari" vuol dire che, per ogni autovalore, \(m_g=m_a\), cioè nessuna direzione di autovettori va perduta. Qui il campo conta: su \(\C\) il polinomio caratteristico ha sempre tutte le radici, e il teorema funziona.
+Se si lavora su \(\R\), le radici devono anche essere reali.</p>
 <div class="thm" id="t-criterio-diag-R" data-tipo="teo" data-req="t-criterio-diag"><span class="nome">Teorema 1a (criterio di diagonalizzabilità su \(\R\))</span>
 <div class="enunciato">Una matrice quadrata \(A\) a elementi reali è diagonalizzabile su \(\R\) se e solo se ogni autovalore di \(A\) è regolare <u>e appartiene a \(\R\)</u>.</div>
 <p class="senza">Senza dimostrazione negli appunti. Diagonalizzabile su \(\R\) implica diagonalizzabile su \(\C\); senza altra specificazione, "diagonalizzabile" vuol dire su \(\C\).</p></div>
-
+<p>Per esempio la rotazione di \(90^\circ\) non ha nessuna retta mandata in sé stessa, quindi non ha autovettori reali. Il polinomio caratteristico \(\lambda^2+1\) ha radici non reali.</p>
 <div class="qq" data-id="q11-reale-complesso"><div class="d">\(A\in\M_\R(2,2)\) ha \(p_A(\lambda)=\lambda^2+1\). È diagonalizzabile? Su quale campo?</div>
 <div class="r">Le radici \(\pm i\) sono distinte (quindi semplici e regolari): \(A\) è diagonalizzabile su \(\C\). Non sono reali: per il Teorema 1a \(A\) non è diagonalizzabile su \(\R\).</div></div>
-
-<div class="note"><b>Nota (necessità del criterio).</b> Gli appunti dimostrano la sufficienza. Il viceversa segue così: se \(S^{-1}AS=D\) è diagonale, \(\lambda\) compare \(m_a(\lambda)\) volte su
-\(D\) (Teorema 2 sotto: \(p_A=p_D\)), le colonne di \(S\) corrispondenti sono \(m_a(\lambda)\) vettori indipendenti di \(\ker(A-\lambda I)\), quindi \(m_g(\lambda)\ge m_a(\lambda)\), e
-con \(m_g\le m_a\) si ha l'uguaglianza.</div>
-
+<p>Nota sulla necessità: gli appunti dimostrano la sufficienza ("tutti regolari" implica diagonalizzabile). Il viceversa segue così: se \(S^{-1}AS=D\) è diagonale, \(\lambda\) compare \(m_a(\lambda)\) volte
+sulla diagonale di \(D\) (il polinomio caratteristico di \(D\) coincide con quello di \(A\), come si vede nell'ultima sezione). Le colonne corrispondenti di \(S\) sono quindi \(m_a(\lambda)\) vettori indipendenti di \(\ker(A-\lambda I)\), cioè \(m_g(\lambda)\ge m_a(\lambda)\), e con \(m_g\le m_a\) si ha l'uguaglianza.</p>
+<p>Nel caso più comune non serve nemmeno guardare \(m_g\): se tutti gli autovalori sono distinti, sono tutti semplici, quindi tutti regolari.</p>
 <div class="thm" id="t-autovalori-distinti" data-tipo="cor" data-req="t-criterio-diag t-criterio-diag-R t-mg-ma d-pol-caratteristico"><span class="nome">Corollario (\(n\) autovalori distinti)</span>
 <div class="enunciato">(I) Se una matrice quadrata di ordine \(n\) (a elementi in \(\C\)) ha \(n\) autovalori distinti, allora è diagonalizzabile (su \(\C\)).
 (II) Se una matrice quadrata di ordine \(n\) a elementi reali ha \(n\) autovalori distinti <u>reali</u>, allora è diagonalizzabile su \(\R\).</div>
@@ -97,33 +114,34 @@ con \(m_g\le m_a\) si ha l'uguaglianza.</div>
 <span class="why">Tutti gli autovalori sono regolari, ed eventualmente reali.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="L'identità I è diagonale, quindi diagonalizzabile, ma ha un solo autovalore, 1, con molteplicità n. Il corollario è solo condizione sufficiente.">Vale anche il viceversa: se \(A\) è diagonalizzabile, ha \(n\) autovalori distinti.</li></ul></div>
-
+<p>Attento: è una condizione sufficiente, non necessaria. La matrice identità ha un solo autovalore ed è già diagonale.</p>
 <div class="qq" data-id="q11-viceversa"><div class="d">La matrice \(\begin{bmatrix}2&0&0\\0&2&0\\0&0&5\end{bmatrix}\) è diagonalizzabile. Ha 3 autovalori distinti?</div>
 <div class="r">No: gli autovalori sono \(2\) (doppio) e \(5\). È diagonalizzabile perché è già diagonale, ma il corollario non lo dice: serve il Teorema 1 (qui \(m_g(2)=2=m_a(2)\)).</div></div>
-
-<div class="note"><b>Esempi.</b> (1) \(A={{diagonalizzazione.c_triA}}\) è triangolare: gli autovalori sono gli elementi della diagonale, \(1,-2,3\). Sono 3 reali distinti: \(A\) è diagonalizzabile su \(\R\).<br>
-(2) La rotazione di \(90^\circ\) in senso antiorario, \(L:\R^2\to\R^2\), ha matrice \(A={{diagonalizzazione.c_rotA}}\) e \(p_A(\lambda)=\begin{vmatrix}-\lambda&-1\\1&-\lambda\end{vmatrix}=\lambda^2+1\), con due radici distinte non reali \(\pm i\).
-Dunque \(A\) è diagonalizzabile su \(\C\), non su \(\R\) (e \(L\) non ha autovettori reali: nessuna retta è mandata in sé).
-Su \(\C\): \(A-iI={{diagonalizzazione.c_rotAmI}}\), con nucleo generato da \({{diagonalizzazione.c_rotv1}}\); analogamente \({{diagonalizzazione.c_rotv2}}\) per \(-i\). Così \(S={{diagonalizzazione.c_rotS}}\), \(D={{diagonalizzazione.c_rotD}}\) e \(A=SDS^{-1}\).</div>
+<p>Due esempi. (1) \(A={{diagonalizzazione.c_triA}}\) è triangolare: gli autovalori sono gli elementi della diagonale, \(1,-2,3\). Sono 3 reali distinti, quindi \(A\) è diagonalizzabile su \(\R\).
+(2) La rotazione di \(90^\circ\) in senso antiorario, \(L:\R^2\to\R^2\), ha matrice \(A={{diagonalizzazione.c_rotA}}\) e
+\(p_A(\lambda)=\begin{vmatrix}-\lambda&-1\\1&-\lambda\end{vmatrix}=\lambda^2+1\), con due radici distinte non reali \(\pm i\). Dunque \(A\) è diagonalizzabile su \(\C\), non su \(\R\)
+(e \(L\) non ha autovettori reali: nessuna retta è mandata in sé).
+Su \(\C\): \(A-iI={{diagonalizzazione.c_rotAmI}}\), con nucleo generato da \({{diagonalizzazione.c_rotv1}}\); analogamente \({{diagonalizzazione.c_rotv2}}\) per \(-i\).
+Così \(S={{diagonalizzazione.c_rotS}}\), \(D={{diagonalizzazione.c_rotD}}\) e \(A=SDS^{-1}\).</p>
 
 <h2>Come si trovano \(S\) e \(D\)</h2>
-<p>Dati \(A\) diagonalizzabile di ordine \(n\), si cercano (a) una base \(\mathcal B\) di \(\K^n\) fatta di autovettori di \(A\); (b) una matrice invertibile \(S\) e una diagonale \(D\)
-con \(A=SDS^{-1}\). I due problemi sono equivalenti: le colonne di \(S\) sono gli elementi di \(\mathcal B\), e sulla diagonale di \(D\) ci sono i rispettivi autovalori (la \(j\)-esima
-colonna di \(S\) è un autovettore relativo all'autovalore al posto \((j,j)\) di \(D\)). La soluzione esiste ma <b>non è mai unica</b>: si può cambiare l'ordine delle colonne (e di \(D\) di conseguenza) e moltiplicare gli autovettori per scalari non nulli.</p>
-<p><b>Conclusione.</b> Una base di autovettori si ottiene prendendo l'<i>unione delle basi di ogni autospazio</i> (dimostrazione del Teorema 1). Procedura:</p>
+<p>Passiamo alla seconda domanda. Trovare \(S\) e \(D\) con \(A=SDS^{-1}\) e trovare una base \(\mathcal B\) di \(\K^n\) fatta di autovettori sono lo stesso problema: le colonne di \(S\) sono gli elementi di \(\mathcal B\),
+e sulla diagonale di \(D\) ci sono i rispettivi autovalori (la \(j\)-esima colonna di \(S\) è un autovettore relativo all'autovalore al posto \((j,j)\) di \(D\)).
+La soluzione esiste ma <b>non è mai unica</b>: si può cambiare l'ordine delle colonne (e di \(D\) di conseguenza) e moltiplicare gli autovettori per scalari non nulli.
+La base cercata è l'<i>unione delle basi di ogni autospazio</i>, come nella dimostrazione del criterio. Procedura:</p>
 <ol>
-<li>calcolare \(p_A(\lambda)=\det(A-\lambda I)\) e le sue radici, con \(m_a\);</li>
-<li>per ogni autovalore, \(m_g=n-\rk(A-\lambda I)\) e confronto con \(m_a\): se un autovalore è irregolare, \(A\) non è diagonalizzabile;</li>
-<li>per ogni autovalore, una base di \(\ker(A-\lambda I)\) (MEG);</li>
-<li>\(S\):= matrice con tali vettori per colonne, \(D:=\diag(\dots)\) con gli autovalori nello stesso ordine; si controlla \(AS=SD\).</li>
+<li>calcola \(p_A(\lambda)=\det(A-\lambda I)\) e le sue radici, con \(m_a\);</li>
+<li>per ogni autovalore, \(m_g=n-\rk(A-\lambda I)\), e confrontalo con \(m_a\): se un autovalore è irregolare, \(A\) non è diagonalizzabile;</li>
+<li>per ogni autovalore, trova una base di \(\ker(A-\lambda I)\) (MEG);</li>
+<li>\(S\):= matrice con tali vettori per colonne, \(D:=\diag(\dots)\) con gli autovalori nello stesso ordine; controlla \(AS=SD\).</li>
 </ol>
-
-<div class="pq"><b>PERCHÉ \(AS=SD\)?</b> La \(j\)-esima colonna di \(AS\) è \(A\vv s_j=\lambda_j\vv s_j\); la \(j\)-esima colonna di \(SD\) è \(\lambda_j\vv s_j\). È il controllo più rapido: non serve calcolare \(S^{-1}\).</div>
-
+<p>Perché il controllo \(AS=SD\)? La \(j\)-esima colonna di \(AS\) è \(A\vv s_j=\lambda_j\vv s_j\); la \(j\)-esima colonna di \(SD\) è \(\lambda_j\vv s_j\). Non serve calcolare \(S^{-1}\). Nell'esempio \(A=\begin{bmatrix}2&1\\0&3\end{bmatrix}\)
+di prima: \(AS=\begin{bmatrix}2&3\\0&3\end{bmatrix}=SD\).</p>
 <div class="qq" data-id="q11-non-unica"><div class="d">Se \(A=SDS^{-1}\) con \(D=\diag(2,1,1)\), come cambiano \(S\) e \(D\) scambiando i primi due autovettori? Il risultato \(A\) cambia?</div>
 <div class="r">Si scambiano le prime due colonne di \(S\) e i primi due elementi di \(D\): \(D'=\diag(1,2,1)\). \(A\) resta la stessa: \(S'D'S'^{-1}=SDS^{-1}\). Anche moltiplicando una colonna di \(S\) per \(3\) si ottiene una soluzione valida.</div></div>
 
-<h2>Potenze di una matrice diagonalizzabile</h2>
+<h2>A cosa serve: le potenze</h2>
+<p>Il motivo principale per diagonalizzare è calcolare \(A^k\) senza fare \(k\) prodotti di matrici. Se \(A=SDS^{-1}\), nel prodotto \(AA\) il pezzo \(S^{-1}S\) si semplifica e resta \(SD^2S^{-1}\); e elevare una matrice diagonale alla \(k\) è facile.</p>
 <div class="thm" id="t-potenze-diag" data-tipo="prop" data-req="t-criterio-diag t-prop-prodotto"><span class="nome">Potenze</span>
 <div class="enunciato">Se \(A=SDS^{-1}\), allora \(A^k=SD^kS^{-1}\) per ogni \(k\ge0\) e, se \(D=\diag(\lambda_1,\dots,\lambda_n)\), \(D^k=\diag(\lambda_1^k,\dots,\lambda_n^k)\).</div>
 <p class="dim-titolo">Dimostrazione</p>
@@ -136,19 +154,20 @@ colonna di \(S\) è un autovettore relativo all'autovalore al posto \((j,j)\) di
 <span class="why">Il prodotto di due matrici diagonali è la diagonale dei prodotti degli elementi corrispondenti.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="La matrice A^k non si ottiene elevando alla k gli elementi di A: né di A né di S. Si eleva alla k solo la diagonale di D.">\(A^k\) è la matrice i cui elementi sono le potenze \(k\)-esime degli elementi di \(A\).</li></ul></div>
-
+<p>Esempio: con \(A=\begin{bmatrix}2&1\\0&3\end{bmatrix}\), \(S=\begin{bmatrix}1&1\\0&1\end{bmatrix}\), \(S^{-1}=\begin{bmatrix}1&-1\\0&1\end{bmatrix}\) e \(D^2=\diag(4,9)\), si trova
+\(A^2=SD^2S^{-1}=\begin{bmatrix}4&5\\0&9\end{bmatrix}\), che coincide con il prodotto diretto \(AA\). Per \(A^{50}\) basta sostituire \(D^{50}=\diag(2^{50},3^{50})\).</p>
 <div class="qq" data-id="q11-potenze"><div class="d">Perché conviene calcolare \(A^{50}\) con \(SD^{50}S^{-1}\) invece che moltiplicando \(A\) per se stessa?</div>
 <div class="r">\(D^{50}\) si scrive subito (potenze degli elementi diagonali); resta da fare un solo prodotto \(SD^{50}S^{-1}\), con \(S^{-1}\) calcolata una volta.</div></div>
-
-<div class="note"><b>Facoltativo: numeri di Fibonacci.</b> Con \(F_{k+1}=F_k+F_{k-1}\), \(F_1=F_2=1\): \(\begin{bmatrix}F_k\\F_{k-1}\end{bmatrix}=A^{k-1}\begin{bmatrix}1\\0\end{bmatrix}\) con \(A={{diagonalizzazione.c_fibA}}\).
+<p>Facoltativo: i numeri di Fibonacci. Con \(F_{k+1}=F_k+F_{k-1}\), \(F_1=F_2=1\): \(\begin{bmatrix}F_k\\F_{k-1}\end{bmatrix}=A^{k-1}\begin{bmatrix}1\\0\end{bmatrix}\) con \(A={{diagonalizzazione.c_fibA}}\).
 \(p_A(\lambda)=\lambda^2-\lambda-1\) ha radici \(\lambda_{1,2}=\frac{1\pm\sqrt5}{2}\), distinte, quindi \(A\) è diagonalizzabile, e \(A^{k-1}=SD^{k-1}S^{-1}\) dà la formula di Binet
 \[F_k=\frac{\lambda_1^k-\lambda_2^k}{\sqrt5}=\frac{(1+\sqrt5)^k-(1-\sqrt5)^k}{2^k\sqrt5}.\]
-Ad esempio \(F_{10}={{diagonalizzazione.c_fibF10}}\), cioè l'elemento \((1,1)\) di \(A^9={{diagonalizzazione.c_fibF10m}}\).</div>
+Ad esempio \(F_{10}={{diagonalizzazione.c_fibF10}}\), cioè l'elemento \((1,1)\) di \(A^9={{diagonalizzazione.c_fibF10m}}\).</p>
 
 <h2>Traccia, determinante e autovalori</h2>
+<p>Gli autovalori non sono numeri slegati dalla matrice: sono legati a due numeri facili da leggere. Il primo è la traccia, la somma degli elementi sulla diagonale.</p>
 <div class="def" id="d-traccia" data-req="d-matrice"><span class="nome">Traccia</span>
 La <i>traccia</i> di una matrice \(A=[a_{ij}]\) di ordine \(n\) è la somma degli elementi sulla diagonale principale: \(\tr(A):=\sum_{i=1}^na_{ii}\).</div>
-
+<p>Per esempio \(\tr\begin{bmatrix}2&1\\0&3\end{bmatrix}=5\), e gli autovalori di quella matrice sono \(2\) e \(3\), con somma \(5\) e prodotto \(6=\det A\). Non è un caso.</p>
 <div class="thm" id="t-det-tr-autovalori" data-tipo="teo" data-req="d-traccia d-pol-caratteristico d-determinante"><span class="nome">Teorema 1 (relazione tra determinante, traccia e autovalori)</span>
 <div class="enunciato">Sia \(A\) di ordine \(n\) con autovalori \(\lambda_1,\dots,\lambda_n\) (in \(\C\), ripetuti con la loro molteplicità algebrica), cioè
 \(p(\lambda):=\det(A-\lambda I)=(\lambda_1-\lambda)(\lambda_2-\lambda)\cdots(\lambda_n-\lambda)\). Allora
@@ -165,13 +184,16 @@ Per \(n=2\): \(p(\lambda)=\lambda^2-\tr(A)\lambda+\det(A)\).</div>
 </ol>
 <ul class="falsi"><li data-perche="Gli autovalori vanno contati con la molteplicità algebrica: per A=I₃ la traccia è 3 e l'unico autovalore è 1 (con m_a=3).">\(\tr(A)\) è la somma degli autovalori <u>distinti</u>.</li></ul>
 <p class="senza">Per la traccia gli appunti non danno la dimostrazione (si confronta il coefficiente di \(\lambda^{n-1}\) in \(p\)). Per \(n=2\): \(\det\begin{bmatrix}a-\lambda&b\\c&d-\lambda\end{bmatrix}=\lambda^2-(a+d)\lambda+(ad-bc)\).</p></div>
-
+<p>La dimostrazione per il determinante è corta: nel polinomio \(p(\lambda)=\det(A-\lambda I)\) si pone \(\lambda=0\) e si ottiene \(\det A\) da una parte e il prodotto degli autovalori dall'altra.
+Una conseguenza immediata: \(A\) è invertibile se e solo se nessun autovalore è \(0\).</p>
 <div class="qq" data-id="q11-det-zero"><div class="d">Sapendo che \(\det A=\prod\lambda_i\), come si legge dagli autovalori se \(A\) è invertibile?</div>
 <div class="r">\(A\) è invertibile \(\iff\det A\neq0\iff\) nessun autovalore è \(0\). Concorda con \(\lambda=0\) autovalore \(\iff\ker A\neq\{\vv0\}\).</div></div>
-
-<div class="note"><b>Uso pratico.</b> Il teorema serve a <i>controllare</i> gli autovalori calcolati. Per \(A={{diagonalizzazione.c_A2}}\): \(\tr A=7\), \(\det A=12\), quindi \(p(\lambda)=\lambda^2-7\lambda+12=(\lambda-3)(\lambda-4)\) e gli autovalori sono \(3\) e \(4\) (somma \(7\), prodotto \(12\)).</div>
+<p>Uso pratico: il teorema serve a <i>controllare</i> gli autovalori calcolati. Per \(A={{diagonalizzazione.c_A2}}\): \(\tr A=7\), \(\det A=12\), quindi \(p(\lambda)=\lambda^2-7\lambda+12=(\lambda-3)(\lambda-4)\)
+e gli autovalori sono \(3\) e \(4\) (somma \(7\), prodotto \(12\)).</p>
 
 <h2>Il polinomio caratteristico non cambia per similitudine</h2>
+<p>Un'ultima domanda, che spiega perché ha senso parlare degli autovalori di una mappa e non solo di una matrice: se cambio base, la matrice cambia (\(B=S^{-1}AS\), si dice che \(A\) e \(B\) sono <i>simili</i>),
+ma gli autovalori cambiano? La risposta è no, e il motivo è che il polinomio caratteristico resta lo stesso.</p>
 <div class="thm" id="t-invarianza-pc" data-tipo="teo" data-star data-req="d-simili t-binet d-pol-caratteristico"><span class="nome">Teorema 2 (invarianza del polinomio caratteristico sotto similitudine)</span>
 <div class="enunciato">Siano \(A\) e \(B\) due matrici quadrate simili. Allora i loro polinomi caratteristici \(p_A(\lambda):=\det(A-\lambda I)\) e \(p_B(\lambda):=\det(B-\lambda I)\) coincidono.</div>
 <p class="dim-titolo">Dimostrazione</p>
@@ -188,20 +210,31 @@ Per \(n=2\): \(p(\lambda)=\lambda^2-\tr(A)\lambda+\det(A)\).</div>
 <span class="why">Ancora Binet (il corollario \(\det(S^{-1})=1/\det S\)); i determinanti sono numeri e commutano.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="In generale S⁻¹XS≠X: non si semplificano le matrici, solo i determinanti. Si usa Binet, che vale per il prodotto, non per la matrice.">\(S^{-1}(A-\lambda I)S=A-\lambda I\), perché \(S^{-1}\) e \(S\) si semplificano.</li></ul></div>
-
+<p>Il trucco della dimostrazione è scrivere \(B-\lambda I=S^{-1}(A-\lambda I)S\) e usare il teorema di Binet: i due fattori \(\det S^{-1}\) e \(\det S\) si elidono.
+Attenzione a non "semplificare" \(S^{-1}\) e \(S\) direttamente: in generale \(S^{-1}XS\ne X\); si semplificano solo i determinanti.</p>
 <div class="qq" data-id="q11-simili-numeri"><div class="d">\(A={{diagonalizzazione.c_Aa}}\), \(S={{diagonalizzazione.c_Sa}}\), \(B=S^{-1}AS={{diagonalizzazione.c_Ba}}\). Verifica che hanno lo stesso polinomio caratteristico.</div>
 <div class="r">\(p_A(\lambda)=\lambda^2-5\lambda-2\): \(\tr A=5\), \(\det A=-2\). Per \(B\): \(\tr B=-2+7=5\), \(\det B=-14+12=-2\). Stessa traccia, stesso determinante, stesso \(p\).</div></div>
-
-<div class="note"><b>Osservazione A.</b> Matrici simili hanno gli stessi autovalori, con le stesse molteplicità algebriche (e quindi stessa traccia e stesso determinante). Inoltre, se \(B=S^{-1}AS\) e \(\vv v\) è un autovettore di
-\(B\) relativo a \(\lambda\), allora \(A(S\vv v)=SB\vv v=S(\lambda\vv v)=\lambda S\vv v\): \(\vv u:=S\vv v\) è un autovettore di \(A\) relativo a \(\lambda\).<br>
-<b>Osservazione B.</b> Se \(L:V\to V\) è un endomorfismo con \(\dim V&lt;\infty\), le matrici rappresentative di \(L\) rispetto a basi diverse sono simili (tappa 6). Quindi \(p_A\) non dipende dalla base: si chiama
-<i>polinomio caratteristico di \(L\)</i>.<br>
-<b>Osservazione C.</b> Il viceversa del Teorema 2 <u>non</u> è vero: \(p_A=p_B\) non implica che \(A\) e \(B\) siano simili. Controesempio: \(I={{diagonalizzazione.c_I2}}\) e \(J={{diagonalizzazione.c_J}}\) hanno entrambe \(p(\lambda)=(1-\lambda)^2\), ma \(S^{-1}IS=I\neq J\)
-per ogni \(S\) invertibile (e infatti \(I\) è diagonalizzabile, \(J\) no: \(\rk(J-I)=1\), \(m_g(1)=1&lt;2\)).</div>
-
+<p>Tre osservazioni.</p>
+<ol>
+<li>Matrici simili hanno gli stessi autovalori, con le stesse molteplicità algebriche (e quindi stessa traccia e stesso determinante). Inoltre, se \(B=S^{-1}AS\) e \(\vv v\) è un autovettore di
+\(B\) relativo a \(\lambda\), allora \(A(S\vv v)=SB\vv v=S(\lambda\vv v)=\lambda S\vv v\): \(\vv u:=S\vv v\) è un autovettore di \(A\) relativo a \(\lambda\).</li>
+<li>Se \(L:V\to V\) è un endomorfismo con \(\dim V&lt;\infty\), le matrici rappresentative di \(L\) rispetto a basi diverse sono simili (tappa 6). Quindi \(p_A\) non dipende dalla base: si chiama
+<i>polinomio caratteristico di \(L\)</i>.</li>
+<li>Il viceversa del teorema <u>non</u> è vero: \(p_A=p_B\) non implica che \(A\) e \(B\) siano simili. Controesempio: \(I={{diagonalizzazione.c_I2}}\) e \(J={{diagonalizzazione.c_J}}\) hanno entrambe \(p(\lambda)=(1-\lambda)^2\), ma \(S^{-1}IS=I\ne J\)
+per ogni \(S\) invertibile (e infatti \(I\) è diagonalizzabile, \(J\) no: \(\rk(J-I)=1\), \(m_g(1)=1&lt;2\)).</li>
+</ol>
 <div class="qq" data-id="q11-viceversa-simili"><div class="d">Due matrici hanno lo stesso polinomio caratteristico. Puoi concludere che sono simili? E se hanno anche lo stesso rango?</div>
 <div class="r">No (Osservazione C). Anche con lo stesso rango non basta in generale; per matrici diagonalizzabili con lo stesso \(p\) invece sì: sono entrambe simili a una stessa \(D\).</div></div>
 
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li>\(A\) è diagonalizzabile se e solo se ha una base di autovettori; su \(\C\) questo accade se e solo se ogni autovalore è <b>regolare</b> (\(m_g=m_a\)). Su \(\R\) servono anche autovalori reali.</li>
+<li>Autovettori di autovalori distinti non interferiscono (lemma): unendo le basi degli autospazi si ottengono vettori indipendenti.</li>
+<li>Se \(A\) di ordine \(n\) ha \(n\) autovalori distinti è diagonalizzabile; il viceversa è falso (la matrice identità).</li>
+<li>Per diagonalizzare: autovalori, \(m_a\) e \(m_g\), base di ogni \(\ker(A-\lambda I)\); \(S\) ha gli autovettori per colonne, \(D\) gli autovalori in diagonale, e si controlla \(AS=SD\). La scelta non è unica.</li>
+<li>Se \(A=SDS^{-1}\) allora \(A^k=SD^kS^{-1}\), con \(D^k\) che eleva alla \(k\) gli elementi diagonali.</li>
+<li>\(\det A\) è il prodotto e \(\tr A\) la somma degli autovalori (con molteplicità); matrici simili hanno lo stesso polinomio caratteristico, ma il viceversa è falso.</li>
+</ul>
 </section>
 
 <section data-tappa="vedere">
