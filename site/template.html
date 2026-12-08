@@ -21,19 +21,32 @@
 
 <main id="app">
   <section id="v-home" class="view" hidden>
-    <h1>Geometria e Algebra Lineare</h1>
-    <p class="lead">Percorso di studio per l'esame (Politecnico di Milano, sezione del prof. P. Gumenyuk).
-      Ogni tappa usa solo ciò che è stato spiegato nelle precedenti.</p>
-    <p><a class="btn" id="continua" href="#">Continua da qui</a></p>
-    <ol class="percorso" id="percorso"></ol>
+    <div class="oggi">
+      <p class="sopra">Cosa fare oggi</p>
+      <h1 id="oggi-titolo"></h1>
+      <p id="oggi-testo" class="lead"></p>
+      <a class="btn grande" id="continua" href="#">Inizia</a>
+    </div>
+
+    <div class="cruscotto">
+      <div class="stat"><div class="anello" id="anello"><span id="perc">0%</span></div><span>percorso completato</span></div>
+      <a class="stat" href="#schede"><b id="home-schede">0</b><span>schede da ripassare oggi</span></a>
+      <a class="stat" href="#dimostrazioni"><b id="home-dim">0/0</b><span>dimostrazioni scritte da solo</span></a>
+      <div class="stat"><b id="giorni">–</b><span>giorni all'esame<br><input type="date" id="data-esame" aria-label="data dell'esame"></span></div>
+    </div>
+
+    <h2>Il percorso</h2>
+    <p class="piccolo">Ogni tappa usa solo ciò che è stato spiegato nelle precedenti.
+      <span class="leg fatta">fatta</span> <span class="leg qui">consigliata ora</span> <span class="leg">da fare</span></p>
+    <ol class="mappa" id="percorso"></ol>
+
+    <h2>Allenamento</h2>
     <div class="riquadri">
-      <a href="#schede" class="box"><b>Schede</b><span id="home-schede"></span></a>
-      <a href="#dimostrazioni" class="box"><b>Dimostrazioni</b><span id="home-dim"></span></a>
       <a href="#palestra" class="box"><b>Palestra</b><span>esercizi e crocette di tutte le tappe</span></a>
       <a href="#misto" class="box"><b>Ripasso misto</b><span>8 problemi da tappe diverse, prima gli sbagliati</span></a>
       <a href="#esame" class="box"><b>Esame</b><span>formato, simulazioni a tempo, errata</span></a>
     </div>
-    <p class="piccolo">I progressi restano in questo browser (localStorage).
+    <p class="piccolo">Corso del prof. P. Gumenyuk, Politecnico di Milano. I progressi restano in questo browser.
       <button class="link" id="azzera">Azzera i progressi</button></p>
   </section>
 
