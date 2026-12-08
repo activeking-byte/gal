@@ -1,58 +1,63 @@
 <!--meta {"id": "prodotto-scalare", "n": 12, "t": "Prodotti scalari, spazi euclidei, basi ortogonali", "fonte": "Lezione 11bis · ALG cap. 7 §§2-3 pp. 348-362, §4 pp. 363-367", "req": ["diagonalizzazione"]}-->
 <section data-tappa="capire">
+<p class="apertura">Finora, con i vettori, si sapeva fare una cosa sola: sommarli e moltiplicarli per numeri. Mancano concetti che nella geometria di tutti i giorni sembrano ovvi:
+quanto è lungo un vettore, quanto sono distanti due punti, quando due direzioni sono perpendicolari, quale angolo formano. Questa tappa costruisce tutto questo partendo da una sola operazione,
+il <b>prodotto scalare</b>, che prende due vettori e restituisce un numero. Con un'unica idea si ottengono lunghezze, distanze, angoli e ortogonalità, e funziona in ogni spazio vettoriale reale,
+non solo nel piano: anche tra polinomi e funzioni. Alla fine vedremo che una base di vettori a due a due ortogonali rende banale il calcolo delle coordinate.</p>
+
 <h2>Forme bilineari e prodotti scalari</h2>
+<p>Partiamo da ciò che già conosci. In \(\R^n\) il prodotto scalare standard di \(\vv x\) e \(\vv y\) è \(\sum_i x_iy_i=\vv x^T\vv y\): per esempio \((1,2)\cdot(3,4)=1\cdot3+2\cdot4=11\).
+Sono due vettori in ingresso e un numero in uscita, e la cosa che rende utile l'operazione è che è lineare in ciascuno dei due ingressi quando si tiene fermo l'altro:
+\(\langle\vv x+\vv x',\vv y\rangle=\langle\vv x,\vv y\rangle+\langle\vv x',\vv y\rangle\) e \(\langle\alpha\vv x,\vv y\rangle=\alpha\langle\vv x,\vv y\rangle\), e lo stesso a destra.
+Per dare un nome a questo comportamento, serve prima l'ambiente in cui vivono le coppie di vettori.</p>
 <div class="def" id="d-prodotto-cartesiano"><span class="nome">Prodotto cartesiano</span>
 Dati due insiemi \(X\) e \(Y\), il <i>prodotto cartesiano</i> è l'insieme delle coppie ordinate \(X\times Y:=\{(x,y): x\in X,\ y\in Y\}\).
 Per esempio \(\R\times\R=\R^2\) e \([0,1]\times[0,2]\) è il rettangolo \(\{(x,y):0\le x\le1,\ 0\le y\le2\}\).</div>
-
+<p>Una <i>forma bilineare</i> è proprio una mappa che prende una coppia \((\vv u,\vv v)\in V\times V\) e dà un numero, lineare in ciascun argomento. Poi si aggiungono due proprietà ragionevoli
+che il prodotto scalare standard ha: la <i>simmetria</i> (l'ordine non conta) e la <i>definita positività</i> (\(\mathcal L(\vv v,\vv v)\) fa da "lunghezza al quadrato": non è mai negativa e vale zero solo per \(\vv v=\vv0\)).</p>
 <div class="def" id="d-forma-bilineare" data-req="d-prodotto-cartesiano d-spazio-vettoriale d-lineare"><span class="nome">Forma bilineare, simmetrica, definita positiva</span>
 Sia \(V\) uno spazio vettoriale su \(\R\). Una <i>forma bilineare</i> in \(V\) è una mappa \(\mathcal L:V\times V\to\R\) tale che, per ogni \(\vv v_0\in V\), le due mappe
 \(\vv v\mapsto\mathcal L(\vv v,\vv v_0)\) e \(\vv v\mapsto\mathcal L(\vv v_0,\vv v)\) da \(V\) in \(\R\) sono lineari: \(\mathcal L\) è lineare in ciascuno dei due argomenti.
 È <i>simmetrica</i> se \(\mathcal L(\vv u,\vv v)=\mathcal L(\vv v,\vv u)\) per ogni \(\vv u,\vv v\in V\).
 È <i>definita positiva</i> se \(\mathcal L(\vv v,\vv v)\ge0\) per ogni \(\vv v\in V\), con \(\mathcal L(\vv v,\vv v)=0\) solo per \(\vv v=\vv0\).</div>
-
-<div class="note">Per la linearità, \(\mathcal L(\vv0,\vv v)=\mathcal L(\vv v,\vv0)=0\) per ogni \(\vv v\), in particolare \(\mathcal L(\vv0,\vv0)=0\).
-Esempio: \(\mathcal L(\vv x,\vv y):=\det[\vv x\,|\,\vv y]=x_1y_2-x_2y_1\) su \(\R^2\) è bilineare, perché il determinante è lineare in ogni colonna.
-Non è simmetrica: \(\det[\vv y\,|\,\vv x]=-\det[\vv x\,|\,\vv y]\).</div>
-
+<p>Per la linearità, \(\mathcal L(\vv0,\vv v)=\mathcal L(\vv v,\vv0)=0\) per ogni \(\vv v\), in particolare \(\mathcal L(\vv0,\vv0)=0\).
+Esempio: \(\mathcal L(\vv x,\vv y):=\det[\vv x\,|\,\vv y]=x_1y_2-x_2y_1\) su \(\R^2\) è bilineare, perché il determinante è lineare in ogni colonna. Non è però simmetrica:
+\(\det[\vv y\,|\,\vv x]=-\det[\vv x\,|\,\vv y]\). Quindi non ogni forma bilineare serve a misurare.</p>
+<p>Chiamiamo prodotto scalare una forma bilineare che ha tutte e tre le qualità: bilinearità, simmetria e definita positività.</p>
 <div class="def" id="d-prodotto-scalare" data-req="d-forma-bilineare"><span class="nome">Prodotto scalare</span>
 Sia \(V\) uno spazio vettoriale su \(\R\) (non necessariamente \(\R^n\)). Un <i>prodotto scalare</i> (o <i>prodotto interno</i>) in \(V\) è una forma
 bilineare \(\langle\cdot,\cdot\rangle:V\times V\to\R\) che soddisfa: (i) simmetria, \(\langle\vv u,\vv v\rangle=\langle\vv v,\vv u\rangle\);
 (ii) definita positività, \(\langle\vv v,\vv v\rangle\ge0\), e \(\langle\vv v,\vv v\rangle=0\) solo se \(\vv v=\vv0\).
 Il <i>prodotto scalare standard</i> di \(\R^n\) è \(\langle\vv x,\vv y\rangle:=\sum_{i=1}^nx_iy_i=\vv x^T\vv y\) (tappa 8).</div>
-
-<div class="note"><b>Cinque forme bilineari su \(\R^2\)</b>, scritte come \(\mathcal L(\vv x,\vv y)=\vv x^TG\vv y\):
+<p>Vediamo il test in azione. Ogni forma bilineare su \(\R^2\) si scrive \(\mathcal L(\vv x,\vv y)=\vv x^TG\vv y\) con una matrice \(G\). Cinque casi:</p>
 <ul>
 <li>\(G={{prodotto_scalare.c_G1}}\), cioè \(\det[\vv x|\vv y]\): <b>no</b>, non è simmetrica.</li>
 <li>\(G={{prodotto_scalare.c_G2}}\), il prodotto standard: <b>sì</b>.</li>
 <li>\(G={{prodotto_scalare.c_G3}}\), cioè \(x_1y_1+x_2y_2+\tfrac12(x_1y_2+x_2y_1)\): <b>sì</b>. È simmetrica e \(\mathcal L(\vv x,\vv x)={{prodotto_scalare.c_f3sq}}\gt 0\) per \(\vv x\neq\vv0\).</li>
 <li>\(G={{prodotto_scalare.c_G4}}\), cioè \(x_1y_1+x_2y_2+3(x_1y_2+x_2y_1)\): <b>no</b>, è simmetrica ma non definita positiva: \(\mathcal L((1,1),(1,1))={{prodotto_scalare.c_f4a}}\), \(\mathcal L((1,-1),(1,-1))={{prodotto_scalare.c_f4b}}\lt0\).</li>
 <li>\(G={{prodotto_scalare.c_G5}}\), cioè \(x_1y_1+x_2y_2+(x_1y_2+x_2y_1)=(x_1+x_2)^2\) sulla diagonale: <b>no</b>. È \(\ge0\) ma \(\mathcal L((1,-1),(1,-1))={{prodotto_scalare.c_f5}}\) con \((1,-1)\neq\vv0\): semidefinita, non definita.</li>
-</ul></div>
-
+</ul>
 <div class="qq" data-id="q12-simmetria"><div class="d">La forma \(\mathcal L(\vv x,\vv y)=\det[\vv x|\vv y]\) soddisfa \(\mathcal L(\vv x,\vv x)=0\) per ogni \(\vv x\). È un prodotto scalare?</div>
 <div class="r">No, per due motivi indipendenti: non è simmetrica (cambia segno scambiando gli argomenti) e non è definita positiva (\(\mathcal L(\vv x,\vv x)=0\) anche per \(\vv x\neq\vv0\)). Basta un solo motivo per escluderla.</div></div>
-
 <div class="qq" data-id="q12-semidef"><div class="d">Perché la forma con \(G={{prodotto_scalare.c_G5}}\) non è un prodotto scalare, se \(\mathcal L(\vv x,\vv x)\ge0\) sempre?</div>
 <div class="r">La definita positività chiede \(\mathcal L(\vv v,\vv v)=0\) <i>solo</i> per \(\vv v=\vv0\). Qui \(\mathcal L((1,-1),(1,-1))={{prodotto_scalare.c_f5}}\): un vettore non nullo ha "lunghezza" zero. Una forma così si dice semidefinita.</div></div>
-
-<div class="pq"><b>PERCHÉ chiedere la definita positività?</b> Perché \(\langle\vv v,\vv v\rangle\) deve poter fare da lunghezza al quadrato: non negativa, e nulla solo per il vettore nullo.
-Senza questa condizione la norma definita sotto non distinguerebbe i vettori non nulli dal vettore nullo (o non esisterebbe la radice).</div>
-
+<p>Perché chiedere la definita positività? Perché \(\langle\vv v,\vv v\rangle\) deve poter fare da lunghezza al quadrato: non negativa, e nulla solo per il vettore nullo.
+Senza questa condizione la norma definita più avanti non distinguerebbe i vettori non nulli dal vettore nullo (o non esisterebbe la radice).</p>
+<p>Uno spazio vettoriale con un prodotto scalare ha un nome, perché è l'ambiente in cui si può fare geometria.</p>
 <div class="def" id="d-spazio-euclideo" data-req="d-prodotto-scalare d-sottospazio"><span class="nome">Spazio euclideo</span>
 Uno <i>spazio euclideo</i> è uno spazio vettoriale \(V\) su \(\R\) dotato di un prodotto scalare: una coppia \((V,\langle\cdot,\cdot\rangle)\). Quando il prodotto è chiaro dal contesto si scrive solo \(V\).
 Ogni sottospazio di uno spazio euclideo, con il prodotto scalare ereditato, è a sua volta euclideo.</div>
-
-<div class="note"><b>Esempi.</b> \(\R^n\) con il prodotto standard. Lo spazio \(L^2[a,b]\) delle funzioni \(f:[a,b]\to\R\) a quadrato integrabile, con
+<p>Esempi. \(\R^n\) con il prodotto standard. Lo spazio \(L^2[a,b]\) delle funzioni \(f:[a,b]\to\R\) a quadrato integrabile, con
 \(\langle f,g\rangle:=\int_a^bf(x)g(x)\,dx\), è euclideo di dimensione infinita. Il sottospazio \(P_n\) dei polinomi di grado \(\le n\), con lo stesso integrale,
 è uno spazio euclideo: per esempio, su \([0,1]\), \(\langle x,x^2\rangle={{prodotto_scalare.c_pq}}\) e \(\langle x,x\rangle={{prodotto_scalare.c_pp}}\). Valori diversi di \(a\) e \(b\) danno prodotti scalari diversi su \(P_n\).
-Il caso \(\K=\C\) porta agli spazi hermitiani, che non trattiamo.</div>
-
+Il caso \(\K=\C\) porta agli spazi hermitiani, che non trattiamo.</p>
 <div class="qq" data-id="q12-integrale"><div class="d">Perché \(\langle p,q\rangle=\int_a^bp\,q\,dx\) su \(P_n\) è definita positiva?</div>
 <div class="r">\(\langle p,p\rangle=\int_a^bp(x)^2dx\ge0\) perché \(p^2\ge0\). Se vale \(0\), la funzione continua \(p^2\ge0\) ha integrale nullo, quindi \(p\equiv0\), cioè \(p=\vv0\) in \(P_n\).
 Bilinearità e simmetria vengono dalla linearità dell'integrale e dalla commutatività del prodotto di numeri.</div></div>
 
 <h2>Norma, distanza, ortogonalità</h2>
+<p>Con un prodotto scalare si può definire la lunghezza. In \(\R^2\), per \(\vv v=(3,4)\) si ha \(\langle\vv v,\vv v\rangle=9+16=25\) e la lunghezza è \(5\) (Pitagora): è la radice del prodotto di \(\vv v\) con sé stesso.
+Si prende questa formula come definizione ovunque.</p>
 <div class="def" id="d-norma" data-req="d-spazio-euclideo"><span class="nome">Norma e distanza</span>
 In uno spazio euclideo \(V\), la <i>norma</i> di \(\vv v\) è \(\|\vv v\|:=\sqrt{\langle\vv v,\vv v\rangle}\) (la lunghezza di \(\vv v\)); un <i>versore</i> è un vettore con \(\|\vv v\|=1\).
 La <i>distanza</i> tra \(\vv u\) e \(\vv v\) è \(\operatorname{dist}(\vv u,\vv v):=\|\vv v-\vv u\|\).
@@ -60,17 +65,20 @@ Valgono, per ogni \(\vv u,\vv v\in V\) e \(\alpha\in\R\):
 <ul><li><i>definita positività</i>: \(\|\vv v\|\ge0\), e \(\|\vv v\|=0\) se e solo se \(\vv v=\vv0\);</li>
 <li><i>omogeneità</i>: \(\|\alpha\vv v\|=\sqrt{\langle\alpha\vv v,\alpha\vv v\rangle}=\sqrt{\alpha^2\langle\vv v,\vv v\rangle}=|\alpha|\,\|\vv v\|\); in particolare \(\|-\vv v\|=\|\vv v\|\);</li>
 <li><i>disuguaglianza triangolare</i>: \(\|\vv u+\vv v\|\le\|\vv u\|+\|\vv v\|\) (dimostrata sotto).</li></ul></div>
-
+<p>Si legge così: \(\|\vv v\|\) (la norma di \(\vv v\)) è la lunghezza, e la distanza tra due punti è la lunghezza del vettore che li congiunge. Le tre proprietà elencate sono quelle che ci si aspetta da una lunghezza:
+non negativa e nulla solo per \(\vv0\); raddoppiando un vettore si raddoppia la lunghezza (e cambiando verso non cambia); la strada più breve tra due punti è la retta (disuguaglianza triangolare, dimostrata più avanti).</p>
 <div class="qq" data-id="q12-dist"><div class="d">In \(\R^2\) con il prodotto standard, qual è la distanza tra \(\vv a={{prodotto_scalare.c_da}}\) e \(\vv b={{prodotto_scalare.c_db}}\)?</div>
 <div class="r">\(\vv b-\vv a={{prodotto_scalare.c_dd}}\), \(\|\vv b-\vv a\|=\sqrt{3^2+4^2}=5\): è la distanza euclidea usuale tra i due punti.</div></div>
-
+<p>Una seconda idea geometrica: la perpendicolarità. Nel piano, \((1,2)\cdot(2,-1)=2-2=0\) e infatti i due vettori sono perpendicolari. Si prende "prodotto scalare nullo" come definizione in ogni spazio euclideo.</p>
 <div class="def" id="d-ortogonali" data-req="d-prodotto-scalare"><span class="nome">Vettori ortogonali</span>
 In uno spazio euclideo, \(\vv v\) è <i>ortogonale</i> a \(\vv u\), e si scrive \(\vv v\perp\vv u\), se \(\langle\vv v,\vv u\rangle=0\).
 Il vettore nullo è ortogonale a ogni vettore.</div>
-
+<p>Il vettore nullo è ortogonale a tutti. Vale anche un fatto che riassume il ruolo della definita positività.</p>
 <div class="qq" data-id="q12-nullo"><div class="d">Se \(\vv v\perp\vv v\), che cosa si può dire di \(\vv v\)?</div>
 <div class="r">\(\langle\vv v,\vv v\rangle=0\), quindi \(\vv v=\vv0\) per la definita positività. Questo non vale per un prodotto solo semidefinito: è un'altra ragione per cui serve la definita positività.</div></div>
-
+<p>Ora un teorema che collega norma e ortogonalità, e che è il cuore di tutto ciò che segue. Parte da una domanda: quanto è lunga la somma di due vettori? Non è \(\|\vv u\|+\|\vv v\|\), a meno che i due siano allineati.
+Quello che si calcola esattamente è il quadrato: si sviluppa \(\langle\vv u+\vv v,\vv u+\vv v\rangle\) come un quadrato di binomio, e compare un termine misto \(2\langle\vv u,\vv v\rangle\).
+Se i vettori sono ortogonali quel termine sparisce e resta Pitagora.</p>
 <div class="thm" id="t-pitagora-carnot" data-tipo="teo" data-star data-req="d-norma d-ortogonali"><span class="nome">Teorema 1 (di Pitagora e di Carnot)</span>
 <div class="enunciato">Sia \(V\) uno spazio euclideo e siano \(\vv u,\vv v\in V\). Allora
 (i) \(\|\vv u+\vv v\|^2=\|\vv u\|^2+\|\vv v\|^2+2\langle\vv u,\vv v\rangle\) (Carnot);
@@ -91,15 +99,19 @@ Il vettore nullo è ortogonale a ogni vettore.</div>
 <span class="why">Il teorema di Carnot vale per ogni coppia, quindi in particolare per \(\vv u,\vv v\) ortogonali.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Il termine misto 2⟨u,v⟩ sparisce solo se u e v sono ortogonali; in generale non si può cancellare.">\(\|\vv u+\vv v\|^2=\|\vv u\|^2+\|\vv v\|^2\) per ogni \(\vv u,\vv v\), perché la norma è "additiva sui quadrati".</li></ul></div>
-
+<p>Il punto (ii) generalizza il teorema di Pitagora classico \(c^2=a^2+b^2\) dei triangoli rettangoli; il punto (i) generalizza il teorema del coseno
+\(c^2=a^2+b^2-2ab\cos\alpha\) (per vettori del piano il prodotto scalare è \(\|\vv u\|\|\vv v\|\cos\alpha\)).</p>
 <div class="qq" data-id="q12-carnot"><div class="d">In \(\R^2\), \(\vv u={{prodotto_scalare.c_cu}}\), \(\vv v={{prodotto_scalare.c_cv}}\). Verifica Carnot. Per \(\vv u={{prodotto_scalare.c_pu}}\), \(\vv v={{prodotto_scalare.c_pv}}\) in \(\R^3\) verifica Pitagora.</div>
 <div class="r">\(\vv u+\vv v={{prodotto_scalare.c_cs}}\): \(\|\vv u+\vv v\|^2=10\) e \(\|\vv u\|^2+\|\vv v\|^2+2\langle\vv u,\vv v\rangle=2+4+2\cdot2=10\).
 Per la seconda coppia \(\langle\vv u,\vv v\rangle=2-2+0=0\), \(\vv u+\vv v={{prodotto_scalare.c_ps}}\): \(\|\vv u+\vv v\|^2=19=5+14\).</div></div>
 
-<div class="note">Il punto (ii) generalizza il teorema di Pitagora classico \(c^2=a^2+b^2\) dei triangoli rettangoli; il punto (i) generalizza il teorema del coseno
-\(c^2=a^2+b^2-2ab\cos\alpha\) (per vettori del piano il prodotto scalare è \(\|\vv u\|\|\vv v\|\cos\alpha\)).</div>
-
 <h2>Proiezione ortogonale su una retta</h2>
+<p>Passiamo a un problema pratico: dato \(\vv v\) e una retta \(\span\{\vv w\}\), qual è il punto della retta più vicino a \(\vv v\)? È l'ombra di \(\vv v\) sulla retta, quando la luce arriva perpendicolare alla retta.
+Un esempio a numeri: \(\vv v=(3,1)\), \(\vv w=(1,1)\). Cerchiamo \(t\) che renda minima la distanza tra \(\vv v\) e \(t\vv w\). Si ha \(\langle\vv v,\vv w\rangle=4\), \(\|\vv w\|^2=2\), \(t_0=4/2=2\), quindi il punto più vicino
+è \(\vv v_0=(2,2)\). Il resto è \(\vv v-\vv v_0=(1,-1)\), che ha prodotto scalare \(1-1=0\) con \(\vv w\): è perpendicolare alla retta, come ci si aspetta.</p>
+<p>Nella figura trascina \(\vv v\) e \(\vv w\): la componente di \(\vv v\) lungo \(\vv w\) (la proiezione) e quella che resta (la componente ortogonale) formano sempre un angolo retto.
+Quando \(\vv v\) è perpendicolare a \(\vv w\), la proiezione si riduce a zero.</p>
+<div class="viz" data-viz="proiezione"><p class="cap">Trascina \(\vv v\) e \(\vv w\).</p></div>
 <div class="thm" id="t-proiezione-retta" data-tipo="teo" data-req="t-pitagora-carnot d-norma"><span class="nome">Proiezione ortogonale su una retta</span>
 <div class="enunciato">Sia \(V\) uno spazio euclideo, \(W=\span\{\vv w\}\) con \(\vv w\neq\vv0\), e \(\vv v\in V\). Tra i vettori di \(W\), quello più vicino a \(\vv v\), cioè che rende minima \(\|\vv v-\vv v_0\|\), è
 \[\vv v_0=t_0\vv w,\qquad t_0=\frac{\langle\vv v,\vv w\rangle}{\|\vv w\|^2}.\]
@@ -116,15 +128,17 @@ Per la seconda coppia \(\langle\vv u,\vv v\rangle=2-2+0=0\), \(\vv u+\vv v={{pro
 <span class="why">Linearità nel primo argomento, \(\vv v_0=t_0\vv w\) e \(\langle\vv w,\vv w\rangle=\|\vv w\|^2\). Quindi \(\vv v-\vv v_0\perp\vv w\).</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Il vertice di at^2 + bt + c è in -b/(2a): qui a = ||w||^2, quindi bisogna dividere per ||w||^2; senza la divisione è sbagliato se w non è un versore.">Il minimo si ha per \(t_0=\langle\vv v,\vv w\rangle\).</li></ul></div>
-
+<p>Si legge così: \(t_0\) dice "quanti \(\vv w\)" servono per arrivare all'ombra di \(\vv v\), ed è il rapporto tra \(\langle\vv v,\vv w\rangle\) e \(\|\vv w\|^2\). La divisione per \(\|\vv w\|^2\) ha un senso preciso:
+se \(\vv w\) fosse più lungo, servirebbero meno copie di \(\vv w\) per fare la stessa ombra.</p>
 <div class="qq" data-id="q12-proiezione"><div class="d">In \(\R^2\), proietta \(\vv v={{prodotto_scalare.c_prv}}\) sulla retta \(\span\{\vv w\}\), \(\vv w={{prodotto_scalare.c_prw}}\).</div>
 <div class="r">\(\langle\vv v,\vv w\rangle={{prodotto_scalare.c_pr_ip}}\), \(\|\vv w\|^2={{prodotto_scalare.c_pr_nw}}\), \(t_0={{prodotto_scalare.c_prt}}\), \(\vv v_0={{prodotto_scalare.c_prv0}}\). Controllo: \(\vv v-\vv v_0={{prodotto_scalare.c_prr}}\) e \(\langle\vv v-\vv v_0,\vv w\rangle=0\).
 Come polinomio in \(t\): \(\|\vv v-t\vv w\|^2={{prodotto_scalare.c_prpoly}}\), minimo in \(t={{prodotto_scalare.c_prt}}\).</div></div>
-
-<div class="pq"><b>PERCHÉ la proiezione è ortogonale?</b> Il punto di \(W\) più vicino a \(\vv v\) è il piede della "perpendicolare": se \(\vv v-\vv v_0\) non fosse ortogonale a \(\vv w\), si potrebbe
-spostare \(\vv v_0\) lungo \(W\) e avvicinarsi ancora. Il teorema 1 (ii) con \(\vv v=\vv v_0+(\vv v-\vv v_0)\) darà la disuguaglianza di Cauchy-Schwarz.</div>
+<p>Perché la proiezione è ortogonale? Il punto di \(W\) più vicino a \(\vv v\) è il piede della perpendicolare: se \(\vv v-\vv v_0\) non fosse ortogonale a \(\vv w\), si potrebbe
+spostare \(\vv v_0\) lungo \(W\) e avvicinarsi ancora. Applicando Pitagora a \(\vv v=\vv v_0+(\vv v-\vv v_0)\) si otterrà la disuguaglianza di Cauchy-Schwarz.</p>
 
 <h2>Cauchy-Schwarz, angolo, disuguaglianza triangolare</h2>
+<p>Quanto può valere il prodotto scalare di due vettori? Nel piano \(\langle\vv v,\vv w\rangle=\|\vv v\|\|\vv w\|\cos\alpha\), e il coseno sta tra \(-1\) e \(1\): quindi non può superare in valore assoluto \(\|\vv v\|\|\vv w\|\).
+Questo si dimostra in generale, senza usare il coseno, dalla proiezione: la parte di \(\vv v\) lungo \(\vv w\) non può essere più lunga di \(\vv v\) stesso.</p>
 <div class="thm" id="t-cauchy-schwarz" data-tipo="teo" data-req="t-proiezione-retta"><span class="nome">Teorema 2 (disuguaglianza di Cauchy-Schwarz-Bunyakovskii)</span>
 <div class="enunciato">Per ogni \(\vv v,\vv w\) in uno spazio euclideo vale \(|\langle\vv v,\vv w\rangle|\le\|\vv v\|\,\|\vv w\|\). L'uguaglianza vale se e solo se \(\vv v\) e \(\vv w\) sono linearmente dipendenti.</div>
 <p class="dim-titolo">Dimostrazione</p>
@@ -145,18 +159,18 @@ spostare \(\vv v_0\) lungo \(W\) e avvicinarsi ancora. Il teorema 1 (ii) con \(\
 <span class="why">\(\vv w\neq\vv0\): \(\vv v\) sta in \(\span\{\vv w\}\) se e solo se \(\vv v,\vv w\) sono dipendenti.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="La proiezione v0 ha norma |<v,w>|/||w||, non |<v,w>|: manca la divisione per ||w||, e così la disuguaglianza finale non è quella cercata.">Da \(\|\vv v\|\ge\|\vv v_0\|=|\langle\vv v,\vv w\rangle|\) segue \(|\langle\vv v,\vv w\rangle|\le\|\vv v\|\) e basta.</li></ul></div>
-
+<p>È una disuguaglianza molto usata: per esempio, in \(\R^2\), \((1\cdot3+2\cdot4)^2=121\le(1+4)(9+16)=125\). L'uguaglianza si avrebbe solo per vettori proporzionali.</p>
 <div class="qq" data-id="q12-cs-esempio"><div class="d">Su \([0,1]\), con \(\langle f,g\rangle=\int_0^1fg\), verifica Cauchy-Schwarz per \(f=x\), \(g=x^2\). Si ha uguaglianza?</div>
 <div class="r">\(\langle f,g\rangle^2=({{prodotto_scalare.c_pq}})^2={{prodotto_scalare.c_cs_l}}\) e \(\|f\|^2\|g\|^2={{prodotto_scalare.c_pp}}\cdot{{prodotto_scalare.c_qq}}={{prodotto_scalare.c_cs_r}}\): \({{prodotto_scalare.c_cs_cmp}}\), disuguaglianza stretta. Infatti \(x\) e \(x^2\) sono indipendenti.</div></div>
-
+<p>Una conseguenza importante: il rapporto \(\langle\vv v,\vv w\rangle/(\|\vv v\|\|\vv w\|)\) sta sempre in \([-1,1]\), quindi si può farne l'arcocoseno e definire l'angolo anche in spazi dove non si disegna nulla,
+come quello dei polinomi.</p>
 <div class="def" id="d-angolo" data-req="t-cauchy-schwarz"><span class="nome">Angolo tra due vettori</span>
 Siano \(\vv v,\vv w\) vettori non nulli di uno spazio euclideo. L'<i>angolo</i> da essi formato è
 \(\widehat{(\vv v,\vv w)}:=\arccos\dfrac{\langle\vv v,\vv w\rangle}{\|\vv v\|\,\|\vv w\|}\in[0,\pi]\).</div>
-
 <div class="qq" data-id="q12-angolo"><div class="d">Perché l'arcocoseno nella definizione dell'angolo ha senso? Quanto vale l'angolo tra \(\vv v={{prodotto_scalare.c_au}}\) e \(\vv w={{prodotto_scalare.c_av}}\)?</div>
 <div class="r">L'arcocoseno è definito su \([-1,1]\): per Cauchy-Schwarz \(|\langle\vv v,\vv w\rangle|/(\|\vv v\|\|\vv w\|)\le1\). Qui \(\langle\vv v,\vv w\rangle=1\), \(\|\vv v\|=\|\vv w\|=\sqrt2\), coseno \(\tfrac12\), angolo \(\pi/3\).
 Due vettori non nulli sono ortogonali se e solo se l'angolo è \(\pi/2\).</div></div>
-
+<p>Torniamo alla promessa della lunghezza: la somma di due vettori non è più lunga della somma delle lunghezze. Si dimostra con Carnot e Cauchy-Schwarz.</p>
 <div class="thm" id="t-triangolare" data-tipo="prop" data-req="t-pitagora-carnot t-cauchy-schwarz"><span class="nome">Disuguaglianza triangolare</span>
 <div class="enunciato">Per ogni \(\vv u,\vv v\) in uno spazio euclideo, \(\|\vv u+\vv v\|\le\|\vv u\|+\|\vv v\|\) e \(\|\vv u-\vv v\|\le\|\vv u\|+\|\vv v\|\).</div>
 <p class="dim-titolo">Dimostrazione</p>
@@ -175,13 +189,15 @@ Due vettori non nulli sono ortogonali se e solo se l'angolo è \(\pi/2\).</div><
 <ul class="falsi"><li data-perche="Il segno è sbagliato: Cauchy-Schwarz dà un maggiorante di <u,v>, non vale ⟨u,v⟩ = ||u|| ||v|| in generale; e non c'è nessun motivo per un'uguaglianza.">\(\langle\vv u,\vv v\rangle=\|\vv u\|\,\|\vv v\|\), quindi \(\|\vv u+\vv v\|=\|\vv u\|+\|\vv v\|\) sempre.</li></ul></div>
 
 <h2>Sistemi ortogonali e basi ortogonali</h2>
+<p>Torniamo alle basi, con un'idea semplice: una base fatta di direzioni perpendicolari è più comoda di una storta. Come in un sistema di assi cartesiani, le coordinate di un punto si leggono proiettando sugli assi,
+senza dover risolvere sistemi. Cominciamo dal nome.</p>
 <div class="def" id="d-sistema-ortogonale" data-req="d-ortogonali"><span class="nome">Sistema ortogonale</span>
 Un sistema di vettori \(S=\{\vv v_1,\dots,\vv v_k\}\) di uno spazio euclideo è <i>ortogonale</i> se \(\vv v_i\perp\vv v_j\) per ogni \(i\neq j\).</div>
-
 <div class="qq" data-id="q12-sistema"><div class="d">In \(\R^4\), \(\vv v_1={{prodotto_scalare.c_s1}}\), \(\vv v_2={{prodotto_scalare.c_s2}}\), \(\vv v_3={{prodotto_scalare.c_s3}}\). È un sistema ortogonale? È una base di \(\R^4\)?</div>
 <div class="r">\(\langle\vv v_1,\vv v_2\rangle=1-1=0\), \(\langle\vv v_1,\vv v_3\rangle=0\), \(\langle\vv v_2,\vv v_3\rangle=1-1=0\): sistema ortogonale di vettori non nulli. Non è una base di \(\R^4\): sono 3 vettori e \(\dim\R^4=4\).
 Sono comunque indipendenti (teorema seguente).</div></div>
-
+<p>Un sistema ortogonale ha un vantaggio inatteso: se i vettori sono non nulli sono automaticamente indipendenti. L'idea: se una combinazione dà zero, facendo il prodotto scalare con uno dei vettori
+sopravvive solo il suo termine, e la combinazione può dare zero solo se il coefficiente è zero.</p>
 <div class="thm" id="t-ortogonali-indip" data-tipo="teo" data-req="d-sistema-ortogonale d-norma d-dipendenza"><span class="nome">Teorema 3 (indipendenza lineare di un sistema ortogonale)</span>
 <div class="enunciato">Ogni sistema ortogonale composto da vettori non nulli è linearmente indipendente.</div>
 <p class="dim-titolo">Dimostrazione</p>
@@ -198,10 +214,9 @@ Sono comunque indipendenti (teorema seguente).</div></div>
 <span class="why">La contraddizione nasce dall'ipotesi di dipendenza.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Ortogonali e non nulli sono ipotesi essenziali; ma l'indipendenza non porta ad ortogonalità: ad esempio (1,0) e (1,1) sono indipendenti ma non ortogonali. Il teorema vale in un solo verso.">Vale anche il viceversa: ogni sistema linearmente indipendente è ortogonale.</li></ul></div>
-
 <div class="qq" data-id="q12-nonnulli"><div class="d">Perché nel Teorema 3 si chiede che i vettori siano non nulli? Che cosa succede se uno è nullo?</div>
 <div class="r">Il vettore nullo è ortogonale a tutto, quindi un sistema ortogonale può contenerlo; ma \(\{\vv0,\vv v\}\) è dipendente (\(1\cdot\vv0+0\cdot\vv v=\vv0\)). Nella dimostrazione serve \(\|\vv v_j\|\neq0\) per concludere \(c_j=0\).</div></div>
-
+<p>Di conseguenza, per avere una base basta contare: in uno spazio di dimensione \(n\), \(n\) vettori ortogonali non nulli sono già una base.</p>
 <div class="thm" id="t-ortogonale-base" data-tipo="cor" data-req="t-ortogonali-indip t-condizioni-base t-dimensione"><span class="nome">Corollario</span>
 <div class="enunciato">Se \(\dim V=n\), ogni sistema ortogonale di \(n\) vettori non nulli è una base di \(V\).</div>
 <p class="dim-titolo">Dimostrazione</p>
@@ -212,16 +227,17 @@ Sono comunque indipendenti (teorema seguente).</div></div>
 <span class="why">Un sistema di \(n=\dim V\) vettori linearmente indipendenti è una base.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Il corollario richiede esattamente n vettori: con meno vettori il sistema è indipendente ma non genera V.">Un sistema ortogonale di \(k&lt;n\) vettori non nulli è una base di \(V\).</li></ul></div>
-
+<p>Ora si può dare il nome alle basi con questa proprietà. Se oltre a essere ortogonali hanno tutti lunghezza \(1\), sono ortonormali.</p>
 <div class="def" id="d-base-ortogonale" data-req="t-ortogonale-base d-norma d-base"><span class="nome">Base ortogonale e ortonormale</span>
 Una base \(\mathcal B=\{\vv v_1,\dots,\vv v_n\}\) di uno spazio euclideo è <i>ortogonale</i> se è un sistema ortogonale. È <i>ortonormale</i> se inoltre \(\|\vv v_i\|=1\) per ogni \(i\), cioè
 \(\langle\vv v_i,\vv v_j\rangle=\delta_{ij}\) (\(0\) se \(i\neq j\), \(1\) se \(i=j\)).
 Da una base ortogonale si ottiene una ortonormale <i>normalizzando</i>: \(\vv u_i:=\dfrac1{\|\vv v_i\|}\vv v_i\), perché \(\|\vv u_i\|=\dfrac1{\|\vv v_i\|}\|\vv v_i\|=1\) (omogeneità) e
 \(\langle\vv u_i,\vv u_j\rangle\) è un multiplo di \(\langle\vv v_i,\vv v_j\rangle=0\). La base canonica di \(\R^n\) è ortonormale per il prodotto standard.</div>
-
 <div class="qq" data-id="q12-normalizza"><div class="d">Normalizzare cambia la direzione dei vettori? E il sistema resta ortogonale?</div>
 <div class="r">La direzione no: \(\vv u_i\) è un multiplo positivo di \(\vv v_i\), con lo stesso span. Il sistema resta ortogonale perché \(\langle\alpha\vv v_i,\beta\vv v_j\rangle=\alpha\beta\langle\vv v_i,\vv v_j\rangle=0\). Cambia solo la lunghezza.</div></div>
-
+<p>Arriviamo al motivo per cui si cercano basi ortogonali. Con una base qualunque, trovare le coordinate di un vettore significa risolvere un sistema lineare. Con una base ortogonale ogni coordinata si calcola da sola,
+come coefficiente di proiezione sul rispettivo vettore. Per esempio, in \(\R^2\), \(\vv v_1=(1,1)\) e \(\vv v_2=(1,-1)\) sono ortogonali e per \(\vv v=(3,1)\) si ha
+\(c_1=\frac{3+1}{2}=2\), \(c_2=\frac{3-1}{2}=1\), cioè \((3,1)=2\vv v_1+\vv v_2\). Verifica: \(2(1,1)+(1,-1)=(3,1)\).</p>
 <div class="thm" id="t-coordinate-ortogonale" data-tipo="teo" data-star data-req="d-base-ortogonale t-proiezione-retta"><span class="nome">Teorema 4 (coordinate rispetto a una base ortogonale)</span>
 <div class="enunciato">Sia \(\mathcal B=\{\vv v_1,\dots,\vv v_n\}\) una base ortogonale di uno spazio euclideo \(V\). Le coordinate \(\vv c=(c_1,\dots,c_n)\) di \(\vv v\in V\) rispetto a \(\mathcal B\) coincidono con i coefficienti di Fourier di \(\vv v\) rispetto a \(\vv v_1,\dots,\vv v_n\):
 \[c_i=\frac{\langle\vv v,\vv v_i\rangle}{\|\vv v_i\|^2}.\]
@@ -240,13 +256,21 @@ Se \(\mathcal B\) è ortonormale, \(c_i=\langle\vv v,\vv v_i\rangle\).</div>
 <span class="why">Si sostituisce \(\|\vv v_j\|^2=1\) nella formula.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Senza la divisione per ||v_j||^2 la formula vale solo per basi ortonormali; per una base solo ortogonale i coefficienti sarebbero sbagliati (si ottiene ⟨v,v_j⟩ = c_j ||v_j||^2).">Per ogni base ortogonale \(c_j=\langle\vv v,\vv v_j\rangle\).</li></ul></div>
-
 <div class="qq" data-id="q12-coordinate"><div class="d">Qual è il vantaggio di una base ortogonale per trovare le coordinate?</div>
 <div class="r">Non serve risolvere un sistema lineare (MEG): ogni coordinata si calcola da sola con due prodotti scalari, \(c_j=\langle\vv v,\vv v_j\rangle/\|\vv v_j\|^2\). Conta molto in dimensione alta, per esempio nelle compressioni di segnali audio.</div></div>
+<p>Perché funziona? Prendere il prodotto scalare con \(\vv v_j\) "isola" la componente di \(\vv v\) lungo \(\vv v_j\): le altre componenti sono ortogonali a \(\vv v_j\) e spariscono.
+Ogni \(c_j\vv v_j\) è proprio la proiezione ortogonale di \(\vv v\) sulla retta \(\span\{\vv v_j\}\): \(c_j\) è il coefficiente di Fourier del teorema sulla proiezione.
+Resta una domanda aperta: esiste sempre una base ortogonale? Sì, e nella tappa successiva si vede come costruirla.</p>
 
-<div class="pq"><b>PERCHÉ funziona?</b> Prendere il prodotto scalare con \(\vv v_j\) "isola" la componente di \(\vv v\) lungo \(\vv v_j\): le altre componenti sono ortogonali a \(\vv v_j\) e spariscono.
-Ogni \(c_j\vv v_j\) è proprio la proiezione ortogonale di \(\vv v\) sulla retta \(\span\{\vv v_j\}\): \(c_j\) è il coefficiente di Fourier del teorema sulla proiezione.</div>
-
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li>Un <b>prodotto scalare</b> è una forma bilineare simmetrica e definita positiva; uno spazio con un prodotto scalare è <b>euclideo</b>.</li>
+<li>Da esso derivano la <b>norma</b> \(\|\vv v\|=\sqrt{\langle\vv v,\vv v\rangle}\), la distanza, l'ortogonalità (\(\langle\vv u,\vv v\rangle=0\)) e l'angolo.</li>
+<li>\(\|\vv u+\vv v\|^2=\|\vv u\|^2+\|\vv v\|^2+2\langle\vv u,\vv v\rangle\) (Carnot), e il termine misto sparisce se \(\vv u\perp\vv v\) (Pitagora).</li>
+<li>La proiezione di \(\vv v\) su \(\span\{\vv w\}\) è \(\frac{\langle\vv v,\vv w\rangle}{\|\vv w\|^2}\vv w\): il punto più vicino, con resto ortogonale.</li>
+<li>Cauchy-Schwarz: \(|\langle\vv v,\vv w\rangle|\le\|\vv v\|\|\vv w\|\), da cui l'angolo e la disuguaglianza triangolare.</li>
+<li>Un sistema ortogonale di vettori non nulli è indipendente; in una base ortogonale le coordinate sono \(c_i=\langle\vv v,\vv v_i\rangle/\|\vv v_i\|^2\).</li>
+</ul>
 </section>
 
 <section data-tappa="vedere">
