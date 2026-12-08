@@ -621,8 +621,13 @@ function colonne(corpo) {
     if (f.classList.contains('viz')) viz.push([f, Math.max(1, riga)]);
     else { riga++; f.style.gridRow = riga; }
   });
+  // ogni figura sta in una colonna-contenitore lunga quanto il testo che accompagna:
+  // lo sticky resta dentro il contenitore e due figure non si sovrappongono
   viz.forEach(([f, r], i) => {
     const fine = i + 1 < viz.length ? viz[i + 1][1] : riga + 1;
-    f.style.gridRow = `${r} / ${Math.max(r + 1, fine)}`;
+    const col = document.createElement('div');
+    col.className = 'viz-col';
+    col.style.gridRow = `${r} / ${Math.max(r + 1, fine)}`;
+    f.replaceWith(col); col.appendChild(f);
   });
 }

@@ -218,6 +218,28 @@ h2 { border-bottom: 2px solid var(--bd); }
 @media (min-width: 1000px) {
   #tappa-corpo.con-figure > section { display: grid; grid-template-columns: minmax(0, 1fr) 360px; column-gap: 2rem; }
   #tappa-corpo.con-figure > section > * { grid-column: 1; }
-  #tappa-corpo.con-figure > section > .viz { grid-column: 2; position: sticky; top: 4.2rem; align-self: start; margin-top: .9rem; }
+  #tappa-corpo.con-figure > section > .viz-col { grid-column: 2; }
+  #tappa-corpo.con-figure .viz-col > .viz { position: sticky; top: 4.2rem; margin-top: .9rem; }
 }
 @media (max-width: 999px) { #tappa-corpo > section > * { grid-row: auto !important; } }
+
+/* ---------- lezione: testo continuo, niente riquadri ---------- */
+html { font-size: 18px; }
+#tappa-corpo { line-height: 1.72; }
+#tappa-corpo > section > p, #tappa-corpo > section > ul, #tappa-corpo > section > ol { max-width: 44rem; }
+#tappa-corpo p.apertura { font-size: 1.12rem; }
+#tappa-corpo h2 { border: 0; font-size: 1.45rem; margin: 2.6rem 0 .8rem; }
+#tappa-corpo li { margin: .25rem 0; }
+.def, .thm, .esempio, .note, .pq, .idea, .qq, .viz { background: none !important; box-shadow: none !important; border-radius: 0; }
+.def, .thm { border: 0; border-left: 3px solid var(--ac); padding: .15rem 0 .15rem 1.1rem; margin: 1.4rem 0; }
+.thm { border-left-color: var(--gi); }
+.def > .nome::before, .thm > .nome::before { font-variant: small-caps; letter-spacing: .04em; }
+.esempio, .note, .pq { border: 0; border-left: 2px solid var(--bd); padding: .1rem 0 .1rem 1rem; }
+.note { border-left-color: var(--ko); }
+.qq { border: 0; border-left: 3px dotted var(--ok); padding: .1rem 0 .1rem 1rem; margin: 1.3rem 0; }
+.qq > .d::before { content: "Fermati e pensa · "; color: var(--ok); font-family: var(--sans); font-weight: 600; font-size: .9em; }
+.viz { padding: 0; margin: 1.2rem 0 1.6rem; }
+.viz > .cap { font-weight: 400; color: var(--mu); font-size: .9rem; text-align: center; }
+ul.sintesi { list-style: none; padding: 0; } ul.sintesi li { padding-left: 1.2rem; position: relative; }
+ul.sintesi li::before { content: "→"; position: absolute; left: 0; color: var(--ac); }
+@media (max-width: 500px) { html { font-size: 16px; } }
