@@ -1,32 +1,35 @@
 <!--meta {"id": "sistemi", "n": 1, "t": "Sistemi lineari e metodo di eliminazione di Gauss", "fonte": "Lezione 1 · ALG cap. 2", "req": []}-->
 <section data-tappa="capire">
-<h2>Sistemi lineari</h2>
-<p>In tutto il corso \(\K\) indica il campo degli scalari: \(\K=\R\) oppure \(\K=\C\). Il simbolo \(:=\) si legge
-"è uguale per definizione".</p>
+<p class="apertura">Un sistema lineare è un problema che conosci dalle superiori: "trova \(x\) e \(y\) tali che \(x+y=3\) e \(x-y=1\)". Lì bastava sostituire, e con due incognite funziona.
+Con cinque equazioni in sei incognite non basta più, e prima ancora di risolvere ci si chiede se una soluzione esista e se sia unica.
+Questa tappa dà un metodo ordinato che funziona sempre: si riscrive il sistema come una tabella di numeri, si semplifica la tabella con mosse che non cambiano le soluzioni, e dalla tabella semplificata si legge la risposta. È lo strumento che userai in quasi ogni tappa successiva.</p>
+<p>In tutto il corso \(\K\) indica il campo degli scalari, cioè l'insieme dei numeri con cui si lavora: \(\K=\R\) oppure \(\K=\C\). Il simbolo \(:=\) si legge "è uguale per definizione".</p>
 
+<h2>Sistemi lineari e matrici</h2>
+<p>Un'equazione è lineare quando le incognite compaiono solo moltiplicate per numeri e sommate tra loro: niente quadrati, niente prodotti tra incognite. Per esempio \(x+2y-z=3\) è lineare, \(xy=3\) no. Un sistema è un elenco di equazioni lineari da soddisfare tutte insieme.</p>
 <div class="def" id="d-sistema"><span class="nome">Sistema lineare</span>
 Un sistema lineare di \(m\) equazioni in \(n\) incognite \(x_1,\dots,x_n\) è
 \[\begin{cases} a_{11}x_1+a_{12}x_2+\dots+a_{1n}x_n=b_1\\ \quad\vdots\\ a_{m1}x_1+a_{m2}x_2+\dots+a_{mn}x_n=b_m\end{cases}\]
 con coefficienti \(a_{ij}\in\K\) e termini noti \(b_i\in\K\). Una <i>soluzione</i> è una \(n\)-upla
 \((x_1,\dots,x_n)\in\K^n\) che soddisfa tutte le equazioni; <i>risolvere</i> il sistema significa trovare
 l'insieme di tutte le soluzioni.</div>
-
+<p>Per leggerla: \(a_{ij}\) è il coefficiente dell'incognita \(x_j\) nell'equazione \(i\) (primo indice la riga, secondo la colonna, come in una tabella). Una soluzione è una scelta di valori delle incognite che rende vere tutte le equazioni contemporaneamente. Risolvere significa descrivere <i>tutte</i> le soluzioni, e può darsi che siano nessuna, una sola o infinite.</p>
+<p>Scrivere ogni volta le incognite è inutile: contano solo i numeri. Per esempio nel sistema \(x+2y-z=3,\ 4y+z=0\) si può tenere la tabella dei coefficienti con una colonna in più per i termini noti, e dimenticare i nomi \(x,y,z\) (si sa che la colonna \(j\) appartiene a \(x_j\)).</p>
 <div class="def" id="d-matrice" data-req="d-sistema"><span class="nome">Matrice</span>
 Una matrice \(m\times n\) (di tipo \((m,n)\)) a elementi in \(\K\) è una tabella \(A=[a_{ij}]\) di \(m\) righe e
 \(n\) colonne; \(a_{ij}\) è l'elemento di posto \((i,j)\), cioè della riga \(i\) e della colonna \(j\).
 Del sistema si considerano la <i>matrice dei coefficienti</i> \(A=[a_{ij}]\) e la <i>matrice completa</i>
 \([A\,|\,\vv{b}]\), ottenuta aggiungendo ad \(A\) la colonna dei termini noti.</div>
-
-<div class="qq"><div class="d">Senza guardare sopra: nel sistema \(\begin{cases}x+2y-z=3\\ 4y+z=0\end{cases}\) quanto valgono
-\(m\), \(n\), \(a_{12}\), \(a_{21}\)?</div>
-<div class="r">\(m=2\) equazioni, \(n=3\) incognite, \(a_{12}=2\) (riga 1, colonna 2), \(a_{21}=0\) (la seconda equazione non contiene \(x\)).</div></div>
+<p>Qui \(\vv b\) è la colonna dei termini noti, e la barra verticale in \([A\,|\,\vv b]\) serve solo a ricordare dove finiscono i coefficienti. Da ora in poi lavorerai quasi sempre sulla matrice completa, perché contiene tutta l'informazione del sistema in forma compatta.</p>
+<p>Prova a leggere la tabella: nel sistema \(x+2y-z=3,\ 4y+z=0\) ci sono \(m=2\) equazioni e \(n=3\) incognite; \(a_{12}=2\) (riga 1, colonna 2) e \(a_{21}=0\), perché la seconda equazione non contiene \(x\).</p>
 
 <h2>Le operazioni che non cambiano le soluzioni</h2>
+<p>L'idea del metodo è la stessa che usavi a mano: si combinano le equazioni per eliminare incognite, finché il sistema diventa facile. Per esempio da \(x+y=3\) e \(x-y=1\), sottraendo la prima dalla seconda, si ottiene \(-2y=-2\), che dà subito \(y=1\). Bisogna però sapere con certezza quali mosse sono lecite, cioè non fanno perdere né inventare soluzioni. Sono queste, e agiscono sulle righe della matrice completa.</p>
 <div class="def" id="d-operazioni" data-req="d-matrice"><span class="nome">Operazioni elementari sulle righe</span>
 Sono le operazioni (i) sommare a una riga un multiplo di un'altra (\(R_2\to R_2+\lambda R_1\)) e
 (ii) scambiare due righe (\(R_2\leftrightarrow R_3\)). Si usa anche (iii) moltiplicare una riga per una costante
 \(\lambda\neq0\).</div>
-
+<p>Le due notazioni si leggono così: \(R_2\to R_2+\lambda R_1\) vuol dire "la nuova riga 2 è la vecchia riga 2 più \(\lambda\) volte la riga 1"; \(R_2\leftrightarrow R_3\) vuol dire "scambia le righe 2 e 3". Queste mosse non cambiano le soluzioni, e lo si dimostra.</p>
 <div class="thm" id="t-invarianza-meg" data-tipo="teo" data-req="d-operazioni d-sistema"><span class="nome">Invarianza dell'insieme delle soluzioni</span>
 <div class="enunciato">Le operazioni (i), (ii), (iii) applicate alle equazioni (alle righe di \([A\,|\,\vv b]\))
 non cambiano l'insieme delle soluzioni del sistema.</div>
@@ -40,70 +43,76 @@ non cambiano l'insieme delle soluzioni del sistema.</div>
 <span class="why">Si applica il passo 1 al sistema trasformato con l'operazione inversa.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Il passo 1 dà solo un'inclusione; l'altra serve dall'invertibilità.">Quindi i due insiemi coincidono, perché ogni soluzione del sistema di partenza risolve quello trasformato.</li></ul></div>
-
-<div class="pq"><b>PERCHÉ \(\lambda\neq0\)?</b> Moltiplicare un'equazione per \(0\) la trasforma in \(0=0\):
-l'informazione persa non si recupera e l'insieme delle soluzioni può allargarsi. È il passo 2 della
-dimostrazione che si rompe: l'operazione non è più invertibile.</div>
-
+<p>L'idea della dimostrazione è che ogni mossa si può annullare con una mossa dello stesso tipo: se sommo \(\lambda R_1\) a \(R_2\), posso tornare indietro sottraendolo. Così ogni soluzione del sistema di partenza è soluzione di quello nuovo e viceversa. Questo teorema è il motivo per cui il metodo di Gauss è affidabile: puoi manipolare le righe quanto vuoi, purché usi solo (i), (ii), (iii).</p>
+<p>Resta da capire perché in (iii) si chiede \(\lambda\neq0\). Moltiplicare un'equazione per \(0\) la trasforma in \(0=0\): l'informazione persa non si recupera e l'insieme delle soluzioni può allargarsi. È il passo 2 della dimostrazione che si rompe: l'operazione non è più invertibile. Prova con \(x=1\): moltiplicata per \(0\) diventa \(0=0\), risolta da ogni \(x\).</p>
 <div class="qq" data-id="q01-lambda0"><div class="d">Perché nell'operazione (iii) si chiede \(\lambda\neq0\)? Quale passo della dimostrazione
 dell'invarianza cade se \(\lambda=0\)?</div>
 <div class="r">Con \(\lambda=0\) l'equazione diventa \(0=0\) e l'operazione non si può annullare: cade il passo 2
 (invertibilità). Le soluzioni possono aumentare, per esempio \(\{x=1\}\) diventa \(\{0=0\}\), risolto da ogni \(x\).</div></div>
 
 <h2>Matrici a scala</h2>
+<p>Ora sappiamo quali mosse sono lecite, ma non dove vogliamo arrivare. L'obiettivo è una tabella "a gradini", in cui il sistema si risolve dal basso verso l'alto. Per esempio
+\(\begin{bmatrix}1&2&3\\0&4&5\\0&0&6\end{bmatrix}\) è comoda: l'ultima riga dà subito \(x_3\), la penultima \(x_2\), e così via. Per descrivere la forma si conta quanti zeri ci sono all'inizio di ogni riga.</p>
 <div class="def" id="d-scala" data-req="d-matrice"><span class="nome">Matrice a scala</span>
 Sia \(l_i\) il numero di zeri iniziali della riga \(i\) di una matrice \(m\times n\). La matrice è <i>a scala</i>
 se per ogni \(i=2,\dots,m\) vale \(l_i>l_{i-1}\) oppure \(l_i=l_{i-1}=n\). Il primo elemento non nullo di una
 riga non nulla si chiama <i>pivot</i>.</div>
-
-<p>In parole: ogni riga comincia con più zeri della precedente, e le righe nulle stanno in fondo.</p>
-
+<p>In parole: ogni riga comincia con più zeri della precedente, e le righe nulle stanno in fondo. Il pivot è il primo numero non nullo di una riga: è il "gradino" della scala, e per ogni gradino c'è una colonna che lo contiene. Controlla di aver capito su un caso che non è a scala.</p>
 <div class="qq" data-id="q01-scala"><div class="d">\(\begin{bmatrix}1&2&3\\0&0&4\\0&0&5\end{bmatrix}\) è a scala? Calcola \(l_1,l_2,l_3\).</div>
 <div class="r">No: \(l_1=0\), \(l_2=2\), \(l_3=2\). Serve \(l_3>l_2\) (oppure \(l_3=l_2=n=3\)); qui \(l_3=l_2=2\neq3\).
 Controesempio tipico: due pivot nella stessa colonna.</div></div>
-
+<p>Rimane da sapere se si riesce sempre ad arrivare a una matrice a scala. La risposta è sì, e l'algoritmo è quello che usavi con le equazioni.</p>
 <div class="thm" id="t-meg" data-tipo="teo" data-req="d-scala d-operazioni"><span class="nome">Metodo di eliminazione di Gauss (MEG)</span>
 <div class="enunciato">Ogni matrice si può ridurre a una matrice a scala con un numero finito di operazioni
 elementari (i) e (ii).</div>
 <p class="senza">Senza dimostrazione negli appunti. L'algoritmo: si porta in prima riga una riga con il primo
 elemento non nullo più a sinistra possibile, si annullano con (i) gli elementi sotto di esso, e si ripete sulla
 sottomatrice restante.</p></div>
-
+<p>In concreto: scegli una riga con il primo elemento non nullo il più a sinistra possibile, portala in alto, e con la mossa (i) azzera tutto ciò che c'è sotto il suo pivot. Poi ripeti lo stesso procedimento sulle righe rimanenti, ignorando la prima. Quando non hai più righe da trattare, hai finito. Per esempio da \(\begin{bmatrix}1&2\\3&4\end{bmatrix}\) con \(R_2\to R_2-3R_1\) si ottiene \(\begin{bmatrix}1&2\\0&-2\end{bmatrix}\), che è a scala.</p>
+<p>La forma a scala non è unica (puoi scambiare righe in modi diversi), ma c'è un numero che non dipende dalle scelte: il numero di pivot. Gli appunti lo usano senza dimostrare questa indipendenza; la si giustifica nella tappa 5 (rango per righe e per colonne). Per ora lo prendiamo come fatto noto, e gli si dà un nome.</p>
 <div class="def" id="d-rango" data-req="d-scala t-meg"><span class="nome">Rango</span>
 Il rango \(\rk(U)\) di una matrice a scala \(U\) è il numero delle sue righe non nulle, cioè dei pivot.
 Il rango \(\rk(A)\) di una matrice qualsiasi è il rango di una matrice a scala \(U\) ottenuta da \(A\) con il MEG.</div>
-
-<div class="note">La forma a scala ottenuta con il MEG non è unica, ma il suo numero di pivot sì: per questo
-\(\rk(A)\) è ben definito. Gli appunti lo usano qui senza dimostrarlo; lo si giustifica nella tappa 5
-(rango per righe e per colonne).</div>
-
+<p>Il rango misura "quante equazioni indipendenti" ci sono davvero: le righe nulle dopo il MEG erano combinazioni delle altre, quindi non aggiungevano informazione. Un limite ovvio: i pivot stanno in righe diverse e in colonne diverse, quindi non possono essere più delle righe né più delle colonne.</p>
 <div class="qq" data-id="q01-rango-max"><div class="d">Una matrice \(m\times n\) può avere rango maggiore di \(m\)? E di \(n\)?</div>
 <div class="r">No in entrambi i casi. I pivot stanno in righe diverse, quindi sono al più \(m\); e in colonne diverse,
 quindi al più \(n\). Dunque \(\rk(A)\le\min(m,n)\).</div></div>
 
 <h2>Leggere le soluzioni dalla forma a scala</h2>
-<p>Ridotta \([A\,|\,\vv b]\) a una matrice a scala \([U\,|\,\vv b']\), si legge la risposta.</p>
+<p>Prima dei conti, un'immagine. Un'equazione in due incognite, come \(x+y=3\), descrive una retta del piano; un sistema di due equazioni chiede i punti che stanno su entrambe le rette.
+Due rette possono incontrarsi in un punto (una soluzione), essere parallele e distinte (nessuna soluzione) oppure coincidere (infinite soluzioni).
+Nella figura cambia i coefficienti e prova a ottenere i tre casi: per esempio rendi la seconda equazione un multiplo della prima. Sono esattamente i tre casi della tabella qui sotto.</p>
+<div class="viz" data-viz="sistema2"><p class="cap">Cambia i coefficienti delle due equazioni \(a_1x+b_1y=c_1\) e \(a_2x+b_2y=c_2\).</p></div>
+<p>Siamo arrivati dove volevamo. Ridotta \([A\,|\,\vv b]\) a una matrice a scala \([U\,|\,\vv b']\), si legge la risposta guardando dove cadono i pivot. Ci sono tre casi:</p>
 <table>
 <tr><th>Situazione</th><th>Soluzioni</th></tr>
 <tr><td>un pivot nell'ultima colonna \(\vv b'\)</td><td>nessuna: c'è un'equazione \(0=c\) con \(c\neq0\)</td></tr>
 <tr><td>ogni colonna di \(U\) contiene un pivot</td><td>una sola</td></tr>
 <tr><td>qualche colonna di \(U\) senza pivot, nessun pivot in \(\vv b'\)</td><td>infinite</td></tr>
 </table>
+<p>Il primo caso è un'equazione impossibile come \(0=5\). Nel secondo, ogni incognita è fissata da una riga, e non resta libertà. Nel terzo, alcune incognite non sono bloccate da nessun pivot: possono assumere qualunque valore, e da quel valore dipendono le altre. Diamo un nome a queste due famiglie.</p>
 <div class="def" id="d-variabili" data-req="d-scala"><span class="nome">Variabili dipendenti e libere</span>
 Le incognite corrispondenti alle colonne con un pivot si dicono <i>dipendenti</i>, le altre <i>libere</i>.
 Alle libere si assegnano valori arbitrari (parametri) e le dipendenti si ricavano risalendo dal basso
 (sostituzione all'indietro).</div>
-
+<p>Esempio: se le colonne \(1\) e \(3\) hanno pivot e la colonna \(2\) no, allora \(x_2\) è libera: le si dà un valore \(t\) qualsiasi, poi la seconda riga dà \(x_3\) in funzione di \(t\), e la prima dà \(x_1\). Il motivo per cui la sostituzione all'indietro funziona è questo: in una matrice a scala l'ultima riga non nulla contiene una sola variabile dipendente (quella del suo pivot) più eventualmente variabili libere. Risolta quella, la riga sopra contiene una sola dipendente nuova, e così via.</p>
 <div class="qq" data-id="q01-lettura"><div class="d">Una matrice completa a scala \([U|\vv b']\) di un sistema in \(4\) incognite ha pivot
 nelle colonne \(1,2,4\) e nessuno nell'ultima. Quante soluzioni? Quali variabili sono libere?</div>
 <div class="r">Infinite: la colonna \(3\) non ha pivot, quindi \(x_3\) è libera (un parametro); \(x_1,x_2,x_4\) sono dipendenti.</div></div>
-
+<p>Un caso particolare che si incontra continuamente è il sistema omogeneo, cioè con \(\vv b=\vv0\) (tutti i termini noti nulli).</p>
 <div class="qq" data-id="q01-omogeneo"><div class="d">Un sistema omogeneo (\(\vv b=\vv 0\)) può essere impossibile? Perché?</div>
 <div class="r">No: \(\vv x=\vv 0\) è sempre soluzione. Nella forma a scala l'ultima colonna resta nulla, quindi non contiene pivot.</div></div>
-<div class="pq"><b>PERCHÉ funziona la sostituzione all'indietro?</b> In una matrice a scala l'ultima riga non nulla
-contiene una sola variabile dipendente (quella del suo pivot) più variabili libere; risolta quella, la riga sopra
-contiene una sola dipendente nuova, e così via.</div>
+<p>Questa osservazione tornerà utile più avanti: un sistema omogeneo ha sempre almeno la soluzione nulla, e la domanda interessante diventa se ne ha altre.</p>
 
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li>Un sistema lineare si codifica nella matrice completa \([A\,|\,\vv b]\): coefficienti a sinistra, termini noti a destra.</li>
+<li>Si possono sommare a una riga multipli di un'altra, scambiare righe e moltiplicare una riga per \(\lambda\neq0\): le soluzioni non cambiano, perché ogni mossa si annulla con una mossa dello stesso tipo.</li>
+<li>Il MEG riduce ogni matrice a scala; il numero di pivot è il rango \(\rk(A)\), e vale \(\rk(A)\le\min(m,n)\).</li>
+<li>Pivot nella colonna dei termini noti: nessuna soluzione. Un pivot in ogni colonna dei coefficienti: una sola. Colonne senza pivot e nessun pivot in \(\vv b'\): infinite.</li>
+<li>Le colonne senza pivot danno le variabili libere (i parametri); le altre si ricavano risalendo dal basso.</li>
+<li>Un sistema omogeneo ha sempre la soluzione nulla, quindi non è mai impossibile.</li>
+</ul>
 </section>
 
 <section data-tappa="vedere">
