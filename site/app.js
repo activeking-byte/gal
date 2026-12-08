@@ -103,19 +103,41 @@ function prossimaTappa() {
 }
 function vistaHome() {
   const qui = prossimaTappa();
-  $('#continua').href = `#t/${qui.id}/${S.tappa[qui.id] || 'capire'}`;
+  const tab = S.tappa[qui.id] || 'capire';
+  const nomi = { capire: 'Capire', vedere: 'Vedere', allenarsi: 'Allenarsi' };
+  // solo le schede già viste almeno una volta: quelle nuove arrivano con le tappe
+  const dovute = voci().filter(v => S.schede[chiave(v)] && scadenza(chiave(v)) <= Date.now()).length;
+  if (dovute >= 10) {
+    $('#oggi-titolo').textContent = `Ripassa ${dovute} schede`;
+    $('#oggi-testo').textContent = `Prima il ripasso, poi la tappa ${qui.n}: le schede in scadenza si dimenticano in fretta.`;
+    $('#continua').href = '#schede'; $('#continua').textContent = 'Ripassa le schede';
+  } else {
+    $('#oggi-titolo').textContent = `${qui.n}. ${qui.t}`;
+    $('#oggi-testo').textContent = S.tappa[qui.id] ? `Riprendi da «${nomi[tab]}».` : 'Nuova tappa: si parte da «Capire».';
+    $('#continua').href = `#t/${qui.id}/${tab}`; $('#continua').textContent = S.tappa[qui.id] ? 'Continua' : 'Inizia';
+  }
+  const nf = TAPPE.filter(t => S.fatte[t.id]).length, perc = Math.round(100 * nf / TAPPE.length);
+  $('#perc').textContent = perc + '%';
+  $('#anello').style.setProperty('--p', perc);
   $('#percorso').innerHTML = TAPPE.map(t => {
     const cls = S.fatte[t.id] ? 'fatta' : (t.id === qui.id ? 'qui' : '');
     const ex = $$('.ex', art(t.id));
     const ok = ex.filter(e => S.ex[e.dataset.id] === 'ok').length;
-    return `<li class="${cls}"><a href="#t/${t.id}/${S.tappa[t.id] || 'capire'}">${t.n}. ${t.t}</a>
-      <span class="sotto">${t.fonte} · esercizi risolti ${ok}/${ex.length}</span></li>`;
+    return `<li class="${cls}"><a href="#t/${t.id}/${S.tappa[t.id] || 'capire'}"><span class="nodo">${S.fatte[t.id] ? '✓' : t.n}</span>
+      <span class="tt">${t.t}</span><span class="barra"><i style="width:${ex.length ? 100 * ok / ex.length : 0}%"></i></span>
+      <span class="sotto">esercizi ${ok}/${ex.length}</span></a></li>`;
   }).join('');
-  const dovute = voci().filter(v => scadenza(chiave(v)) <= Date.now()).length;
-  $('#home-schede').textContent = `${dovute} da ripassare oggi`;
+  $('#home-schede').textContent = dovute;
   const tot = teoremiConDim().length;
   const fatte = teoremiConDim().filter(t => (S.dim[t.id] || {})[3]).length;
-  $('#home-dim').textContent = `${fatte}/${tot} scritte da solo`;
+  $('#home-dim').textContent = `${fatte}/${tot}`;
+  const de = $('#data-esame');
+  de.value = S.esame || '';
+  const giorni = () => {
+    $('#giorni').textContent = S.esame ? Math.max(0, Math.ceil((new Date(S.esame) - Date.now()) / GIORNO)) : '–';
+  };
+  de.onchange = () => { S.esame = de.value; salva(); giorni(); };
+  giorni();
   mostra('v-home');
 }
 
@@ -131,6 +153,7 @@ function vistaTappa(id, tab) {
   const corpo = $('#tappa-corpo');
   corpo.innerHTML = '';
   if (sez) corpo.appendChild(prepara(sez.cloneNode(true)));
+  colonne(corpo);
   const i = TABS.findIndex(x => x[0] === tab);
   const av = $('#tappa-avanti');
   if (i < TABS.length - 1) {
@@ -582,4 +605,24 @@ function simC(corpo) {
     };
   };
   mostra('v-sim');
+}
+
+/* Zona studio a due colonne: le figure (.viz) vanno nella colonna destra, all'altezza del testo che
+   accompagnano, e restano ferme (sticky) finché non arriva la figura successiva. Su schermo stretto
+   il CSS ignora la griglia e tutto resta in sequenza. */
+function colonne(corpo) {
+  const sez = corpo.firstElementChild;
+  if (!sez || !$('.viz', sez)) { corpo.classList.remove('con-figure'); return; }
+  corpo.classList.add('con-figure');
+  const figli = Array.from(sez.children);
+  let riga = 0;
+  const viz = [];
+  figli.forEach(f => {
+    if (f.classList.contains('viz')) viz.push([f, Math.max(1, riga)]);
+    else { riga++; f.style.gridRow = riga; }
+  });
+  viz.forEach(([f, r], i) => {
+    const fine = i + 1 < viz.length ? viz[i + 1][1] : riga + 1;
+    f.style.gridRow = `${r} / ${Math.max(r + 1, fine)}`;
+  });
 }
