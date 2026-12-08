@@ -64,6 +64,8 @@ textarea { width: 100%; min-height: 8rem; }
 .dim .why, .perche { color: var(--mu); font-size: .9rem; display: block; }
 .thm .dim-titolo { font-style: italic; color: var(--mu); margin-top: .5rem; }
 .thm .senza { color: var(--mu); font-size: .88rem; }
+.idea { background: #17301f; border-left: 4px solid var(--ok); border-radius: .5rem; padding: .6rem .9rem; margin: .9rem 0 .3rem; font-size: 1.05em; line-height: 1.55; }
+.idea > b:first-child { color: var(--ok); }
 .pq { background: #13243a; border: 1px dashed var(--bd); }
 .pq > b:first-child { color: var(--gi); }
 .note { background: #2a1d1d; border-left: 4px solid var(--ko); }
