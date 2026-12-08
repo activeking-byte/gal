@@ -1,6 +1,13 @@
 <!--meta {"id": "determinanti", "n": 9, "t": "Determinanti", "fonte": "Lezione 9 (parti 1a, 1b, 2, 3) · ALG cap. 5 §§1-7, pp. 271-281", "req": ["posizione"]}-->
 <section data-tappa="capire">
+<p class="apertura">Una matrice quadrata è invertibile oppure no, e finora per deciderlo hai ridotto a scala e contato i pivot. Il determinante condensa questa decisione in <b>un solo numero</b>:
+se è diverso da zero la matrice è invertibile, se è zero non lo è. Ma il numero dice di più: misura di quanto la matrice ingrandisce le aree, e in che verso le orienta. Questa tappa
+spiega che cos'è il determinante, come si calcola in modo efficiente, che cosa permette di dire (inversa, sistemi, rango, basi) e che cosa misura geometricamente.</p>
+
 <h2>Il determinante</h2>
+<p>Parti dal caso più piccolo. Per una matrice \(2\times2\), \(\begin{bmatrix}a&b\\c&d\end{bmatrix}\), il determinante è \(ad-bc\). Per esempio \(\begin{bmatrix}1&2\\3&4\end{bmatrix}\) ha determinante \(1\cdot4-2\cdot3=-2\),
+mentre \(\begin{bmatrix}1&2\\2&4\end{bmatrix}\) ha \(1\cdot4-2\cdot2=0\): ed è proprio la matrice con la seconda riga multipla della prima, cioè non invertibile. Il determinante "sente" la dipendenza delle righe.</p>
+<p>Per ordini maggiori non si impara una formula a memoria: si definisce il determinante dicendo come si comporta rispetto alle operazioni elementari del MEG, che già conosci. In una matrice <i>triangolare alta</i> (tutti gli elementi sotto la diagonale sono zero) il determinante è semplicemente il prodotto degli elementi della diagonale; per le altre si usano le operazioni di riga per arrivarci.</p>
 <div class="def" id="d-determinante" data-req="d-matrice d-operazioni t-meg"><span class="nome">Determinante</span>
 Una matrice quadrata \(A\) si dice <i>triangolare alta</i> se tutti gli elementi sotto la diagonale principale sono nulli.
 Per ogni \(n\in\N\) esiste un'unica mappa \(\det:\M_\K(n,n)\to\K\), il <i>determinante</i> di ordine \(n\), con le quattro proprietà seguenti
@@ -10,28 +17,26 @@ Per ogni \(n\in\N\) esiste un'unica mappa \(\det:\M_\K(n,n)\to\K\), il <i>determ
 (iii) se \(A'''\) si ottiene sommando a una riga di \(A\) un multiplo di un'altra riga, allora \(\det(A''')=\det(A)\);
 (iv) se \(A\) è triangolare alta, allora \(\det(A)=a_{11}a_{22}\cdots a_{nn}\).
 Si scrive anche \(\det(A)=\left|\,a_{ij}\,\right|\), con le barre verticali al posto delle parentesi quadre.</div>
-
-<div class="note">Le proprietà (i), (ii), (iii) sono le operazioni elementari del MEG. Quindi <b>\(\det(A)\) si calcola con il MEG</b>: si riduce \(A\) a scala
-(che, essendo quadrata, è triangolare alta) tenendo il conto dei segni e dei fattori, e si moltiplicano gli elementi della diagonale.</div>
-
-<p><b>Il caso \(2\times2\).</b> Sia \(A=\begin{bmatrix}a&b\\c&d\end{bmatrix}\). Se \(a\neq0\), con \(R_2\to R_2-\frac ca R_1\) si ottiene
+<p>Leggila così: scambiare due righe cambia il segno, moltiplicare una riga per \(\lambda\) moltiplica il determinante per \(\lambda\), sommare a una riga un multiplo di un'altra non cambia niente. Sono esattamente le tre operazioni del MEG,
+quindi <b>\(\det(A)\) si calcola con il MEG</b>: si riduce \(A\) a scala (che, essendo quadrata, è triangolare alta) tenendo il conto dei segni e dei fattori, e si moltiplicano gli elementi della diagonale.</p>
+<p><b>Il caso \(2\times2\).</b> Verifichiamo che la regola \(ad-bc\) segue dalla definizione. Sia \(A=\begin{bmatrix}a&b\\c&d\end{bmatrix}\). Se \(a\neq0\), con \(R_2\to R_2-\frac ca R_1\) si ottiene
 \(\begin{bmatrix}a&b\\0&d-\frac{bc}{a}\end{bmatrix}\), triangolare alta: per (iii) e (iv) \(\det(A)=a\left(d-\frac{bc}a\right)=ad-bc\).
 Se \(a=0\), scambiando le righe si ha \(\begin{bmatrix}c&d\\0&b\end{bmatrix}\) e per (i) \(\det(A)=-cb=0\cdot d-bc\). In ogni caso
 \[\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc.\]
 Ad esempio \({{determinanti.c_M2}}={{determinanti.c_dM2}}\).</p>
-
-<p><b>Un esempio con il MEG.</b>
+<p><b>Un esempio con il MEG.</b> Il calcolo seguente si legge da sinistra a destra: a ogni passo si scrive l'operazione fatta e si tiene conto di come cambia il determinante.
 \[{{determinanti.c_E0}}\overset{R_1\leftrightarrow R_2}{=}-{{determinanti.c_E1}}\overset{R_1\to\frac12R_1}{=}-2{{determinanti.c_E2}}\overset{R_3\to R_3-R_1}{=}-2{{determinanti.c_E3}}\overset{R_3\to R_3-R_2}{=}-2{{determinanti.c_E4}}=-2\cdot({{determinanti.c_pE}})={{determinanti.c_dE}}.\]
-Il fattore \(2\) compare perché \(\det(E_1)=2\det(E_2)\): la riga \(R_1\) di \(E_1\) è il doppio di quella di \(E_2\), proprietà (ii).</p>
-
+Lo scambio ha messo il segno meno. Il fattore \(2\) compare perché \(\det(E_1)=2\det(E_2)\): la riga \(R_1\) di \(E_1\) è il doppio di quella di \(E_2\), proprietà (ii). Gli ultimi due passi non cambiano niente, proprietà (iii).
+Alla fine la matrice è triangolare e si moltiplicano gli elementi della diagonale.</p>
+<p>Due errori classici: pensare che il determinante sia lineare rispetto alla matrice intera, o rispetto alla somma. Controlla.</p>
 <div class="qq" data-id="q09-lambda"><div class="d">Se \(A\) è di ordine \(3\) e \(\det(A)=13\), quanto vale \(\det(2A)\)? E in generale \(\det(\lambda A)\) per \(A\) di ordine \(n\)?</div>
 <div class="r">\(2A\) si ottiene moltiplicando <i>tutte e tre</i> le righe per \(2\): la (ii) si applica una volta per riga, quindi \(\det(2A)=2^3\det(A)=8\cdot13={{determinanti.c_d2A3}}\)
 (con \(A={{determinanti.c_A3}}\) si verifica). In generale \(\det(\lambda A)=\lambda^n\det(A)\), non \(\lambda\det(A)\).</div></div>
-
 <div class="qq" data-id="q09-somma"><div class="d">È vero che \(\det(A+B)=\det(A)+\det(B)\)?</div>
 <div class="r">No. Con \(A=B=I_2\): \(\det(I_2+I_2)=\det(2I_2)=4\), mentre \(\det(I_2)+\det(I_2)=2\). Il determinante è lineare in <i>ogni riga</i> separatamente
 (proprietà (ii)), non rispetto alla somma di matrici.</div></div>
-
+<p>Ora il collegamento con ciò che sai. Il MEG, applicato a una matrice quadrata, dà o una matrice triangolare con tutti i pivot sulla diagonale, oppure una con almeno una riga nulla. Nel primo caso il determinante è un prodotto di numeri non nulli,
+nel secondo è zero: il determinante riconosce il rango massimo.</p>
 <div class="thm" id="t-det-rango" data-tipo="prop" data-req="d-determinante d-rango t-meg"><span class="nome">Determinante e rango</span>
 <div class="enunciato">Per ogni matrice quadrata \(A\) di ordine \(n\): \(\det(A)\neq0\iff\rk(A)=n\).</div>
 <p class="dim-titolo">Dimostrazione</p>
@@ -48,48 +53,46 @@ Il fattore \(2\) compare perché \(\det(E_1)=2\det(E_2)\): la riga \(R_1\) di \(
 <span class="why">Si combinano i passi 1, 3 e 4.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Vale solo per le matrici a scala. La matrice [[0,1],[1,0]] ha zeri sulla diagonale ma determinante -1.">\(\det(A)\neq0\) se e solo se tutti gli elementi sulla diagonale di \(A\) sono non nulli.</li></ul></div>
-
+<p>Guarda come si usa nella pratica.</p>
 <div class="qq" data-id="q09-scala"><div class="d">Una matrice a scala quadrata ha sulla diagonale un elemento nullo. Che cosa si può dire di determinante e rango?</div>
 <div class="r">\(\det=0\) per (iv), e quindi \(\rk&lt;n\): c'è una riga nulla. Il caso \(\begin{bmatrix}1&2&3&4\\0&5&6&7\\0&0&0&8\\0&0&0&0\end{bmatrix}\) mostra che non basta guardare il solo elemento nullo: qui l'ultima riga è nulla e \(\rk=3&lt;4\).</div></div>
-
-<p><b>Regola di Sarrus (ordine 3).</b> Per \(A=[a_{ij}]\) di ordine \(3\):
+<p><b>Regola di Sarrus (ordine 3).</b> Per \(3\times3\) c'è anche una formula diretta. Per \(A=[a_{ij}]\) di ordine \(3\):
 \[\det(A)=a_{11}a_{22}a_{33}+a_{12}a_{23}a_{31}+a_{13}a_{21}a_{32}-a_{13}a_{22}a_{31}-a_{11}a_{23}a_{32}-a_{12}a_{21}a_{33}.\]
-Si scrivono le prime due colonne a destra della matrice: tre diagonali discendenti contano con il segno \(+\), tre ascendenti con il segno \(-\).
+Per ricordarla si scrivono le prime due colonne a destra della matrice: tre diagonali discendenti contano con il segno \(+\), tre ascendenti con il segno \(-\).
 Esempio: \({{determinanti.c_SA}}={{determinanti.c_sarr}}\). Conviene quando \(A\) ha molti zeri; per gli ordini maggiori si usa il MEG o Laplace.</p>
 
 <h2>Trasposta e sviluppi di Laplace</h2>
+<p>Finora le operazioni erano sulle righe. Un fatto utile dice che le colonne si comportano allo stesso modo.</p>
 <div class="thm" id="t-det-trasposta" data-tipo="teo" data-req="d-determinante d-trasposta"><span class="nome">Determinante della trasposta</span>
 <div class="enunciato">Per ogni matrice quadrata \(A\): \(\det(A^T)=\det(A)\).</div>
 <p class="senza">Senza dimostrazione negli appunti.</p></div>
-
 <p>Conseguenze: ogni proprietà del determinante sulle righe vale anche per le <i>colonne</i> (scambio di colonne cambia il segno,
 \(C_3\to C_3-C_1\) non cambia il valore, ...). Una matrice <i>triangolare bassa</i> (zeri sopra la diagonale) ha \(A^T\) triangolare alta con la stessa diagonale,
 quindi il suo determinante è ancora il prodotto della diagonale. Si possono mescolare operazioni su righe e su colonne:
 \({{determinanti.c_T}}={{determinanti.c_dT}}\) (con \(R_3\to R_3-3R_1\) e \(R_3\to R_3+2R_2\) si arriva a una matrice triangolare con diagonale \(1,2,-8\)).</p>
-
 <div class="qq" data-id="q09-colonne"><div class="d">Perché \({{determinanti.c_Pm}}=0\) senza fare conti?</div>
 <div class="r">La seconda colonna è \(3\) volte la prima: \(C_2\to C_2-3C_1\) non cambia il determinante (iii) e dà una colonna nulla, che per (ii) con \(\lambda=0\) dà determinante \(0\).</div></div>
-
+<p>C'è un secondo modo di calcolare un determinante, che riduce l'ordine di uno alla volta: lo sviluppo lungo una riga o una colonna. Servono due ingredienti, il minore complementare e il cofattore.
+Scegli un elemento \(a_{ij}\), cancella la sua riga e la sua colonna: resta una matrice più piccola, il cui determinante è il minore. Il cofattore aggiunge un segno, che segue una scacchiera.</p>
 <div class="def" id="d-cofattore" data-req="d-determinante"><span class="nome">Minore complementare e cofattore</span>
 Sia \(A\) quadrata di ordine \(n\). La matrice \(A_{ij}\), di ordine \(n-1\), si ottiene da \(A\) cancellando la riga \(i\) e la colonna \(j\); il suo determinante si chiama
 <i>minore complementare</i> di \(a_{ij}\). Il <i>cofattore</i> (o complemento algebrico) di \(a_{ij}\) è \(C_{ij}:=(-1)^{i+j}\det(A_{ij})\).
 I segni \((-1)^{i+j}\) formano una scacchiera: \({{determinanti.c_segni}}\).</div>
-
 <p>Esempio: per \(A={{determinanti.c_LA}}\) il minore complementare di \(a_{21}\) è \(A_{21}={{determinanti.c_LA21}}\), con \(\det(A_{21})={{determinanti.c_mLA21}}\), e \(C_{21}=(-1)^{3}\cdot({{determinanti.c_mLA21}})={{determinanti.c_CLA21}}\).</p>
-
+<p>Il teorema dice che il determinante si ottiene sommando, lungo una riga o una colonna a scelta, ogni elemento per il suo cofattore. Conviene scegliere la riga o la colonna con più zeri, perché i termini con \(a_{ij}=0\) spariscono.</p>
 <div class="thm" id="t-laplace" data-tipo="teo" data-req="d-cofattore t-det-trasposta"><span class="nome">Sviluppi di Laplace</span>
 <div class="enunciato">Sia \(A\) di ordine \(n\). Per ogni riga \(i_0\) e ogni colonna \(j_0\):
 \[\det(A)=\sum_{j=1}^n a_{i_0j}C_{i_0j}\qquad\text{e}\qquad\det(A)=\sum_{i=1}^n a_{ij_0}C_{ij_0}.\]</div>
 <p class="senza">Senza dimostrazione negli appunti. Il calcolo di un determinante di ordine \(n\) si riduce a \(n\) determinanti di ordine \(n-1\).</p></div>
-
-<div class="pq"><b>PERCHÉ il cofattore \(C_{ij}\) non dipende dalla riga \(i\) e dalla colonna \(j\)?</b> Perché \(A_{ij}\) è costruita cancellandole: cambiando gli elementi di quella riga
-o di quella colonna, i cofattori \(C_{ij}\) di quella riga o colonna restano gli stessi. Lo useremo due volte: nella formula dell'inversa e nella regola di Cramer.</div>
-
+<p>Il cofattore \(C_{ij}\) non dipende dalla riga \(i\) e dalla colonna \(j\): \(A_{ij}\) è costruita cancellandole, quindi cambiando gli elementi di quella riga
+o di quella colonna, i cofattori di quella riga o colonna restano gli stessi. Lo useremo due volte: nella formula dell'inversa e nella regola di Cramer.</p>
 <div class="qq" data-id="q09-sviluppo"><div class="d">Calcola \({{determinanti.c_Q}}\) scegliendo con giudizio la riga o la colonna.</div>
 <div class="r">La seconda colonna ha due zeri: \(\det=1\cdot C_{22}+2\cdot C_{32}\) con \(C_{22}=+{{determinanti.c_Q22}}={{determinanti.c_C22}}\) e
 \(C_{32}=-{{determinanti.c_Q32}}={{determinanti.c_C32}}\). Quindi \(\det={{determinanti.c_C22}}+2\cdot{{determinanti.c_C32}}={{determinanti.c_dQ}}\). Si sceglie la riga o la colonna con più zeri.</div></div>
 
 <h2>Determinante, invertibilità, rango e dipendenza</h2>
+<p>Siamo al punto in cui tante cose viste separatamente si rivelano la stessa. Per una matrice quadrata, "invertibile", "rango massimo", "righe indipendenti", "il sistema \(A\vv x=\vv b\) ha sempre una sola soluzione" e "\(\det\neq0\)" sono tutti modi diversi di dire la stessa cosa.
+Ogni volta che ne verifichi uno, hai gli altri gratis.</p>
 <div class="thm" id="t-det-invertibilita" data-tipo="teo" data-req="d-determinante t-det-rango t-invertibilita d-LA d-iniettiva"><span class="nome">Relazioni del determinante con invertibilità, rango, dipendenza lineare</span>
 <div class="enunciato">Sia \(A\) quadrata di ordine \(n\). Le seguenti condizioni sono equivalenti:
 (a) \(A\) è invertibile; (b) \(\det(A)\neq0\); (c) \(\rk(A)=n\); (d) le righe di \(A\) sono linearmente indipendenti; (e) le colonne di \(A\) sono linearmente indipendenti;
@@ -98,36 +101,34 @@ il sistema \(A\vv x=\vv b\) ammette un'unica soluzione; (i) \(L_A:\K^n\to\K^n\) 
 <p class="senza">Senza dimostrazione unica negli appunti: raccoglie risultati già visti. (a)\(\iff\)(c)\(\iff\)(f)\(\iff\)(g)\(\iff\)(h) sono la tappa 2; (b)\(\iff\)(c) è la proposizione
 sul determinante e il rango; (d), (e) esprimono il rango di righe e colonne; (i)-(k) riscrivono (f), (g), (h) con la mappa \(L_A\).
 Le equivalenze (f), (g), (h) valgono per matrici <i>quadrate</i>. In (g) e (h) l'unica soluzione è \(\vv x=A^{-1}\vv b\).</p></div>
-
-<div class="note">Se \(A\) ha una colonna nulla o una riga nulla, oppure una colonna multipla di un'altra, oppure una riga multipla di un'altra, allora le righe (o le colonne) sono dipendenti,
-quindi \(\det(A)=0\).</div>
-
+<p>In pratica: se \(A\) ha una colonna nulla o una riga nulla, oppure una colonna multipla di un'altra, oppure una riga multipla di un'altra, allora le righe (o le colonne) sono dipendenti,
+quindi \(\det(A)=0\).</p>
 <div class="qq" data-id="q09-riga-uguale"><div class="d">Perché una matrice con due righe uguali ha determinante \(0\)?</div>
 <div class="r">Le righe sono linearmente dipendenti (una è \(1\) volta l'altra), quindi per il teorema (d)\(\Rightarrow\)(b) il determinante è nullo. Oppure: \(R_2\to R_2-R_1\) dà una riga nulla.</div></div>
-
 <div class="qq" data-id="q09-dipendenza"><div class="d">Tre vettori di \(\R^3\) hanno determinante \(0\). Possono generare \(\R^3\)?</div>
 <div class="r">No. \(\det=0\) significa \(\rk&lt;3\): i vettori sono dipendenti e il loro span ha dimensione al più \(2\). Per generare \(\R^3\) servirebbe rango \(3\).</div></div>
-
+<p>Una conseguenza importante: per sapere se \(n\) vettori di \(\K^n\) sono una base (tappa 4) basta mettere i vettori in colonna e calcolare il determinante. Per esempio \((1,1)\) e \((1,-1)\) hanno
+\(\det\begin{bmatrix}1&1\\1&-1\end{bmatrix}=-2\neq0\): base di \(\R^2\).</p>
 <div class="thm" id="t-cor-basi" data-tipo="cor" data-req="t-det-invertibilita t-base-Kn"><span class="nome">Basi di \(\K^n\) e determinante</span>
 <div class="enunciato">I vettori \(\vv v_1,\dots,\vv v_n\in\K^n\) formano una base di \(\K^n\) se e solo se \(\det[\vv v_1|\dots|\vv v_n]\neq0\).</div>
 <p class="senza">Senza dimostrazione negli appunti: segue da (b)\(\iff\)(e), perché \(n\) vettori di \(\K^n\) formano una base se e solo se sono linearmente indipendenti.
 Poiché \(\det(A)=\det(A^T)\), si possono disporre i vettori anche come righe.</p></div>
-
 <div class="qq" data-id="q09-base-n"><div class="d">Perché il corollario parla di <i>\(n\)</i> vettori di \(\K^n\)? Che cosa succede con \(n+1\) vettori, o con \(n-1\)?</div>
 <div class="r">Una base di \(\K^n\) ha esattamente \(n\) elementi (\(\dim\K^n=n\)). Con un numero diverso non esiste una matrice quadrata e non può essere una base: \(n+1\) vettori sono sempre dipendenti, \(n-1\) non generano.</div></div>
 
 <h2>Binet e inversa con i cofattori</h2>
+<p>Come si comporta il determinante con il prodotto? Qui ha un comportamento molto più pulito che con la somma: i determinanti si moltiplicano. Per esempio \(\det\begin{bmatrix}1&2\\0&1\end{bmatrix}=1\) e \(\det\begin{bmatrix}2&0\\0&3\end{bmatrix}=6\), e il prodotto delle due matrici
+\(\begin{bmatrix}2&6\\0&3\end{bmatrix}\) ha determinante \(6\).</p>
 <div class="thm" id="t-binet" data-tipo="teo" data-req="t-det-invertibilita t-prop-prodotto"><span class="nome">Teorema di Binet</span>
 <div class="enunciato">Siano \(A\), \(B\) matrici quadrate dello stesso ordine. Allora \(\det(AB)=\det(A)\det(B)=\det(BA)\).
 In particolare, se \(A\) è invertibile, \(\det(A^{-1})=\dfrac1{\det(A)}\).</div>
 <p class="senza">Senza dimostrazione negli appunti. Per l'ultima affermazione: \(\det(A)\det(A^{-1})=\det(AA^{-1})=\det(I)=1\).</p></div>
-
 <p>Esempio: \(A\) invertibile di ordine \(3\) con \(BA^{-1}=C\), \(B={{determinanti.c_Bb}}\), \(C={{determinanti.c_Cb}}\). Per Binet \(\det(B)\det(A^{-1})=\det(C)\), cioè \(\det(A)=\det(B)/\det(C)\).
 Sono triangolari: \(\det(B)={{determinanti.c_dBb}}\), \(\det(C)={{determinanti.c_dCb}}\), quindi \(\det(A)={{determinanti.c_dAb}}\), senza calcolare \(A\).</p>
-
 <div class="qq" data-id="q09-binet"><div class="d">Binet vale per il prodotto. Vale anche per la somma? E \(\det(A^{-1}B A)\)?</div>
 <div class="r">Per la somma no (q09-somma). \(\det(A^{-1}BA)=\det(A^{-1})\det(B)\det(A)=\det(B)\): i fattori sono numeri, quindi commutano, anche se le matrici no.</div></div>
-
+<p>Torniamo ai cofattori: oltre che per calcolare il determinante servono per scrivere l'inversa esplicitamente. L'idea è che il prodotto di una riga di \(A\) per i cofattori della <i>stessa</i> riga è proprio lo sviluppo di Laplace, cioè \(\det(A)\);
+con i cofattori di un'<i>altra</i> riga è lo sviluppo di una matrice con due righe uguali, quindi zero.</p>
 <div class="thm" id="t-inversa-cofattori" data-tipo="teo" data-req="d-cofattore t-laplace t-det-invertibilita"><span class="nome">Formula di Laplace per l'inversa</span>
 <div class="enunciato">Sia \(A\) di ordine \(n\) e \(C=[C_{ij}]\) la matrice dei suoi cofattori. Allora \(AC^T=\det(A)\,I\). Se \(\det(A)\neq0\), allora
 \[A^{-1}=\frac1{\det(A)}\,C^T.\]</div>
@@ -147,11 +148,13 @@ Sono triangolari: \(\det(B)={{determinanti.c_dBb}}\), \(\det(C)={{determinanti.c
 <span class="why">Si divide per lo scalare \(\det(A)\neq0\); l'inversa è unica.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Serve la trasposta: l'elemento (j,i) dell'inversa è C_ij/det(A). Per 2x2 con [[a,b],[c,d]] i cofattori sono [[d,-c],[-b,a]], e l'inversa ha [[d,-b],[-c,a]].">\(A^{-1}=\dfrac1{\det(A)}C\), cioè \((A^{-1})_{ij}=C_{ij}/\det(A)\).</li></ul></div>
-
+<p>Fai un controllo sul caso \(2\times2\).</p>
 <div class="qq" data-id="q09-inv-2x2"><div class="d">Che cosa diventa la formula di Laplace per \(A=\begin{bmatrix}a&b\\c&d\end{bmatrix}\)?</div>
 <div class="r">\(C=\begin{bmatrix}d&-c\\-b&a\end{bmatrix}\), quindi \(A^{-1}=\frac1{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}\): la formula nota dalla tappa 2.</div></div>
 
 <h2>Regola di Cramer</h2>
+<p>Se \(A\) è invertibile, il sistema \(A\vv x=\vv b\) ha come soluzione \(\vv x=A^{-1}\vv b\). Sostituendo l'inversa con i cofattori si ottiene una formula per ogni singola incognita, che non richiede di ridurre il sistema.
+Per esempio \(x+y=3\), \(x-y=1\) ha \(\det(A)=-2\); per \(x\) si sostituisce la prima colonna con \((3,1)\): \(\det\begin{bmatrix}3&1\\1&-1\end{bmatrix}=-4\), quindi \(x=-4/-2=2\); per \(y\): \(\det\begin{bmatrix}1&3\\1&1\end{bmatrix}=-2\), \(y=1\).</p>
 <div class="thm" id="t-cramer-regola" data-tipo="teo" data-req="t-inversa-cofattori t-laplace"><span class="nome">Regola di Cramer</span>
 <div class="enunciato">Sia \(A\) di ordine \(n\) con \(\det(A)\neq0\) e sia \(\vv b\in\K^n\). L'unica soluzione di \(A\vv x=\vv b\) è \(\vv x=(x_1,\dots,x_n)\) con
 \[x_j=\frac{\det(A_j)}{\det(A)},\qquad j=1,\dots,n,\]
@@ -172,15 +175,16 @@ dove \(A_j\) è la matrice ottenuta da \(A\) sostituendo la \(j\)-esima colonna 
 <span class="why">Passi 4 e 5.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Serve det(A)≠0: se det(A)=0 il sistema non ha un'unica soluzione e la divisione per 0 non ha senso.">Se \(\det(A)=0\), la regola dà ancora la soluzione, purché i \(\det(A_j)\) siano calcolati.</li></ul></div>
-
+<p>La regola è elegante e utile per la teoria (per esempio è ciò che permette di studiare come la soluzione dipende dai parametri), ma non sempre è il metodo più rapido.</p>
 <div class="qq" data-id="q09-cramer-quando"><div class="d">Cramer è un buon metodo per un sistema \(4\times4\)? E per un sistema \(3\times4\)?</div>
 <div class="r">Per \(4\times4\) servono cinque determinanti di ordine \(4\): spesso il MEG è più rapido, ma Cramer dà una formula per ogni incognita. Per \(3\times4\) non si applica: la matrice non è quadrata e \(\det\) non è definito.</div></div>
 
 <h2>Minori e teorema di Kronecker</h2>
+<p>Il determinante è definito solo per matrici quadrate. Si può però usarlo anche per una matrice qualunque, applicandolo alle sue sottomatrici quadrate: si scelgono \(k\) righe e \(k\) colonne e si calcola il determinante del blocco. Si ottiene un modo di leggere il rango dai determinanti.</p>
 <div class="def" id="d-minore" data-req="d-determinante"><span class="nome">Minore, orlare</span>
 Un <i>minore di ordine \(k\)</i> di una matrice \(M\) (non necessariamente quadrata) è il determinante di una sottomatrice \(k\times k\) di \(M\) (si scelgono \(k\) righe e \(k\) colonne).
 Un minore \(\det(B)\) di ordine \(p+1\) <i>orla</i> il minore \(\det(A)\) di ordine \(p\) se \(A\) è una sottomatrice di \(B\).</div>
-
+<p>Il rango è l'ordine massimo di un minore non nullo: se c'è un minore non nullo di ordine \(p\) il rango è almeno \(p\), se tutti i minori di ordine \(p\) sono nulli il rango è minore di \(p\). Questo è il senso del teorema, che in più dice come non controllare tutti i minori ma solo gli orlati.</p>
 <div class="thm" id="t-kronecker" data-tipo="teo" data-req="d-minore t-det-invertibilita"><span class="nome">Teorema di Kronecker sul rango</span>
 <div class="enunciato">Sia \(M\) una matrice qualsiasi.
 (a) Se \(A\) è una sottomatrice quadrata di \(M\) con \(\det(A)\neq0\), allora le righe di \(M\) da cui è tratta \(A\) sono linearmente indipendenti, e lo stesso per le colonne di \(M\) da cui è tratta \(A\).
@@ -188,10 +192,7 @@ Un minore \(\det(B)\) di ordine \(p+1\) <i>orla</i> il minore \(\det(A)\) di ord
 (c) Ogni minore di \(M\) di ordine \(p&gt;\rk(M)\) è nullo.
 (d) Se \(M\) ha un minore \(\delta\neq0\) di ordine \(p\) e ogni minore di ordine \(p+1\) che orla \(\delta\) è nullo, allora \(\rk(M)=p\); inoltre una base di \(\im(M)\) è data dalle colonne di \(M\) che contengono le colonne di \(\delta\).</div>
 <p class="senza">Senza dimostrazione negli appunti. Le affermazioni (b) e (c) sono equivalenti e seguono da (a).</p></div>
-
-<div class="pq"><b>PERCHÉ (d) è comodo?</b> Per trovare il rango non servono tutti i minori: basta un minore non nullo e controllare quelli che lo orlano. Se \(M\) è \(m\times n\) e \(\delta\) ha ordine \(p\),
-gli orlati sono \((m-p)(n-p)\).</div>
-
+<p>Per trovare il rango non servono tutti i minori: basta un minore non nullo e controllare quelli che lo orlano. Se \(M\) è \(m\times n\) e \(\delta\) ha ordine \(p\), gli orlati sono \((m-p)(n-p)\).</p>
 <div class="qq" data-id="q09-kronecker-ipotesi"><div class="d">Per \(M={{determinanti.c_K1}}\) il minore \(\delta=1\) (elemento \(m_{11}\)) è non nullo. Un suo orlato è nullo. Si può concludere \(\rk(M)=1\)?</div>
 <div class="r">No: in (d) <i>tutti</i> gli orlati devono essere nulli. L'orlato \({{determinanti.c_o12}}=0\) ma \({{determinanti.c_o13}}=1\neq0\) (colonne \(1\) e \(3\)), quindi per (b) \(\rk(M)\ge2\); infatti \(\rk(M)=2\).</div></div>
 
@@ -199,16 +200,15 @@ gli orlati sono \((m-p)(n-p)\).</div>
 <p>Per \(A\) quadrata: \(A^0:=I\), \(A^n:=A\cdots A\) (\(n\) volte); se \(A\) è invertibile, \(A^{-n}:=(A^{-1})^n\). Valgono \(A^nA^m=A^{n+m}\) e \((A^n)^m=A^{nm}\).
 Per Binet, \(\det(A^n)=(\det(A))^n\). Le potenze descrivono processi che si ripetono. Per la successione di Fibonacci, \(F_0=0\), \(F_1=1\), \(F_{k+1}=F_k+F_{k-1}\),
 posto \(\vv u_k=(F_k,F_{k-1})\) si ha \(\vv u_{k+1}=A\vv u_k\) con \(A={{determinanti.c_Fib}}\), cioè \(\vv u_k=A^{k-1}(1,0)\).</p>
-
 <div class="qq" data-id="q09-fibonacci"><div class="d">Con \(A={{determinanti.c_Fib}}\), quanto vale \(\det(A^5)\)? Che cosa dice sui numeri di Fibonacci?</div>
 <div class="r">\(\det(A)=-1\), quindi \(\det(A^5)=(-1)^5=-1\). Infatti \(A^5={{determinanti.c_F5}}\) e \(8\cdot3-5\cdot5=-1\): \(F_6F_4-F_5^2=-1\).</div></div>
-
+<p>Calcolare una potenza grande a mano è faticoso, e la tappa seguente mostrerà come semplificarlo cambiando base. Quando si cambia base una matrice cambia aspetto ma rappresenta la stessa trasformazione; due matrici che rappresentano lo
+stesso endomorfismo in basi diverse si dicono simili.</p>
 <div class="def" id="d-simili" data-req="d-inversa d-prodotto"><span class="nome">Matrici simili</span>
 Due matrici \(A\), \(B\) di ordine \(n\) si dicono <i>simili</i> se esiste una matrice invertibile \(S\) di ordine \(n\) tale che \(B=S^{-1}AS\).</div>
-
-<div class="note">La similitudine è la relazione che incontrammo nella tappa 6: se \(L:V\to V\) ha matrice \(A\) rispetto a una base e \(\tilde A\) rispetto a un'altra, allora \(\tilde A=S^{-1}AS\).
-Matrici simili rappresentano lo stesso endomorfismo in basi diverse.</div>
-
+<p>Leggila come: \(B\) è \(A\) vista con "occhiali diversi", dove \(S\) è la matrice di cambio di base. La similitudine è la relazione che incontrammo nella tappa 6: se \(L:V\to V\) ha matrice \(A\) rispetto a una base e \(\tilde A\) rispetto a un'altra, allora \(\tilde A=S^{-1}AS\).
+Matrici simili rappresentano lo stesso endomorfismo in basi diverse.</p>
+<p>Prima di usare questa relazione conviene verificare che sia una vera "relazione di equivalenza", cioè che si comporti come un'uguaglianza.</p>
 <div class="thm" id="t-simili-equivalenza" data-tipo="prop" data-req="d-simili t-inv-prodotto"><span class="nome">La similitudine è una relazione di equivalenza</span>
 <div class="enunciato">La similitudine tra matrici è riflessiva, simmetrica e transitiva.</div>
 <p class="dim-titolo">Dimostrazione</p>
@@ -225,7 +225,7 @@ Matrici simili rappresentano lo stesso endomorfismo in basi diverse.</div>
 <span class="why">Il prodotto di matrici invertibili è invertibile (tappa 2).</span></li>
 </ol>
 <ul class="falsi"><li data-perche="L'inversa di un prodotto inverte l'ordine dei fattori: (SS_1)^{-1}=S_1^{-1}S^{-1}.">\((SS_1)^{-1}=S^{-1}S_1^{-1}\), quindi \(C=S^{-1}S_1^{-1}ASS_1\).</li></ul></div>
-
+<p>La proprietà più importante delle matrici simili è che non si distinguono dal determinante: il determinante non dipende dalla base in cui si guarda la trasformazione.</p>
 <div class="thm" id="t-det-simili" data-tipo="teo" data-star data-req="d-simili t-binet"><span class="nome">Determinanti di matrici simili</span>
 <div class="enunciato">Se \(A\) e \(B\) sono matrici quadrate simili, allora \(\det(A)=\det(B)\).</div>
 <p class="dim-titolo">Dimostrazione</p>
@@ -240,10 +240,10 @@ Matrici simili rappresentano lo stesso endomorfismo in basi diverse.</div>
 <span class="why">I tre determinanti sono numeri, quindi si semplificano.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="È il viceversa del teorema e non vale: I e [[1,1],[0,1]] hanno determinante 1 ma S^{-1} I S = I per ogni S, quindi I è simile solo a sé stessa.">Se \(\det(A)=\det(B)\), allora \(A\) e \(B\) sono simili.</li></ul></div>
-
+<p>Attenzione al verso: il teorema non si inverte.</p>
 <div class="qq" data-id="q09-simili-viceversa"><div class="d">Le matrici \(I_2\) e \(U={{determinanti.c_U}}\) hanno lo stesso determinante. Sono simili?</div>
 <div class="r">No: \(S^{-1}I_2S=I_2\neq U\) per ogni \(S\) invertibile. Stesso determinante è condizione necessaria, non sufficiente.</div></div>
-
+<p>Le potenze si comportano bene: \(B^n=(S^{-1}AS)^n\) ha i fattori \(SS^{-1}\) in mezzo che si cancellano, e rimane \(S^{-1}A^nS\). Sarà la chiave per calcolare le potenze nella tappa successiva.</p>
 <div class="thm" id="t-simili-potenze" data-tipo="prop" data-req="d-simili t-inv-prodotto"><span class="nome">Potenze di matrici simili</span>
 <div class="enunciato">Se \(B=S^{-1}AS\), allora \(B^n=S^{-1}A^nS\) per ogni \(n\in\N_0\). Se \(A\) è invertibile, anche \(B\) lo è e \(B^{-1}=S^{-1}A^{-1}S\).</div>
 <p class="dim-titolo">Dimostrazione</p>
@@ -260,6 +260,10 @@ Matrici simili rappresentano lo stesso endomorfismo in basi diverse.</div>
 <ul class="falsi"><li data-perche="Non si possono semplificare S e S^{-1} agli estremi: S^{-1}A^nS non è A^n in generale (le matrici non commutano).">\(B^n=(S^{-1}AS)^n=S^{-1}S\,A^n=A^n\).</li></ul></div>
 
 <h2>Determinante e area</h2>
+<p>Finora il determinante è stato un numero che si calcola. Ecco che cosa misura. Nel piano, due vettori \(\vv u\) e \(\vv v\) formano un parallelogramma. Prendi \(\vv u=(2,0)\) e \(\vv v=(0,3)\): il parallelogramma è un rettangolo \(2\times3\), di area \(6\),
+e \(\det\begin{bmatrix}2&0\\0&3\end{bmatrix}=6\). Se invece \(\vv u\) e \(\vv v\) sono allineati il parallelogramma si schiaccia su un segmento, l'area è zero, e il determinante è zero (le colonne sono dipendenti). Nella figura trascina i vettori e guarda
+l'area con segno: diventa negativa quando si scambia l'ordine dei due vettori, cioè quando il giro da \(\vv u\) a \(\vv v\) cambia verso.</p>
+<div class="viz" data-viz="det"><p class="cap">Trascina \(\vv u\) e \(\vv v\) e guarda il segno dell'area.</p></div>
 <div class="thm" id="t-det-area" data-tipo="prop" data-req="t-det-invertibilita t-det-trasposta"><span class="nome">Determinante \(2\times2\) e area</span>
 <div class="enunciato">Siano \(\vv u=(u_1,u_2)\), \(\vv v=(v_1,v_2)\) due vettori linearmente indipendenti del piano cartesiano e \(\Pi\) il parallelogramma da essi formato.
 Allora \(\det[\vv u|\vv v]=\operatorname{area}(\Pi)\) se il raggio di \(\vv v\) si ottiene ruotando quello di \(\vv u\) in senso antiorario, e \(\det[\vv u|\vv v]=-\operatorname{area}(\Pi)\) se si ottiene ruotando in senso orario.
@@ -280,34 +284,41 @@ In ogni caso \(|\det[\vv u|\vv v]|=\operatorname{area}(\Pi)\).</div>
 <span class="why">Se \(u_1'&gt;0\) la rotazione antioraria porta in \(v_2&gt;0\); se \(u_1'&lt;0\) porta in \(v_2&lt;0\): in entrambi i casi il prodotto è positivo. Con rotazione oraria il segno è opposto.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Questo vale solo se u e v sono ortogonali. In generale l'area è |u||v| sin(θ), dove θ è l'angolo tra i due vettori.">\(\operatorname{area}(\Pi)=|\vv u|\,|\vv v|\), quindi \(|\det|=|\vv u||\vv v|\).</li></ul></div>
-
-<div class="note">Se \(v_2=0\), allora \(\vv v\) è parallelo a \(Ox\) e \(u_2\neq0\) (i vettori sono indipendenti): \(\Pi\) ha base \(|v_1|\) e altezza \(|u_2|\), e \(\det[\vv u|\vv v]=-u_2v_1\) ha modulo \(|v_1||u_2|\). Il segno si ottiene come sopra.</div>
-
-<p>Con \(\vv u=\vv v\) scambiati cambia il verso di rotazione: \(\det[\vv v|\vv u]=-\det[\vv u|\vv v]\) (proprietà (i) per colonne). Per \(\vv u={{determinanti.c_u}}\), \(\vv v={{determinanti.c_v}}\):
+<p>Se \(v_2=0\), allora \(\vv v\) è parallelo a \(Ox\) e \(u_2\neq0\) (i vettori sono indipendenti): \(\Pi\) ha base \(|v_1|\) e altezza \(|u_2|\), e \(\det[\vv u|\vv v]=-u_2v_1\) ha modulo \(|v_1||u_2|\). Il segno si ottiene come sopra.</p>
+<p>Scambiare i due vettori cambia il verso di rotazione: \(\det[\vv v|\vv u]=-\det[\vv u|\vv v]\) (proprietà (i) per colonne). Per \(\vv u={{determinanti.c_u}}\), \(\vv v={{determinanti.c_v}}\):
 \(\det[\vv u|\vv v]={{determinanti.c_Puv}}={{determinanti.c_dPuv}}&gt;0\) (la rotazione da \(\vv u\) a \(\vv v\) è antioraria) e \(\det[\vv v|\vv u]={{determinanti.c_Pvu}}={{determinanti.c_dPvu}}\).</p>
-
+<p>Un'applicazione pratica: l'area di un triangolo è metà di quella del parallelogramma.</p>
 <div class="qq" data-id="q09-area-triangolo"><div class="d">Qual è l'area del triangolo di vertici \(P=(0,1)\), \(Q=(4,2)\), \(R=(1,4)\)?</div>
 <div class="r">Il triangolo è metà del parallelogramma di lati \(\vv u=\overrightarrow{PQ}={{determinanti.c_u}}\) e \(\vv v=\overrightarrow{PR}={{determinanti.c_v}}\). Area \(=\tfrac12\left|\det[\vv u|\vv v]\right|=\tfrac12|{{determinanti.c_dPuv}}|={{determinanti.c_areaT}}\).</div></div>
-
 <p>Per \(n=3\), \(\det[\vv v_1|\vv v_2|\vv v_3]=\pm\operatorname{Vol}_3(\Pi)\), e in generale \(\det[\vv v_1|\dots|\vv v_n]=\pm\operatorname{Vol}_n(\Pi)\), con \(\Pi\) il parallelepipedo \(n\)-dimensionale sui vettori;
 il segno dipende dall'orientazione (per \(n=3\): terna di mano destra o sinistra).</p>
-
+<p>Ora si può attribuire un determinante a una trasformazione, non solo a una matrice. Un <i>endomorfismo</i> è una mappa lineare di uno spazio in sé; la sua matrice dipende dalla base, ma il determinante, come hai visto, no.</p>
 <div class="def" id="d-det-endomorfismo" data-req="t-det-simili d-lineare"><span class="nome">Determinante di un endomorfismo</span>
 Un <i>endomorfismo</i> di \(V\) è una mappa lineare \(L:V\to V\). Se \(\dim V&lt;\infty\) e \(A\) è la matrice rappresentativa di \(L\) rispetto a una base \(\mathcal B\) (in dominio e codominio), si pone \(\det(L):=\det(A)\).</div>
-
-<div class="pq"><b>PERCHÉ la definizione è ben posta?</b> Se \(\tilde A\) è la matrice rispetto a un'altra base, per la tappa 6 \(\tilde A=S^{-1}AS\): \(A\) e \(\tilde A\) sono simili, quindi \(\det(\tilde A)=\det(A)\)
-per il teorema sui determinanti di matrici simili. Esempio: \(A={{determinanti.c_Ae}}\) e, rispetto alla base \(\{(1,1),(1,-1)\}\), \(\tilde A={{determinanti.c_At}}\); entrambe hanno determinante \({{determinanti.c_dAe}}\).</div>
-
+<p>Perché la definizione è ben posta? Se \(\tilde A\) è la matrice rispetto a un'altra base, per la tappa 6 \(\tilde A=S^{-1}AS\): \(A\) e \(\tilde A\) sono simili, quindi \(\det(\tilde A)=\det(A)\)
+per il teorema sui determinanti di matrici simili. Esempio: \(A={{determinanti.c_Ae}}\) e, rispetto alla base \(\{(1,1),(1,-1)\}\), \(\tilde A={{determinanti.c_At}}\); entrambe hanno determinante \({{determinanti.c_dAe}}\).</p>
 <div class="qq" data-id="q09-endo"><div class="d">Se \(\det(L)=0\), che cosa dice di \(L\)?</div>
 <div class="r">La matrice rappresentativa non è invertibile, quindi \(L\) non è iniettiva e non è suriettiva (\(\ker L\neq\{\vv0\}\)). Non dipende dalla base scelta.</div></div>
-
+<p>Il significato geometrico si vede deformando il piano: una trasformazione lineare manda un quadratino della griglia in un parallelogramma, e il determinante è il fattore con cui cambiano le aree (con il segno se la trasformazione ribalta l'orientazione).
+Nella figura sposta le immagini di \(\vv e_1\) ed \(\vv e_2\) e confronta l'area del parallelogramma con il determinante; quando vale zero tutto il piano si schiaccia su una retta.</p>
+<div class="viz" data-viz="mappa"><p class="cap">Trascina le immagini di \(\vv e_1\) e \(\vv e_2\).</p></div>
 <div class="thm" id="t-ipervolume" data-tipo="teo" data-req="d-det-endomorfismo t-det-area"><span class="nome">Il determinante come fattore di cambiamento dell'ipervolume</span>
 <div class="enunciato">Sia \(L:\R^n\to\R^n\) lineare e \(K\subset\R^n\) un insieme di cui si possa misurare l'ipervolume. Allora \(\operatorname{Vol}_n(L(K))=|\det(L)|\operatorname{Vol}_n(K)\).</div>
 <p class="senza">La dimostrazione (con gli ipercubi di spigolo \(\varepsilon\) che approssimano \(K\) dall'interno e dall'esterno) non è dovuta per l'esame.</p></div>
-
+<p>Il teorema vale in ogni dimensione ed è il motivo per cui il determinante compare nel cambio di variabili degli integrali.</p>
 <div class="qq" data-id="q09-ellisse"><div class="d">Usando il teorema, quale area ha l'ellisse \(\{x^2/9+y^2/4\le1\}\)?</div>
 <div class="r">È l'immagine del disco unitario (area \(\pi\)) tramite \(L=\diag(3,2)\), con \(|\det L|=6\): area \(={{determinanti.c_ell}}\). In generale l'ellisse di semiassi \(a,b\) ha area \(\pi ab\), e l'ellissoide di semiassi \(a,b,c\) ha volume \(\frac43\pi abc\).</div></div>
 
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li>Il determinante è un numero associato a una matrice quadrata; si calcola con il MEG tenendo conto di segni e fattori (scambio: \(-\); riga per \(\lambda\): \(\lambda\); somma di multipli: nessun effetto), oppure con Sarrus (ordine 3) e con gli sviluppi di Laplace lungo la riga o colonna con più zeri.</li>
+<li>\(\det(A)\neq0\) se e solo se \(A\) è invertibile, se e solo se \(\rk(A)=n\), se e solo se righe (o colonne) sono indipendenti; \(n\) vettori di \(\K^n\) sono una base se e solo se il determinante della matrice che li ha per colonne è non nullo.</li>
+<li>\(\det(A^T)=\det(A)\), \(\det(AB)=\det(A)\det(B)\) (Binet), \(\det(\lambda A)=\lambda^n\det(A)\); il determinante non è additivo.</li>
+<li>Con i cofattori: \(A^{-1}=\frac1{\det(A)}C^T\) e la regola di Cramer \(x_j=\det(A_j)/\det(A)\).</li>
+<li>Il rango si legge dai minori (Kronecker): è l'ordine massimo di un minore non nullo.</li>
+<li>Matrici simili (\(B=S^{-1}AS\)) rappresentano lo stesso endomorfismo e hanno lo stesso determinante; per questo \(\det(L)\) è ben definito.</li>
+<li>Geometricamente \(|\det|\) è il fattore di cambiamento di aree (volumi); il segno dice se l'orientazione si conserva.</li>
+</ul>
 </section>
 
 <section data-tappa="vedere">
