@@ -148,6 +148,7 @@ function vistaTappa(id, tab) {
 
 /* Aggiunge pulsanti e stato a esercizi, crocette, teoremi di un frammento clonato. */
 function prepara(root) {
+  viz(root);
   $$('.ex, .esc', root).forEach(prepEx);
   $$('.qq', root).forEach(q => {
     if ($('.azioni', q)) return;
