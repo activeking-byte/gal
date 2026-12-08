@@ -74,7 +74,7 @@ def assemble():
     esame = read(os.path.join(ROOT, 'content', 'esame.html'))
     page = read(os.path.join(ROOT, 'site', 'template.html'))
     page = page.replace('/*STYLE*/', read(os.path.join(ROOT, 'site', 'style.css')))
-    page = page.replace('/*APP*/', read(os.path.join(ROOT, 'site', 'app.js')) + '\n' + read(os.path.join(ROOT, 'site', 'viz.js')))
+    page = page.replace('/*APP*/', read(os.path.join(ROOT, 'site', 'app.js')) + '\n' + read(os.path.join(ROOT, 'site', 'viz.js')) + '\n' + read(os.path.join(ROOT, 'site', 'viz2.js')))
     page = page.replace('<!--TAPPE-->', '\n'.join(parts))
     page = page.replace('<!--ESAME-->', esame)
     page = page.replace('/*META*/', json.dumps(metas, ensure_ascii=False))
