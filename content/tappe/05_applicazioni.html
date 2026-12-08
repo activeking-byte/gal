@@ -1,33 +1,61 @@
 <!--meta {"id": "applicazioni", "n": 5, "t": "Applicazioni lineari, nucleo e immagine, matrice rappresentativa, rango più nullità", "fonte": "Lezioni 3, 4 e 6 · ALG pp. 156-187, 201-209", "req": ["basi"]}-->
 <section data-tappa="capire">
-<h2>Applicazioni: terminologia</h2>
+<p class="apertura">Fin qui hai studiato gli spazi vettoriali uno alla volta: i loro vettori, le loro basi, la loro dimensione. Ora ti serve un modo di mettere in relazione
+due spazi. Un ingegnere ruota una figura, la proietta su un piano, la ingrandisce; un'equazione \(A\vv x=\vv b\) prende un vettore \(\vv x\) e ne produce un altro.
+In tutti questi casi c'è una "macchina" che trasforma vettori in vettori, e le macchine che rispettano la struttura dello spazio (somme e multipli) si chiamano
+<b>applicazioni lineari</b>. Questa tappa risponde a quattro domande:</p>
+<ul>
+<li>che cosa significa che una trasformazione è lineare, e come si riconosce?</li>
+<li>quali vettori la trasformazione cancella (manda in \(\vv0\)) e quali vettori raggiunge?</li>
+<li>come si può descrivere tutta la trasformazione con una sola matrice?</li>
+<li>che legame c'è tra ciò che si cancella e ciò che si raggiunge? (la risposta è il teorema di rango più nullità)</li>
+</ul>
+<p>Cominciamo da un po' di linguaggio sulle funzioni in generale, che ti servirà per dire con precisione "cancella" e "raggiunge".</p>
+
+<h2>Applicazioni: il linguaggio</h2>
+<p>Un'applicazione è una regola che a ogni elemento di un insieme di partenza associa un solo elemento di un insieme di arrivo.
+Per esempio \(f(x)=x^2\) manda \(3\) in \(9\) e \(-3\) in \(9\). Servono alcune parole per descrivere che cosa fa una regola di questo tipo.</p>
 <div class="def" id="d-applicazione"><span class="nome">Applicazione, immagine, controimmagine</span>
 Un'applicazione \(f:X\to Y\) associa a ogni \(x\in X\) (dominio) un unico \(f(x)\in Y\) (codominio). Per \(A\subset X\),
 \(f(A):=\{f(x):x\in A\}\); l'<i>immagine</i> di \(f\) è \(\im(f):=f(X)\). Per \(B\subset Y\), la <i>controimmagine</i> è
 \(f^{-1}(B):=\{x\in X: f(x)\in B\}\).</div>
-
+<p>Leggi \(f^{-1}(B)\) come "tutti gli ingressi che finiscono dentro \(B\)". Attenzione: non c'entra niente con l'inversa della funzione, che può anche non esistere.
+Per \(f(x)=x^2\) si ha \(f^{-1}(\{4\})=\{-2,2\}\): due ingressi diversi arrivano allo stesso punto. Questo fenomeno, e il suo opposto
+(punti dell'arrivo che nessuno raggiunge), hanno un nome.</p>
 <div class="def" id="d-iniettiva" data-req="d-applicazione"><span class="nome">Iniettiva, suriettiva, biiettiva</span>
 \(f:X\to Y\) è <i>iniettiva</i> se \(x_1\neq x_2\Rightarrow f(x_1)\neq f(x_2)\) (ogni \(y\) ha al più una controimmagine);
 <i>suriettiva</i> se \(f(X)=Y\); <i>biiettiva</i> se è iniettiva e suriettiva.</div>
-
+<p>In parole: iniettiva vuol dire "nessuno scontro": due ingressi diversi non finiscono mai nello stesso punto. Suriettiva vuol dire "nessun punto dell'arrivo è lasciato fuori".
+Biiettiva vuol dire entrambe le cose, cioè si può tornare indietro in modo unico.</p>
 <div class="qq" data-id="q03-xquadro"><div class="d">\(f:\R\to\R\), \(f(x)=x^2\). Quanto vale \(f^{-1}([1,4])\)? \(f\) è iniettiva? suriettiva?</div>
 <div class="r">\(f^{-1}([1,4])=[-2,-1]\cup[1,2]\). Non è iniettiva (\(f(-2)=f(2)\)) né suriettiva (\(\im f=[0,+\infty)\)).</div></div>
+<p>Ora restringiamo l'attenzione alle applicazioni che si comportano bene con le operazioni dello spazio.</p>
 
 <h2>Applicazioni lineari</h2>
+<p>Pensa a \(L(x,y)=(2x,\ x+y)\). Prendi \(\vv u=(1,0)\) e \(\vv v=(0,1)\): \(L(\vv u)=(2,1)\) e \(L(\vv v)=(0,1)\). Se applichi \(L\) alla somma \(\vv u+\vv v=(1,1)\)
+ottieni \((2,2)\), che è proprio \((2,1)+(0,1)\): trasformare la somma o sommare le trasformazioni dà lo stesso risultato. Lo stesso vale per i multipli: \(L(3\vv u)=(6,3)=3L(\vv u)\).
+Confronta con \(f(x,y)=(x+y,xy)\): lì \(f(1,1)=(2,1)\) ma \(f(2,2)=(4,4)\), che non è il doppio di \((2,1)\). Il prodotto \(xy\) rompe la proporzionalità.
+Una trasformazione lineare non "piega" lo spazio: manda rette in rette (o in un punto) e la griglia dei quadretti in una griglia di parallelogrammi.</p>
 <div class="def" id="d-lineare" data-req="d-spazio-vettoriale d-applicazione"><span class="nome">Applicazione lineare</span>
 Siano \(V\), \(W\) spazi vettoriali su \(\K\). \(L:V\to W\) è <i>lineare</i> se per ogni \(\vv u,\vv v\in V\), \(\lambda\in\K\):
 (i) \(L(\vv u+\vv v)=L(\vv u)+L(\vv v)\) (additività); (ii) \(L(\lambda\vv v)=\lambda L(\vv v)\) (omogeneità).
 Equivalentemente, \(L(\alpha\vv u+\beta\vv v)=\alpha L(\vv u)+\beta L(\vv v)\) per ogni \(\alpha,\beta\in\K\).</div>
-
-<div class="note">Ogni applicazione lineare manda \(\vv0\) in \(\vv0\): \(L(\vv0)=L(0\cdot\vv0)=0\cdot L(\vv0)=\vv0\). È il primo controllo:
-\(f(x)=ax+b\) è lineare solo se \(b=0\).</div>
-
+<p>Si legge così: additività vuol dire "la trasformata di una somma è la somma delle trasformate", omogeneità vuol dire "i multipli passano fuori dalla \(L\)". La forma compatta
+\(L(\alpha\vv u+\beta\vv v)=\alpha L(\vv u)+\beta L(\vv v)\) dice che \(L\) rispetta le combinazioni lineari, ed è proprio per questo che l'algebra lineare funziona.</p>
+<p>C'è un controllo rapidissimo per escludere la linearità: ogni applicazione lineare manda \(\vv0\) in \(\vv0\), perché \(L(\vv0)=L(0\cdot\vv0)=0\cdot L(\vv0)=\vv0\).
+Per esempio \(f(x)=ax+b\) è lineare solo se \(b=0\): la retta che non passa per l'origine è una funzione "affine", non lineare. Attenzione però: è una condizione necessaria, non sufficiente.</p>
 <div class="qq" data-id="q04-lineare"><div class="d">\(L:\R^2\to\R^2\), \(L(x,y)=(x+y,\,xy)\). È lineare? \(L(\vv 0)=\vv0\) basta?</div>
 <div class="r">Non è lineare: \(L(2(1,1))=(4,4)\) ma \(2L(1,1)=(4,2)\). \(L(\vv0)=\vv0\) è necessario, non sufficiente.</div></div>
-
+<p>Gli esempi più importanti sono quelli che nascono dalle matrici. Se \(A\) è una matrice \(m\times n\), la regola "prendi \(\vv x\in\K^n\) e calcola \(A\vv x\in\K^m\)" è lineare, perché il prodotto
+righe per colonne distribuisce sulle somme e porta fuori i multipli.</p>
 <div class="def" id="d-LA" data-req="d-lineare d-prodotto"><span class="nome">Mappa rappresentata da una matrice</span>
 Per \(A\in\M_\K(m,n)\), la mappa \(L_A:\K^n\to\K^m\), \(L_A(\vv x):=A\vv x\), è lineare (proprietà distributiva del prodotto).</div>
-
+<p>Nella figura qui sotto vedi una trasformazione del piano data dalle immagini di \(\vv e_1\) e \(\vv e_2\). Trascina le due frecce: la griglia si deforma, ma resta una griglia
+di parallelogrammi, e la matrice (le cui colonne sono proprio le due immagini) si aggiorna. Prova a portare le due immagini sulla stessa retta: il determinante diventa zero, il piano viene
+schiacciato su una retta e compare anche una retta di vettori che finiscono in \(\vv0\). È il tema della prossima sezione.</p>
+<div class="viz" data-viz="mappa"><p class="cap">Trascina le immagini di \(\vv e_1\) e \(\vv e_2\).</p></div>
+<p>Se applichi una trasformazione dopo l'altra, ottieni ancora una trasformazione lineare. Per esempio \(L(x,y)=(x+y,\,y)\) (matrice \(\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}\)) seguita da
+\(M(u,v)=(2u,\,v)\) (matrice \(\begin{pmatrix}2&amp;0\\0&amp;1\end{pmatrix}\)) dà \((x,y)\mapsto(2x+2y,\,y)\).</p>
 <div class="thm" id="t-composta" data-tipo="teo" data-star data-req="d-lineare"><span class="nome">Linearità della mappa composta</span>
 <div class="enunciato">Siano \(L:U\to V\) e \(M:V\to W\) applicazioni lineari. Allora la composta \(N:=M\circ L:U\to W\),
 \(N(\vv u):=M(L(\vv u))\), è lineare.</div>
@@ -43,16 +71,21 @@ Per \(A\in\M_\K(m,n)\), la mappa \(L_A:\K^n\to\K^m\), \(L_A(\vv x):=A\vv x\), è
 <span class="why">Additività di \(M\). Quindi la composta è additiva e omogenea.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="La linearità di M si applica ai vettori di V, cioè a L(u); non serve e non si può commutare M e L.">\(M(L(\lambda\vv u))=L(M(\lambda\vv u))=\lambda L(M(\vv u))\).</li></ul></div>
+<p>Questo teorema ha una conseguenza importante: guarda i prodotti di matrici. Per \(A\in\M_\K(m,n)\) e \(B\in\M_\K(k,m)\) si ha
+\(L_B\circ L_A(\vv x)=B(A\vv x)=(BA)\vv x=L_{BA}(\vv x)\). Nell'esempio sopra, \(\begin{pmatrix}2&amp;0\\0&amp;1\end{pmatrix}\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}=\begin{pmatrix}2&amp;2\\0&amp;1\end{pmatrix}\),
+che è proprio la matrice di \((x,y)\mapsto(2x+2y,\,y)\). Ecco perché il prodotto righe per colonne è definito in modo così strano: è fatto apposta perché il prodotto di matrici corrisponda alla
+composizione delle mappe.</p>
 
-<div class="pq"><b>PERCHÉ il prodotto righe per colonne?</b> Per \(A\in\M_\K(m,n)\) e \(B\in\M_\K(k,m)\):
-\(L_B\circ L_A(\vv x)=B(A\vv x)=(BA)\vv x=L_{BA}(\vv x)\). Il prodotto tra matrici corrisponde alla composizione delle mappe:
-la definizione del prodotto è fatta apposta.</div>
-
-<h2>Nucleo e immagine</h2>
+<h2>Nucleo e immagine: che cosa si cancella, che cosa si raggiunge</h2>
+<p>Per ogni applicazione lineare ci sono due domande naturali. Quali vettori vengono mandati in \(\vv0\), cioè "cancellati"? E quali vettori dell'arrivo vengono raggiunti da qualcuno?
+Prendi \(L(x,y)=(x+y,\,2x+2y)\). Le due componenti sono una il doppio dell'altra, quindi tutto ciò che esce sta sulla retta generata da \((1,2)\): ecco i vettori raggiunti.
+E \(L(x,y)=\vv0\) significa \(x+y=0\), cioè i vettori \((t,-t)\), multipli di \((1,-1)\): ecco quelli cancellati. Hanno nomi precisi.</p>
 <div class="def" id="d-nucleo" data-req="d-lineare"><span class="nome">Nucleo e immagine</span>
 Sia \(L:V\to W\) lineare. Il <i>nucleo</i> è \(\ker(L):=L^{-1}(\vv0)=\{\vv v\in V: L(\vv v)=\vv0\}\); l'<i>immagine</i> è
 \(\im(L):=\{L(\vv v):\vv v\in V\}\). Per una matrice \(A\), \(\ker(A):=\ker(L_A)\): è l'insieme delle soluzioni di \(A\vv x=\vv0\).</div>
-
+<p>Si legge: \(\ker(L)\), il <i>nucleo</i>, è l'insieme dei vettori che \(L\) manda in zero; \(\im(L)\), l'<i>immagine</i>, è l'insieme di tutti i valori che \(L\) assume.
+Per una matrice, \(\ker(A)\) è l'insieme delle soluzioni del sistema omogeneo \(A\vv x=\vv0\), che già sai calcolare con il metodo di Gauss. Nell'esempio, \(\ker(L)=\span\{(1,-1)\}\)
+e \(\im(L)=\span\{(1,2)\}\): ciascuno è una retta, cioè un sottospazio, e non è un caso.</p>
 <div class="thm" id="t-ker-sottospazio" data-tipo="prop" data-req="d-nucleo d-sottospazio"><span class="nome">Il nucleo è un sottospazio</span>
 <div class="enunciato">Sia \(L:V\to W\) lineare. Allora \(\ker(L)\) è un sottospazio di \(V\) (e \(\im(L)\) è un sottospazio di \(W\)).</div>
 <p class="dim-titolo">Dimostrazione</p>
@@ -64,7 +97,8 @@ Sia \(L:V\to W\) lineare. Il <i>nucleo</i> è \(\ker(L):=L^{-1}(\vv0)=\{\vv v\in
 <li>Quindi \(\alpha\vv u+\beta\vv v\in\ker(L)\): \(\ker(L)\) è chiuso per somma e prodotto per scalari.
 <span class="why">Con \(\alpha=\beta=1\) si ha la somma, con \(\beta=0\) il prodotto per scalari. Per \(\im(L)\) l'argomento è simile.</span></li>
 </ol></div>
-
+<p>Il nucleo non serve soltanto a sapere "che cosa si cancella": governa tutte le controimmagini. Se due vettori \(\vv v\) e \(\vv v_0\) hanno la stessa immagine, la loro differenza
+viene cancellata, quindi sta nel nucleo. Per questo le soluzioni di \(A\vv x=\vv b\) sono "una soluzione particolare più le soluzioni del sistema omogeneo".</p>
 <div class="thm" id="t-controimmagini" data-tipo="teo" data-star data-req="t-ker-sottospazio"><span class="nome">Struttura delle controimmagini</span>
 <div class="enunciato">Sia \(L:V\to W\) lineare e sia \(\vv w_0\in W\). Vale una delle due alternative:
 (i) \(\vv w_0\notin\im(L)\), cioè \(L^{-1}(\vv w_0)=\emptyset\);
@@ -87,22 +121,25 @@ In particolare \(L\) è iniettiva se e solo se \(\ker(L)=\{\vv0\}\).</div>
 <span class="why">Si applica quanto dimostrato nei passi 2-3.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Questo vale solo per vettori del nucleo; v e v₀ hanno immagine w₀, non 0.">Se \(\vv v\in L^{-1}(\vv w_0)\), allora \(\vv v\in\ker(L)\), perché \(L(\vv v)=\vv0\).</li></ul></div>
-
-<div class="pq"><b>PERCHÉ è Rouché-Capelli visto dall'alto?</b> Per \(L=L_A\), \(L_A^{-1}(\vv b)\) è l'insieme delle soluzioni di \(A\vv x=\vv b\).
-Se \(\vv b\notin\im(L_A)\) non ci sono soluzioni; altrimenti tutte le soluzioni sono "una soluzione particolare \(\vv v_0\) + le
-soluzioni dell'omogeneo". Esempio analogo: le primitive di una funzione sono \(H+\) costanti, e le costanti sono il nucleo della derivata.</div>
-
+<p>Questo è il teorema di Rouché-Capelli visto dall'alto. Per \(L=L_A\), la controimmagine \(L_A^{-1}(\vv b)\) è l'insieme delle soluzioni di \(A\vv x=\vv b\):
+se \(\vv b\notin\im(L_A)\) non ce ne sono; altrimenti sono "una soluzione particolare \(\vv v_0\) + le soluzioni dell'omogeneo". Un'analogia che conosci dall'analisi:
+le primitive di una funzione sono una primitiva fissata più una costante, e le costanti sono il nucleo della derivata. Nota anche l'ultima frase del teorema: per sapere se \(L\) è iniettiva
+basta guardare un solo vettore, cioè controllare che \(\ker(L)=\{\vv0\}\).</p>
 <div class="qq" data-id="q04-iniettiva-dim"><div class="d">Una mappa lineare \(L:\R^3\to\R^2\) può essere iniettiva? Pensa a \(L=L_A\) con \(A\) di tipo \(2\times3\).</div>
 <div class="r">No: \(\rk(A)\le2&lt;3\), quindi \(A\vv x=\vv0\) ha soluzioni non banali (Rouché-Capelli), \(\ker(L)\neq\{\vv0\}\) e \(L\)
 non è iniettiva.</div></div>
-
+<p>Se \(L\) è biiettiva, si può tornare indietro; ci si chiede se anche la mappa di ritorno sia lineare, e in tal caso come si scrive con le matrici.</p>
 <div class="thm" id="t-inversa-LA" data-tipo="prop" data-req="t-controimmagini t-invertibilita"><span class="nome">Inversa di \(L_A\)</span>
 <div class="enunciato">Se \(L:V\to W\) è lineare e biiettiva, l'applicazione inversa \(L^{-1}:W\to V\) è lineare. Per \(A\) quadrata,
 \(L_A\) è biiettiva se e solo se \(A\) è invertibile, e allora \(L_A^{-1}=L_{A^{-1}}\).</div>
 <p class="senza">La linearità dell'inversa è senza dimostrazione negli appunti (ALG p. 167). Per \(L_A\): biiettiva significa che
 \(A\vv x=\vv b\) ha un'unica soluzione per ogni \(\vv b\), condizione (v) di invertibilità.</p></div>
 
-<h2>Matrice rappresentativa</h2>
+<h2>La matrice rappresentativa: una trasformazione = una matrice</h2>
+<p>Hai visto che le matrici producono applicazioni lineari. Vale anche il viceversa, ed è un fatto notevole: ogni applicazione lineare da \(\K^n\) a \(\K^m\) è data da una matrice.
+Il motivo è semplice. Ogni vettore è combinazione dei vettori della base canonica, \(\vv x=x_1\vv e_1+\dots+x_n\vv e_n\), e \(L\) rispetta le combinazioni, quindi
+\(L(\vv x)=x_1L(\vv e_1)+\dots+x_nL(\vv e_n)\). Basta dunque conoscere cosa fa \(L\) sui soli \(n\) vettori \(\vv e_j\), e mettere i risultati nelle colonne di una matrice.
+Per esempio, se \(L(\vv e_1)=(2,1)\) e \(L(\vv e_2)=(1,-1)\), allora \(L(x,y)=(2x+y,\,x-y)\), la cui matrice è \(\begin{pmatrix}2&amp;1\\1&amp;-1\end{pmatrix}\).</p>
 <div class="thm" id="t-rappresentazione" data-tipo="teo" data-req="t-base-Kn d-LA"><span class="nome">Teorema di rappresentazione</span>
 <div class="enunciato">(a) Ogni mappa lineare \(L:\K^n\to\K^m\) è \(L=L_A\) per un'unica \(A\in\M_\K(m,n)\), la <i>matrice rappresentativa</i>
 \(A=[L(\vv e_1)|\dots|L(\vv e_n)]\).
@@ -110,19 +147,23 @@ non è iniettiva.</div></div>
 esiste un'unica \(A\) tale che, se \(\vv b\) sono le coordinate di \(\vv v\) rispetto a \(\mathcal B\), allora \(A\vv b\) sono le coordinate di
 \(L(\vv v)\) rispetto a \(\mathcal C\). La colonna \(j\) di \(A\) è il vettore delle coordinate di \(L(\vv v_j)\) rispetto a \(\mathcal C\).</div>
 <p class="senza">Senza dimostrazione negli appunti. Idea di (a): \(\vv x=\sum x_j\vv e_j\), quindi \(L(\vv x)=\sum x_jL(\vv e_j)=A\vv x\).</p></div>
-
+<p>La parte (b) estende l'idea a spazi qualunque, pur di fissare una base: la matrice agisce sulle <i>coordinate</i>. Questo è il motivo per cui nel resto del corso si lavora quasi solo con
+matrici. Il teorema dice anche che una trasformazione lineare è determinata dai valori sulla base:</p>
 <div class="qq" data-id="q04-colonne"><div class="d">\(L:\R^2\to\R^3\) lineare con \(L(\vv e_1)=(1,0,2)\) e \(L(\vv e_2)=(0,1,1)\). Quanto vale \(L(3,-1)\)?</div>
 <div class="r">\(L(3,-1)=3L(\vv e_1)-L(\vv e_2)=(3,-1,5)\). Una mappa lineare è determinata dai valori su una base.</div></div>
-
+<p>Quando una mappa lineare è biiettiva, i due spazi sono "lo stesso spazio con nomi diversi", e c'è una parola apposita.</p>
 <div class="def" id="d-isomorfismo" data-req="d-lineare d-iniettiva"><span class="nome">Isomorfismo</span>
 Un <i>isomorfismo</i> è un'applicazione lineare biiettiva \(L:V\to W\); \(V\) e \(W\) si dicono <i>isomorfi</i>. Un isomorfismo manda basi
 in basi, quindi \(\dim V=\dim W\). Fissata una base \(\mathcal B\) di \(V\), la mappa \(\K^n\to V\), \(\vv c\mapsto\sum c_j\vv v_j\), è un isomorfismo:
 ogni spazio di dimensione \(n\) è isomorfo a \(\K^n\).</div>
-
+<p>In particolare l'applicazione \(\vv c\mapsto\sum c_j\vv v_j\) che passa dalle coordinate al vettore è un isomorfismo: ogni spazio di dimensione \(n\) si comporta come \(\K^n\).
+Questo permette di tradurre i problemi sugli spazi "strani" (polinomi, matrici, funzioni) in problemi su colonne di numeri.</p>
 <div class="qq" data-id="q04-iso-uso"><div class="d">A che cosa serve l'isomorfismo coordinate \(P_2\to\R^3\) negli esercizi?</div>
 <div class="r">Trasforma domande sui polinomi (è una base? coordinate? combinazione?) in domande su vettori di \(\R^3\), che si risolvono con il MEG.</div></div>
 
 <h2>Mappe lineari e dipendenza</h2>
+<p>Che cosa succede ai vettori dipendenti quando passano per una mappa lineare? Se \(\vv v_3=2\vv v_1+\vv v_2\), applicando \(L\) si ottiene \(L(\vv v_3)=2L(\vv v_1)+L(\vv v_2)\):
+la relazione di dipendenza si conserva, perché \(L\) rispetta le combinazioni.</p>
 <div class="thm" id="t-immagine-dipendenti" data-tipo="prop" data-req="d-dipendenza d-lineare"><span class="nome">Proposizione 3 (immagine di vettori dipendenti)</span>
 <div class="enunciato">Sia \(L:V\to W\) lineare, siano \(\vv v_1,\dots,\vv v_n\in V\) e \(\vv w_k:=L(\vv v_k)\). Se \(\vv v_1,\dots,\vv v_n\) sono dipendenti, allora
 \(\vv w_1,\dots,\vv w_n\) sono dipendenti.</div>
@@ -138,19 +179,21 @@ ogni spazio di dimensione \(n\) è isomorfo a \(\K^n\).</div>
 <span class="why">È la definizione di dipendenza per \(\vv w_1,\dots,\vv w_n\).</span></li>
 </ol>
 <ul class="falsi"><li data-perche="I c_k sono scalari, non vettori: L non si applica ai coefficienti. La linearità dice L(c v)=c L(v).">\(L\bigl(\sum c_k\vv v_k\bigr)=\sum L(c_k)L(\vv v_k)\).</li></ul></div>
-
+<p>La conclusione è che una mappa lineare non può "creare" indipendenza, ma può distruggerla. Il viceversa è quindi falso, e il controesempio è istruttivo.</p>
 <div class="qq" data-id="q06-controes"><div class="d">Vale il viceversa della Proposizione 3: se \(L(\vv v_1),\dots,L(\vv v_n)\) sono dipendenti, lo sono anche \(\vv v_1,\dots,\vv v_n\)?</div>
 <div class="r">No. \(L:\R^2\to\R^2\), \(L(x,y)=(x,0)\) è lineare; \(\vv e_1,\vv e_2\) sono indipendenti, ma \(L(\vv e_1)=(1,0)\), \(L(\vv e_2)=\vv0\) sono dipendenti.
 È vero invece il contrario per la contronominale: se le immagini sono indipendenti, anche i vettori di partenza lo sono. Uso tipico: per mostrare che
 \(\cos x,\ \cos2x,\ \sin x\) sono indipendenti si applica \(L(f)=(f(0),f'(0),f''(0))\) e si mostra che le tre immagini in \(\R^3\) sono indipendenti.</div></div>
-
+<p>Un caso speciale importante è la mappa che manda un vettore nelle sue coordinate rispetto a una base: in questo caso non si perde nulla (è un isomorfismo) e l'indipendenza si conserva in entrambe le direzioni.</p>
 <div class="thm" id="t-indip-coordinate" data-tipo="prop" data-req="t-base-indipendente t-rappresentazione"><span class="nome">Proposizione 2 (indipendenza e coordinate)</span>
 <div class="enunciato">Sia \(V\) di dimensione finita con base \(\mathcal B\), e siano \(\vv v_1,\dots,\vv v_n\in V\) con vettori delle coordinate \(\vv c_1,\dots,\vv c_n\in\K^n\)
 rispetto a \(\mathcal B\). Allora \(\vv v_1,\dots,\vv v_n\) sono indipendenti se e solo se \(\vv c_1,\dots,\vv c_n\) sono indipendenti in \(\K^{\dim V}\).</div>
 <p class="senza">Dimostrazione saltata negli appunti. È l'isomorfismo coordinate (vista sopra): trasforma un problema su polinomi, funzioni, matrici in uno su colonne,
 che si risolve con il rango. Un'applicazione è l'esercizio 05.1.3.</p></div>
 
-<h2>Base del nucleo</h2>
+<h2>Come si trova una base del nucleo</h2>
+<p>Hai già calcolato nuclei risolvendo sistemi omogenei. Ora puoi organizzare il calcolo in modo da ottenere subito una base. Dopo la riduzione a scala, le variabili libere sono i parametri:
+la soluzione generale è una combinazione lineare di tante soluzioni "elementari" quante sono le variabili libere, e quelle soluzioni sono indipendenti per costruzione.</p>
 <div class="thm" id="t-base-nucleo" data-tipo="prop" data-req="d-nucleo t-meg d-variabili d-rango d-dipendenza"><span class="nome">Base del nucleo di una matrice</span>
 <div class="enunciato">Sia \(A\in\M_\K(m,n)\) e sia \(k\) il numero delle variabili libere di \(A\vv x=\vv0\) dopo la riduzione a scala. Per ogni variabile libera sia \(\vv w_i\) la soluzione
 ottenuta ponendo quella variabile uguale a \(1\) e le altre libere uguali a \(0\). Allora \(\{\vv w_1,\dots,\vv w_k\}\) è una base di \(\ker(A)\), e \(\dim\ker(A)=k=n-\rk(A)\).</div>
@@ -166,22 +209,22 @@ ottenuta ponendo quella variabile uguale a \(1\) e le altre libere uguali a \(0\
 <span class="why">Colonne = pivot + variabili libere, e per definizione di rango il numero dei pivot è \(\rk(A)\).</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Non esistono vettori noti del nucleo da cui partire: le soluzioni elementari si ottengono dal sistema; inoltre le colonne di A non sono nel nucleo, in generale.">Una base di \(\ker(A)\) è formata dalle colonne senza pivot di \(A\).</li></ul></div>
+<p>Un esempio: \(A={{dipendenza.c_Ak}}\) si riduce con \(R_2\to R_2-R_1\) a \(U={{dipendenza.c_Uk}}\). I pivot sono nelle colonne 1 e 3; le variabili libere sono \(x_2=s\) e \(x_4=t\).
+Dalle equazioni si ricava \(x_3=-t\) e \(x_1=-s-2t\). Ponendo \(s=1,t=0\) e poi \(s=0,t=1\) si ottengono i due vettori \(\{{{dipendenza.c_k1}},{{dipendenza.c_k2}}\}\), che formano una base di \(\ker(A)\).
+Quindi \(\dim\ker(A)=4-2=2\): quattro incognite, due pivot.</p>
 
-<div class="esempio"><b>Esempio.</b> \(A={{dipendenza.c_Ak}}\) si riduce con \(R_2\to R_2-R_1\) a \(U={{dipendenza.c_Uk}}\). Pivot in colonna 1 e 3, libere \(x_2=s\), \(x_4=t\):
-\(x_3=-t\), \(x_1=-s-2t\). Una base di \(\ker(A)\) è \(\{{{dipendenza.c_k1}},{{dipendenza.c_k2}}\}\) (\(s=1,t=0\) e \(s=0,t=1\)); \(\dim\ker(A)=4-2=2\).</div>
-
-<h2>Rango di una matrice e di una mappa</h2>
+<h2>Rango: quante direzioni sopravvivono</h2>
+<p>Resta la domanda sull'immagine. Applicare \(A\) a \(\vv x\) significa fare una combinazione delle colonne di \(A\) con coefficienti \(x_1,\dots,x_n\), quindi l'immagine è proprio lo span delle colonne.
+Conviene dare un nome a questo sottospazio, e anche allo span delle righe.</p>
 <div class="def" id="d-col-row" data-req="t-span d-trasposta"><span class="nome">Spazio colonna e spazio riga</span>
 Sia \(A\in\M_\K(m,n)\). Lo <i>spazio colonna</i> \(\mathrm{Col}(A)\subset\K^m\) è il sottospazio generato dalle colonne di \(A\); lo <i>spazio riga</i> \(\mathrm{Row}(A)\subset\K^n\)
 è quello generato dalle righe. Il <i>rango per colonne</i> è \(\dim\mathrm{Col}(A)\), il <i>rango per righe</i> è \(\dim\mathrm{Row}(A)\).</div>
-
-<div class="esempio"><b>Esempio.</b> \(A={{dipendenza.c_Ar}}\): \(\mathrm{Col}(A)=\span\{(1,2),(3,6),(5,10)\}\subset\R^2\) ha dimensione \(1\) (le colonne sono multiple di \((1,2)\)),
-e \(\mathrm{Row}(A)=\span\{(1,3,5),(2,6,10)\}\subset\R^3\) ha dimensione \(1\). Gli spazi stanno in \(\R^2\) e in \(\R^3\), ma le dimensioni coincidono.</div>
-
+<p>Per esempio \(A={{dipendenza.c_Ar}}\): \(\mathrm{Col}(A)=\span\{(1,2),(3,6),(5,10)\}\subset\R^2\) ha dimensione \(1\) (le colonne sono multiple di \((1,2)\)),
+e \(\mathrm{Row}(A)=\span\{(1,3,5),(2,6,10)\}\subset\R^3\) ha dimensione \(1\). I due spazi stanno in \(\R^2\) e in \(\R^3\), quindi sono ben diversi, ma le dimensioni coincidono. Non è un caso.</p>
 <div class="thm" id="t-rango-righe-colonne" data-tipo="teo" data-req="d-col-row d-rango t-colonne-pivot"><span class="nome">Teorema 1 (sul rango di una matrice)</span>
 <div class="enunciato">Per ogni matrice \(A\), il rango \(\rk(A)\), il rango per colonne \(\dim\mathrm{Col}(A)\) e il rango per righe \(\dim\mathrm{Row}(A)\) coincidono.</div>
 <p class="senza">Senza dimostrazione negli appunti. Conseguenza: \(\rk(A)\) non dipende dalla scala ottenuta (le operazioni di riga non cambiano \(\mathrm{Row}(A)\), e le righe non nulle di una scala sono indipendenti), e \(\rk(A)=\rk(A^T)\).</p></div>
-
+<p>Grazie a questo teorema puoi parlare di "il rango" senza specificare se per righe o per colonne, ed è lo stesso numero che calcoli contando i pivot. Adesso il legame con le mappe è immediato.</p>
 <div class="thm" id="t-im-col" data-tipo="prop" data-req="t-rango-righe-colonne d-LA d-nucleo"><span class="nome">Immagine di \(L_A\)</span>
 <div class="enunciato">Per \(A\in\M_\K(m,n)\), \(\im(L_A)=\mathrm{Col}(A)\), e quindi \(\dim\im(L_A)=\rk(A)\).</div>
 <p class="dim-titolo">Dimostrazione</p>
@@ -194,13 +237,13 @@ e \(\mathrm{Row}(A)=\span\{(1,3,5),(2,6,10)\}\subset\R^3\) ha dimensione \(1\). 
 <span class="why">Teorema 1 sul rango: il rango per colonne è il rango.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="L_A manda K^n in K^m: l'immagine sta nel codominio K^m e le sue combinazioni sono delle colonne (m componenti), non delle righe (n componenti).">\(\im(L_A)=\mathrm{Row}(A)\).</li></ul></div>
-
 <div class="def" id="d-rango-mappa" data-req="t-im-col"><span class="nome">Rango di una mappa lineare</span>
 Il <i>rango</i> di \(L:V\to W\) lineare è \(r(L):=\dim\im(L)\). Se \(L=L_A\), \(r(L)=\rk(A)\).</div>
-
+<p>Ricapitolando, per una mappa \(L\) hai due numeri: la dimensione di ciò che viene raggiunto (il rango) e la dimensione di ciò che viene cancellato, che ha un nome.</p>
 <div class="def" id="d-nullita" data-req="d-nucleo t-dimensione"><span class="nome">Nullità</span>
 La <i>nullità</i> di una mappa lineare \(L\) è \(\dim\ker(L)\). In parole vaghe, è il numero di direzioni "cancellate" da \(L\).</div>
-
+<p>Ora il risultato centrale della tappa. Nell'esempio \(L(x,y)=(x+y,2x+2y)\) il dominio ha dimensione \(2\), il rango è \(1\) (l'immagine è una retta) e il nucleo ha dimensione \(1\): \(1+1=2\).
+Ogni direzione del dominio o viene cancellata, o sopravvive nell'immagine.</p>
 <div class="thm" id="t-rango-nullita" data-tipo="teo" data-req="d-rango-mappa d-nullita t-base-nucleo t-rappresentazione t-im-col"><span class="nome">Teorema 2 (di rango più nullità)</span>
 <div class="enunciato">Sia \(L:V\to W\) lineare con \(\dim V=n&lt;\infty\). Allora \(r(L)+\dim\ker(L)=n=\dim V\).</div>
 <p class="dim-titolo">Dimostrazione (caso \(L:\K^n\to\K^m\))</p>
@@ -215,19 +258,26 @@ La <i>nullità</i> di una mappa lineare \(L\) è \(\dim\ker(L)\). In parole vagh
 <span class="why">Si mettono insieme i punti 2 e 3; \(n=\dim\K^n\) è la dimensione del dominio.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Il numero che compare è la dimensione del dominio n, non del codominio m: la mappa nulla R^2 -> R^5 ha r=0, ker=R^2 di dim 2, e 2 ≠ 5.">\(r(L)+\dim\ker(L)=m=\dim W\).</li></ul></div>
-
-<div class="pq"><b>PERCHÉ l'uguaglianza non contiene la dimensione del codominio?</b> Ogni direzione del dominio o viene cancellata (e conta nel nucleo) o sopravvive come direzione
-indipendente dell'immagine (e conta nel rango). Il codominio può avere altre direzioni che \(L\) non raggiunge, e queste non influenzano il conteggio.</div>
-
+<p>La formula non contiene la dimensione del codominio. Il motivo è questo: ogni direzione del dominio o viene cancellata (e conta nel nucleo) o sopravvive come direzione
+indipendente dell'immagine (e conta nel rango). Il codominio può avere altre direzioni che \(L\) non raggiunge, e queste non influenzano il conteggio.
+Usa il teorema come un bilancio: se conosci due dei tre numeri (dimensione del dominio, rango, nullità) trovi il terzo.</p>
 <div class="qq" data-id="q06-codominio"><div class="d">\(L:\R^5\to\R^3\) lineare e suriettiva. Quanto vale \(\dim\ker(L)\)? E se \(L:\R^3\to\R^5\) è iniettiva, quanto vale \(r(L)\)?</div>
 <div class="r">Suriettiva: \(r(L)=\dim\R^3=3\), quindi \(\dim\ker(L)=5-3=2\). Iniettiva: \(\ker(L)=\{\vv0\}\), \(\dim\ker(L)=0\), quindi \(r(L)=3-0=3\): l'immagine è un sottospazio di dimensione 3 di \(\R^5\).</div></div>
-
 <div class="qq" data-id="q06-integrale"><div class="d">\(L:P_2\to\R\), \(L(p)=p(2)\). Senza calcolare il nucleo, quanto vale \(\dim\ker(L)\)?</div>
 <div class="r">\(\im(L)\subset\R\) e \(L(1)=1\neq0\), quindi \(r(L)=1\). Con \(\dim P_2=3\): \(\dim\ker(L)=3-1=2\).</div></div>
+<p>Un esempio completo di calcolo: \(L(x,y,z)=(x+y,\ x+z,\ y-z)\) ha matrice \(A={{dipendenza.c_Lm}}\); con \(R_2\to R_2-R_1\), \(R_3\to R_3+R_2\) si ottiene \(U={{dipendenza.c_Um}}\), quindi \(\rk(A)=2\).
+Allora \(r(L)=2\) e \(\dim\ker(L)=3-2=1\), con \(\ker(L)=\span\{{{dipendenza.c_kv}}\}\). Per la matrice \(A={{dipendenza.c_Ar3}}\) (di tipo \(3\times4\)) si ha \(U={{dipendenza.c_Ur3}}\),
+\(\rk=3\) e \(\dim\ker(A)=4-3=1\).</p>
 
-<div class="esempio"><b>Esempio.</b> \(L(x,y,z)=(x+y,\ x+z,\ y-z)\) ha matrice \(A={{dipendenza.c_Lm}}\); con \(R_2\to R_2-R_1\), \(R_3\to R_3+R_2\) si ottiene \(U={{dipendenza.c_Um}}\), \(\rk(A)=2\).
-Quindi \(r(L)=2\), \(\dim\ker(L)=3-2=1\), con \(\ker(L)=\span\{{{dipendenza.c_kv}}\}\). Per la matrice \(A={{dipendenza.c_Ar3}}\) (di tipo \(3\times4\)) si ha \(U={{dipendenza.c_Ur3}}\), \(\rk=3\) e \(\dim\ker(A)=4-3=1\).</div>
-
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li>Un'applicazione lineare rispetta somme e multipli; ne segue che manda \(\vv0\) in \(\vv0\) e che la composta di due mappe lineari è lineare (il prodotto di matrici è la composizione).</li>
+<li>Il nucleo \(\ker(L)\) è l'insieme dei vettori cancellati, l'immagine \(\im(L)\) l'insieme dei vettori raggiunti: entrambi sono sottospazi.</li>
+<li>\(L\) è iniettiva se e solo se \(\ker(L)=\{\vv0\}\); le soluzioni di \(L(\vv x)=\vv w_0\) sono una soluzione particolare più il nucleo.</li>
+<li>Ogni mappa lineare \(\K^n\to\K^m\) è \(L_A\), con colonne \(L(\vv e_j)\); in generale, fissate le basi, una mappa è una matrice che agisce sulle coordinate.</li>
+<li>Una base del nucleo si ottiene dalle variabili libere; \(\im(L_A)=\mathrm{Col}(A)\) e il rango per righe, per colonne e il numero di pivot coincidono.</li>
+<li>Rango più nullità: \(r(L)+\dim\ker(L)=\dim V\), con \(V\) il dominio, non il codominio.</li>
+</ul>
 </section>
 
 <section data-tappa="vedere">
