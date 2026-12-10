@@ -51,11 +51,11 @@ righe per colonne distribuisce sulle somme e porta fuori i multipli.</p>
 <div class="def" id="d-LA" data-req="d-lineare d-prodotto"><span class="nome">Mappa rappresentata da una matrice</span>
 Per \(A\in\M_\K(m,n)\), la mappa \(L_A:\K^n\to\K^m\), \(L_A(\vv x):=A\vv x\), è lineare (proprietà distributiva del prodotto).</div>
 <p>Nella figura qui sotto vedi una trasformazione del piano data dalle immagini di \(\vv e_1\) e \(\vv e_2\). Trascina le due frecce: la griglia si deforma, ma resta una griglia
-di parallelogrammi, e la matrice (le cui colonne sono proprio le due immagini) si aggiorna. Prova a portare le due immagini sulla stessa retta: il determinante diventa zero, il piano viene
+di parallelogrammi, e la matrice (le cui colonne sono proprio le due immagini) si aggiorna. Prova a portare le due immagini sulla stessa retta: il numero \(\det A\) che la figura mostra sotto la matrice (il determinante, che studierai nella tappa 9) diventa zero, il piano viene
 schiacciato su una retta e compare anche una retta di vettori che finiscono in \(\vv0\). È il tema della prossima sezione.</p>
 <div class="viz" data-viz="mappa"><p class="cap">Trascina le immagini di \(\vv e_1\) e \(\vv e_2\).</p></div>
-<p>Se applichi una trasformazione dopo l'altra, ottieni ancora una trasformazione lineare. Per esempio \(L(x,y)=(x+y,\,y)\) (matrice \(\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}\)) seguita da
-\(M(u,v)=(2u,\,v)\) (matrice \(\begin{pmatrix}2&amp;0\\0&amp;1\end{pmatrix}\)) dà \((x,y)\mapsto(2x+2y,\,y)\).</p>
+<p>Se applichi una trasformazione dopo l'altra, ottieni ancora una trasformazione lineare. Per esempio \(L(x,y)=(x+y,\,y)\) (matrice \(\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}\)) seguita da
+\(M(u,v)=(2u,\,v)\) (matrice \(\begin{bmatrix}2&amp;0\\0&amp;1\end{bmatrix}\)) dà \((x,y)\mapsto(2x+2y,\,y)\).</p>
 <div class="thm" id="t-composta" data-tipo="teo" data-star data-req="d-lineare"><span class="nome">Linearità della mappa composta</span>
 <div class="enunciato">Siano \(L:U\to V\) e \(M:V\to W\) applicazioni lineari. Allora la composta \(N:=M\circ L:U\to W\),
 \(N(\vv u):=M(L(\vv u))\), è lineare.</div>
@@ -72,7 +72,7 @@ schiacciato su una retta e compare anche una retta di vettori che finiscono in \
 </ol>
 <ul class="falsi"><li data-perche="La linearità di M si applica ai vettori di V, cioè a L(u); non serve e non si può commutare M e L.">\(M(L(\lambda\vv u))=L(M(\lambda\vv u))=\lambda L(M(\vv u))\).</li></ul></div>
 <p>Questo teorema ha una conseguenza importante: guarda i prodotti di matrici. Per \(A\in\M_\K(m,n)\) e \(B\in\M_\K(k,m)\) si ha
-\(L_B\circ L_A(\vv x)=B(A\vv x)=(BA)\vv x=L_{BA}(\vv x)\). Nell'esempio sopra, \(\begin{pmatrix}2&amp;0\\0&amp;1\end{pmatrix}\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}=\begin{pmatrix}2&amp;2\\0&amp;1\end{pmatrix}\),
+\(L_B\circ L_A(\vv x)=B(A\vv x)=(BA)\vv x=L_{BA}(\vv x)\). Nell'esempio sopra, \(\begin{bmatrix}2&amp;0\\0&amp;1\end{bmatrix}\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}=\begin{bmatrix}2&amp;2\\0&amp;1\end{bmatrix}\),
 che è proprio la matrice di \((x,y)\mapsto(2x+2y,\,y)\). Ecco perché il prodotto righe per colonne è definito in modo così strano: è fatto apposta perché il prodotto di matrici corrisponda alla
 composizione delle mappe.</p>
 
@@ -139,12 +139,12 @@ non è iniettiva.</div></div>
 <p>Hai visto che le matrici producono applicazioni lineari. Vale anche il viceversa, ed è un fatto notevole: ogni applicazione lineare da \(\K^n\) a \(\K^m\) è data da una matrice.
 Il motivo è semplice. Ogni vettore è combinazione dei vettori della base canonica, \(\vv x=x_1\vv e_1+\dots+x_n\vv e_n\), e \(L\) rispetta le combinazioni, quindi
 \(L(\vv x)=x_1L(\vv e_1)+\dots+x_nL(\vv e_n)\). Basta dunque conoscere cosa fa \(L\) sui soli \(n\) vettori \(\vv e_j\), e mettere i risultati nelle colonne di una matrice.
-Per esempio, se \(L(\vv e_1)=(2,1)\) e \(L(\vv e_2)=(1,-1)\), allora \(L(x,y)=(2x+y,\,x-y)\), la cui matrice è \(\begin{pmatrix}2&amp;1\\1&amp;-1\end{pmatrix}\).</p>
+Per esempio, se \(L(\vv e_1)=(2,1)\) e \(L(\vv e_2)=(1,-1)\), allora \(L(x,y)=(2x+y,\,x-y)\), la cui matrice è \(\begin{bmatrix}2&amp;1\\1&amp;-1\end{bmatrix}\).</p>
 <div class="thm" id="t-rappresentazione" data-tipo="teo" data-req="t-base-Kn d-LA"><span class="nome">Teorema di rappresentazione</span>
 <div class="enunciato">(a) Ogni mappa lineare \(L:\K^n\to\K^m\) è \(L=L_A\) per un'unica \(A\in\M_\K(m,n)\), la <i>matrice rappresentativa</i>
 \(A=[L(\vv e_1)|\dots|L(\vv e_n)]\).
 (b) Più in generale, se \(\mathcal B=\{\vv v_1,\dots,\vv v_n\}\) è una base di \(V\) e \(\mathcal C\) una base di \(W\), e \(L:V\to W\) è lineare,
-esiste un'unica \(A\) tale che, se \(\vv b\) sono le coordinate di \(\vv v\) rispetto a \(\mathcal B\), allora \(A\vv b\) sono le coordinate di
+esiste un'unica \(A\) tale che, se \(\vv c\) è il vettore delle coordinate di \(\vv v\) rispetto a \(\mathcal B\), allora \(A\vv c\) sono le coordinate di
 \(L(\vv v)\) rispetto a \(\mathcal C\). La colonna \(j\) di \(A\) è il vettore delle coordinate di \(L(\vv v_j)\) rispetto a \(\mathcal C\).</div>
 <p class="senza">Senza dimostrazione negli appunti. Idea di (a): \(\vv x=\sum x_j\vv e_j\), quindi \(L(\vv x)=\sum x_jL(\vv e_j)=A\vv x\).</p></div>
 <p>La parte (b) estende l'idea a spazi qualunque, pur di fissare una base: la matrice agisce sulle <i>coordinate</i>. Questo è il motivo per cui nel resto del corso si lavora quasi solo con
@@ -156,7 +156,7 @@ matrici. Il teorema dice anche che una trasformazione lineare è determinata dai
 Un <i>isomorfismo</i> è un'applicazione lineare biiettiva \(L:V\to W\); \(V\) e \(W\) si dicono <i>isomorfi</i>. Un isomorfismo manda basi
 in basi, quindi \(\dim V=\dim W\). Fissata una base \(\mathcal B\) di \(V\), la mappa \(\K^n\to V\), \(\vv c\mapsto\sum c_j\vv v_j\), è un isomorfismo:
 ogni spazio di dimensione \(n\) è isomorfo a \(\K^n\).</div>
-<p>In particolare l'applicazione \(\vv c\mapsto\sum c_j\vv v_j\) che passa dalle coordinate al vettore è un isomorfismo: ogni spazio di dimensione \(n\) si comporta come \(\K^n\).
+<p>Qui \(\mathcal B=\{\vv v_1,\dots,\vv v_n\}\) e l'applicazione \(\vv c\mapsto\sum c_j\vv v_j\) passa dalle coordinate al vettore; la sua inversa è la mappa che a ogni vettore associa le sue coordinate. Per questo ogni spazio di dimensione \(n\) si comporta come \(\K^n\).
 Questo permette di tradurre i problemi sugli spazi "strani" (polinomi, matrici, funzioni) in problemi su colonne di numeri.</p>
 <div class="qq" data-id="q04-iso-uso"><div class="d">A che cosa serve l'isomorfismo coordinate \(P_2\to\R^3\) negli esercizi?</div>
 <div class="r">Trasforma domande sui polinomi (è una base? coordinate? combinazione?) in domande su vettori di \(\R^3\), che si risolvono con il MEG.</div></div>
@@ -182,11 +182,11 @@ la relazione di dipendenza si conserva, perché \(L\) rispetta le combinazioni.<
 <p>La conclusione è che una mappa lineare non può "creare" indipendenza, ma può distruggerla. Il viceversa è quindi falso, e il controesempio è istruttivo.</p>
 <div class="qq" data-id="q06-controes"><div class="d">Vale il viceversa della Proposizione 3: se \(L(\vv v_1),\dots,L(\vv v_n)\) sono dipendenti, lo sono anche \(\vv v_1,\dots,\vv v_n\)?</div>
 <div class="r">No. \(L:\R^2\to\R^2\), \(L(x,y)=(x,0)\) è lineare; \(\vv e_1,\vv e_2\) sono indipendenti, ma \(L(\vv e_1)=(1,0)\), \(L(\vv e_2)=\vv0\) sono dipendenti.
-È vero invece il contrario per la contronominale: se le immagini sono indipendenti, anche i vettori di partenza lo sono. Uso tipico: per mostrare che
+È vera invece la contronominale della Proposizione 3: se le immagini sono indipendenti, anche i vettori di partenza lo sono. Uso tipico: per mostrare che
 \(\cos x,\ \cos2x,\ \sin x\) sono indipendenti si applica \(L(f)=(f(0),f'(0),f''(0))\) e si mostra che le tre immagini in \(\R^3\) sono indipendenti.</div></div>
 <p>Un caso speciale importante è la mappa che manda un vettore nelle sue coordinate rispetto a una base: in questo caso non si perde nulla (è un isomorfismo) e l'indipendenza si conserva in entrambe le direzioni.</p>
 <div class="thm" id="t-indip-coordinate" data-tipo="prop" data-req="t-base-indipendente t-rappresentazione"><span class="nome">Proposizione 2 (indipendenza e coordinate)</span>
-<div class="enunciato">Sia \(V\) di dimensione finita con base \(\mathcal B\), e siano \(\vv v_1,\dots,\vv v_n\in V\) con vettori delle coordinate \(\vv c_1,\dots,\vv c_n\in\K^n\)
+<div class="enunciato">Sia \(V\) di dimensione finita con base \(\mathcal B\), e siano \(\vv v_1,\dots,\vv v_n\in V\) con vettori delle coordinate \(\vv c_1,\dots,\vv c_n\in\K^{\dim V}\)
 rispetto a \(\mathcal B\). Allora \(\vv v_1,\dots,\vv v_n\) sono indipendenti se e solo se \(\vv c_1,\dots,\vv c_n\) sono indipendenti in \(\K^{\dim V}\).</div>
 <p class="senza">Dimostrazione saltata negli appunti. È l'isomorfismo coordinate (vista sopra): trasforma un problema su polinomi, funzioni, matrici in uno su colonne,
 che si risolve con il rango. Un'applicazione è l'esercizio 05.1.3.</p></div>

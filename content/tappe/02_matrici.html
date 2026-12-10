@@ -20,7 +20,7 @@ Se \(A\) è \(m\times n\) e \(B\) è \(n\times k\), il prodotto \(AB\) è la mat
 Il prodotto è definito solo se il numero di colonne di \(A\) è uguale al numero di righe di \(B\).</div>
 <p>La regola si ricorda così: per ottenere l'elemento in riga \(i\), colonna \(j\), si prende la riga \(i\) di \(A\) e la colonna \(j\) di \(B\), si moltiplicano gli elementi a coppie e si sommano. Per esempio
 \[\begin{bmatrix}1&2\\3&4\end{bmatrix}\begin{bmatrix}0&1\\1&0\end{bmatrix}=\begin{bmatrix}1\cdot0+2\cdot1&1\cdot1+2\cdot0\\3\cdot0+4\cdot1&3\cdot1+4\cdot0\end{bmatrix}=\begin{bmatrix}2&1\\4&3\end{bmatrix}.\]
-Per fare le coppie il numero di elementi di una riga di \(A\) (cioè le colonne di \(A\)) deve essere uguale al numero di elementi di una colonna di \(B\) (cioè le righe di \(B\)): ecco perché serve quella condizione sulle dimensioni. Prova a controllare sui tipi.</p>
+Per fare le coppie il numero di elementi di una riga di \(A\) (cioè le colonne di \(A\)) deve essere uguale al numero di elementi di una colonna di \(B\) (cioè le righe di \(B\)): ecco perché serve quella condizione sulle dimensioni.</p>
 <p>Prova a stabilire se \(A\) di tipo \(2\times3\) e \(B\) di tipo \(3\times4\) si possono moltiplicare nei due ordini: \(AB\) esiste ed è \(2\times4\) (le colonne di \(A\) sono \(3\), le righe di \(B\) sono \(3\)). \(BA\) no, perché \(B\) ha \(4\) colonne e \(A\) ha \(2\) righe.</p>
 <p>Il prodotto si comporta come ci si aspetta per quasi tutte le proprietà, ma con un'eccezione importante.</p>
 <div class="thm" id="t-prop-prodotto" data-tipo="prop" data-req="d-prodotto d-somma-matrici d-trasposta"><span class="nome">Proprietà del prodotto</span>
@@ -43,7 +43,7 @@ di annullamento del prodotto (vale se una delle due è invertibile).</div></div>
 da \(n-r\) parametri: \(\vv x=\vv v_0+t_1\vv v_1+\dots+t_{n-r}\vv v_{n-r}\).
 (c) Il sistema omogeneo \(A\vv x=\vv 0\) ha solo la soluzione banale se \(r=n\), altrimenti infinite soluzioni con \(n-r\) parametri.</div>
 <p class="senza">Senza dimostrazione negli appunti: è la tabella di lettura della tappa 1 scritta con i ranghi.</p></div>
-<p>Come si legge. Il punto (a) dice che l'unico modo di non avere soluzioni è che la colonna dei termini noti introduca un pivot nuovo, cioè \(\rk([A|\vv b])=\rk(A)+1\). Il punto (b) dice che, se ci sono soluzioni, ne servono tante quante sono le incognite libere: \(n-r\) parametri. Esempio: \(x+y=1\) e \(2x+2y=3\) ha \(\rk(A)=1\) e \(\rk([A|\vv b])=2\): nessuna soluzione. Con \(x+y=1\) e \(2x+2y=2\) i ranghi sono entrambi \(1\) e \(n=2\), quindi \(n-r=1\) parametro: le soluzioni sono \((1,0)+t(-1,1)\). Verifica: \((1-t)+t=1\).</p>
+<p>Come si legge. Il punto (a) dice che l'unico modo di non avere soluzioni è che la colonna dei termini noti introduca un pivot nuovo, cioè \(\rk([A|\vv b])=\rk(A)+1\). Il punto (b) dice che, se ci sono soluzioni, dipendono da tanti parametri quante sono le incognite libere, cioè le colonne senza pivot: \(n-r\). Esempio: \(x+y=1\) e \(2x+2y=3\) ha \(\rk(A)=1\) e \(\rk([A|\vv b])=2\): nessuna soluzione. Con \(x+y=1\) e \(2x+2y=2\) i ranghi sono entrambi \(1\) e \(n=2\), quindi \(n-r=1\) parametro: le soluzioni sono \((1,0)+t(-1,1)\). Verifica: \((1-t)+t=1\).</p>
 <p>I vettori \(\vv v_1,\dots,\vv v_{n-r}\) dipendono solo da \(A\) (sono soluzioni del sistema omogeneo), mentre \(\vv v_0\) dipende da \(A\) e da \(\vv b\); si trova \(\vv v_0\) ponendo a zero tutte le variabili libere. Nell'esempio sopra, \(\vv v_0=(1,0)\) (si è posto \(y=0\)) e \(\vv v_1=(-1,1)\) risolve \(x+y=0\).</p>
 <p>Una domanda naturale: perché \(\rk([A|\vv b])\) può essere solo \(\rk(A)\) o \(\rk(A)+1\)?</p>
 <div class="qq" data-id="q02-rc-ab"><div class="d">Perché \(\rk([A|\vv b])\) è sempre \(\rk(A)\) oppure \(\rk(A)+1\)?</div>
@@ -93,7 +93,7 @@ Allora \(AC\) si ottiene moltiplicando la colonna \(j\) di \(A\) per \(\lambda_j
 <div class="def" id="d-inversa" data-req="d-diagonale d-prodotto"><span class="nome">Inversa di una matrice quadrata</span>
 Siano \(A\), \(B\) matrici quadrate di ordine \(n\). \(B\) si dice <i>inversa</i> di \(A\) se \(AB=BA=I_n\).
 \(A\) si dice <i>invertibile</i> (o non singolare) se ammette un'inversa, <i>singolare</i> altrimenti.</div>
-<p>Per esempio \(\begin{bmatrix}1&1\\0&1\end{bmatrix}\) è invertibile con inversa \(\begin{bmatrix}1&-1\\0&1\end{bmatrix}\), perché il prodotto in entrambi gli ordini è \(I_2\). Invece una matrice con una riga nulla non può essere invertibile (qualunque cosa le si moltiplichi accanto, quella riga resta nulla, e non si ottiene \(I_n\)). La definizione chiede che valgano entrambi i prodotti \(AB=BA=I_n\); più avanti vedrai che per matrici quadrate ne basta uno. Una prima domanda: l'inversa, se esiste, è unica?</p>
+<p>Per esempio \(\begin{bmatrix}1&1\\0&1\end{bmatrix}\) è invertibile con inversa \(\begin{bmatrix}1&-1\\0&1\end{bmatrix}\), perché il prodotto in entrambi gli ordini è \(I_2\). Invece una matrice \(A\) con una riga nulla non può essere invertibile: per qualunque \(B\), la stessa riga di \(AB\) è nulla (è quella riga di \(A\) per le colonne di \(B\)), quindi \(AB\neq I_n\). La definizione chiede che valgano entrambi i prodotti \(AB=BA=I_n\); più avanti vedrai che per matrici quadrate ne basta uno. Una prima domanda: l'inversa, se esiste, è unica?</p>
 <div class="thm" id="t-unicita-inversa" data-tipo="teo" data-star data-req="d-inversa t-prop-prodotto"><span class="nome">Unicità dell'inversa</span>
 <div class="enunciato">Ogni matrice quadrata ammette al massimo un'inversa.</div>
 <p class="dim-titolo">Dimostrazione</p>
@@ -161,7 +161,7 @@ ordine \(n\) è invertibile se e solo se la totalmente ridotta di \([A\,|\,I_n]\
 <p class="senza">Senza dimostrazione negli appunti. MEG-J in tre parti: MEG (a scala), normalizzazione (pivot \(=1\)),
 seconda eliminazione (zeri sopra i pivot, dal basso verso l'alto).</p></div>
 <p>Esempio con \(A=\begin{bmatrix}1&2\\3&4\end{bmatrix}\). Si parte da \([A\,|\,I_2]\): con \(R_2\to R_2-3R_1\) si ottiene \(\begin{bmatrix}1&2&1&0\\0&-2&-3&1\end{bmatrix}\); con \(R_2\to-\tfrac12R_2\) il secondo pivot diventa \(1\), e la seconda riga è \([0\ 1\,|\,\tfrac32\ -\tfrac12]\); infine con \(R_1\to R_1-2R_2\) si azzera l'elemento sopra il pivot e si ottiene \(\begin{bmatrix}1&0&-2&1\\0&1&\tfrac32&-\tfrac12\end{bmatrix}\). A sinistra è comparsa \(I_2\), e a destra \(A^{-1}\), proprio quella calcolata con la formula.</p>
-<p>Per scoprire che \(A\) è singolare basta il MEG: se una forma a scala di \(A\) ha meno di \(n\) pivot, \(\rk(A)&lt;n\) e non serve proseguire. Il MEG-J si compone di tre parti: MEG (a scala), normalizzazione (pivot uguale a \(1\)) e seconda eliminazione (zeri sopra i pivot, dal basso verso l'alto).</p>
+<p>Per scoprire che \(A\) è singolare basta il MEG: se una forma a scala di \(A\) ha meno di \(n\) pivot, \(\rk(A)&lt;n\) e non serve proseguire.</p>
 
 <h2>Equazioni di matrici</h2>
 <p>Un'applicazione immediata dell'inversa: le equazioni in cui l'incognita è una matrice. Se \(A\) è invertibile, \(AX=B\iff X=A^{-1}B\), e \(YA=B\iff Y=BA^{-1}\). Il lato conta, perché il prodotto non è commutativo: l'inversa va messa dallo stesso lato in cui \(A\) compare.</p>
@@ -190,7 +190,7 @@ sono invertibili, e in tal caso \((AB)^{-1}=B^{-1}A^{-1}\).</div>
 <span class="why">(iii)⇒(i): \(B^{-1}A^{-1}\) è un'inversa sinistra di \(AB\).</span></li>
 </ol>
 <ul class="falsi"><li data-perche="L'ordine si inverte: (AB)⁻¹ = B⁻¹A⁻¹, e il prodotto non è commutativo.">Se \(A\), \(B\) sono invertibili, \((A^{-1}B^{-1})(AB)=I\).</li></ul></div>
-<p>Nella formula \(B^{-1}\) si appoggia a \(B\) solo se \(A^{-1}\) ha già annullato \(A\): ecco perché \((AB)^{-1}=B^{-1}A^{-1}\) e non \(A^{-1}B^{-1}\). L'enunciato dice anche una cosa più forte: se il prodotto \(AB\) è invertibile, allora lo sono già entrambi i fattori. La dimostrazione usa un punto sottile: per una matrice quadrata basta un'inversa da un solo lato (le condizioni di invertibilità).</p>
+<p>Nel prodotto \((B^{-1}A^{-1})(AB)\) i fattori si cancellano dall'interno verso l'esterno: prima \(A^{-1}A=I\), poi \(B^{-1}B=I\). Con \(A^{-1}B^{-1}\) al centro comparirebbe invece \(B^{-1}A\), che in generale non si semplifica: ecco perché \((AB)^{-1}=B^{-1}A^{-1}\) e non \(A^{-1}B^{-1}\). L'enunciato dice anche una cosa più forte: se il prodotto \(AB\) è invertibile, allora lo sono già entrambi i fattori. La dimostrazione usa un punto sottile: per una matrice quadrata basta un'inversa da un solo lato (le condizioni di invertibilità).</p>
 <div class="qq" data-id="q03-inv-prod"><div class="d">Nella necessità, quale teorema serve per dire che \(A\) è invertibile sapendo solo che \(A(BC)=I\)?</div>
 <div class="r">Le condizioni di invertibilità, (ii)⇒(i): per una matrice quadrata basta un'inversa destra. Senza quel teorema
 si saprebbe solo \(A(BC)=I\), non \((BC)A=I\).</div></div>

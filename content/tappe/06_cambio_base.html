@@ -3,16 +3,16 @@
 <p class="apertura">Nelle tappe 4 e 5 hai visto due fatti che ora vanno insieme. Le coordinate di un vettore dipendono dalla base scelta (tappa 4), e una mappa lineare si descrive con una matrice,
 ma quella matrice dipende dalle basi scelte (tappa 5). Cambia la base e cambiano sia le coordinate sia la matrice, anche se il vettore e la mappa sono sempre gli stessi.
 Questa tappa risponde a due domande molto pratiche: <i>come passo dalle coordinate in una base a quelle in un'altra?</i> e <i>come cambia la matrice di una mappa?</i>
-La seconda domanda è la chiave per la diagonalizzazione: spesso c'è una base in cui la matrice diventa molto più semplice.</p>
+La seconda domanda è la chiave per la diagonalizzazione (tappe 10 e 11): spesso c'è una base in cui la matrice diventa molto più semplice.</p>
 
 <h2>Passaggio tra due basi</h2>
 <p>Un modo di fissare le idee: lo stesso punto \(P\) del piano può essere descritto da due "sistemi di riferimento". Con la base canonica \(P\) ha le coordinate \((3,1)\); con la base
-\(\tilde{\vv b}_1=(1,1)\), \(\tilde{\vv b}_2=(1,-1)\) ha le coordinate \((2,1)\), perché \(2(1,1)+1(1,-1)=(3,1)\). È il <i>punto</i> a essere lo stesso: cambiano solo i nomi dei numeri.
+\(\tilde{\vv v}_1=(1,1)\), \(\tilde{\vv v}_2=(1,-1)\) ha le coordinate \((2,1)\), perché \(2(1,1)+1(1,-1)=(3,1)\). È il <i>punto</i> a essere lo stesso: cambiano solo i nomi dei numeri.
 Nella figura vedi i due sistemi a confronto: sposta il punto e le basi e osserva come i due modi di scrivere le coordinate si corrispondono.</p>
 <div class="viz" data-viz="cambio"><p class="cap">Trascina \(P\) e i vettori della nuova base.</p></div>
-<p>C'è una regola per passare da un linguaggio all'altro. Ragiona così: le coordinate "nuove" \(\tilde c_1,\tilde c_2\) dicono quanti passi fare lungo \(\tilde{\vv b}_1\) e \(\tilde{\vv b}_2\).
+<p>C'è una regola per passare da un linguaggio all'altro. Ragiona così: le coordinate "nuove" \(\tilde{\vv c}=(\tilde c_1,\tilde c_2)\) dicono quanti passi fare lungo \(\tilde{\vv v}_1\) e \(\tilde{\vv v}_2\).
 Se scrivi ciascuno dei vettori nuovi nella base vecchia e metti i risultati come colonne di una matrice \(S\), allora \(S\tilde{\vv c}\) fa esattamente quella combinazione e restituisce le coordinate vecchie.
-Nell'esempio, \(S=\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}\) e \(S\binom{2}{1}=\binom{3}{1}\).</p>
+Nell'esempio, \(S=\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}\) e \(S\begin{bmatrix}2\\1\end{bmatrix}=\begin{bmatrix}3\\1\end{bmatrix}\).</p>
 <div class="thm" id="t-passaggio-basi" data-tipo="teo" data-req="d-base t-base-Kn"><span class="nome">Passaggio tra due basi</span>
 <div class="enunciato">Siano \(\mathcal B=\{\vv v_1,\dots,\vv v_n\}\) e \(\tilde{\mathcal B}=\{\tilde{\vv v}_1,\dots,\tilde{\vv v}_n\}\) due basi di uno spazio
 vettoriale \(V\) di dimensione \(n&lt;\infty\). Se \(\vv c,\tilde{\vv c}\in\K^n\) sono le coordinate di uno stesso vettore \(\vv v\in V\)
@@ -27,12 +27,12 @@ In \(\K^n\) con \(\mathcal B\) canonica, \(S=[\tilde{\vv v}_1|\dots|\tilde{\vv v
 <div class="r">\(S={{cambio_base.c_S}}\) e \(\vv x=S\tilde{\vv c}\), quindi \(\tilde{\vv c}=S^{-1}\vv x\) con \(S^{-1}={{cambio_base.c_Si}}\).</div></div>
 
 <h2>Come cambia la matrice di una mappa</h2>
-<p>Ora fai lavorare una mappa \(L\). Prendi \(L(x,y)=(y,x)\), che scambia le due coordinate: con la base canonica la sua matrice è \(A=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}\).
-Nella base \(\tilde{\vv b}_1=(1,1)\), \(\tilde{\vv b}_2=(1,-1)\) succede una cosa piacevole: \(L(1,1)=(1,1)=1\cdot\tilde{\vv b}_1+0\cdot\tilde{\vv b}_2\) e
-\(L(1,-1)=(-1,1)=0\cdot\tilde{\vv b}_1-1\cdot\tilde{\vv b}_2\). Quindi la matrice nella nuova base è \(\tilde A=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}\): diagonale, e molto più semplice di \(A\).
-La stessa mappa ha "due facce", e una delle due si legge a colpo d'occhio: lascia fisso \(\tilde{\vv b}_1\) e ribalta \(\tilde{\vv b}_2\).</p>
+<p>Ora fai lavorare una mappa \(L\). Prendi \(L(x,y)=(y,x)\), che scambia le due coordinate: con la base canonica la sua matrice è \(A=\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix}\).
+Nella base \(\tilde{\vv v}_1=(1,1)\), \(\tilde{\vv v}_2=(1,-1)\) succede una cosa piacevole: \(L(1,1)=(1,1)=1\cdot\tilde{\vv v}_1+0\cdot\tilde{\vv v}_2\) e
+\(L(1,-1)=(-1,1)=0\cdot\tilde{\vv v}_1-1\cdot\tilde{\vv v}_2\). Quindi la matrice nella nuova base è \(\tilde A=\begin{bmatrix}1&amp;0\\0&amp;-1\end{bmatrix}\): diagonale, e molto più semplice di \(A\).
+La stessa mappa ha "due facce", e una delle due si legge a colpo d'occhio: lascia fisso \(\tilde{\vv v}_1\) e ribalta \(\tilde{\vv v}_2\).</p>
 <p>Si può ottenere \(\tilde A\) senza ripetere il ragionamento, componendo tre passaggi: dalle coordinate nuove alle vecchie (\(S\)), applico la mappa con la matrice vecchia (\(A\)), poi torno alle coordinate nuove (\(S^{-1}\)).
-Nell'esempio, \(S^{-1}AS=\tfrac12\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}\).
+Nell'esempio, \(S^{-1}AS=\tfrac12\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix}\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}=\begin{bmatrix}1&amp;0\\0&amp;-1\end{bmatrix}\).
 Questa è la formula del teorema, nel caso più generale con basi diverse in partenza e in arrivo.</p>
 <div class="thm" id="t-cambio-base" data-tipo="teo" data-star data-req="t-passaggio-basi t-rappresentazione"><span class="nome">Trasformazione della matrice rappresentativa sotto cambiamento delle basi</span>
 <div class="enunciato">Sia \(L:V\to W\) lineare; siano \(\mathcal B\), \(\tilde{\mathcal B}\) basi di \(V\) e \(\mathcal C\), \(\tilde{\mathcal C}\) basi di \(W\).

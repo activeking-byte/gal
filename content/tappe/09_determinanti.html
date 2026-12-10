@@ -28,7 +28,7 @@ Ad esempio \({{determinanti.c_M2}}={{determinanti.c_dM2}}\).</p>
 \[{{determinanti.c_E0}}\overset{R_1\leftrightarrow R_2}{=}-{{determinanti.c_E1}}\overset{R_1\to\frac12R_1}{=}-2{{determinanti.c_E2}}\overset{R_3\to R_3-R_1}{=}-2{{determinanti.c_E3}}\overset{R_3\to R_3-R_2}{=}-2{{determinanti.c_E4}}=-2\cdot({{determinanti.c_pE}})={{determinanti.c_dE}}.\]
 Lo scambio ha messo il segno meno. Il fattore \(2\) compare perché \(\det(E_1)=2\det(E_2)\): la riga \(R_1\) di \(E_1\) è il doppio di quella di \(E_2\), proprietà (ii). Gli ultimi due passi non cambiano niente, proprietà (iii).
 Alla fine la matrice è triangolare e si moltiplicano gli elementi della diagonale.</p>
-<p>Due errori classici: pensare che il determinante sia lineare rispetto alla matrice intera, o rispetto alla somma. Controlla.</p>
+<p>Due errori classici: pensare che \(\det(\lambda A)=\lambda\det(A)\), o che \(\det(A+B)=\det(A)+\det(B)\). Sono entrambi falsi: controlla.</p>
 <div class="qq" data-id="q09-lambda"><div class="d">Se \(A\) è di ordine \(3\) e \(\det(A)=13\), quanto vale \(\det(2A)\)? E in generale \(\det(\lambda A)\) per \(A\) di ordine \(n\)?</div>
 <div class="r">\(2A\) si ottiene moltiplicando <i>tutte e tre</i> le righe per \(2\): la (ii) si applica una volta per riga, quindi \(\det(2A)=2^3\det(A)=8\cdot13={{determinanti.c_d2A3}}\)
 (con \(A={{determinanti.c_A3}}\) si verifica). In generale \(\det(\lambda A)=\lambda^n\det(A)\), non \(\lambda\det(A)\).</div></div>
@@ -55,7 +55,7 @@ nel secondo è zero: il determinante riconosce il rango massimo.</p>
 <ul class="falsi"><li data-perche="Vale solo per le matrici a scala. La matrice [[0,1],[1,0]] ha zeri sulla diagonale ma determinante -1.">\(\det(A)\neq0\) se e solo se tutti gli elementi sulla diagonale di \(A\) sono non nulli.</li></ul></div>
 <p>Guarda come si usa nella pratica.</p>
 <div class="qq" data-id="q09-scala"><div class="d">Una matrice a scala quadrata ha sulla diagonale un elemento nullo. Che cosa si può dire di determinante e rango?</div>
-<div class="r">\(\det=0\) per (iv), e quindi \(\rk&lt;n\): c'è una riga nulla. Il caso \(\begin{bmatrix}1&2&3&4\\0&5&6&7\\0&0&0&8\\0&0&0&0\end{bmatrix}\) mostra che non basta guardare il solo elemento nullo: qui l'ultima riga è nulla e \(\rk=3&lt;4\).</div></div>
+<div class="r">\(\det=0\) per (iv), e quindi \(\rk&lt;n\): c'è una riga nulla. Attenzione: la riga nulla non è per forza quella dell'elemento nullo. In \(\begin{bmatrix}1&2&3&4\\0&5&6&7\\0&0&0&8\\0&0&0&0\end{bmatrix}\) è nullo \(u_{33}\), ma la riga \(3\) non è nulla: nulla è l'ultima, e \(\rk=3&lt;4\).</div></div>
 <p><b>Regola di Sarrus (ordine 3).</b> Per \(3\times3\) c'è anche una formula diretta. Per \(A=[a_{ij}]\) di ordine \(3\):
 \[\det(A)=a_{11}a_{22}a_{33}+a_{12}a_{23}a_{31}+a_{13}a_{21}a_{32}-a_{13}a_{22}a_{31}-a_{11}a_{23}a_{32}-a_{12}a_{21}a_{33}.\]
 Per ricordarla si scrivono le prime due colonne a destra della matrice: tre diagonali discendenti contano con il segno \(+\), tre ascendenti con il segno \(-\).
@@ -68,7 +68,7 @@ Esempio: \({{determinanti.c_SA}}={{determinanti.c_sarr}}\). Conviene quando \(A\
 <p class="senza">Senza dimostrazione negli appunti.</p></div>
 <p>Conseguenze: ogni proprietà del determinante sulle righe vale anche per le <i>colonne</i> (scambio di colonne cambia il segno,
 \(C_3\to C_3-C_1\) non cambia il valore, ...). Una matrice <i>triangolare bassa</i> (zeri sopra la diagonale) ha \(A^T\) triangolare alta con la stessa diagonale,
-quindi il suo determinante è ancora il prodotto della diagonale. Si possono mescolare operazioni su righe e su colonne:
+quindi il suo determinante è ancora il prodotto della diagonale. Si possono anche mescolare operazioni su righe e su colonne, purché si tenga conto dell'effetto di ciascuna. Nell'esempio seguente bastano le righe:
 \({{determinanti.c_T}}={{determinanti.c_dT}}\) (con \(R_3\to R_3-3R_1\) e \(R_3\to R_3+2R_2\) si arriva a una matrice triangolare con diagonale \(1,2,-8\)).</p>
 <div class="qq" data-id="q09-colonne"><div class="d">Perché \({{determinanti.c_Pm}}=0\) senza fare conti?</div>
 <div class="r">La seconda colonna è \(3\) volte la prima: \(C_2\to C_2-3C_1\) non cambia il determinante (iii) e dà una colonna nulla, che per (ii) con \(\lambda=0\) dà determinante \(0\).</div></div>
@@ -84,8 +84,8 @@ I segni \((-1)^{i+j}\) formano una scacchiera: \({{determinanti.c_segni}}\).</di
 <div class="enunciato">Sia \(A\) di ordine \(n\). Per ogni riga \(i_0\) e ogni colonna \(j_0\):
 \[\det(A)=\sum_{j=1}^n a_{i_0j}C_{i_0j}\qquad\text{e}\qquad\det(A)=\sum_{i=1}^n a_{ij_0}C_{ij_0}.\]</div>
 <p class="senza">Senza dimostrazione negli appunti. Il calcolo di un determinante di ordine \(n\) si riduce a \(n\) determinanti di ordine \(n-1\).</p></div>
-<p>Il cofattore \(C_{ij}\) non dipende dalla riga \(i\) e dalla colonna \(j\): \(A_{ij}\) è costruita cancellandole, quindi cambiando gli elementi di quella riga
-o di quella colonna, i cofattori di quella riga o colonna restano gli stessi. Lo useremo due volte: nella formula dell'inversa e nella regola di Cramer.</p>
+<p>Il cofattore \(C_{ij}\) non dipende dagli elementi della riga \(i\) né da quelli della colonna \(j\): \(A_{ij}\) è costruita cancellandole. Quindi, se si cambiano gli elementi di una riga
+(o di una colonna), i cofattori di quella riga (o colonna) restano gli stessi. Lo useremo due volte: nella formula dell'inversa e nella regola di Cramer.</p>
 <div class="qq" data-id="q09-sviluppo"><div class="d">Calcola \({{determinanti.c_Q}}\) scegliendo con giudizio la riga o la colonna.</div>
 <div class="r">La seconda colonna ha due zeri: \(\det=1\cdot C_{22}+2\cdot C_{32}\) con \(C_{22}=+{{determinanti.c_Q22}}={{determinanti.c_C22}}\) e
 \(C_{32}=-{{determinanti.c_Q32}}={{determinanti.c_C32}}\). Quindi \(\det={{determinanti.c_C22}}+2\cdot{{determinanti.c_C32}}={{determinanti.c_dQ}}\). Si sceglie la riga o la colonna con più zeri.</div></div>
@@ -154,7 +154,7 @@ con i cofattori di un'<i>altra</i> riga è lo sviluppo di una matrice con due ri
 
 <h2>Regola di Cramer</h2>
 <p>Se \(A\) è invertibile, il sistema \(A\vv x=\vv b\) ha come soluzione \(\vv x=A^{-1}\vv b\). Sostituendo l'inversa con i cofattori si ottiene una formula per ogni singola incognita, che non richiede di ridurre il sistema.
-Per esempio \(x+y=3\), \(x-y=1\) ha \(\det(A)=-2\); per \(x\) si sostituisce la prima colonna con \((3,1)\): \(\det\begin{bmatrix}3&1\\1&-1\end{bmatrix}=-4\), quindi \(x=-4/-2=2\); per \(y\): \(\det\begin{bmatrix}1&3\\1&1\end{bmatrix}=-2\), \(y=1\).</p>
+Per esempio \(x+y=3\), \(x-y=1\) ha \(\det(A)=-2\); per \(x\) si sostituisce la prima colonna con \((3,1)\): \(\det\begin{bmatrix}3&1\\1&-1\end{bmatrix}=-4\), quindi \(x=(-4)/(-2)=2\); per \(y\): \(\det\begin{bmatrix}1&3\\1&1\end{bmatrix}=-2\), quindi \(y=(-2)/(-2)=1\).</p>
 <div class="thm" id="t-cramer-regola" data-tipo="teo" data-req="t-inversa-cofattori t-laplace"><span class="nome">Regola di Cramer</span>
 <div class="enunciato">Sia \(A\) di ordine \(n\) con \(\det(A)\neq0\) e sia \(\vv b\in\K^n\). L'unica soluzione di \(A\vv x=\vv b\) è \(\vv x=(x_1,\dots,x_n)\) con
 \[x_j=\frac{\det(A_j)}{\det(A)},\qquad j=1,\dots,n,\]
@@ -202,11 +202,11 @@ Per Binet, \(\det(A^n)=(\det(A))^n\). Le potenze descrivono processi che si ripe
 posto \(\vv u_k=(F_k,F_{k-1})\) si ha \(\vv u_{k+1}=A\vv u_k\) con \(A={{determinanti.c_Fib}}\), cioè \(\vv u_k=A^{k-1}(1,0)\).</p>
 <div class="qq" data-id="q09-fibonacci"><div class="d">Con \(A={{determinanti.c_Fib}}\), quanto vale \(\det(A^5)\)? Che cosa dice sui numeri di Fibonacci?</div>
 <div class="r">\(\det(A)=-1\), quindi \(\det(A^5)=(-1)^5=-1\). Infatti \(A^5={{determinanti.c_F5}}\) e \(8\cdot3-5\cdot5=-1\): \(F_6F_4-F_5^2=-1\).</div></div>
-<p>Calcolare una potenza grande a mano è faticoso, e la tappa seguente mostrerà come semplificarlo cambiando base. Quando si cambia base una matrice cambia aspetto ma rappresenta la stessa trasformazione; due matrici che rappresentano lo
+<p>Calcolare una potenza grande a mano è faticoso, e la tappa 11 (diagonalizzazione) mostrerà come semplificarlo cambiando base. Quando si cambia base una matrice cambia aspetto ma rappresenta la stessa trasformazione; due matrici che rappresentano lo
 stesso endomorfismo in basi diverse si dicono simili.</p>
 <div class="def" id="d-simili" data-req="d-inversa d-prodotto"><span class="nome">Matrici simili</span>
 Due matrici \(A\), \(B\) di ordine \(n\) si dicono <i>simili</i> se esiste una matrice invertibile \(S\) di ordine \(n\) tale che \(B=S^{-1}AS\).</div>
-<p>Leggila come: \(B\) è \(A\) vista con "occhiali diversi", dove \(S\) è la matrice di cambio di base. La similitudine è la relazione che incontrammo nella tappa 6: se \(L:V\to V\) ha matrice \(A\) rispetto a una base e \(\tilde A\) rispetto a un'altra, allora \(\tilde A=S^{-1}AS\).
+<p>Leggila come: \(B\) è \(A\) vista con "occhiali diversi", dove \(S\) è la matrice di cambio di base. È la relazione che hai già incontrato nella tappa 6: se \(L:V\to V\) ha matrice \(A\) rispetto a una base e \(\tilde A\) rispetto a un'altra, allora \(\tilde A=S^{-1}AS\).
 Matrici simili rappresentano lo stesso endomorfismo in basi diverse.</p>
 <p>Prima di usare questa relazione conviene verificare che sia una vera "relazione di equivalenza", cioè che si comporti come un'uguaglianza.</p>
 <div class="thm" id="t-simili-equivalenza" data-tipo="prop" data-req="d-simili t-inv-prodotto"><span class="nome">La similitudine è una relazione di equivalenza</span>
@@ -243,7 +243,7 @@ Matrici simili rappresentano lo stesso endomorfismo in basi diverse.</p>
 <p>Attenzione al verso: il teorema non si inverte.</p>
 <div class="qq" data-id="q09-simili-viceversa"><div class="d">Le matrici \(I_2\) e \(U={{determinanti.c_U}}\) hanno lo stesso determinante. Sono simili?</div>
 <div class="r">No: \(S^{-1}I_2S=I_2\neq U\) per ogni \(S\) invertibile. Stesso determinante è condizione necessaria, non sufficiente.</div></div>
-<p>Le potenze si comportano bene: \(B^n=(S^{-1}AS)^n\) ha i fattori \(SS^{-1}\) in mezzo che si cancellano, e rimane \(S^{-1}A^nS\). Sarà la chiave per calcolare le potenze nella tappa successiva.</p>
+<p>Le potenze si comportano bene: \(B^n=(S^{-1}AS)^n\) ha i fattori \(SS^{-1}\) in mezzo che si cancellano, e rimane \(S^{-1}A^nS\). Sarà la chiave per calcolare le potenze nella tappa 11.</p>
 <div class="thm" id="t-simili-potenze" data-tipo="prop" data-req="d-simili t-inv-prodotto"><span class="nome">Potenze di matrici simili</span>
 <div class="enunciato">Se \(B=S^{-1}AS\), allora \(B^n=S^{-1}A^nS\) per ogni \(n\in\N_0\). Se \(A\) è invertibile, anche \(B\) lo è e \(B^{-1}=S^{-1}A^{-1}S\).</div>
 <p class="dim-titolo">Dimostrazione</p>

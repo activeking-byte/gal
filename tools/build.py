@@ -64,10 +64,32 @@ def fill(path, body):
     return re.sub(r'\{\{(\w+)\.(\w+)\}\}', sub, body)
 
 
+def tipografia(html):
+    """Virgolette e apostrofi tipografici nel testo (non nei tag, nelle formule, negli script).
+
+    "parola" -> «parola», l'idea -> l’idea. Le virgolette si aprono e chiudono alternandosi lungo tutto il testo.
+    """
+    out, aperta = [], [False]
+    parti = re.split(r'(<script.*?</script>|<textarea.*?</textarea>|<[^>]*>|\\\(.*?\\\)|\\\[.*?\\\])', html, flags=re.S)
+    for i, p in enumerate(parti):
+        if i % 2:
+            out.append(p)
+            continue
+        p = re.sub(r"(?<=\w)'(?=\w)", '’', p)
+        p = re.sub(r"(?<=\w)'", '’', p)
+
+        def virg(m):
+            aperta[0] = not aperta[0]
+            return '«' if aperta[0] else '»'
+        out.append(re.sub(r'"', virg, p))
+    return ''.join(out)
+
+
 def assemble():
     parts, metas = [], []
     for path, meta, body in tappe():
         body = fill(path, body)
+        body = tipografia(body)
         metas.append(meta)
         parts.append('<article class="tappa" data-id="%s" hidden>\n%s\n</article>'
                      % (meta['id'], body))

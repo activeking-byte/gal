@@ -8,7 +8,7 @@ La risposta è sempre la stessa: si scrive un sistema e si guardano i ranghi.</p
 <h2>Sistemi di riferimento</h2>
 <p>Per parlare di punti servono coordinate, e le coordinate dipendono dal sistema di riferimento scelto. Un sistema nel piano è una terna \((O,\vv u,\vv v)\):
 un'origine \(O\) e una base \(\vv u,\vv v\) (la tappa 4 spiega perché una base dà coordinate uniche). Si dice <i>cartesiano</i> se i due vettori sono ortogonali, \(\vv u\perp\vv v\),
-e di lunghezza \(1\), \(|\vv u|=|\vv v|=1\): sono gli assi a cui sei abituato.</p>
+e di lunghezza \(1\), \(|\vv u|=|\vv v|=1\): sono gli assi a cui sei abituato (ortogonalità e lunghezza si esprimono con il prodotto scalare, alla fine di questa tappa e nella tappa 12).</p>
 <p>Lo stesso punto \(P\) ha coordinate diverse in due sistemi diversi, e nella figura puoi vederlo: prova a trascinare la base e osserva come cambiano i due paia di numeri
 mentre \(P\) resta fermo.</p>
 <div class="viz" data-viz="cambio"><p class="cap">Trascina \(P\) e i vettori della seconda base.</p></div>
@@ -39,7 +39,7 @@ la parametrica fa <i>generare</i> punti, la cartesiana fa <i>controllare</i> se 
 Un piano di \(\R^3\) è una sola equazione \(ax+by+cz=d\); una retta di \(\R^3\) è un sistema di due equazioni indipendenti. Per esempio il sistema \(x+y+z=3\), \(x-y=0\)
 dà \(y=x\), \(z=3-2x\), cioè la retta \((1,1,1)+t(1,1,-2)\).</p>
 <p><b>Da parametriche a cartesiane.</b> Bisogna scrivere \(\span\{\vv v_1,\dots,\vv v_k\}\) come nucleo di una matrice (\(\ker\) è il nucleo, l'insieme dei vettori che la matrice manda in zero):
-si cercano i vettori \(\vv u\) con \(\vv v_j^T\vv u=0\) per ogni \(j\), cioè le soluzioni di \([\vv v_1|\dots|\vv v_k]^T\vv u=\vv0\). Se \(\vv u_1,\dots,\vv u_d\)
+si cercano i vettori \(\vv u\) con \(\vv v_j^T\vv u=0\) per ogni \(j\) (cioè \(\sum_i (v_j)_i u_i=0\): è la condizione di ortogonalità, che vedrai alla fine di questa tappa), cioè le soluzioni di \([\vv v_1|\dots|\vv v_k]^T\vv u=\vv0\). Se \(\vv u_1,\dots,\vv u_d\)
 generano queste soluzioni, la matrice con righe \(\vv u_i^T\) dà le equazioni. I termini noti si trovano sostituendo il punto \(\vv r_0\).</p>
 <p>Quante equazioni servono? Ognuna toglie un grado di libertà: il numero di equazioni è la dimensione dello spazio meno il numero di parametri.</p>
 <div class="qq" data-id="q05-quante-eq"><div class="d">Quante equazioni cartesiane servono per una retta in \(\R^3\)? E per un piano in \(\R^4\)?</div>
@@ -75,7 +75,7 @@ Nel nostro esempio si trova \(x+y+z=3\): verifica che \(\vv r_0\), \(\vv r_0+\vv
 Diamo i nomi.</p>
 <div class="def" id="d-posizione-rette" data-req="d-retta-piano"><span class="nome">Rette incidenti, parallele, sghembe</span>
 Due rette \(l_1\), \(l_2\) (nel piano o nello spazio) sono: <i>incidenti</i> se \(l_1\cap l_2\) è un solo punto; <i>parallele</i> se
-\(l_1\cap l_2=\emptyset\) oppure \(l_1=l_2\) (una retta è parallela a se stessa); <i>sghembe</i> se \(l_1\cap l_2=\emptyset\) e non sono complanari.
+sono complanari e \(l_1\cap l_2=\emptyset\), oppure \(l_1=l_2\) (una retta è parallela a se stessa); <i>sghembe</i> se \(l_1\cap l_2=\emptyset\) e non sono complanari.
 Nello spazio due rette distinte sono parallele se sono contenute in uno stesso piano e non hanno punti comuni. Nel piano esistono solo i primi due casi.</div>
 <p>Attenzione al trabocchetto: avere intersezione vuota non basta per essere sghembe nello spazio.</p>
 <div class="qq" data-id="q07-vuota"><div class="d">Due rette dello spazio con intersezione vuota sono sghembe?</div>
@@ -153,7 +153,7 @@ due piani non paralleli hanno sempre una retta in comune. Per vederlo con i nume
 <div class="thm" id="t-piani-posizione" data-tipo="teo" data-req="d-retta-piano t-rouche-capelli t-rango-righe-colonne d-generatori"><span class="nome">Posizione reciproca di piani (forma parametrica)</span>
 <div class="enunciato">Siano \(\Pi_1:\vv r=\vv r_1+t\vv u_1+s\vv v_1\) e \(\Pi_2:\vv r=\vv r_2+t'\vv u_2+s'\vv v_2\) piani di \(\R^3\) e sia
 \(A:=[\vv u_1|\vv v_1|-\vv u_2|-\vv v_2]\), \(\vv b:=\vv r_2-\vv r_1\). Vale una sola alternativa: \(\Pi_1,\Pi_2\) sono
-parallele distinte, oppure \(\Pi_1=\Pi_2\), oppure incidenti (si intersecano in una retta). In termini di rango:
+paralleli distinti, oppure \(\Pi_1=\Pi_2\), oppure incidenti (si intersecano in una retta). In termini di rango:
 \(\rk(A)=\rk([A|\vv b])=2\): coincidenti; \(\rk(A)=2\), \(\rk([A|\vv b])=3\): paralleli distinti; \(\rk(A)=3\) (allora \(\rk([A|\vv b])=3\)): incidenti.</div>
 <p class="dim-titolo">Dimostrazione</p>
 <ol class="dim">
@@ -205,7 +205,7 @@ Viceversa, ogni retta di \(\R^3\) è descritta da un sistema di questo tipo.</di
 <span class="why">Rouché-Capelli; \(\vv u\) è una soluzione non nulla dell'omogeneo, che ha una variabile libera.</span></li>
 <li>Viceversa sia \(l:\vv r=\vv r_0+t\vv u\), \(\vv u=(u_1,u_2,u_3)\neq\vv0\). L'equazione \([u_1\ u_2\ u_3]\,\vv n=0\) ha uno spazio di soluzioni di dimensione \(3-1=2\): ne scegliamo una base \(\vv n_1,\vv n_2\) (indipendenti).
 <span class="why">Teorema di rango più nullità per la matrice \(1\times3\) non nulla.</span></li>
-<li>Poniamo \(d_i:=\langle\vv n_i,\vv r_0\rangle\) e sia \(A\) la matrice con righe \(\vv n_1^T,\vv n_2^T\). Allora \(\vv u\in\ker(A)\) e \(\rk(A)=2\), quindi \(\ker(A)=\span\{\vv u\}\).
+<li>Poniamo \(d_i:=\vv n_i^T\vv r_0\) e sia \(A\) la matrice con righe \(\vv n_1^T,\vv n_2^T\). Allora \(\vv u\in\ker(A)\) e \(\rk(A)=2\), quindi \(\ker(A)=\span\{\vv u\}\).
 <span class="why">\(\ker(A)\) ha dimensione \(3-2=1\) e contiene \(\vv u\neq\vv0\).</span></li>
 <li>Le soluzioni di \(A\vv x=\vv d\) sono \(\vv r_0+\ker(A)=l\) (\(\vv r_0\) è una soluzione particolare).
 <span class="why">Struttura delle controimmagini: soluzione particolare più nucleo.</span></li>
