@@ -1,0 +1,162 @@
+<!--meta {"id": "cambio-base", "n": 6, "t": "Cambio di base", "fonte": "Lezione 5 · ALG pp. 221-224", "req": ["applicazioni"]}-->
+<section data-tappa="capire">
+<p class="apertura">Nelle tappe 4 e 5 hai visto due fatti che ora vanno insieme. Le coordinate di un vettore dipendono dalla base scelta (tappa 4), e una mappa lineare si descrive con una matrice,
+ma quella matrice dipende dalle basi scelte (tappa 5). Cambia la base e cambiano sia le coordinate sia la matrice, anche se il vettore e la mappa sono sempre gli stessi.
+Questa tappa risponde a due domande molto pratiche: <i>come passo dalle coordinate in una base a quelle in un'altra?</i> e <i>come cambia la matrice di una mappa?</i>
+La seconda domanda è la chiave per la diagonalizzazione (tappe 10 e 11): spesso c'è una base in cui la matrice diventa molto più semplice.</p>
+
+<h2>Passaggio tra due basi</h2>
+<p>Un modo di fissare le idee: lo stesso punto \(P\) del piano può essere descritto da due "sistemi di riferimento". Con la base canonica \(P\) ha le coordinate \((3,1)\); con la base
+\(\tilde{\vv v}_1=(1,1)\), \(\tilde{\vv v}_2=(1,-1)\) ha le coordinate \((2,1)\), perché \(2(1,1)+1(1,-1)=(3,1)\). È il <i>punto</i> a essere lo stesso: cambiano solo i nomi dei numeri.
+Nella figura vedi i due sistemi a confronto: sposta il punto e le basi e osserva come i due modi di scrivere le coordinate si corrispondono.</p>
+<div class="viz" data-viz="cambio"><p class="cap">Trascina \(P\) e i vettori della nuova base.</p></div>
+<p>C'è una regola per passare da un linguaggio all'altro. Ragiona così: le coordinate "nuove" \(\tilde{\vv c}=(\tilde c_1,\tilde c_2)\) dicono quanti passi fare lungo \(\tilde{\vv v}_1\) e \(\tilde{\vv v}_2\).
+Se scrivi ciascuno dei vettori nuovi nella base vecchia e metti i risultati come colonne di una matrice \(S\), allora \(S\tilde{\vv c}\) fa esattamente quella combinazione e restituisce le coordinate vecchie.
+Nell'esempio, \(S=\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}\) e \(S\begin{bmatrix}2\\1\end{bmatrix}=\begin{bmatrix}3\\1\end{bmatrix}\).</p>
+<div class="thm" id="t-passaggio-basi" data-tipo="teo" data-req="d-base t-base-Kn"><span class="nome">Passaggio tra due basi</span>
+<div class="enunciato">Siano \(\mathcal B=\{\vv v_1,\dots,\vv v_n\}\) e \(\tilde{\mathcal B}=\{\tilde{\vv v}_1,\dots,\tilde{\vv v}_n\}\) due basi di uno spazio
+vettoriale \(V\) di dimensione \(n&lt;\infty\). Se \(\vv c,\tilde{\vv c}\in\K^n\) sono le coordinate di uno stesso vettore \(\vv v\in V\)
+rispetto a \(\mathcal B\) e a \(\tilde{\mathcal B}\), allora \(\vv c=S\tilde{\vv c}\), dove la \(j\)-esima colonna di \(S\) è il vettore delle
+coordinate di \(\tilde{\vv v}_j\) rispetto a \(\mathcal B\). Inoltre \(S\) è invertibile e \(\tilde{\vv c}=S^{-1}\vv c\).</div>
+<p class="senza">Senza dimostrazione negli appunti. \(S\) si chiama <i>matrice di passaggio dalla base \(\mathcal B\) alla base \(\tilde{\mathcal B}\)</i>.</p></div>
+<p>Si legge così: \(\vv c=S\tilde{\vv c}\) trasforma le coordinate <i>nuove</i> in quelle <i>vecchie</i>, e per fare il percorso inverso si usa \(S^{-1}\). Il verso confonde quasi tutti, quindi vale la pena capire il perché:
+le colonne di \(S\) sono i vettori <i>nuovi</i> scritti nella base <i>vecchia</i>. Moltiplicare \(S\tilde{\vv c}\) fa la combinazione \(\sum\tilde c_j\tilde{\vv v}_j\), scritta in coordinate vecchie.
+In \(\K^n\) con \(\mathcal B\) canonica, \(S=[\tilde{\vv v}_1|\dots|\tilde{\vv v}_n]\). Una regola pratica: se conosci le colonne di \(S\) è facile andare da nuove a vecchie, e per il verso opposto serve risolvere un sistema (ossia invertire \(S\)).</p>
+<div class="qq" data-id="q05-verso"><div class="d">In \(\R^2\), \(\mathcal B\) canonica e \(\tilde{\mathcal B}=\{(1,1),(1,-1)\}\). Le coordinate di \(\vv x\) rispetto a
+\(\tilde{\mathcal B}\) sono \(S\vv x\) o \(S^{-1}\vv x\)?</div>
+<div class="r">\(S={{cambio_base.c_S}}\) e \(\vv x=S\tilde{\vv c}\), quindi \(\tilde{\vv c}=S^{-1}\vv x\) con \(S^{-1}={{cambio_base.c_Si}}\).</div></div>
+
+<h2>Come cambia la matrice di una mappa</h2>
+<p>Ora fai lavorare una mappa \(L\). Prendi \(L(x,y)=(y,x)\), che scambia le due coordinate: con la base canonica la sua matrice è \(A=\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix}\).
+Nella base \(\tilde{\vv v}_1=(1,1)\), \(\tilde{\vv v}_2=(1,-1)\) succede una cosa piacevole: \(L(1,1)=(1,1)=1\cdot\tilde{\vv v}_1+0\cdot\tilde{\vv v}_2\) e
+\(L(1,-1)=(-1,1)=0\cdot\tilde{\vv v}_1-1\cdot\tilde{\vv v}_2\). Quindi la matrice nella nuova base è \(\tilde A=\begin{bmatrix}1&amp;0\\0&amp;-1\end{bmatrix}\): diagonale, e molto più semplice di \(A\).
+La stessa mappa ha "due facce", e una delle due si legge a colpo d'occhio: lascia fisso \(\tilde{\vv v}_1\) e ribalta \(\tilde{\vv v}_2\).</p>
+<p>Si può ottenere \(\tilde A\) senza ripetere il ragionamento, componendo tre passaggi: dalle coordinate nuove alle vecchie (\(S\)), applico la mappa con la matrice vecchia (\(A\)), poi torno alle coordinate nuove (\(S^{-1}\)).
+Nell'esempio, \(S^{-1}AS=\tfrac12\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix}\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}=\begin{bmatrix}1&amp;0\\0&amp;-1\end{bmatrix}\).
+Questa è la formula del teorema, nel caso più generale con basi diverse in partenza e in arrivo.</p>
+<div class="thm" id="t-cambio-base" data-tipo="teo" data-star data-req="t-passaggio-basi t-rappresentazione"><span class="nome">Trasformazione della matrice rappresentativa sotto cambiamento delle basi</span>
+<div class="enunciato">Sia \(L:V\to W\) lineare; siano \(\mathcal B\), \(\tilde{\mathcal B}\) basi di \(V\) e \(\mathcal C\), \(\tilde{\mathcal C}\) basi di \(W\).
+Se \(A\) è la matrice rappresentativa di \(L\) rispetto a \(\mathcal B\) e \(\mathcal C\), e \(\tilde A\) quella rispetto a \(\tilde{\mathcal B}\) e \(\tilde{\mathcal C}\),
+allora \[\tilde A=S_W^{-1}AS_V,\] dove \(S_V\) è la matrice di passaggio da \(\mathcal B\) a \(\tilde{\mathcal B}\) e \(S_W\) quella da \(\mathcal C\) a \(\tilde{\mathcal C}\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Fissiamo \(\vv v\in V\). Siano \(\vv b\), \(\tilde{\vv b}\) le coordinate di \(\vv v\) rispetto a \(\mathcal B\), \(\tilde{\mathcal B}\), e \(\vv c\), \(\tilde{\vv c}\) le coordinate di \(L(\vv v)\) rispetto a \(\mathcal C\), \(\tilde{\mathcal C}\).
+<span class="why">Si dà un nome alle quattro liste di coordinate che entrano in gioco.</span></li>
+<li>(1) \(\vv c=A\vv b\) e (2) \(\tilde{\vv c}=\tilde A\tilde{\vv b}\).
+<span class="why">Teorema di rappresentazione, applicato alle due coppie di basi.</span></li>
+<li>(3) \(\vv b=S_V\tilde{\vv b}\) e (4) \(\tilde{\vv c}=S_W^{-1}\vv c\).
+<span class="why">Teorema di passaggio tra due basi, in \(V\) e in \(W\).</span></li>
+<li>Da (1) e (3): \(\vv c=A\vv b=AS_V\tilde{\vv b}\); poi da (4): \(\tilde{\vv c}=S_W^{-1}\vv c=S_W^{-1}AS_V\tilde{\vv b}\).
+<span class="why">Sostituzioni successive.</span></li>
+<li>Confrontando con (2): \(\tilde A\tilde{\vv b}=(S_W^{-1}AS_V)\tilde{\vv b}\) per ogni \(\tilde{\vv b}\in\K^n\).
+<span class="why">\(\vv v\) è qualsiasi, quindi \(\tilde{\vv b}\) è un vettore qualsiasi di \(\K^n\), \(n=\dim V\).</span></li>
+<li>Quindi \(\tilde A=S_W^{-1}AS_V\).
+<span class="why">Con \(\tilde{\vv b}=\vv e_j\) si ottiene che le \(j\)-esime colonne coincidono, per ogni \(j\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Dal teorema di passaggio è il contrario: le coordinate vecchie sono S per le nuove.">(3) \(\tilde{\vv b}=S_V\vv b\), perché \(S_V\) porta da \(\mathcal B\) a \(\tilde{\mathcal B}\).</li></ul></div>
+<p>Come si legge la formula \(\tilde A=S_W^{-1}AS_V\)? Da destra a sinistra, come una catena: \(S_V\) traduce le coordinate nuove del dominio in quelle vecchie, \(A\) fa il lavoro, \(S_W^{-1}\) traduce il risultato nelle coordinate nuove del codominio.
+Notazione equivalente: \(M^{\mathcal B}_{\mathcal C}(L)\) è la matrice di \(L\) rispetto a \(\mathcal B\) (dominio) e \(\mathcal C\) (codominio). Con \(I\) l'identità, \(S_V=M^{\tilde{\mathcal B}}_{\mathcal B}(I)\) e la formula diventa
+\(M^{\tilde{\mathcal B}}_{\tilde{\mathcal C}}(L)=M^{\mathcal C}_{\tilde{\mathcal C}}(I)\,M^{\mathcal B}_{\mathcal C}(L)\,M^{\tilde{\mathcal B}}_{\mathcal B}(I)\): le basi si leggono da destra a sinistra come una catena.</p>
+<p>Due casi particolari capitano continuamente. Il primo è quello di una mappa da uno spazio in sé stesso, dove si usa la stessa nuova base in partenza e in arrivo.</p>
+<div class="qq" data-id="q05-endo"><div class="d">\(L:V\to V\) con la stessa base nuova in dominio e codominio. Come diventa la formula?</div>
+<div class="r">\(S_V=S_W=S\), quindi \(\tilde A=S^{-1}AS\). È la situazione della diagonalizzazione: si cerca \(S\) che renda \(\tilde A\) diagonale.</div></div>
+<p>Questa è proprio la situazione dell'esempio sopra, e delle tappe che seguono: si cerca una matrice \(S\) che renda \(\tilde A=S^{-1}AS\) diagonale, che è la diagonalizzazione.
+Il secondo caso è quello in cui si cambia soltanto la base del dominio e si lascia canonica quella del codominio.</p>
+<div class="qq" data-id="q05-canonica"><div class="d">Se nel codominio si tiene la base canonica e si cambia solo quella del dominio, quanto vale \(\tilde A\)?</div>
+<div class="r">\(S_W=I\), quindi \(\tilde A=AS_V\): le colonne sono \(L(\tilde{\vv v}_j)\) scritti in coordinate canoniche.</div></div>
+
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li>Lo stesso vettore ha coordinate diverse in basi diverse: cambia il "nome" dei numeri, non il vettore.</li>
+<li>La matrice di passaggio \(S\) ha per colonne i vettori della nuova base scritti nella vecchia; vale \(\vv c=S\tilde{\vv c}\) e quindi \(\tilde{\vv c}=S^{-1}\vv c\).</li>
+<li>Una mappa lineare ha una matrice diversa per ogni scelta di basi, e la formula \(\tilde A=S_W^{-1}AS_V\) collega le due.</li>
+<li>Per una mappa di uno spazio in sé la formula diventa \(\tilde A=S^{-1}AS\); l'obiettivo tipico è scegliere \(S\) in modo che \(\tilde A\) sia diagonale.</li>
+<li>Per ricordare l'ordine dei fattori, leggi la formula da destra a sinistra: nuove-in-vecchie, mappa, vecchie-in-nuove.</li>
+</ul>
+</section>
+
+<section data-tappa="vedere">
+<h2>Cambiare la base nel dominio</h2>
+<p>\(L:\R^3\to\R^2\) ha matrice \(A={{cambio_base.v_A}}\) rispetto alle basi canoniche. Cerchiamo la matrice rispetto a
+\(\tilde{\mathcal B}=\{{{cambio_base.v_b1}},{{cambio_base.v_b2}},{{cambio_base.v_b3}}\}\) nel dominio, tenendo la canonica nel codominio.</p>
+<p><b>Passo 1.</b> Nel dominio si passa dalla canonica a \(\tilde{\mathcal B}\): \(S_V={{cambio_base.v_SV}}\) (le colonne sono i vettori nuovi). Nel codominio
+la base non cambia: \(S_W=I_2\).</p>
+<p><b>Passo 2.</b> \(\tilde A=S_W^{-1}AS_V=AS_V={{cambio_base.v_At}}\).</p>
+<p><b>Passo 3. Controllo con un vettore.</b> Il vettore con coordinate \(\tilde{\vv b}={{cambio_base.v_bt}}\) rispetto a \(\tilde{\mathcal B}\) è
+\(\vv x=S_V\tilde{\vv b}={{cambio_base.v_x}}\); \(A\vv x={{cambio_base.v_Ax}}\), ed è anche \(\tilde A\tilde{\vv b}\).</p>
+<p class="sympy">Verificato con SymPy.</p>
+<div class="pq"><b>PERCHÉ conviene?</b> Rispetto alla nuova base la matrice è molto più semplice: \(L\) manda \(\tilde{\vv v}_1\) in \(\vv0\) e
+\(\tilde{\vv v}_2,\tilde{\vv v}_3\) nei vettori della base canonica. Scegliere bene la base è l'idea che porta alla diagonalizzazione.</div>
+
+</section>
+
+<section data-tappa="allenarsi">
+<h2>Esercizi</h2>
+
+<div class="ex" data-id="06.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Matrice di passaggio</div>
+<div class="testo">\(\mathcal B=\{{{cambio_base.e01_b1}},{{cambio_base.e01_b2}}\}\) e \(\tilde{\mathcal B}=\{{{cambio_base.e01_t1}},{{cambio_base.e01_t2}}\}\) sono basi di \(\R^2\). Scrivi la matrice di passaggio \(S\) da \(\mathcal B\) a \(\tilde{\mathcal B}\).</div>
+<div class="auto" data-chiede="elemento (2,2) di S:" data-val="-1"></div>
+<div class="hint">Colonna \(j\) = coordinate di \(\tilde{\vv v}_j\) rispetto a \(\mathcal B\): risolvi \(a(2,1)+b(1,1)=\tilde{\vv v}_j\).</div>
+<div class="sol">\((3,2)=1\cdot(2,1)+1\cdot(1,1)\), \((1,0)=1\cdot(2,1)-1\cdot(1,1)\): \(S={{cambio_base.e01_S}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="06.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Cambiare le coordinate</div>
+<div class="testo">Con le basi di 06.0.1, un vettore ha coordinate \(\vv c={{cambio_base.e11_c}}\) rispetto a \(\mathcal B\). Trova le coordinate rispetto a \(\tilde{\mathcal B}\).</div>
+<div class="auto" data-chiede="coordinate (c̃₁, c̃₂):" data-val="3.1|(3.1)|3;1"></div>
+<div class="sol">\(\tilde{\vv c}=S^{-1}\vv c\), \(S^{-1}={{cambio_base.e11_Si}}\): \(\tilde{\vv c}={{cambio_base.e11_ct}}\). Controllo: \(3(3,2)+1(1,0)=(10,6)=4(2,1)+2(1,1)\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="06.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Una base che semplifica</div>
+<div class="testo">\(L:\R^2\to\R^2\) ha matrice \(A={{cambio_base.e31_M}}\). Calcola la matrice \(\tilde A\) di \(L\) rispetto alla base \(\{(1,1),(1,-1)\}\) (in dominio e codominio). Che cosa fa \(L\) sui due vettori?</div>
+<div class="auto" data-chiede="elemento (1,1) di Ã:" data-val="4"></div>
+<div class="hint">\(\tilde A=S^{-1}AS\) con \(S={{cambio_base.e31_Sb}}\).</div>
+<div class="sol">\(AS={{cambio_base.e31_MS}}\), \(S^{-1}={{cambio_base.e31_Sbi}}\), \(\tilde A=S^{-1}AS={{cambio_base.e31_Mt}}\). Quindi \(L(1,1)=4(1,1)\) e \(L(1,-1)=2(1,-1)\): su questi
+vettori \(L\) agisce moltiplicando per uno scalare (sono autovettori, tappa 10).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="06.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema finale</div>
+<div class="testo">Sia \(L:\R^3\to\R^2\) lineare con \(L(1,1,0)=(1,0)\), \(L(0,1,1)=(0,1)\), \(L(1,0,1)=(1,1)\).
+(a) Verificare che \(\tilde{\mathcal B}=\{(1,1,0),(0,1,1),(1,0,1)\}\) è una base di \(\R^3\).
+(b) Determinare la matrice \(A\) di \(L\) rispetto alle basi canoniche.
+(c) Determinare la matrice di \(L\) rispetto a \(\tilde{\mathcal B}\) nel dominio e \(\tilde{\mathcal C}=\{(1,1),(1,-1)\}\) nel codominio.
+(d) Determinare \(\ker(L)\).</div>
+<div class="hint">(b) Se \(S_V\) ha come colonne i vettori di \(\tilde{\mathcal B}\) e \(M\) le loro immagini, allora \(AS_V=M\).</div>
+<div class="hint">(c) \(\tilde A=S_W^{-1}AS_V=S_W^{-1}M\).</div>
+<div class="sol">(a) \(S_V={{cambio_base.eF_Bt}}\) ha rango \(3\) (MEG): è invertibile, quindi \(\tilde{\mathcal B}\) è una base.
+(b) \(M={{cambio_base.eF_Img}}\), \(A=MS_V^{-1}\) con \(S_V^{-1}={{cambio_base.eF_Bti}}\): \(A={{cambio_base.eF_A}}\), cioè \(L(x,y,z)=(x,z)\).
+Controllo: \(L(1,0,1)=(1,1)\).
+(c) \(S_W^{-1}={{cambio_base.eF_SWi}}\), \(\tilde A=S_W^{-1}M={{cambio_base.eF_At}}\).
+(d) \(x=z=0\): \(\ker(L)=\span\{{{cambio_base.eF_k}}\}\).</div>
+<p class="fonte">Esercizio nello stile delle Parti B, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="06.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso (tappa 5)</div>
+<div class="testo">Nel problema finale, \(L\) è suriettiva? Iniettiva? Usa le colonne di \(A\) e il nucleo.</div>
+<div class="sol">Suriettiva: \(L(1,0,0)=(1,0)\) e \(L(0,0,1)=(0,1)\) generano \(\R^2\). Non iniettiva: \(\ker(L)=\span\{\vv e_2\}\neq\{\vv0\}\).</div></div>
+
+<div class="ex" data-id="06.R.2" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso (tappa 5: rango)</div>
+<div class="testo">\(A={{dipendenza.eR_A}}\) è la matrice di \(L:\R^2\to\R^2\) nella base canonica e \(S={{dipendenza.eR_S}}\) è la matrice di passaggio dalla canonica a \(\tilde{\mathcal B}\).
+Verifica con il rango che \(\tilde{\mathcal B}\) è una base, calcola la matrice \(\tilde A\) di \(L\) rispetto a \(\tilde{\mathcal B}\), e confronta \(\rk(\tilde A)\) con \(\rk(A)\).</div>
+<div class="auto" data-chiede="rango di Ã:" data-val="1"></div>
+<div class="hint">\(\tilde A=S^{-1}AS\). Se \(\vv x\in\ker(A)\), come sono fatte le coordinate di \(\vv x\) rispetto a \(\tilde{\mathcal B}\)?</div>
+<div class="sol">\(\rk(S)=2\) (colonne non multiple): base. \(S^{-1}={{dipendenza.eR_Si}}\), \(AS={{dipendenza.eR_AS}}\), \(\tilde A=S^{-1}AS={{dipendenza.eR_At}}\). \(\rk(\tilde A)=1=\rk(A)\): cambiare base non cambia il rango (\(r(L)\) dipende da \(L\)).
+Nuclei: \(\ker(A)=\span\{{{dipendenza.eR_k}}\}\), \(\ker(\tilde A)=\span\{{{dipendenza.eR_kt}}\}\) e \(S\cdot{{dipendenza.eR_kt}}={{dipendenza.eR_k}}\): sono lo stesso vettore in coordinate diverse.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<h2>Crocette</h2>
+<div class="mc" data-id="06.c.1" data-ans="B" data-sim><div class="q">\(S\) è la matrice di passaggio da \(\mathcal B\) a \(\tilde{\mathcal B}\). Le colonne di \(S\) sono</div>
+<ol><li>le coordinate dei vettori di \(\mathcal B\) rispetto a \(\tilde{\mathcal B}\)</li><li>le coordinate dei vettori di \(\tilde{\mathcal B}\) rispetto a \(\mathcal B\)</li>
+<li>i vettori di \(\mathcal B\) in coordinate canoniche</li><li>le righe di \(S^{-1}\)</li></ol>
+<div class="spieg">Teorema di passaggio: colonna \(j\) = coordinate di \(\tilde{\vv v}_j\) rispetto a \(\mathcal B\), e \(\vv c=S\tilde{\vv c}\).</div></div>
+<div class="mc" data-id="06.c.2" data-ans="D" data-sim><div class="q">\(L:V\to V\), \(A\) matrice rispetto a \(\mathcal B\), \(S\) passaggio da \(\mathcal B\) a \(\tilde{\mathcal B}\). La matrice rispetto a \(\tilde{\mathcal B}\) è</div>
+<ol><li>\(SAS^{-1}\)</li><li>\(SA\)</li><li>\(AS\)</li><li>\(S^{-1}AS\)</li></ol>
+<div class="spieg">\(\tilde A=S_W^{-1}AS_V\) con \(S_V=S_W=S\).</div></div>
+
+<h2>Esempi (Parte C)</h2>
+<div class="esc" data-id="06.e.1"><div class="testo">Si dia un esempio di base \(\tilde{\mathcal B}\) di \(\R^2\) diversa dalla canonica e se ne scriva la matrice di passaggio dalla base canonica. Si giustifichi.</div>
+<div class="sol">\(\tilde{\mathcal B}=\{(1,2),(0,1)\}\). \(S=\begin{bmatrix}1&0\\2&1\end{bmatrix}\): le colonne sono i vettori nuovi in coordinate canoniche. \(ad-bc=1\neq0\),
+quindi \(S\) è invertibile e \(\tilde{\mathcal B}\) è una base.</div></div>
+<div class="esc" data-id="06.e.2"><div class="testo">Si dia un esempio di mappa lineare \(L:\R^2\to\R^2\) e di una base rispetto a cui la sua matrice è diagonale, ma rispetto alla canonica non lo è. Si giustifichi.</div>
+<div class="sol">\(L=L_A\), \(A=\begin{bmatrix}3&1\\1&3\end{bmatrix}\) (non diagonale). Con \(S=\begin{bmatrix}1&1\\1&-1\end{bmatrix}\): \(S^{-1}AS=\diag(4,2)\), perché
+\(A(1,1)=(4,4)\) e \(A(1,-1)=(2,-2)\). Per il teorema sul cambio di base è la matrice di \(L\) rispetto a \(\{(1,1),(1,-1)\}\).</div></div>
+</section>

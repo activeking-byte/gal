@@ -1,0 +1,436 @@
+<!--meta {"id": "ortogonalita", "n": 13, "t": "Proiezioni, Gram-Schmidt, matrici ortogonali, isometrie, complemento ortogonale, prodotto vettoriale", "fonte": "Lezioni 12 e 14 · ALG cap. 7 §§4-5 pp. 368-372, 382-385", "req": ["prodotto-scalare"]}-->
+<section data-tappa="capire">
+<p class="apertura">Nella tappa precedente hai visto che le basi ortogonali sono comodissime: le coordinate si leggono con due prodotti scalari, senza risolvere sistemi.
+Ma una base ortogonale esiste? E come la si costruisce partendo da una base qualsiasi? Questa tappa risponde a queste due domande e ne trae le conseguenze: una procedura meccanica (Gram-Schmidt),
+le matrici che hanno per colonne basi ortonormali, le trasformazioni che conservano lunghezze e angoli, e il "complemento ortogonale" di un sottospazio, cioè tutto ciò che gli è perpendicolare.
+In fondo, il prodotto vettoriale di \(\R^3\).</p>
+
+<h2>Proiezione ortogonale su un sottospazio</h2>
+<p>Nella tappa precedente la proiezione ortogonale di \(\vv v\) su una retta \(\span\{\vv w\}\) era \(\vv v_0=\frac{\langle\vv v,\vv w\rangle}{\|\vv w\|^2}\vv w\): l'ombra di \(\vv v\) sulla retta.
+Ora \(V\) è uno spazio euclideo e \(W\subseteq V\) un sottospazio qualsiasi, per esempio un piano in \(\R^3\). L'idea è la stessa: cerchiamo il punto di \(W\) più vicino a \(\vv v\).
+Se si conosce una base <i>ortogonale</i> di \(W\), basta sommare le ombre sulle singole rette della base.
+Per esempio, in \(\R^3\), con \(W\) il piano generato da \(\vv w_1=(1,0,0)\) e \(\vv w_2=(0,1,0)\) e \(\vv v=(3,2,5)\), le due ombre sono \((3,0,0)\) e \((0,2,0)\): la proiezione è \((3,2,0)\) e il resto \((0,0,5)\) è perpendicolare al piano.</p>
+<div class="thm" id="t-proiezione-ortogonale" data-tipo="teo" data-req="t-proiezione-retta d-base-ortogonale d-ortogonali d-sottospazio"><span class="nome">Proiezione ortogonale su un sottospazio</span>
+<div class="enunciato">Sia \(\{\vv w_1,\dots,\vv w_k\}\) una base ortogonale di \(W\subseteq V\) e sia \(\vv v\in V\). Il vettore
+\[\vv v_0:=\sum_{i=1}^k\frac{\langle\vv v,\vv w_i\rangle}{\|\vv w_i\|^2}\,\vv w_i\]
+è la <i>proiezione ortogonale</i> di \(\vv v\) su \(W\): è l'unico vettore di \(W\) a distanza minima da \(\vv v\), e \(\vv v-\vv v_0\perp W\), cioè
+\(\vv v-\vv v_0\) è ortogonale a ogni vettore di \(W\). In altre parole \(\vv v_0\) è la somma delle proiezioni ortogonali sulle rette \(W_i:=\span\{\vv w_i\}\).</div>
+<p class="senza">Senza dimostrazione negli appunti.</p></div>
+<p>Perché la formula richiede una base <i>ortogonale</i>? Per verificare che \(\vv v-\vv v_0\perp\vv w_j\) si calcola
+\(\langle\vv v-\vv v_0,\vv w_j\rangle=\langle\vv v,\vv w_j\rangle-\sum_i c_i\langle\vv w_i,\vv w_j\rangle\). Se \(\langle\vv w_i,\vv w_j\rangle=0\) per \(i\neq j\)
+resta solo \(c_j\|\vv w_j\|^2\), che vale proprio \(\langle\vv v,\vv w_j\rangle\): la differenza è \(0\). Con una base qualsiasi i termini misti non si annullano e la formula è falsa.</p>
+<div class="qq" data-id="q13-proiez"><div class="d">\(W=\span\{\vv w_1,\vv w_2\}\subseteq\R^3\) con \(\vv w_1={{spettrale.p_w1}}\), \(\vv w_2={{spettrale.p_w2}}\) (ortogonali). Calcola la proiezione di \(\vv v={{spettrale.p_v}}\) su \(W\) e verifica che \(\vv v-\vv v_0\perp W\).</div>
+<div class="r">I coefficienti sono \(\frac{\langle\vv v,\vv w_1\rangle}{\|\vv w_1\|^2}=\frac22=1\) e \(\frac{\langle\vv v,\vv w_2\rangle}{\|\vv w_2\|^2}=\frac{10}{6}=\frac53\), quindi
+\(\vv v_0={{spettrale.p_v0}}\). Allora \(\vv v-\vv v_0={{spettrale.p_r}}\), e questo vettore ha prodotto scalare \(0\) sia con \(\vv w_1\) sia con \(\vv w_2\).</div></div>
+
+<h2>L'algoritmo di Gram-Schmidt</h2>
+<p>Il problema è questo. Dato un sistema \(\{\vv v_1,\dots,\vv v_k\}\) linearmente indipendente in \(V\), con \(W:=\span\{\vv v_1,\dots,\vv v_k\}\),
+vogliamo una base <i>ortogonale</i> di \(W\). La base \(\{\vv v_1,\dots,\vv v_k\}\) c'è già, ma in generale non è ortogonale.</p>
+<p>L'idea è raddrizzare i vettori uno alla volta. Tieni il primo. Del secondo togli la parte che va lungo il primo (la sua ombra): quello che resta è perpendicolare al primo. Del terzo togli le ombre sui due già pronti, e così via.
+Con due vettori e numeri piccoli: \(\vv v_1=(1,1)\), \(\vv v_2=(1,0)\). Si pone \(\vv w_1=\vv v_1=(1,1)\). L'ombra di \(\vv v_2\) su \(\vv w_1\) è \(\frac{\langle\vv v_2,\vv w_1\rangle}{\|\vv w_1\|^2}\vv w_1=\frac12(1,1)\), quindi
+\(\vv w_2=(1,0)-\tfrac12(1,1)=(\tfrac12,-\tfrac12)\). Controllo: \(\langle\vv w_2,\vv w_1\rangle=\tfrac12-\tfrac12=0\). Dividendo per le norme, \(\tfrac1{\sqrt2}(1,1)\) e \(\tfrac1{\sqrt2}(1,-1)\) sono una base ortonormale.</p>
+<p>Nella figura, \(\vv v_1\) e \(\vv v_2\) sono i due vettori di partenza; \(\vv w_2\) è \(\vv v_2\) meno la sua ombra su \(\vv v_1\). Muovi \(\vv v_2\): \(\vv w_2\) è sempre perpendicolare a \(\vv v_1\), e sparisce quando \(\vv v_2\) finisce sulla retta di \(\vv v_1\).</p>
+<div class="viz" data-viz="gram"><p class="cap">Trascina \(\vv v_1\) e \(\vv v_2\).</p></div>
+<div class="thm" id="t-gram-schmidt" data-tipo="teo" data-req="t-proiezione-ortogonale t-ortogonali-indip"><span class="nome">Ortogonalizzazione di Gram-Schmidt</span>
+<div class="enunciato">Dati \(\vv v_1,\dots,\vv v_k\in V\), si pone \(\vv w_1:=\vv v_1\) e, supposti già costruiti \(\vv w_1,\dots,\vv w_i\),
+\[\vv w_{i+1}:=\vv v_{i+1}-\vv v_{i+1}^0,\qquad \vv v_{i+1}^0:=\sum_{j=1}^{i}\frac{\langle\vv v_{i+1},\vv w_j\rangle}{\|\vv w_j\|^2}\,\vv w_j,\]
+cioè \(\vv v_{i+1}^0\) è la proiezione ortogonale di \(\vv v_{i+1}\) su \(W_i:=\span\{\vv w_1,\dots,\vv w_i\}\). Allora \(\vv w_1,\dots,\vv w_k\) sono a due a due ortogonali e
+\(\span\{\vv w_1,\dots,\vv w_i\}=\span\{\vv v_1,\dots,\vv v_i\}\) per ogni \(i\). Se i \(\vv v_i\) sono linearmente indipendenti, tutti i \(\vv w_i\) sono non nulli e formano una base ortogonale di \(W\).</div>
+<p class="senza">Senza dimostrazione negli appunti: la costruzione è la proiezione ortogonale del teorema precedente, applicata passo dopo passo.</p></div>
+<p>Perché \(\vv w_{i+1}\) è ortogonale ai precedenti? I vettori \(\vv w_1,\dots,\vv w_i\) formano già un sistema ortogonale, quindi una base ortogonale di \(W_i\), e si può usare la formula della proiezione.
+\(\vv w_{i+1}=\vv v_{i+1}-\vv v^0_{i+1}\) è la differenza tra \(\vv v_{i+1}\) e la sua proiezione su \(W_i\), perciò è ortogonale a \(W_i\), cioè a tutti i \(\vv w_j\), \(j\le i\).
+Inoltre \(\span\{\vv w_1,\dots,\vv w_i\}=\span\{\vv v_1,\dots,\vv v_i\}\): a ogni passo si cambiano i vettori ma non lo spazio che generano.</p>
+<div class="qq" data-id="q13-passi"><div class="d">Quanti prodotti scalari servono per calcolare \(\vv w_3\) a partire da \(\vv v_3\), \(\vv w_1\), \(\vv w_2\)? E per \(\vv w_2\)?</div>
+<div class="r">Per \(\vv w_2\): \(\langle\vv v_2,\vv w_1\rangle\) e \(\|\vv w_1\|^2\). Per \(\vv w_3\): \(\langle\vv v_3,\vv w_1\rangle\), \(\langle\vv v_3,\vv w_2\rangle\), \(\|\vv w_1\|^2\), \(\|\vv w_2\|^2\). I numeri \(\|\vv w_j\|^2\) si calcolano una volta sola e si riusano.</div></div>
+<p>Cosa succede se i vettori di partenza sono linearmente <i>dipendenti</i>? Prima o poi \(\vv v_{i+1}\in W_i\), quindi \(\vv v_{i+1}=\vv v^0_{i+1}\) e
+\(\vv w_{i+1}=\vv0\): è il segnale che quel vettore era di troppo. Lo si scarta e si prosegue con il successivo; i \(\vv w\) non nulli sono una base ortogonale di \(W\).</p>
+<div class="qq" data-id="q13-dip"><div class="d">Applica Gram-Schmidt a \(\vv v_1={{spettrale.d_a1}}\), \(\vv v_2={{spettrale.d_a2}}\), \(\vv v_3={{spettrale.d_a3}}\). Che cosa trovi per \(\vv w_3\), e perché?</div>
+<div class="r">\(\vv w_1=\vv v_1\), \(\|\vv w_1\|^2=5\), \(\langle\vv v_2,\vv w_1\rangle=4\), quindi \(\vv w_2=\vv v_2-\frac45\vv w_1={{spettrale.d_w2}}\). Per \(\vv v_3\) la proiezione su \(\span\{\vv w_1,\vv w_2\}\) è \(\vv v_3\) stesso, quindi
+\(\vv w_3=\vv0\). Infatti \(\vv v_3=2\vv v_1+\vv v_2\in\span\{\vv v_1,\vv v_2\}\): \(\vv w_3=\vv0\) segnala che \(\vv v_3\) dipende dai precedenti. Si scarta, e \(\{\vv w_1,\vv w_2\}\) è una base ortogonale di \(W\).</div></div>
+<p>Per ottenere una base <i>ortonormale</i> basta un ultimo passo.</p>
+<div class="qq" data-id="q13-ort-norm"><div class="d">Dopo Gram-Schmidt si ottiene una base ortogonale. Come si arriva a una base <i>ortonormale</i>?</div>
+<div class="r">Si divide ogni vettore per la sua norma: \(\vv u_i:=\frac{1}{\|\vv w_i\|}\vv w_i\). I \(\vv u_i\) hanno norma \(1\) e restano a due a due ortogonali.</div></div>
+
+<h2>Matrici ortogonali</h2>
+<p>Che aspetto ha una matrice le cui colonne sono una base ortonormale? Sia \(\mathcal B=\{\vv u_1,\dots,\vv u_n\}\) una base ortonormale di \(\R^n\) e sia \(Q:=[\vv u_1|\vv u_2|\dots|\vv u_n]\) la matrice di passaggio dalla base canonica a \(\mathcal B\).
+L'elemento di posto \((i,j)\) di \(Q^TQ\) è \(\vv u_i^T\vv u_j=\langle\vv u_i,\vv u_j\rangle=\delta_{ij}\), dove \(\delta_{ij}\) è il <i>simbolo di Kronecker</i>
+(\(\delta_{ij}=1\) se \(i=j\), \(0\) se \(i\neq j\)). Dunque \(Q^TQ=I=[\delta_{ij}]\): è questa la proprietà che si prende come definizione.</p>
+<div class="def" id="d-matrice-ortogonale" data-req="d-prodotto d-trasposta d-inversa"><span class="nome">Matrice ortogonale</span>
+Una matrice quadrata \(Q\) a elementi in \(\R\) si dice <i>ortogonale</i> se \(Q^TQ=I\).</div>
+<p>Poiché \(Q\) è quadrata, \(Q^T\) è un'inversa sinistra e quindi l'inversa: ogni matrice ortogonale è invertibile con \(Q^{-1}=Q^T\), e questo è un vantaggio enorme perché trasporre costa niente.
+Inoltre anche \(Q^T\) è ortogonale, perché \(Q^TQ=I\) implica \((Q^T)^TQ^T=QQ^T=I\). Il teorema seguente lo riassume dicendo che le tre condizioni sono equivalenti.</p>
+<div class="thm" id="t-ortogonale-colonne" data-tipo="prop" data-req="d-matrice-ortogonale d-base-ortogonale t-ortogonali-indip t-invertibilita"><span class="nome">Matrici ortogonali e basi ortonormali</span>
+<div class="enunciato">Sia \(Q\) una matrice di ordine \(n\) a elementi in \(\R\). Le tre condizioni seguenti sono equivalenti:
+(i) \(Q\) è ortogonale; (ii) le colonne di \(Q\) formano una base ortonormale di \(\R^n\); (iii) le righe di \(Q\) formano una base ortonormale di \(\R^n\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Siano \(\vv u_1,\dots,\vv u_n\) le colonne di \(Q\). L'elemento \((i,j)\) di \(Q^TQ\) è \(\vv u_i^T\vv u_j=\langle\vv u_i,\vv u_j\rangle\).
+<span class="why">La riga \(i\) di \(Q^T\) è la colonna \(\vv u_i\) scritta in orizzontale, e il prodotto righe per colonne è il prodotto scalare standard.</span></li>
+<li>(i)\(\Leftrightarrow\)(ii): \(Q^TQ=I\) vale se e solo se \(\langle\vv u_i,\vv u_j\rangle=\delta_{ij}\) per ogni \(i,j\), cioè se e solo se \(\vv u_1,\dots,\vv u_n\) sono ortonormali. Essendo \(n\) vettori indipendenti di \(\R^n\), sono una base.
+<span class="why">\(\delta_{ij}\) è l'elemento \((i,j)\) di \(I\). Un sistema ortogonale di vettori non nulli è indipendente, e \(n\) vettori indipendenti in uno spazio di dimensione \(n\) sono una base.</span></li>
+<li>(i)\(\Rightarrow\)(iii): se \(Q^TQ=I\) allora \(QQ^T=I\), cioè \((Q^T)^TQ^T=I\), quindi \(Q^T\) è ortogonale.
+<span class="why">\(Q\) è quadrata: la sua inversa sinistra \(Q^T\) è anche inversa destra.</span></li>
+<li>Per il passo 2 applicato a \(Q^T\), le colonne di \(Q^T\) sono una base ortonormale. Ma le colonne di \(Q^T\) sono le righe di \(Q\).
+<span class="why">Trasporre scambia righe e colonne.</span></li>
+<li>(iii)\(\Rightarrow\)(i): se le righe di \(Q\) sono ortonormali, le colonne di \(Q^T\) lo sono, quindi \(Q^T\) è ortogonale per il passo 2, cioè \((Q^T)^TQ^T=QQ^T=I\). Allora \(Q^{-1}=Q^T\) e \(Q^TQ=I\).
+<span class="why">Un'inversa destra di una matrice quadrata è l'inversa, che commuta con \(Q\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Colonne ortogonali non bastano: \(Q^TQ\) è diagonale ma, se le norme non sono 1, non è \(I\). Per esempio \(Q=\mathrm{diag}(1,2)\) non è ortogonale.">(ii) vale già se le colonne di \(Q\) sono ortogonali tra loro e non nulle.</li></ul></div>
+<div class="qq" data-id="q13-orto-ex"><div class="d">\(Q={{spettrale.o_Q}}\) è ortogonale? Quanto vale \(Q^{-1}\)?</div>
+<div class="r">Le colonne \(\frac15(3,4)\) e \(\frac15(-4,3)\) hanno norma \(\frac{9+16}{25}=1\) e prodotto scalare \(\frac{-12+12}{25}=0\): sono ortonormali, quindi \(Q\) è ortogonale e
+\(Q^{-1}=Q^T={{spettrale.o_Qt}}\).</div></div>
+<p>Attenzione alla parola "normale": colonne solo ortogonali non bastano.</p>
+<div class="qq" data-id="q13-norma-colonne"><div class="d">Una matrice ha colonne ortogonali a due a due, tutte non nulle, ma non di norma \(1\). È ortogonale?</div>
+<div class="r">No: \(Q^TQ\) è diagonale ma non è \(I\). Per avere una matrice ortogonale bisogna anche <i>normalizzare</i> le colonne.</div></div>
+<p>Ora possiamo rispondere alla domanda iniziale: una base ortonormale esiste sempre. Basta applicare Gram-Schmidt a una base qualsiasi e poi normalizzare.</p>
+<div class="thm" id="t-base-ortonormale" data-tipo="cor" data-req="t-gram-schmidt t-ortogonali-indip t-dimensione"><span class="nome">Esistenza di basi ortonormali</span>
+<div class="enunciato">Ogni spazio euclideo \(V\) di dimensione finita ammette una base ortonormale.</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Sia \(\{\vv v_1,\dots,\vv v_n\}\) una base qualsiasi di \(V\) e siano \(\vv w_1,\dots,\vv w_n\) i vettori che si ottengono con Gram-Schmidt.
+<span class="why">Una base esiste per ogni spazio di dimensione finita.</span></li>
+<li>Ogni \(\vv w_i\) è non nullo.
+<span class="why">\(\vv w_i=\vv v_i-\vv v_i^0\) con \(\vv v_i^0\in\span\{\vv w_1,\dots,\vv w_{i-1}\}=\span\{\vv v_1,\dots,\vv v_{i-1}\}\), e \(\vv v_i\) non sta in questo span perché i \(\vv v_j\) sono indipendenti.</span></li>
+<li>Quindi \(\{\vv w_1,\dots,\vv w_n\}\) è un sistema ortogonale di \(n=\dim V\) vettori non nulli, cioè una base ortogonale.
+<span class="why">Un sistema ortogonale di vettori non nulli è indipendente, e \(n\) vettori indipendenti in dimensione \(n\) sono una base.</span></li>
+<li>I vettori \(\vv u_i:=\vv w_i/\|\vv w_i\|\) formano una base ortonormale.
+<span class="why">Sono multipli non nulli dei \(\vv w_i\) (stesso span, ancora ortogonali) e hanno norma \(1\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Senza l'ortogonalità la formula della proiezione non vale, e i vettori \(\vv v_i/\|\vv v_i\|\) in generale non sono ortogonali: normalizzare non basta.">Basta dividere i vettori di una base qualsiasi per la loro norma.</li></ul></div>
+<p>Fissata una base ortonormale \(\{\vv u_1,\dots,\vv u_n\}\), se \(\vv v=\sum b_i\vv u_i\) e \(\vv w=\sum c_j\vv u_j\) si ha
+\(\langle\vv v,\vv w\rangle=\sum_{i,j}b_ic_j\langle\vv u_i,\vv u_j\rangle=\sum_i b_ic_i=\langle\vv b,\vv c\rangle\): rispetto a una base ortonormale il prodotto scalare di \(V\) diventa il prodotto scalare standard di \(\R^n\).
+Per questo si fissa una base <i>ortonormale</i> e non una base qualsiasi: \(V\) viene identificato con \(\R^n\) <i>con il suo prodotto scalare standard</i>.</p>
+
+<h2>Isomorfismi e isometrie</h2>
+<p>Un isomorfismo tra spazi vettoriali è una mappa lineare biiettiva. Se \(V\) e \(U\) sono spazi euclidei si chiede di più: la mappa deve anche rispettare i prodotti scalari, cioè lunghezze e angoli.
+Quando \(V\) e \(U\) sono considerati solo come spazi vettoriali, "isomorfismo" ha il significato di sempre. Pensa a una rotazione del piano: sposta i vettori, ma non li deforma.</p>
+<div class="def" id="d-isometria" data-req="d-isomorfismo d-prodotto-scalare d-norma"><span class="nome">Isometria</span>
+Siano \(V\), \(U\) spazi euclidei. Una mappa lineare biiettiva \(L:V\to U\) che preserva il prodotto scalare,
+\[\langle L(\vv v_1),L(\vv v_2)\rangle_U=\langle\vv v_1,\vv v_2\rangle_V\qquad\forall\,\vv v_1,\vv v_2\in V,\]
+si dice <i>isomorfismo di spazi euclidei</i>; la mappa \(L\) si dice <i>isometria</i> di \(V\) su \(U\).
+("Isometria" significa "mappa che preserva le distanze"; ogni isometria è iniettiva, "su" significa che è anche suriettiva.)</div>
+<p>Perché si chiama isometria? Se \(L\) preserva \(\langle\,,\rangle\), preserva le norme, e per linearità
+\(\|L(\vv v_2)-L(\vv v_1)\|_U=\|L(\vv v_2-\vv v_1)\|_U=\|\vv v_2-\vv v_1\|_V\): la distanza tra le immagini è uguale alla distanza tra i punti.</p>
+<div class="qq" data-id="q15-iniettiva"><div class="d">Perché una mappa lineare che preserva la norma è iniettiva?</div>
+<div class="r">Se \(L(\vv v)=\vv0\), allora \(\|\vv v\|=\|L(\vv v)\|=0\), quindi \(\vv v=\vv0\) (la norma è nulla solo sul vettore nullo). Dunque \(\ker(L)=\{\vv0\}\).</div></div>
+<p>In termini di matrici, la caratterizzazione è esattamente quella vista sopra: rispetto a basi ortonormali, le isometrie sono le mappe con matrice ortogonale. Il motivo è che, se \(\mathcal B=\{\vv b_1,\dots,\vv b_n\}\), le colonne della matrice sono le coordinate
+di \(L(\vv b_j)\) nella base ortonormale \(\mathcal C\), dove il prodotto scalare è quello standard. Poiché \(L\) preserva \(\langle\,,\rangle\) e la base \(\mathcal B\) è ortonormale, i vettori \(L(\vv b_j)\) restano ortonormali, quindi le colonne di \(Q\) sono ortonormali, cioè \(Q^TQ=I\).</p>
+<div class="thm" id="t-isometria-equiv" data-tipo="prop" data-req="d-isometria d-matrice-ortogonale d-base-ortogonale t-rappresentazione"><span class="nome">Proposizione 1 (caratterizzazione delle isometrie)</span>
+<div class="enunciato">Siano \(V\), \(U\) spazi euclidei con \(\dim V=\dim U&lt;\infty\), \(\mathcal B\) e \(\mathcal C\) basi ortonormali di \(V\) e di \(U\), e \(L:V\to U\) lineare.
+Sono equivalenti:
+(i) \(L\) preserva le distanze, cioè \(\|L(\vv v)\|_U=\|\vv v\|_V\) per ogni \(\vv v\in V\);
+(ii) \(L\) preserva il prodotto scalare;
+(iii) la matrice rappresentativa \(Q\) di \(L\) rispetto a \(\mathcal B\) e \(\mathcal C\) è ortogonale, cioè \(Q^TQ=I\).</div>
+<p class="senza">Senza dimostrazione negli appunti.</p></div>
+<p>Due esempi. La rotazione di angolo \(\theta\) ha matrice \(A_\theta={{isometrie.c_rot}}\), ortogonale, con \(\det A_\theta=\cos^2\theta+\sin^2\theta=1\).
+La riflessione rispetto all'asse \(y\) ha matrice \(Q={{isometrie.c_ref}}\), ortogonale, con \(\det Q=-1\). La differenza principale tra i due esempi è il segno del determinante.
+Avere determinante \(\pm1\) però non basta per essere ortogonale.</p>
+<div class="qq" data-id="q15-controes"><div class="d">\(L:\R^2\to\R^2\) ha matrice \(N={{isometrie.c_N}}\) rispetto alla base canonica. Ha determinante \(1\): è una isometria?</div>
+<div class="r">No: \(N^TN={{isometrie.c_NTN}}\neq I\). Infatti \(N\vv e_2=(1,1)\) ha norma \(\sqrt2\neq1\). Il determinante \(\pm1\) è necessario per essere isometria, non sufficiente.</div></div>
+
+<h2>Orientazione</h2>
+<p>Il segno del determinante ha un significato geometrico: dice se la mappa conserva o ribalta il "verso" dello spazio, come uno specchio che scambia destra e sinistra.
+Per dirlo bene servono due piccole definizioni.</p>
+<div class="def" id="d-orientazione" data-req="d-determinante d-simili d-isometria t-passaggio-basi"><span class="nome">Automorfismo e orientazione</span>
+Un endomorfismo biiettivo \(L:V\to V\) di uno spazio \(V\) di dimensione finita si dice <i>automorfismo</i>. Il determinante \(\det(A)\) della matrice \(A\) di un automorfismo è non nullo
+(se fosse \(0\) il nucleo di \(A\) sarebbe non banale e \(L\) non sarebbe biiettiva) e non dipende dalla base: matrici rappresentative dello stesso endomorfismo rispetto a basi diverse sono simili, quindi hanno lo stesso determinante.
+Si chiama <i>determinante dell'automorfismo</i>, \(\det(L)\).
+(a) \(L\) <i>preserva l'orientazione</i> se \(\det(L)&gt;0\); la inverte se \(\det(L)&lt;0\).
+(b) Due basi \(\mathcal B\), \(\tilde{\mathcal B}\) di \(V\) hanno la <i>stessa orientazione</i> se la matrice di passaggio \(S\) da \(\mathcal B\) a \(\tilde{\mathcal B}\) ha \(\det(S)&gt;0\); hanno <i>orientazioni contrarie</i> se \(\det(S)&lt;0\).</div>
+<p>Mano destra e mano sinistra. In \(\R^3\) sia \(\mathcal B=\{\vv i,\vv j,\vv k\}\) la base dei versori degli assi di un sistema di riferimento "a mano destra". Il sistema che si ottiene scambiando gli assi \(x\) e \(y\)
+ha base \(\tilde{\mathcal B}=\{\vv j,\vv i,\vv k\}\), con \(S={{isometrie.c_S}}\) e \(\det(S)=-\det(I)=-1\) (scambio delle prime due colonne). Quindi la base "a mano sinistra" ha orientazione contraria a quella "a mano destra".</p>
+<div class="qq" data-id="q15-orient"><div class="d">La rotazione e la riflessione dei due esempi visti sopra: quale preserva l'orientazione? E cosa succede ai versori degli assi?</div>
+<div class="r">La rotazione (\(\det=1&gt;0\)); la riflessione (\(\det=-1&lt;0\)) inverte l'orientazione: manda la base \(\{\vv e_1,\vv e_2\}\) in \(\{-\vv e_1,\vv e_2\}\), che ha orientazione contraria.</div></div>
+<p>Ora il collegamento con le isometrie: il determinante di un'isometria non può valere altro che \(1\) o \(-1\). Si vede da \(Q^TQ=I\) e da Binet.</p>
+<div class="thm" id="t-det-isometria" data-tipo="cor" data-req="t-isometria-equiv t-binet t-det-trasposta d-orientazione"><span class="nome">Determinante di un endomorfismo isometrico</span>
+<div class="enunciato">Se \(L:V\to V\) è un endomorfismo isometrico di uno spazio euclideo \(V\) di dimensione finita, allora \(\det(L)=\pm1\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Sia \(Q\) la matrice di \(L\) rispetto a una base ortonormale di \(V\). Allora \(Q^TQ=I\).
+<span class="why">Proposizione 1, (ii) \(\Rightarrow\) (iii).</span></li>
+<li>\(\det(Q^T)\det(Q)=\det(I)=1\).
+<span class="why">Teorema di Binet: il determinante del prodotto è il prodotto dei determinanti.</span></li>
+<li>\(\det(Q^T)=\det(Q)\), quindi \(\det(Q)^2=1\).
+<span class="why">Il determinante della trasposta coincide con quello della matrice.</span></li>
+<li>\(\det(L)=\det(Q)=\pm1\).
+<span class="why">Il determinante dell'automorfismo non dipende dalla base; l'unico numero reale che elevato al quadrato dà \(1\) è \(\pm1\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Binet dà il determinante del prodotto Q^T Q, non dice che Q^T ha determinante 1: serve Q^T Q = I, e il determinante 1 non basta per essere ortogonale (controesempio N).">Se \(\det(Q)=1\) allora \(Q\) è ortogonale.</li></ul></div>
+<p>Un'ultima osservazione, senza dimostrazione negli appunti: ogni autovalore \(\lambda\) (anche complesso) di una matrice ortogonale soddisfa \(|\lambda|=1\). Per \(\lambda\) reale e \(Q\vv v=\lambda\vv v\):
+\(\|\vv v\|=\|Q\vv v\|=|\lambda|\,\|\vv v\|\), quindi \(|\lambda|=1\): le isometrie non allungano né accorciano.</p>
+<div class="qq" data-id="q15-autov"><div class="d">Una matrice ortogonale \(3\times3\) può avere autovalore \(2\)? E autovalore \(-1\)?</div>
+<div class="r">No per \(2\), perché gli autovalori hanno modulo \(1\). Sì per \(-1\): per esempio la riflessione \(\diag(-1,1,1)\).</div></div>
+
+<h2>Complemento ortogonale</h2>
+<p>Dato un sottospazio \(W\), per esempio un piano in \(\R^3\), tutto ciò che è perpendicolare al piano è la retta normale. Lo stesso accade in ogni spazio euclideo: si raccolgono tutti i vettori ortogonali a ogni elemento di \(W\).</p>
+<div class="def" id="d-complemento-ortogonale" data-req="d-sottospazio d-ortogonali d-prodotto-scalare"><span class="nome">Complemento ortogonale</span>
+Sia \(W\) un sottospazio di uno spazio euclideo \(V\). Il <i>complemento ortogonale</i> di \(W\) è l'insieme dei vettori ortogonali a tutti gli elementi di \(W\):
+\[W^\perp:=\{\vv v\in V:\ \langle\vv v,\vv w\rangle=0\ \ \forall\,\vv w\in W\}.\]</div>
+<p>Esempi. (1) \(\{\vv0\}^\perp=V\). (2) \(V^\perp=\{\vv0\}\). (3) In \(\R^3\), se \(W\) è il piano \((x,y)\), allora \(W^\perp\) è l'asse \(z\). (4) Se \(W\) è l'asse \(x\), allora \(W^\perp\) è il piano \((y,z)\).</p>
+<div class="qq" data-id="q15-w-perp"><div class="d">Perché \(V^\perp=\{\vv0\}\)?</div>
+<div class="r">Se \(\vv v\perp\vv w\) per ogni \(\vv w\in V\), in particolare \(\langle\vv v,\vv v\rangle=0\), quindi \(\vv v=\vv0\).</div></div>
+<p>Il complemento ortogonale si comporta come ci si aspetta: è ancora un sottospazio, il suo complemento è \(W\) stesso, e \(W\) e \(W^\perp\) insieme riempiono lo spazio senza sovrapporsi (somma diretta).
+Per la dimostrazione della somma diretta si scrive \(\vv v=\vv w+(\vv v-\vv w)\) con \(\vv w\) la proiezione di \(\vv v\) su \(W\): è qui che serve la proiezione.</p>
+<div class="thm" id="t-complemento-ortogonale" data-tipo="prop" data-req="d-complemento-ortogonale t-proiezione-ortogonale d-somma-diretta t-grassmann"><span class="nome">Proposizione 2 (proprietà di \(W^\perp\))</span>
+<div class="enunciato">Sia \(W\) un sottospazio di uno spazio euclideo \(V\) di dimensione finita. Allora:
+(i) \(W^\perp\) è un sottospazio di \(V\);
+(ii) \((W^\perp)^\perp=W\);
+(iii) \(V=W\oplus W^\perp\) (in particolare \(\dim W^\perp=\dim V-\dim W\));
+(iv) se \(\mathcal B_W=\{\vv w_1,\dots,\vv w_k\}\) è una base ortogonale (ortonormale) di \(W\) e \(\mathcal B_{W^\perp}=\{\vv u_1,\dots,\vv u_\ell\}\) è una base ortogonale (ortonormale) di \(W^\perp\),
+allora \(\mathcal B_W\cup\mathcal B_{W^\perp}\) è una base ortogonale (ortonormale) di \(V\).</div>
+<p class="dim-titolo">Dimostrazione di (i)</p>
+<ol class="dim">
+<li>\(\vv0\in W^\perp\).
+<span class="why">\(\langle\vv0,\vv w\rangle=0\) per ogni \(\vv w\): l'insieme non è vuoto.</span></li>
+<li>Fissiamo \(\vv u,\vv v\in W^\perp\), \(\alpha,\beta\in\R\), e \(\vv w\in W\) qualsiasi.
+<span class="why">Per mostrare che una combinazione lineare sta in \(W^\perp\) bisogna testarla su ogni \(\vv w\in W\).</span></li>
+<li>\(\langle\alpha\vv u+\beta\vv v,\vv w\rangle=\alpha\langle\vv u,\vv w\rangle+\beta\langle\vv v,\vv w\rangle=0\).
+<span class="why">Linearità del prodotto scalare rispetto al primo argomento, e \(\vv u,\vv v\in W^\perp\).</span></li>
+<li>Quindi \(\alpha\vv u+\beta\vv v\in W^\perp\): \(W^\perp\) è un sottospazio.
+<span class="why">\(\vv w\in W\) era arbitrario.</span></li>
+</ol>
+<p class="dim-titolo">Dimostrazione di (iii)</p>
+<ol class="dim">
+<li>Esistenza: dato \(\vv v\in V\), sia \(\vv w\) la proiezione ortogonale di \(\vv v\) su \(W\) e \(\vv w^\perp:=\vv v-\vv w\). Allora \(\vv v=\vv w+\vv w^\perp\) con \(\vv w\in W\).
+<span class="why">Per definizione di \(\vv w^\perp\).</span></li>
+<li>\(\vv w^\perp\in W^\perp\).
+<span class="why">La proiezione ortogonale ha la proprietà che \(\vv v-\vv w\) è ortogonale a ogni elemento di \(W\).</span></li>
+<li>\(W\cap W^\perp=\{\vv0\}\).
+<span class="why">Se \(\vv v\in W\cap W^\perp\), allora \(\vv v\) è ortogonale a se stesso: \(\langle\vv v,\vv v\rangle=0\), quindi \(\vv v=\vv0\).</span></li>
+<li>Unicità: se \(\vv v=\vv w+\vv w^\perp=\tilde{\vv w}+\tilde{\vv w}^\perp\) con \(\vv w,\tilde{\vv w}\in W\) e \(\vv w^\perp,\tilde{\vv w}^\perp\in W^\perp\), allora \(\tilde{\vv w}-\vv w=\vv w^\perp-\tilde{\vv w}^\perp\).
+<span class="why">Si portano da una parte i vettori di \(W\), dall'altra quelli di \(W^\perp\).</span></li>
+<li>Il lato sinistro sta in \(W\), il destro in \(W^\perp\) (sono sottospazi), quindi la differenza è nulla: \(\tilde{\vv w}=\vv w\) e \(\tilde{\vv w}^\perp=\vv w^\perp\).
+<span class="why">Per il passo 3 l'intersezione è \(\{\vv0\}\).</span></li>
+<li>Ogni \(\vv v\) si scrive in modo unico come somma, cioè \(V=W\oplus W^\perp\); da Grassmann \(\dim V=\dim W+\dim W^\perp\).
+<span class="why">Definizione di somma diretta e formula di Grassmann con \(W\cap W^\perp=\{\vv0\}\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="W^perp contiene lo zero, che sta anche in W, e il complementare insiemistico di un sottospazio non è un sottospazio. W^perp è l'insieme dei vettori ortogonali a W, non dei vettori fuori da W.">\(V=W\oplus W^\perp\) perché \(W^\perp\) è l'insieme dei vettori di \(V\) che non stanno in \(W\).</li></ul>
+<p class="senza">Le parti (ii) e (iv) sono senza dimostrazione negli appunti.</p></div>
+<p>Conseguenza utile per i conteggi: \(\dim W^\perp=\dim V-\dim W\).</p>
+<div class="qq" data-id="q15-dim-perp"><div class="d">\(W\subseteq\R^5\) ha dimensione \(2\). Quanto vale \(\dim W^\perp\)? E \(\dim (W^\perp)^\perp\)?</div>
+<div class="r">\(\dim W^\perp=5-2=3\) per (iii); \((W^\perp)^\perp=W\) per (ii), quindi ha dimensione \(2\).</div></div>
+
+<h2>Come trovare una base di \(W^\perp\)</h2>
+<p>In pratica \(W\) arriva descritto in due modi: con dei generatori oppure con delle equazioni. Fissata una base ortonormale di \(V\) si identifica \(V\) con \(\R^n\) con il prodotto scalare standard.
+Nel primo caso, essere ortogonale a \(W\) vuol dire essere ortogonale ai generatori, cioè risolvere un sistema omogeneo: basta testare i generatori, perché per linearità, \(\langle\vv v,\sum c_i\vv w_i\rangle=\sum c_i\langle\vv v,\vv w_i\rangle=0\).
+Le \(m\) condizioni \(\langle\vv v,\vv w_i\rangle=0\) formano il sistema omogeneo \(A\vv v=\vv0\), dove \(A\) ha per righe \(\vv w_1^T,\dots,\vv w_m^T\).</p>
+<div class="thm" id="t-ortogonale-span" data-tipo="prop" data-req="d-complemento-ortogonale d-comb-lineare"><span class="nome">Proposizione 3 (\(W\) dato da generatori)</span>
+<div class="enunciato">Se \(W=\span\{\vv w_1,\dots,\vv w_m\}\), allora \(W^\perp=\{\vv v:\langle\vv v,\vv w_1\rangle=\dots=\langle\vv v,\vv w_m\rangle=0\}\), cioè \(W^\perp=\ker(A)\), dove \(A\) è la matrice che ha i vettori \(\vv w_1^T,\dots,\vv w_m^T\) come righe.</div>
+<p class="senza">Senza dimostrazione negli appunti.</p></div>
+<p>Nel secondo caso, \(W=\ker(A)\) è già definito dalle equazioni \(A\vv x=\vv0\), che dicono che \(\vv x\) è ortogonale a ogni riga di \(A\): il complemento ortogonale è lo spazio generato dalle righe.</p>
+<div class="thm" id="t-ortogonale-nucleo" data-tipo="prop" data-req="t-complemento-ortogonale t-ortogonale-span d-col-row"><span class="nome">Complemento ortogonale di un nucleo</span>
+<div class="enunciato">Se \(W=\ker(A)\subseteq\R^n\), allora \(W^\perp=\operatorname{Row}(A)\), lo spazio riga di \(A\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>\(\vv x\in\ker(A)\) se e solo se \(\vv x\) è ortogonale a ogni riga di \(A\).
+<span class="why">\(A\vv x=\vv0\) dice che ogni riga \(\vv a_i^T\) dà \(\vv a_i^T\vv x=\langle\vv a_i,\vv x\rangle=0\).</span></li>
+<li>Quindi \(W=\ker(A)=\operatorname{Row}(A)^\perp\).
+<span class="why">Per la Proposizione 3 (ortogonale a tutti i generatori di Row(A) equivale a ortogonale a Row(A)).</span></li>
+<li>Passando al complemento ortogonale: \(W^\perp=(\operatorname{Row}(A)^\perp)^\perp=\operatorname{Row}(A)\).
+<span class="why">Proposizione 2 (ii) applicata a \(\operatorname{Row}(A)\).</span></li>
+</ol></div>
+<div class="qq" data-id="q15-scelta"><div class="d">Ho \(W\) descritto con le sue equazioni cartesiane, oppure con dei generatori. In quale caso \(W^\perp\) è \(\ker\) di una matrice e in quale è uno spazio riga?</div>
+<div class="r">Generatori \(\vv w_i\): \(W^\perp=\ker(A)\), con le \(\vv w_i^T\) come righe (Prop. 3). Equazioni \(A\vv x=\vv0\): \(W^\perp=\operatorname{Row}(A)\), i cui generatori sono le righe di \(A\).
+In entrambi i casi la dimensione è \(n-\dim W\).</div></div>
+
+<h2>Prodotto vettoriale</h2>
+<p>In \(\R^3\) c'è un'operazione speciale: dati due vettori \(\vv u\) e \(\vv v\), produce un terzo vettore perpendicolare a entrambi, la cui lunghezza è l'area del parallelogramma da loro formato.
+È ciò che serve per trovare la normale a un piano o la direzione di una retta intersezione di due piani.</p>
+<div class="def" id="d-prodotto-vettoriale" data-req="d-prodotto-scalare d-ortogonali d-determinante"><span class="nome">Prodotto vettoriale</span>
+Siano \(\vv u,\vv v\) due vettori dello spazio euclideo tridimensionale. Il <i>prodotto vettoriale</i> \(\vv u\times\vv v\) è l'unico vettore \(\vv w\) tale che:
+(a) \(\|\vv w\|=\|\vv u\|\,\|\vv v\|\sin\varphi\), dove \(\varphi\) è l'angolo tra \(\vv u\) e \(\vv v\): è l'area del parallelogramma formato da \(\vv u\) e \(\vv v\);
+(b) \(\vv w\perp\vv u\) e \(\vv w\perp\vv v\);
+(c) se \(\vv u,\vv v\) sono linearmente indipendenti (cioè \(\|\vv w\|\neq0\)), \(\{\vv u,\vv v,\vv w\}\) è una base orientata "a mano destra".
+<br><b>Formula analitica.</b> In un sistema cartesiano orientato a mano destra, con \(\vv u=(x_1,y_1,z_1)\), \(\vv v=(x_2,y_2,z_2)\):
+\[\vv u\times\vv v=\begin{vmatrix}\vv i&\vv j&\vv k\\ x_1&y_1&z_1\\ x_2&y_2&z_2\end{vmatrix}=\begin{vmatrix}y_1&z_1\\ y_2&z_2\end{vmatrix}\vv i-\begin{vmatrix}x_1&z_1\\ x_2&z_2\end{vmatrix}\vv j+\begin{vmatrix}x_1&y_1\\ x_2&y_2\end{vmatrix}\vv k.\]</div>
+<p>Le proprietà seguenti si leggono dalla definizione e dalle proprietà del determinante (senza dimostrazione negli appunti): per esempio, scambiando le righe il determinante cambia segno, quindi \(\vv v\times\vv u=-\vv u\times\vv v\).</p>
+<div class="thm" id="t-proprieta-vettoriale" data-tipo="prop" data-req="d-prodotto-vettoriale t-laplace t-det-invertibilita"><span class="nome">Proprietà del prodotto vettoriale</span>
+<div class="enunciato">Per \(\vv u,\vv v,\vv z\in\R^3\), con \(D(\vv z,\vv u,\vv v)\) il determinante della matrice con righe \(\vv z^T,\vv u^T,\vv v^T\):
+(i) \(\langle\vv u\times\vv v,\vv z\rangle=D(\vv z,\vv u,\vv v)\); (ii) \(\vv u\times\vv v\perp\vv u,\vv v\); (iii) \(\vv v\times\vv u=-\vv u\times\vv v\); (iv) \(\vv u\times\vv v=\vv0\) se e solo se \(\vv u,\vv v\) sono linearmente dipendenti.</div>
+<p class="senza">Senza dimostrazione negli appunti. Il prodotto vettoriale è definito geometricamente (lunghezza, ortogonalità, orientazione) e la formula con il determinante è data senza giustificarla; queste proprietà si leggono dalla definizione e dalle proprietà del determinante.</p>
+<ul class="falsi"><li data-perche="Lo scambio delle righe del determinante cambia il segno: il prodotto vettoriale è anticommutativo, non commutativo.">\(\vv u\times\vv v=\vv v\times\vv u\), perché il prodotto di numeri è commutativo.</li></ul></div>
+<p>Due usi geometrici. L'area del triangolo di lati \(\vv u,\vv v\) è \(\tfrac12\|\vv u\times\vv v\|\). Un vettore direzione della retta ortogonale al piano generato da \(\vv w_1,\vv w_2\) è \(\vv w_1\times\vv w_2\)
+(è ortogonale a entrambi e non nullo se sono indipendenti); lo stesso vale per la retta intersezione di due piani, che ha come direzione il prodotto vettoriale dei due vettori normali.</p>
+<div class="qq" data-id="q15-prodotto-nullo"><div class="d">\(\vv u\times\vv v=\vv0\). Cosa si può dire di \(\vv u\) e \(\vv v\)? Perché non si può dire che uno dei due sia nullo?</div>
+<div class="r">Sono linearmente dipendenti (parallele), per (iv) o per l'area nulla del parallelogramma. Per esempio \((1,2,3)\times(2,4,6)=\vv0\) senza che nessuno dei due sia nullo.</div></div>
+
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li>La proiezione di \(\vv v\) su \(W\) si ottiene sommando le proiezioni sulle rette di una base <b>ortogonale</b> di \(W\); il resto è ortogonale a \(W\).</li>
+<li><b>Gram-Schmidt</b> trasforma una base qualsiasi in una ortogonale togliendo a ogni vettore le sue ombre sui precedenti; dividendo per le norme si ha una base ortonormale, e questa esiste sempre.</li>
+<li>\(Q\) è <b>ortogonale</b> se \(Q^TQ=I\), cioè se le sue colonne (o le sue righe) sono una base ortonormale; allora \(Q^{-1}=Q^T\).</li>
+<li>Le <b>isometrie</b> sono le mappe che conservano il prodotto scalare (e le lunghezze): rispetto a basi ortonormali hanno matrice ortogonale, quindi \(\det=\pm1\) e autovalori di modulo \(1\).</li>
+<li>\(\det&gt;0\) conserva l'orientazione, \(\det&lt;0\) la inverte.</li>
+<li>\(W^\perp\) è un sottospazio con \(V=W\oplus W^\perp\) e \(\dim W^\perp=\dim V-\dim W\); si calcola come \(\ker\) delle righe dei generatori, oppure come spazio riga se \(W=\ker A\).</li>
+<li>In \(\R^3\), \(\vv u\times\vv v\) è perpendicolare a entrambi, ha norma uguale all'area del parallelogramma, ed è nullo se e solo se i vettori sono dipendenti.</li>
+</ul>
+</section>
+
+<section data-tappa="vedere">
+<h2>La retta per un punto ortogonale a un piano</h2>
+<p>Scrivere le equazioni parametriche e cartesiane della retta \(\ell\) per \(P_0={{isometrie.v_P0}}\), ortogonale al piano \(W=\span\{\vv w_1,\vv w_2\}\) con \(\vv w_1={{isometrie.v_w1}}\), \(\vv w_2={{isometrie.v_w2}}\). Calcolare anche l'area del triangolo formato da \(\vv w_1\) e \(\vv w_2\).</p>
+<p><b>Passo 1.</b> La direzione di \(\ell\) è \(W^\perp\). Per la Proposizione 3, \(W^\perp=\ker(A)\) con \(A={{isometrie.v_A}}\) (le righe sono \(\vv w_1^T,\vv w_2^T\)). La matrice è già a scala.</p>
+<p><b>Passo 2.</b> Variabile libera \(z=t\): \(y=-3t\), \(x=-2y=6t\). Quindi \(W^\perp=\span\{\vv n\}\), \(\vv n={{isometrie.v_n}}\) (dimensione \(3-2=1\), come previsto).</p>
+<p><b>Passo 3. Controllo con il prodotto vettoriale.</b> \(\vv w_1\times\vv w_2={{isometrie.v_det}}={{isometrie.v_det1}}=\vv n\): stessa direzione.</p>
+<p><b>Passo 4.</b> Equazione parametrica: \(\ell:\ \vv r=P_0+t\,\vv n\). Cartesiane: \(\ell\) è parallela a \(\ker(A)\) e passa per \(P_0\), quindi \(A\vv x=AP_0={{isometrie.v_d1}}\), cioè
+\({{isometrie.v_cartx}}\).</p>
+<p><b>Passo 5. Area.</b> \(\|\vv w_1\times\vv w_2\|^2={{isometrie.v_norm2}}\), quindi il parallelogramma ha area \(\sqrt{46}\) e il triangolo ha area \({{isometrie.v_area}}\).</p>
+<p class="sympy">Verificato con SymPy.</p>
+<div class="pq"><b>PERCHÉ funziona?</b> Un vettore ortogonale a \(\vv w_1\) e \(\vv w_2\) è ortogonale a tutto \(W\): \(W^\perp\) è una retta (dimensione \(3-2\)) e il prodotto vettoriale ne è un generatore.</div>
+
+<h2>Tocca a te: un complemento ortogonale in \(\R^4\)</h2>
+<p>\(W=\span\{\vv u_1,\vv u_2\}\subseteq\R^4\), con \(\vv u_1={{isometrie.v2_u1}}\), \(\vv u_2={{isometrie.v2_u2}}\). Trova una base di \(W^\perp\).</p>
+<div class="qq tuo"><div class="d">Passo 1: quale sistema deve risolvere un vettore di \(W^\perp\)?</div>
+<div class="r">\(A\vv x=\vv0\), dove \(A\) ha righe \(\vv u_1^T,\vv u_2^T\): \(A={{isometrie.v2_A}}\) (già a scala).</div></div>
+<div class="qq tuo"><div class="d">Passo 2: risolvi con le variabili libere.</div>
+<div class="r">Libere \(x_3=a\), \(x_4=b\): \(x_1=-a\), \(x_2=-a-b\). Con \((a,b)=(1,0)\) e \((0,1)\): \(\vv b_1={{isometrie.v2_b1}}\), \(\vv b_2={{isometrie.v2_b2}}\).</div></div>
+<div class="qq tuo"><div class="d">Passo 3: controlla la dimensione e l'ortogonalità.</div>
+<div class="r">\(\dim W^\perp=4-2=2\), e i due vettori sono indipendenti. \(\vv u_1\cdot\vv b_1=-1+1=0\), \(\vv u_2\cdot\vv b_1=-1+1=0\), \(\vv u_1\cdot\vv b_2=0\), \(\vv u_2\cdot\vv b_2=-1+1=0\).</div></div>
+<p class="sympy">Verificato con SymPy.</p>
+
+</section>
+
+<section data-tappa="allenarsi">
+<h2>Esercizi</h2>
+
+<div class="ex" data-id="13.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Proiezione su un piano</div>
+<div class="testo">In \(\R^3\) sia \(W=\span\{\vv w_1,\vv w_2\}\) con \(\vv w_1={{spettrale.e01_w1}}\) e \(\vv w_2={{spettrale.e01_w2}}\) (ortogonali). Calcola la proiezione ortogonale di \(\vv v={{spettrale.e01_v}}\) su \(W\).</div>
+<div class="auto" data-chiede="coefficiente di w₁ (⟨v,w₁⟩/‖w₁‖²):" data-val="5/2|2.5"></div>
+<div class="hint">Formula: \(\vv v_0=\frac{\langle\vv v,\vv w_1\rangle}{\|\vv w_1\|^2}\vv w_1+\frac{\langle\vv v,\vv w_2\rangle}{\|\vv w_2\|^2}\vv w_2\).</div>
+<div class="sol">\(\langle\vv v,\vv w_1\rangle=5\), \(\|\vv w_1\|^2=2\), \(\langle\vv v,\vv w_2\rangle=-1\), \(\|\vv w_2\|^2=6\). \(\vv v_0=\frac52\vv w_1-\frac16\vv w_2={{spettrale.e01_v0}}\).
+Controllo: \(\vv v-\vv v_0={{spettrale.e01_r}}\) è ortogonale a \(\vv w_1\) e \(\vv w_2\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.0.2" data-g="0"><div class="titolo"><span class="g">0</span>Matrice ortogonale e determinante</div>
+<div class="testo">Verifica che \(Q={{isometrie.e01_Q}}\) è ortogonale e calcolane il determinante. Preserva l'orientazione?</div>
+<div class="auto" data-chiede="det(Q):" data-val="-1"></div>
+<div class="hint">Controlla che le colonne abbiano norma \(1\) e siano ortogonali tra loro, poi \(\det=ad-bc\).</div>
+<div class="sol">Norme: \(\frac{25+144}{169}=1\) per entrambe le colonne; prodotto scalare: \(\frac{5\cdot12+12\cdot(-5)}{169}=0\). Quindi \(Q^TQ={{isometrie.e01_QTQ}}\). \(\det Q=\frac{-25-144}{169}=-1\): non preserva l'orientazione (è una riflessione).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Gram-Schmidt su due vettori</div>
+<div class="testo">Ortogonalizza \(\vv v_1={{spettrale.e11_v1}}\), \(\vv v_2={{spettrale.e11_v2}}\) con Gram-Schmidt e poi normalizza.</div>
+<div class="auto" data-chiede="‖w₂‖²:" data-val="3"></div>
+<div class="hint">\(\vv w_1=\vv v_1\); poi \(\vv w_2=\vv v_2-\frac{\langle\vv v_2,\vv w_1\rangle}{\|\vv w_1\|^2}\vv w_1\).</div>
+<div class="sol">\(\langle\vv v_2,\vv w_1\rangle=2\), \(\|\vv w_1\|^2=2\): \(\vv w_2=\vv v_2-\vv w_1={{spettrale.e11_w2}}\), \(\|\vv w_2\|^2=3\). Controllo: \(\langle\vv w_1,\vv w_2\rangle=1-1+0=0\).
+Normalizzati: \(\vv u_1={{spettrale.e11_u1}}\), \(\vv u_2={{spettrale.e11_u2}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Un sistema dipendente</div>
+<div class="testo">Applica Gram-Schmidt a \(\vv v_1={{spettrale.e12_v1}}\), \(\vv v_2={{spettrale.e12_v2}}\), \(\vv v_3={{spettrale.e12_v3}}\). Che cosa trovi? Qual è la dimensione di \(\span\{\vv v_1,\vv v_2,\vv v_3\}\)?</div>
+<div class="auto" data-chiede="dimensione dello span:" data-val="2"></div>
+<div class="hint">Se compare un \(\vv w_i=\vv0\), quel vettore si scarta.</div>
+<div class="sol">\(\vv w_1=\vv v_1\), \(\|\vv w_1\|^2=3\). \(\langle\vv v_2,\vv w_1\rangle=3\): \(\vv w_2=\vv v_2-\vv w_1={{spettrale.e12_w2}}\), \(\|\vv w_2\|^2=2\).
+\(\langle\vv v_3,\vv w_1\rangle=6\), \(\langle\vv v_3,\vv w_2\rangle=2\): \(\vv w_3=\vv v_3-2\vv w_1-\vv w_2=\vv0\). Infatti \(\vv v_3=\vv v_1+\vv v_2\).
+Si scarta \(\vv w_3\): \(\{\vv w_1,\vv w_2\}\) è una base ortogonale dello span, che ha dimensione \(2\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Matrice ortogonale con parametro</div>
+<div class="testo">Sia \(Q_b={{spettrale.e13_Q}}\), con \(b&gt;0\). Per quale \(b\) la matrice \(Q_b\) è ortogonale? Quanto vale allora \(Q_b^{-1}\)?</div>
+<div class="auto" data-chiede="valore di b²:" data-val="1/5|0.2"></div>
+<div class="hint">Le colonne devono avere norma \(1\) (e devono essere ortogonali: controlla).</div>
+<div class="sol">Le colonne \((b,-2b)\) e \((2b,b)\) hanno prodotto scalare \(2b^2-2b^2=0\) e norma al quadrato \(5b^2\). Ortonormali se e solo se \(5b^2=1\), cioè \(b=\frac1{\sqrt5}\).
+Allora \(Q_b={{spettrale.e13_Qn}}\) e \(Q_b^{-1}=Q_b^T={{spettrale.e13_Qi}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.1.4" data-g="1"><div class="titolo"><span class="g">1</span>Un parametro per essere ortogonale</div>
+<div class="testo">Determina \(a\in\R\) tale che \(Q={{isometrie.e11_Q}}\) con le prime righe \(\left(\tfrac35,\tfrac45\right)\) e \(\left(a,\tfrac35\right)\) sia ortogonale. Quanto vale \(\det Q\)?</div>
+<div class="auto" data-chiede="a =" data-val="-4/5|-0.8"></div>
+<div class="hint">Imponi che le colonne siano ortogonali: \(\tfrac35\cdot\tfrac45+a\cdot\tfrac35=0\).</div>
+<div class="sol">Colonne \(\left(\tfrac35,a\right)\) e \(\left(\tfrac45,\tfrac35\right)\). Ortogonali: \(\tfrac{12}{25}+\tfrac35a=0\), cioè \(a=-\tfrac45\). Controllo sulla norma: \(\tfrac9{25}+\tfrac{16}{25}=1\) e \(\tfrac{16}{25}+\tfrac9{25}=1\). Allora \(Q={{isometrie.e11_Q1}}\), \(\det Q=\tfrac9{25}+\tfrac{16}{25}=1\): è una rotazione.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.1.5" data-g="1"><div class="titolo"><span class="g">1</span>Norma e isometria</div>
+<div class="testo">\(Q={{isometrie.e12_Q}}\) è ortogonale. Calcola \(\|Q\vv v\|\) per \(\vv v={{isometrie.e12_v}}\) senza usare altro che la teoria, e poi con il calcolo diretto.</div>
+<div class="auto" data-chiede="‖Qv‖ =" data-val="5"></div>
+<div class="sol">\(Q\) è ortogonale, quindi \(L_Q\) è un'isometria (Proposizione 1) e \(\|Q\vv v\|=\|\vv v\|=\sqrt{9+16}=5\). Controllo: \(Q\vv v={{isometrie.e12_Qv}}\), \(\|Q\vv v\|^2={{isometrie.e12_nQv}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.1.6" data-g="1"><div class="titolo"><span class="g">1</span>Complemento di un nucleo</div>
+<div class="testo">Sia \(W=\ker(C)\) con \(C={{isometrie.e13_C}}\). Trova una base di \(W\) e una base di \(W^\perp\).</div>
+<div class="auto" data-chiede="dim W^⊥:" data-val="2"></div>
+<div class="hint">\(W^\perp=\operatorname{Row}(C)\): servono le righe di \(C\).</div>
+<div class="sol">\(C\) è a scala di rango \(2\): \(z=t\), \(y=z=t\), \(x=2y-z=t\): \(W=\span\{(1,1,1)\}\). \(W^\perp=\operatorname{Row}(C)=\span\{(1,-2,1),(0,1,-1)\}\), di dimensione \(2=3-1\). Controllo: entrambi sono ortogonali a \((1,1,1)\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Area e piano per tre punti</div>
+<div class="testo">Siano \(A={{isometrie.e21_A}}\), \(B={{isometrie.e21_B}}\), \(C={{isometrie.e21_C}}\) tre punti di \(\R^3\). Calcola l'area del triangolo \(ABC\) e scrivi l'equazione cartesiana del piano che li contiene.</div>
+<div class="auto" data-chiede="quadrato dell'area:" data-val="7/2|3.5"></div>
+<div class="hint">Usa \(\overrightarrow{AB}\times\overrightarrow{AC}\): serve sia per l'area sia come vettore normale.</div>
+<div class="sol">\(\overrightarrow{AB}={{isometrie.e21_ab}}\), \(\overrightarrow{AC}={{isometrie.e21_ac}}\), \(\overrightarrow{AB}\times\overrightarrow{AC}={{isometrie.e21_cr}}\), di norma \(\sqrt{14}\). Area del triangolo \({{isometrie.e21_ar}}\), il cui quadrato è \(\tfrac{14}4=\tfrac72\).
+Il vettore normale al piano è \((-1,3,2)\): \(-x+3y+2z=d\), con \(A\): \(d=-1\), cioè \(x-3y-2z=1\). Controllo: \(B\): \(2+3-4=1\); \(C\): \(3-0-2=1\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Intersezione di due piani</div>
+<div class="testo">Siano \(\pi_1:\ x+2y-z=3\) e \(\pi_2:\ 2x-y+z=1\). Scrivi la retta \(\pi_1\cap\pi_2\) in forma parametrica, usando il prodotto vettoriale.</div>
+<div class="auto" data-chiede="prima componente di n₁×n₂:" data-val="1"></div>
+<div class="hint">I vettori normali sono i coefficienti \(\vv n_1={{isometrie.e22_n1}}\), \(\vv n_2={{isometrie.e22_n2}}\). Il vettore direzione è ortogonale a entrambi.</div>
+<div class="sol">\(\vv n_1\times\vv n_2={{isometrie.e22_d}}\) (componenti: \(2\cdot1-(-1)(-1)=1\); \(-(1\cdot1-(-1)\cdot2)=-3\); \(1\cdot(-1)-2\cdot2=-5\)). Un punto: con \(z=0\), \(x+2y=3\), \(2x-y=1\) danno \((1,1,0)\).
+\(r=\{{{isometrie.e22_p0}}+t{{isometrie.e22_d}}\}\). Controllo: \(\vv n_1\cdot\vv d=1-6+5=0\), \(\vv n_2\cdot\vv d=2+3-5=0\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Autospazi con il complemento ortogonale</div>
+<div class="testo">Sia \(A={{isometrie.e31_A}}\), simmetrica. Trova gli autovalori di \(A\) e le basi dei suoi autospazi, evitando di risolvere \((A-3I)\vv x=\vv0\).</div>
+<div class="auto" data-chiede="autovalore non nullo:" data-val="3"></div>
+<div class="hint">Trova prima \(W_0=\ker(A)\); poi, siccome \(A\) è simmetrica e diagonalizzabile, l'altro autospazio è \(W_0^\perp\).</div>
+<div class="sol">\(W_0=\ker(A)=\span\{{{isometrie.e31_k0}}\}\) (le righe sommano a zero: \(A(1,1,1)=\vv0\)). \(p_A(\lambda)={{isometrie.e31_pc}}\): autovalori \(0\) (molteplicità \(1\)) e \(3\) (molteplicità \(2\)).
+Per il teorema spettrale gli autospazi sono ortogonali e \(V=W_0\oplus W_3\), quindi \(W_3=W_0^\perp\), cioè \(x+y+z=0\): base \(\{{{isometrie.e31_f1}},{{isometrie.e31_f2}}\}\), di dimensione \(2=m_a(3)\). Controllo: \(A(-1,1,0)=(-3,3,0)=3(-1,1,0)\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema finale</div>
+<div class="testo">Sia \(Q={{isometrie.eF_Q}}\) e sia \(L:\R^3\to\R^3\) la mappa \(L(\vv x)=Q\vv x\).
+(a) Verificare che \(Q\) è ortogonale; stabilire se \(L\) preserva l'orientazione.
+(b) Determinare autovalori e autospazi di \(Q\), e verificare che l'autospazio relativo a \(-1\) è il complemento ortogonale di quello relativo a \(1\).
+(c) Determinare una base ortogonale di \(W_1\) (autospazio relativo a \(1\)).
+(d) Usando il prodotto vettoriale, trovare un generatore di \(W_1^\perp\) e l'area del parallelogramma formato dai vettori della base di (b) relativa a \(1\).</div>
+<div class="hint">(b) \(Q\) è simmetrica: l'ortogonalità degli autospazi viene dal teorema spettrale.</div>
+<div class="hint">(c) Gram-Schmidt su una base di \(W_1\).</div>
+<div class="sol">(a) Le colonne hanno norma \(\tfrac{1+4+4}{9}=1\) e sono ortogonali a due a due, quindi \(Q^TQ=I\). \(\det Q=-1\): \(L\) è un'isometria che inverte l'orientazione.
+(b) Autovalori \(\pm1\) (modulo \(1\)): \(-1\) con \(W_{-1}=\span\{{{isometrie.eF_m1}}\}\), \(1\) con \(W_1=\{-x+y+z=0\}=\span\{{{isometrie.eF_g1}},{{isometrie.eF_g2}}\}\) (dimensione \(2\), traccia \(1=-1+1+1\)). Si ha \({{isometrie.eF_m1}}\cdot{{isometrie.eF_g1}}=0\) e \({{isometrie.eF_m1}}\cdot{{isometrie.eF_g2}}=0\), e \(\dim W_1=3-1\): quindi \(W_{-1}=W_1^\perp\). \(L\) è la riflessione rispetto al piano \(W_1\).
+(c) \(\vv h_1={{isometrie.eF_g1}}\), \(\vv h_2={{isometrie.eF_g2}}-\tfrac{\langle{{isometrie.eF_g2}},{{isometrie.eF_g1}}\rangle}{\|{{isometrie.eF_g1}}\|^2}{{isometrie.eF_g1}}={{isometrie.eF_h2}}\), proporzionale a \({{isometrie.eF_hh}}\). Controllo: \(\langle(1,1,0),(1,-1,2)\rangle=0\), e \(-1-1+2=0\).
+(d) \((1,1,0)\times(1,0,1)={{isometrie.eF_cg}}\), che è \(-\vv m\) con \(\vv m=(-1,1,1)\): genera \(W_1^\perp=W_{-1}\). L'area è \(\|{{isometrie.eF_cg}}\|=\sqrt3\).</div>
+<p class="fonte">Esercizio nello stile delle Parti B, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso</div>
+<div class="testo">Con \(Q\) del problema finale e \(\vv v={{isometrie.eR_v}}\), calcola la proiezione ortogonale \(\vv p\) di \(\vv v\) su \(W_{-1}=\span\{(-1,1,1)\}\) e verifica che \(Q\vv v=\vv v-2\vv p\).</div>
+<div class="sol">\(\langle\vv v,\vv m\rangle=-3+4=1\), \(\|\vv m\|^2=3\): \(\vv p=\tfrac13\vv m={{isometrie.eR_pr}}\). \(\vv v-2\vv p=(3+\tfrac23,\,-\tfrac23,\,4-\tfrac23)=(\tfrac{11}3,-\tfrac23,\tfrac{10}3)=Q\vv v\): la riflessione toglie due volte la componente lungo \(W_{-1}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<h2>Crocette</h2>
+<div class="mc" data-id="13.c.1" data-ans="B" data-sim><div class="q">Se \(Q\) è una matrice ortogonale, allora \(Q^{-1}\) è</div>
+<ol><li>\(Q\)</li><li>\(Q^T\)</li><li>\(-Q^T\)</li><li>\(Q^TQ\)</li></ol>
+<div class="spieg">\(Q^TQ=I\) e \(Q\) è quadrata, quindi \(Q^T\) è l'inversa. \(Q^TQ\) è \(I\), non l'inversa.</div></div>
+<div class="mc" data-id="13.c.2" data-ans="C" data-sim><div class="q">Gram-Schmidt applicato a \(\vv v_1,\vv v_2,\vv v_3\) dà \(\vv w_3=\vv0\). Allora</div>
+<ol><li>\(\vv v_1,\vv v_2,\vv v_3\) sono ortogonali</li><li>\(\vv v_3\) è ortogonale a \(\vv v_1\) e \(\vv v_2\)</li><li>\(\vv v_3\in\span\{\vv v_1,\vv v_2\}\)</li><li>\(\vv v_1,\vv v_2,\vv v_3\) sono indipendenti</li></ol>
+<div class="spieg">\(\vv w_3=\vv0\) significa che \(\vv v_3\) coincide con la sua proiezione su \(\span\{\vv w_1,\vv w_2\}=\span\{\vv v_1,\vv v_2\}\): è una loro combinazione lineare.</div></div>
+<div class="mc" data-id="13.c.3" data-ans="B" data-sim><div class="q">Se \(L:V\to V\) è un'isometria di uno spazio euclideo di dimensione finita, allora \(\det(L)\) vale</div>
+<ol><li>solo \(1\)</li><li>\(1\) oppure \(-1\)</li><li>un numero qualsiasi non nullo</li><li>un numero di modulo minore di \(1\)</li></ol>
+<div class="spieg">\(Q^TQ=I\) e Binet danno \(\det(Q)^2=1\). Sia le rotazioni (\(+1\)) sia le riflessioni (\(-1\)) sono isometrie.</div></div>
+<div class="mc" data-id="13.c.4" data-ans="C" data-sim><div class="q">\(W\) è un sottospazio di \(\R^5\) con \(\dim W=2\). Allora \(\dim W^\perp\) vale</div>
+<ol><li>\(2\)</li><li>\(5\)</li><li>\(3\)</li><li>dipende da \(W\)</li></ol>
+<div class="spieg">\(\R^5=W\oplus W^\perp\), quindi \(\dim W^\perp=5-2=3\).</div></div>
+<div class="mc" data-id="13.c.5" data-ans="D" data-sim><div class="q">\(\vv u\times\vv v\) con \(\vv u={{isometrie.c3_u}}\) e \(\vv v={{isometrie.c3_v}}\) vale</div>
+<ol><li>\((0,0,1)\)</li><li>\((0,0,0)\)</li><li>\((1,1,0)\)</li><li>\((0,0,-1)\)</li></ol>
+<div class="spieg">\(\vv j\times\vv i=-\vv k\), per l'anticommutatività (\(\vv i\times\vv j=\vv k\)). Con la formula: la sola componente \(\vv k\) è \(0\cdot0-1\cdot1=-1\).</div></div>
+<div class="mc" data-id="13.c.6" data-ans="A" data-sim><div class="q">Quale tra queste condizioni <b>non</b> equivale alle altre per una \(L\) lineare tra spazi euclidei con basi ortonormali?</div>
+<ol><li>\(\det(Q)=1\), con \(Q\) la matrice di \(L\)</li><li>\(\|L(\vv v)\|=\|\vv v\|\) per ogni \(\vv v\)</li><li>\(\langle L(\vv v),L(\vv w)\rangle=\langle\vv v,\vv w\rangle\) per ogni \(\vv v,\vv w\)</li><li>\(Q^TQ=I\)</li></ol>
+<div class="spieg">Le ultime tre sono le condizioni (i), (ii), (iii) della Proposizione 1. Il determinante \(1\) è solo necessario: \(\begin{bmatrix}1&1\\0&1\end{bmatrix}\) ha determinante \(1\) e non è ortogonale.</div></div>
+<div class="mc" data-id="13.c.7" data-ans="B" data-sim><div class="q">Se \(W=\ker(A)\subseteq\R^n\), allora \(W^\perp\) è</div>
+<ol><li>\(\operatorname{Col}(A)\)</li><li>\(\operatorname{Row}(A)\)</li><li>\(\ker(A^T)\)</li><li>\(\ker(A)\)</li></ol>
+<div class="spieg">\(\ker(A)\) è l'insieme dei vettori ortogonali alle righe, cioè \(\operatorname{Row}(A)^\perp\); per \((W^\perp)^\perp=W\) si ha \(W^\perp=\operatorname{Row}(A)\).</div></div>
+
+<h2>Esempi (Parte C)</h2>
+<div class="esc" data-id="13.e.1"><div class="testo">Si dia un esempio di matrice ortogonale \(3\times3\) che non sia simmetrica. Si giustifichi.</div>
+<div class="sol">\(Q={{spettrale.x_Q}}\), cioè il blocco \(\frac1{13}\begin{bmatrix}5&-12\\12&5\end{bmatrix}\) e un \(1\). Le colonne sono \(\frac1{13}(5,12,0)\), \(\frac1{13}(-12,5,0)\), \((0,0,1)\): norma \(\frac{25+144}{169}=1\), a due a due ortogonali (\(\frac{-60+60}{169}=0\)). Per la proposizione sulle matrici ortogonali \(Q\) è ortogonale, cioè \(Q^TQ=I\).
+Non è simmetrica: \(q_{12}=-\frac{12}{13}\neq\frac{12}{13}=q_{21}\).</div></div>
+<div class="esc" data-id="13.e.2"><div class="testo">Si dia un esempio di isometria \(L:\R^2\to\R^2\) che inverte l'orientazione e che non sia la riflessione rispetto a un asse coordinato. Si giustifichi.</div>
+<div class="hint">Prendi la riflessione rispetto alla retta \(y=x\): scambia le coordinate.</div>
+<div class="sol">\(L(x,y)=(y,x)\), con \(Q={{isometrie.c_Rf}}\). \(Q^TQ=I\) (colonne ortonormali), quindi \(L\) è un'isometria (Proposizione 1), e \(\det Q=-1&lt;0\): inverte l'orientazione.</div></div>
+<div class="esc" data-id="13.e.3"><div class="testo">Si dia un esempio di sottospazio \(W\) di \(\R^3\) di dimensione \(2\), diverso dai piani coordinati, e si scriva una base di \(W^\perp\). Si giustifichi.</div>
+<div class="hint">Scegli \(W\) con una sola equazione cartesiana.</div>
+<div class="sol">\(W=\{x+y+z=0\}=\ker(A)\), \(A=[1\ 1\ 1]\), di dimensione \(3-1=2\). \(W^\perp=\operatorname{Row}(A)=\span\{(1,1,1)\}\), di dimensione \(1=3-2\) (Proposizione 2 (iii)). Controllo: \((1,1,1)\) è ortogonale ai vettori \((1,-1,0)\) e \((1,0,-1)\) che generano \(W\).</div></div>
+<div class="esc" data-id="13.e.4"><div class="testo">Si dia un esempio di matrice \(2\times2\) con determinante \(1\) che non sia ortogonale. Si giustifichi.</div>
+<div class="hint">Cerca una matrice triangolare con \(1\) sulla diagonale.</div>
+<div class="sol">\(N={{isometrie.c_N}}\): \(\det N=1\), ma \(N^TN={{isometrie.c_NTN}}\neq I\); equivalentemente la seconda colonna ha norma \(\sqrt2\neq1\). Quindi \(\det=\pm1\) è necessario (ogni ortogonale ha \(\det=\pm1\)) ma non sufficiente.</div></div>
+</section>

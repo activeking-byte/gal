@@ -1,0 +1,329 @@
+<!--meta {"id": "basi", "n": 4, "t": "Basi, dipendenza lineare, generatori, dimensione", "fonte": "Lezioni 4 e 6 · ALG pp. 214-221, cap. 4 §§7-8", "req": ["spazi"]}-->
+<section data-tappa="capire">
+<p class="apertura">Nella tappa 3 hai descritto i sottospazi come span: si scelgono alcuni vettori e si prendono tutte le loro combinazioni lineari.
+La scelta però non è unica, e può contenere sprechi. Prendi \(\vv u=(1,2)\) e \(\vv v=(2,4)\): ogni combinazione \(a\vv u+b\vv v=(a+2b)\vv u\) è un multiplo di \(\vv u\),
+quindi \(\span\{\vv u,\vv v\}\) è soltanto la retta di \(\vv u\), e \(\vv v\) non aggiunge niente. Questa tappa risponde a due domande:</p>
+<ul>
+<li>come si riconosce un vettore <i>di troppo</i>, cioè che si può costruire con gli altri?</li>
+<li>quanti vettori servono, come minimo, per descrivere uno spazio?</li>
+</ul>
+<p>Per rispondere conviene partire da ciò che si vuole ottenere alla fine: un sistema di riferimento, cioè un modo di dare a ogni vettore le sue coordinate.</p>
+
+<h2>Basi e coordinate</h2>
+<p>Nel piano ogni punto ha due coordinate. Scrivere \((3,2)\) significa "3 passi lungo \(\vv e_1=(1,0)\) e 2 passi lungo \(\vv e_2=(0,1)\)", cioè
+\((3,2)=3\vv e_1+2\vv e_2\). Funziona per due ragioni distinte:</p>
+<ol>
+<li>con \(\vv e_1\) ed \(\vv e_2\) si raggiunge <b>ogni</b> punto;</li>
+<li>la ricetta per raggiungerlo è <b>una sola</b>.</li>
+</ol>
+<p>Se aggiungessimo un terzo vettore, per esempio \((1,1)\), il punto \((3,2)\) si potrebbe raggiungere in molti modi: \(3\vv e_1+2\vv e_2\), ma anche
+\(1\vv e_1+0\vv e_2+2\cdot(1,1)\). A quel punto "le coordinate di \((3,2)\)" non vorrebbero più dire niente.</p>
+<p>Le direzioni non devono essere per forza perpendicolari, né lunghe \(1\). Nella figura i vettori \(\vv b_1,\vv b_2\) sono storti, ma disegnano comunque una griglia
+(in verde) che copre tutto il piano. Ogni punto \(P\) si raggiunge con un certo numero di passi lungo \(\vv b_1\) e un certo numero lungo \(\vv b_2\) (le frecce
+tratteggiate), e quei due numeri sono le coordinate di \(P\) rispetto a \(\vv b_1,\vv b_2\). Prova a portare \(\vv b_2\) sulla retta di \(\vv b_1\): la griglia
+scompare, perché con due vettori sulla stessa retta non si esce da quella retta.</p>
+<div class="viz" data-viz="coordinate"><p class="cap">Trascina \(\vv b_1\), \(\vv b_2\) e \(P\).</p></div>
+<p>Ecco la stessa idea in generale.</p>
+<div class="def" id="d-base" data-req="d-comb-lineare"><span class="nome">Base</span>
+Un insieme ordinato \(\mathcal B=\{\vv v_1,\dots,\vv v_n\}\subset V\) è una <i>base</i> di \(V\) se per ogni \(\vv v\in V\) esiste un unico
+\(\vv c=(c_1,\dots,c_n)\in\K^n\) tale che \(\vv v=c_1\vv v_1+\dots+c_n\vv v_n\). Il vettore \(\vv c\) è il <i>vettore delle coordinate</i>
+di \(\vv v\) rispetto a \(\mathcal B\).</div>
+<p>Va letta in due pezzi: "per ogni \(\vv v\)" vuol dire che si arriva ovunque, "esiste un unico" vuol dire che la ricetta è una sola.
+In \(\K^n\) c'è la <b>base canonica</b> \(\{\vv e_1,\dots,\vv e_n\}\), le colonne di \(I_n\): le coordinate di un vettore sono semplicemente le sue componenti.
+In \(P_2\) (polinomi di grado \(\le2\)) i polinomi \(p_0=1\), \(p_1=x\), \(p_2=x^2\) formano una base, e le coordinate di \(a+bx+cx^2\) sono \((a,b,c)\).
+È questo il motivo per cui le basi contano tanto: un polinomio, una matrice o una funzione diventano una colonna di numeri, e su una colonna di numeri
+si possono usare tutti gli strumenti delle matrici.</p>
+<div class="qq" data-id="q04-base-unicita"><div class="d">\(\{(1,0),(0,1),(1,1)\}\) è una base di \(\R^2\)? Quale parte della definizione fallisce?</div>
+<div class="r">No: ogni vettore si scrive come combinazione, ma non in modo unico, per esempio \((1,1)=1\cdot(1,1)=1\cdot(1,0)+1\cdot(0,1)\).
+Fallisce l'unicità.</div></div>
+<p>Un piano ha infinite basi diverse: basta scegliere due vettori non allineati. Quello che non cambia da una base all'altra è il numero dei vettori.</p>
+<div class="thm" id="t-dimensione" data-tipo="teo" data-req="d-base"><span class="nome">Teorema sulla dimensione</span>
+<div class="enunciato">Se \(V\) ha una base di \(n\) elementi, tutte le basi di \(V\) hanno \(n\) elementi. Il numero \(n=:\dim V\) è la
+<i>dimensione</i> di \(V\); \(\dim\{\vv0\}:=0\); se \(V\) non ha basi finite, \(\dim V:=+\infty\).</div>
+<p class="senza">Senza dimostrazione negli appunti. \(\dim\K^n=n\), \(\dim P_n=n+1\), \(\dim\M_\K(m,n)=mn\); se \(W\subset V\) è un sottospazio, \(\dim W\le\dim V\).</p></div>
+<p>Il numero di vettori di una base è quindi una proprietà dello spazio, non della base scelta: conta quante direzioni indipendenti ha lo spazio.
+Una retta ha dimensione \(1\), un piano \(2\), \(\K^n\) ha dimensione \(n\), \(P_2\) ha dimensione \(3\) (servono \(1,x,x^2\)).</p>
+<p>In \(\K^n\) c'è un modo meccanico per riconoscere una base, che usa quello che sai sulle matrici. Scrivere \(\vv x=c_1\vv v_1+\dots+c_n\vv v_n\) è la stessa
+cosa che risolvere il sistema \(S\vv c=\vv x\), dove \(S\) ha i vettori come colonne. "Una e una sola soluzione per ogni \(\vv x\)" è esattamente l'invertibilità di \(S\).</p>
+<div class="thm" id="t-base-Kn" data-tipo="prop" data-req="t-dimensione t-invertibilita"><span class="nome">Basi di \(\K^n\)</span>
+<div class="enunciato">\(\vv v_1,\dots,\vv v_m\in\K^n\) formano una base di \(\K^n\) se e solo se \(m=n\) e la matrice \(S=[\vv v_1|\dots|\vv v_n]\) è
+invertibile. Le coordinate di \(\vv x\) sono \(\vv c=S^{-1}\vv x\), cioè l'unica soluzione di \(S\vv c=\vv x\).</div>
+<p class="senza">\(\vv x=\sum c_j\vv v_j\) è il sistema \(S\vv c=\vv x\): "una e una sola soluzione per ogni \(\vv x\)" è la condizione (v) di
+invertibilità. In pratica si riduce \([S|\vv x]\).</p></div>
+<p>Per esempio \(\{(1,1),(1,-1)\}\) è una base di \(\R^2\). Le coordinate di \((3,1)\) si trovano risolvendo \(c_1+c_2=3\), \(c_1-c_2=1\): \(c_1=2\), \(c_2=1\).
+Infatti \(2\cdot(1,1)+1\cdot(1,-1)=(3,1)\).</p>
+
+<h2>Quando un vettore è di troppo: la dipendenza lineare</h2>
+<p>Torniamo alla prima domanda. Un vettore è di troppo se si può costruire con gli altri: in quel caso toglierlo non cambia lo span.
+Con due vettori si vede a occhio: sono di troppo l'uno rispetto all'altro esattamente quando stanno sulla stessa retta, cioè quando uno è multiplo dell'altro.
+Nella figura, finché \(\vv u\) e \(\vv v\) formano un vero parallelogramma generano tutto il piano; se lo schiacci, generano solo una retta.</p>
+<div class="viz" data-viz="dipendenza"><p class="cap">Trascina \(\vv u\) e \(\vv v\).</p></div>
+<p>Con tre o più vettori l'occhio non basta più, e dire "uno è combinazione degli altri" obbliga a indovinare quale. C'è un trucco per evitarlo.
+Se \(\vv v_3=2\vv v_1+\vv v_2\), portando tutto a sinistra si ottiene \(2\vv v_1+\vv v_2-\vv v_3=\vv0\): una combinazione che dà il vettore nullo senza
+che i coefficienti siano tutti zero. Questa forma tratta tutti i vettori allo stesso modo, ed è quella che si usa come definizione.</p>
+<div class="def" id="d-dipendenza" data-req="d-comb-lineare d-spazio-vettoriale"><span class="nome">Vettori linearmente dipendenti e indipendenti</span>
+I vettori \(\vv v_1,\dots,\vv v_n\) di uno spazio vettoriale \(V\) su \(\K\) sono <i>linearmente dipendenti</i> se esiste \(\vv c=(c_1,\dots,c_n)\in\K^n\),
+\(\vv c\neq\vv0\), tale che \(c_1\vv v_1+\dots+c_n\vv v_n=\vv0\). Altrimenti, cioè se
+\(c_1\vv v_1+\dots+c_n\vv v_n=\vv0\) vale solo con \(c_1=\dots=c_n=0\), sono <i>linearmente indipendenti</i>.</div>
+<p>Per esempio in \(\R^3\) i vettori \(\vv u_1={{dipendenza.c_u1}}\), \(\vv u_2={{dipendenza.c_u2}}\), \(\vv u_3={{dipendenza.c_u3}}\) sono dipendenti, perché
+\(2\vv u_1+1\vv u_2+(-1)\vv u_3=\vv0\). Due casi si riconoscono subito: un sistema che contiene \(\vv0\), oppure lo stesso vettore due volte, è sempre dipendente
+(per esempio \(0\cdot\vv v_1+1\cdot\vv0=\vv0\)).</p>
+<div class="qq" data-id="q06-zero"><div class="d">I vettori \(\vv v_1\), \(\vv 0\), \(\vv v_3\) di \(\R^3\) sono dipendenti o indipendenti? E il sistema formato dal solo vettore \(\vv v\)?</div>
+<div class="r">Dipendenti per qualunque \(\vv v_1,\vv v_3\): \(0\vv v_1+1\vv0+0\vv v_3=\vv0\) con coefficienti non tutti nulli. Il sistema \(\{\vv v\}\)
+è indipendente se e solo se \(\vv v\neq\vv0\): se \(\vv v\neq\vv0\), da \(c\vv v=\vv0\) segue \(c=0\).</div></div>
+<p>La definizione con la combinazione nulla e l'idea di "vettore di troppo" dicono la stessa cosa. È il contenuto della proposizione seguente, la cui
+dimostrazione consiste solo nell'isolare un vettore.</p>
+<div class="thm" id="t-dipendenza-comb" data-tipo="prop" data-req="d-dipendenza"><span class="nome">Proposizione 1 (dipendenza e combinazioni lineari)</span>
+<div class="enunciato">Siano \(\vv v_1,\dots,\vv v_n\in V\). Sono equivalenti: (i) \(\vv v_1,\dots,\vv v_n\) sono linearmente dipendenti;
+(ii) almeno uno dei vettori si scrive come combinazione lineare degli altri.</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>(ii)\(\Rightarrow\)(i). Sia \(\vv v_j=\sum_{k\neq j}c_k\vv v_k\) per qualche \(j\). Ponendo \(c_j:=-1\) si ha \(\sum_{k=1}^nc_k\vv v_k=\vv v_j+(-1)\vv v_j=\vv0\).
+<span class="why">Si porta \(\vv v_j\) a primo membro: il termine \(-\vv v_j\) entra nella somma con coefficiente \(-1\).</span></li>
+<li>Il vettore \(\vv c=(c_1,\dots,c_n)\) è non nullo, quindi \(\vv v_1,\dots,\vv v_n\) sono dipendenti.
+<span class="why">\(c_j=-1\neq0\): è questo che rende \(\vv c\) diverso da \(\vv 0\), come richiede la definizione.</span></li>
+<li>(i)\(\Rightarrow\)(ii). Siano \(\vv c\neq\vv0\) con \(\sum_kc_k\vv v_k=\vv0\). Esiste \(j\) con \(c_j\neq0\).
+<span class="why">Un vettore non nullo ha almeno una componente non nulla.</span></li>
+<li>Allora \(c_j\vv v_j=-\sum_{k\neq j}c_k\vv v_k\), cioè \(\vv v_j=\sum_{k\neq j}\bigl(-\tfrac{c_k}{c_j}\bigr)\vv v_k\).
+<span class="why">Si isola \(\vv v_j\) e si divide per \(c_j\), possibile in un campo perché \(c_j\neq0\).</span></li>
+<li>Quindi \(\vv v_j\) è combinazione lineare degli altri vettori.
+<span class="why">È l'affermazione (ii).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Serve un coefficiente non nullo: se tutti i c_k fossero nulli la relazione sarebbe banale. Il -1 davanti a v_j è proprio il coefficiente non nullo.">(ii)\(\Rightarrow\)(i): da \(\vv v_j=\sum_{k\neq j}c_k\vv v_k\) segue \(\sum_{k\neq j}c_k\vv v_k=\vv v_j\), che è una relazione di dipendenza senza bisogno di altro.</li></ul></div>
+<p>Con due soli vettori si ritrova quello che si vedeva nella figura: \(\vv v_1,\vv v_2\) sono dipendenti se e solo se uno è multiplo dell'altro.
+Per esempio \({{dipendenza.c_a1}}\) e \({{dipendenza.c_a2}}\) sono dipendenti (il secondo è il triplo del primo), mentre \({{dipendenza.c_a1}}\) e \({{dipendenza.c_a3}}\) sono indipendenti
+(le componenti non sono proporzionali). Attenzione: la proposizione dice che <i>almeno uno</i> dei vettori dipende dagli altri, non che lo faccia ciascuno.</p>
+<p>Ora le due metà della tappa si collegano. In una base le coordinate sono uniche. Se un vettore della base fosse di troppo, ci sarebbero due ricette
+diverse per lo stesso vettore, e l'unicità cadrebbe.</p>
+<div class="thm" id="t-base-indipendente" data-tipo="prop" data-req="d-base d-dipendenza"><span class="nome">Ogni base è linearmente indipendente</span>
+<div class="enunciato">Se \(\mathcal B=\{\vv v_1,\dots,\vv v_n\}\) è una base di \(V\), allora \(\vv v_1,\dots,\vv v_n\) sono linearmente indipendenti.</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Il vettore \(\vv0\) si scrive come \(0\vv v_1+\dots+0\vv v_n\).
+<span class="why">Combinazione con tutti i coefficienti nulli.</span></li>
+<li>Per assurdo, siano i vettori dipendenti: esiste \(\vv c\neq\vv0\) con \(\sum c_k\vv v_k=\vv0\).
+<span class="why">Negazione dell'indipendenza, secondo la definizione.</span></li>
+<li>Allora \(\vv0\) ha due diverse espressioni come combinazione lineare di \(\vv v_1,\dots,\vv v_n\).
+<span class="why">Le due liste di coefficienti sono diverse, perché \(\vv c\neq\vv0\).</span></li>
+<li>Questo contraddice la definizione di base: ogni vettore ha coordinate uniche.
+<span class="why">Quindi i vettori non possono essere dipendenti.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Anche i generatori dipendenti possono generare tutto V: l'esistenza della combinazione non basta, per una base serve l'unicità.">Basta che \(\vv v_1,\dots,\vv v_n\) generino \(V\) perché siano una base.</li></ul></div>
+<div class="qq" data-id="q06-base-indip"><div class="d">\(\{(1,0),(0,1),(1,1)\}\) genera \(\R^2\). È una base? Quale parte della dimostrazione precedente lo dice?</div>
+<div class="r">No: \((1,0)+(0,1)-(1,1)=\vv0\), quindi i tre vettori sono dipendenti e \(\vv0\) ha due espressioni diverse
+(\(0,0,0\) e \(1,1,-1\)): l'unicità delle coordinate cade.</div></div>
+
+<h2>Quanti vettori servono</h2>
+<p>Una base deve fare due cose insieme: <b>generare</b> (arrivare ovunque) ed essere <b>indipendente</b> (nessun vettore di troppo). Le due richieste tirano in
+direzioni opposte: più vettori aiutano a generare, meno vettori aiutano a essere indipendenti. La dimensione è il punto di equilibrio. Con esattamente
+\(\dim V\) vettori, se sono indipendenti generano anche, e viceversa. In pratica, se sai che \(\dim V=n\) e hai \(n\) vettori, basta controllare
+una sola delle due cose.</p>
+<div class="thm" id="t-condizioni-base" data-tipo="teo" data-req="t-base-indipendente t-dimensione"><span class="nome">Teorema 2 (condizioni di essere una base)</span>
+<div class="enunciato">Sia \(V\) uno spazio vettoriale e sia \(\mathcal B=\{\vv v_1,\dots,\vv v_n\}\) un sistema di \(n\) vettori di \(V\). Sono equivalenti:
+(a) \(\mathcal B\) è una base di \(V\);
+(b) \(\vv v_1,\dots,\vv v_n\) sono linearmente indipendenti e \(\dim V=n\);
+(c) \(\vv v_1,\dots,\vv v_n\) sono linearmente indipendenti e non esiste alcun \(\vv u\in V\) tale che \(\vv u,\vv v_1,\dots,\vv v_n\) siano indipendenti.</div>
+<p class="senza">Dimostrazione saltata negli appunti. Uso pratico: se si sa già che \(\dim V=n\), per avere una base di \(V\) basta controllare
+l'indipendenza di \(n\) vettori.</p></div>
+<p>L'esempio da tenere a mente: in \(\R^2\) due vettori non multipli sono una base. In \(\R^3\) gli stessi due vettori restano indipendenti ma non bastano,
+perché \(\dim\R^3=3\): generano soltanto un piano.</p>
+<p>Seguono due osservazioni semplici ma usatissime. La prima: se un gruppo non contiene vettori di troppo, nessun suo sottogruppo ne contiene.
+Detta al contrario, se dentro un gruppo trovi due vettori allineati, tutto il gruppo è dipendente.</p>
+<div class="thm" id="t-sottosistema" data-tipo="prop" data-req="d-dipendenza"><span class="nome">Osservazione 1 (sottosistemi)</span>
+<div class="enunciato">Se \(\mathcal B=\{\vv v_1,\dots,\vv v_n\}\) è linearmente indipendente, ogni suo sottosistema \(\mathcal B'=\{\vv v_{k_1},\dots,\vv v_{k_m}\}\) è
+linearmente indipendente. Equivalentemente: se un sottosistema è dipendente, allora \(\mathcal B\) è dipendente.</div>
+<p class="dim-titolo">Dimostrazione (della forma equivalente)</p>
+<ol class="dim">
+<li>Sia \(\mathcal B'\) dipendente: esistono \(c_{k_1},\dots,c_{k_m}\), non tutti nulli, con \(\sum_ic_{k_i}\vv v_{k_i}=\vv0\).
+<span class="why">Definizione di dipendenza applicata a \(\mathcal B'\).</span></li>
+<li>Poniamo \(c_k:=0\) per gli indici \(k\) che non compaiono in \(\mathcal B'\). Allora \(\sum_{k=1}^nc_k\vv v_k=\vv0\) con \(\vv c\neq\vv0\).
+<span class="why">I termini aggiunti sono \(0\cdot\vv v_k=\vv0\) e non cambiano la somma; i coefficienti non nulli di prima restano.</span></li>
+<li>Quindi \(\mathcal B\) è dipendente.
+<span class="why">Per definizione. La tesi è la contronominale: \(\mathcal B\) indipendente \(\Rightarrow\) \(\mathcal B'\) indipendente.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Il viceversa è falso: v1=(1,0), v2=(2,0) hanno ciascuno da solo un sistema indipendente ma insieme sono dipendenti.">Se ogni vettore di \(\mathcal B\) da solo è indipendente, allora \(\mathcal B\) è indipendente.</li></ul></div>
+<div class="qq" data-id="q06-sottosistema"><div class="d">\(\vv v_1,\vv v_2\) indipendenti e \(\vv v_3\) è un multiplo di \(\vv v_1\). I tre vettori sono dipendenti? Che cosa dice l'Osservazione 1?</div>
+<div class="r">Sì: \(\{\vv v_1,\vv v_3\}\) è un sottosistema dipendente, quindi l'intero sistema \(\{\vv v_1,\vv v_2,\vv v_3\}\) è dipendente.</div></div>
+<p>La seconda: in uno spazio di dimensione \(n\) non ci stanno più di \(n\) direzioni indipendenti. Nel piano, un terzo vettore \(\vv c\) si costruisce
+sempre con due vettori \(\vv a,\vv b\) non allineati. Nella figura puoi spostare \(\vv c\) dove vuoi: la ricetta (frecce tratteggiate) c'è sempre.</p>
+<div class="viz" data-viz="troppi"><p class="cap">Trascina \(\vv a\), \(\vv b\) e \(\vv c\).</p></div>
+<div class="thm" id="t-troppi-vettori" data-tipo="prop" data-req="t-sottosistema t-condizioni-base t-dipendenza-comb"><span class="nome">Osservazione 2 (troppi vettori)</span>
+<div class="enunciato">Se \(\dim V=n&lt;m\), allora ogni sistema di \(m\) vettori di \(V\) è linearmente dipendente.</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Siano \(\vv v_1,\dots,\vv v_m\in V\) e supponiamo per assurdo che siano indipendenti.
+<span class="why">Dimostrazione per assurdo.</span></li>
+<li>I primi \(n\) vettori \(\vv v_1,\dots,\vv v_n\) sono indipendenti.
+<span class="why">Osservazione 1: un sottosistema di un sistema indipendente è indipendente.</span></li>
+<li>Poiché \(\dim V=n\), \(\{\vv v_1,\dots,\vv v_n\}\) è una base di \(V\).
+<span class="why">Teorema 2, (b)\(\Rightarrow\)(a): \(n\) vettori indipendenti in uno spazio di dimensione \(n\).</span></li>
+<li>Quindi \(\vv v_{n+1}\) è combinazione lineare di \(\vv v_1,\dots,\vv v_n\), e \(\vv v_1,\dots,\vv v_{n+1}\) sono dipendenti.
+<span class="why">Ogni vettore di \(V\) è combinazione degli elementi di una base; poi Proposizione 1, (ii)\(\Rightarrow\)(i).</span></li>
+<li>Ma \(\vv v_1,\dots,\vv v_{n+1}\) è un sottosistema di un sistema indipendente, quindi è indipendente: contraddizione.
+<span class="why">Osservazione 1 ancora. L'assurdo prova che \(\vv v_1,\dots,\vv v_m\) sono dipendenti.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="L'implicazione non si inverte: due vettori in R^3 (n=3, m=2) non sono dipendenti per forza, anzi spesso sono indipendenti.">Se \(m\le n\), allora \(m\) vettori di \(V\) sono sempre indipendenti.</li></ul></div>
+<p>Di conseguenza tre vettori in \(\R^2\), quattro in \(\R^3\) o cinque in \(P_3\) sono sempre
+dipendenti, senza bisogno di fare conti.</p>
+<div class="qq" data-id="q06-troppi"><div class="d">Esistono quattro vettori indipendenti in \(P_2\) (polinomi di grado \(\le2\))? E tre che non formano una base?</div>
+<div class="r">Quattro no: \(\dim P_2=3&lt;4\), per l'Osservazione 2. Tre indipendenti formano sempre una base (Teorema 2); tre vettori che non sono una base
+sono quindi dipendenti, ad esempio \(1,\,x,\,1+x\).</div></div>
+
+<h2>Come si controlla in pratica: il rango</h2>
+<p>Per vettori di \(\K^m\) tutto si riduce a un sistema lineare. Chiedersi se \(c_1\vv v_1+\dots+c_n\vv v_n=\vv0\) ha soluzioni non nulle equivale a
+chiedersi se il sistema omogeneo \(A\vv c=\vv0\), con i vettori come colonne di \(A\), ha soluzioni diverse da quella banale. Questo lo sai già decidere
+dalla tappa 1: si riduce a scala e si contano i pivot. Ogni colonna senza pivot è una variabile libera, cioè un modo di combinare i vettori per ottenere
+zero: un vettore di troppo.</p>
+<div class="thm" id="t-indip-rango" data-tipo="prop" data-req="d-dipendenza t-rouche-capelli"><span class="nome">Indipendenza in \(\K^m\) tramite il rango</span>
+<div class="enunciato">Siano \(\vv v_1,\dots,\vv v_n\in\K^m\) e \(A:=[\vv v_1|\dots|\vv v_n]\in\M_\K(m,n)\). Allora \(\vv v_1,\dots,\vv v_n\) sono indipendenti
+se e solo se \(\rk(A)=n\) (il numero dei vettori).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Per \(\vv c\in\K^n\): \(c_1\vv v_1+\dots+c_n\vv v_n=A\vv c\).
+<span class="why">Definizione del prodotto righe per colonne: \(A\vv c\) è la combinazione lineare delle colonne con coefficienti \(c_j\).</span></li>
+<li>I vettori sono indipendenti se e solo se il sistema omogeneo \(A\vv c=\vv0\) ha solo la soluzione \(\vv c=\vv0\).
+<span class="why">È la definizione di indipendenza riscritta con il punto precedente.</span></li>
+<li>Per Rouché-Capelli (c), \(A\vv c=\vv0\) ha solo la soluzione banale se e solo se \(\rk(A)=n\).
+<span class="why">Se \(\rk(A)&lt;n\) ci sono \(n-\rk(A)\ge1\) parametri liberi e quindi infinite soluzioni.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Il rango si confronta con il numero dei vettori (le colonne), non con la dimensione m dello spazio: tre vettori di R^4 con rango 3 sono indipendenti anche se 3 &lt; 4.">I vettori sono indipendenti se e solo se \(\rk(A)=m\).</li></ul></div>
+<div class="qq" data-id="q06-rango-uso"><div class="d">\(\vv w_1={{dipendenza.c_w1}}\), \(\vv w_2={{dipendenza.c_w2}}\), \(\vv w_3={{dipendenza.c_w3}}\) in \(\R^4\): sono indipendenti?</div>
+<div class="r">\(A=[\vv w_1|\vv w_2|\vv w_3]={{dipendenza.c_Aw}}\). Con \(R_3\to R_3-2R_1\), \(R_4\to R_4-R_1\), \(R_3\to R_3-R_2\), \(R_4\to R_4-R_2\) si arriva a \(U={{dipendenza.c_Uw}}\), quindi
+\(\rk(A)=2&lt;3\): dipendenti. Infatti \(\vv w_3=2\vv w_1+\vv w_2\).</div></div>
+
+<h2>Da un insieme di generatori a una base</h2>
+<p>Spesso uno spazio arriva descritto come span di vettori presi un po' a caso, con dei doppioni. I vettori che "bastano a costruire tutto", senza
+pretese di economia, si chiamano generatori.</p>
+<div class="def" id="d-generatori" data-req="t-span"><span class="nome">Insieme di generatori</span>
+Se \(W=\span\{\vv u_1,\dots,\vv u_n\}\), l'insieme \(\{\vv u_1,\dots,\vv u_n\}\) si dice <i>insieme di generatori</i> del sottospazio \(W\).
+Un insieme di generatori non è sempre una base (può essere ridondante); una base è un insieme di generatori indipendente.</div>
+<p>Per passare a una base si eliminano i vettori di troppo, uno alla volta. A ogni passo lo span non cambia, perché il vettore tolto si costruiva con gli altri.
+Quando non ne resta nessuno di troppo, quelli rimasti sono indipendenti e generano: sono una base.</p>
+<div class="thm" id="t-base-span" data-tipo="prop" data-req="d-generatori t-dipendenza-comb t-condizioni-base"><span class="nome">Base di uno span (Proposizione 1 della lezione)</span>
+<div class="enunciato">Sia \(\mathcal B=\{\vv v_1,\dots,\vv v_n\}\subset V\) e sia \(\mathcal B'\neq\emptyset\) un suo sottosistema. Allora \(\mathcal B'\) è una base di
+\(W:=\span(\mathcal B)\) se e solo se (i) \(\mathcal B'\) è indipendente e (ii) \(\mathcal B\subset\span(\mathcal B')\), cioè ogni vettore di \(\mathcal B\) si scrive come combinazione di quelli di
+\(\mathcal B'\). In particolare, se \(\mathcal B\) è indipendente, è una base di \(\span(\mathcal B)\).</div>
+<p class="senza">Senza dimostrazione negli appunti. Si usa togliendo da \(\mathcal B\) i vettori che sono combinazione degli altri (Proposizione 1) finché non resta un sistema indipendente.</p></div>
+<p>In \(\K^m\) la scelta di cosa tenere la fa il MEG. Le colonne in cui cade un pivot portano una direzione nuova; quelle senza pivot si costruiscono
+con le colonne precedenti.</p>
+<div class="thm" id="t-colonne-pivot" data-tipo="teo" data-req="t-base-span d-rango"><span class="nome">Colonne pivot</span>
+<div class="enunciato">Siano \(\vv v_1,\dots,\vv v_n\in\K^m\), \(A:=[\vv v_1|\dots|\vv v_n]\) e \(U\) una matrice a scala ottenuta da \(A\) con il MEG. I vettori
+\(\vv v_j\) corrispondenti alle colonne di \(A\) che contengono un pivot di \(U\) formano una base di \(\span\{\vv v_1,\dots,\vv v_n\}=\mathrm{Col}(A)\).</div>
+<p class="senza">Senza dimostrazione negli appunti ("è un teorema"). \(\mathrm{Col}(A)\) indica lo span delle colonne di \(A\). Si prendono le colonne di \(A\), non quelle di \(U\).</p></div>
+<div class="qq" data-id="q06-pivot"><div class="d">Perché si prendono le colonne pivot di \(A\) e non quelle di \(U\)? Prova con \(A={{dipendenza.c_Ap}}\).</div>
+<div class="r">Le operazioni di riga conservano le relazioni tra le colonne ma non lo span. \(A\) si riduce a \(U={{dipendenza.c_Up}}\) con pivot nelle colonne 1 e 3, quindi una base di \(\mathrm{Col}(A)\) è
+\(\{{{dipendenza.c_p1}},{{dipendenza.c_p3}}\}\). Le colonne pivot di \(U\), \({{dipendenza.c_e1}}\) e \({{dipendenza.c_e2}}\), non stanno in \(\mathrm{Col}(A)\): ad esempio \({{dipendenza.c_e1}}\) non è combinazione di \({{dipendenza.c_p1}}\) e \({{dipendenza.c_p3}}\), perché
+\(a(1,1,1)+b(0,1,2)=(1,0,0)\) darebbe \(a=1\), \(b=-1\), ma allora la terza componente è \(-1\neq0\).</div></div>
+
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li>Una <b>base</b> genera tutto lo spazio e non ha vettori di troppo; per questo ogni vettore ha coordinate uniche.</li>
+<li>Tutte le basi hanno lo stesso numero di vettori: la <b>dimensione</b>.</li>
+<li><b>Dipendenti</b> vuol dire che almeno un vettore è combinazione degli altri, cioè che esiste una combinazione nulla non banale.</li>
+<li>Più di \(\dim V\) vettori sono sempre dipendenti; con esattamente \(\dim V\) vettori basta controllare l'indipendenza.</li>
+<li>In \(\K^m\): indipendenti se e solo se \(\rk(A)\) è uguale al numero dei vettori; le colonne pivot di \(A\) sono una base dello span.</li>
+</ul>
+</section>
+
+<section data-tappa="vedere">
+<h2>Tocca a te: coordinate rispetto a una base</h2>
+<p>\(\vv b_1={{applicazioni.v2_b1}}\), \(\vv b_2={{applicazioni.v2_b2}}\), \(\vv b_3={{applicazioni.v2_b3}}\), \(\vv v={{applicazioni.v2_v}}\).</p>
+<div class="qq tuo"><div class="d">Passo 1: quale sistema risolvono le coordinate di \(\vv v\)? Scrivi la matrice completa.</div>
+<div class="r">\(c_1\vv b_1+c_2\vv b_2+c_3\vv b_3=\vv v\), cioè \(S\vv c=\vv v\) con \(S=[\vv b_1|\vv b_2|\vv b_3]\): \({{applicazioni.v2_Sv}}\).</div></div>
+<div class="qq tuo"><div class="d">Passo 2: riduci a scala. È una base?</div>
+<div class="r">\(R_3\to R_3-R_1\), \(R_3\to R_3+R_2\): \({{applicazioni.v2_U}}\). Tre pivot: \(S\) è invertibile e \(\{\vv b_1,\vv b_2,\vv b_3\}\) è una base.</div></div>
+<div class="qq tuo"><div class="d">Passo 3: sostituzione all'indietro.</div>
+<div class="r">\(c_3=\tfrac53\), \(c_2=3-c_3=\tfrac43\), \(c_1=2-c_2=\tfrac23\): \(\vv c={{applicazioni.v2_c}}\).</div></div>
+<p class="sympy">Verificato con SymPy.</p>
+
+</section>
+
+<section data-tappa="allenarsi">
+<h2>Esercizi</h2>
+
+<div class="ex" data-id="04.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Due vettori dipendenti</div>
+<div class="testo">In \(\R^3\), \(\vv a={{dipendenza.e01_a}}\) e \(\vv b={{dipendenza.e01_b}}\) sono linearmente dipendenti. Trova \(\lambda\) con \(\vv b=\lambda\vv a\).</div>
+<div class="auto" data-chiede="λ:" data-val="3"></div>
+<div class="hint">Confronta le componenti corrispondenti: devono dare lo stesso rapporto.</div>
+<div class="sol">\(3/1=6/2=-3/-1=3\): \(\vv b=3\vv a\), quindi (Corollario alla Proposizione 1) sono dipendenti.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="04.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Coordinate in \(\R^2\)</div>
+<div class="testo">Verifica che \(\{(1,1),(1,-1)\}\) è una base di \(\R^2\) e trova le coordinate di \(\vv v={{applicazioni.e13_v}}\).</div>
+<div class="auto" data-chiede="coordinate (c₁, c₂):" data-val="3.2|(3.2)|3;2"></div>
+<div class="sol">\(S=\begin{bmatrix}1&1\\1&-1\end{bmatrix}\), \(ad-bc=-2\neq0\): invertibile, quindi base. \(c_1+c_2=5\), \(c_1-c_2=1\): \(\vv c=(3,2)\).</div></div>
+
+<div class="ex" data-id="04.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Indipendenza con il rango</div>
+<div class="testo">Sono indipendenti \(\vv f_1={{dipendenza.e11_f1}}\), \(\vv f_2={{dipendenza.e11_f2}}\), \(\vv f_3={{dipendenza.e11_f3}}\)? Calcola \(\rk[\vv f_1|\vv f_2|\vv f_3]\) e, se sono dipendenti, scrivi una relazione.</div>
+<div class="auto" data-chiede="rango:" data-val="2"></div>
+<div class="hint">Riduci \(A=[\vv f_1|\vv f_2|\vv f_3]\) a scala e confronta il rango con il numero dei vettori.</div>
+<div class="sol">\(A={{dipendenza.e11_A}}\). Con \(R_2\to R_2-2R_1\): \({{dipendenza.e11_A1}}\); con \(R_3\to R_3-R_2\): \({{dipendenza.e11_A2}}\), a scala. \(\rk(A)=2&lt;3\): dipendenti.
+Relazione: \(\vv f_3=2\vv f_1+3\vv f_2\), cioè \(2\vv f_1+3\vv f_2-\vv f_3=\vv0\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="04.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Base di uno span</div>
+<div class="testo">In \(\R^4\), \(W:=\span\{\vv s_1,\vv s_2,\vv s_3,\vv s_4\}\) con \(\vv s_1={{dipendenza.e12_s1}}\), \(\vv s_2={{dipendenza.e12_s2}}\), \(\vv s_3={{dipendenza.e12_s3}}\), \(\vv s_4={{dipendenza.e12_s4}}\).
+Trova una base di \(W\) tra questi vettori e calcola \(\dim W\).</div>
+<div class="auto" data-chiede="dim W:" data-val="3"></div>
+<div class="hint">Colonne pivot della matrice \([\vv s_1|\dots|\vv s_4]\).</div>
+<div class="sol">\(A={{dipendenza.e12_A}}\). Con \(R_3\to R_3-2R_1\), \(R_4\to R_4-R_1\): \({{dipendenza.e12_A1}}\); con \(R_3\to R_3-R_2\), \(R_4\to R_4+R_2\): \({{dipendenza.e12_A2}}\), a scala con pivot nelle colonne \(1,2,4\).
+Base di \(W\): \(\{\vv s_1,\vv s_2,\vv s_4\}\) (colonne di \(A\)); \(\dim W=3\). Il vettore \(\vv s_3=\vv s_1+\vv s_2\) è ridondante.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="04.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Base al variare di \(k\)</div>
+<div class="testo">Per quali \(k\in\R\) i vettori \({{applicazioni.e31_v1}},{{applicazioni.e31_v2}},{{applicazioni.e31_v3}}\) formano una base di \(\R^3\)?</div>
+<div class="hint">\(R_2\to R_2-R_1\), poi \(R_3\to R_3-kR_2\).</div>
+<div class="sol">Si ottiene \({{applicazioni.e31_U}}\): pivot \(1,1,1+k^2\). Poiché \(1+k^2>0\) per ogni \(k\in\R\), il rango è sempre \(3\): base per ogni \(k\).
+(Su \(\C\) non lo sarebbe per \(k=\pm i\).)</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="04.3.2" data-g="3"><div class="titolo"><span class="g">3</span>Un parametro</div>
+<div class="testo">Per quali \(k\in\R\) i vettori \((1,0,1)\), \((1,1,2)\), \((0,1,k)\) formano una base di \(\R^3\)? Per il valore eccezionale scrivi una relazione di dipendenza.</div>
+<div class="auto" data-chiede="valore eccezionale di k:" data-val="1"></div>
+<div class="hint">Tre vettori in \(\R^3\) sono una base se e solo se il rango della matrice è \(3\) (Teorema 2).</div>
+<div class="sol">\(A={{dipendenza.e31_A}}\). \(R_3\to R_3-R_1\): \({{dipendenza.e31_S1}}\); \(R_3\to R_3-R_2\): \({{dipendenza.e31_S2}}\). Il rango è \(3\) se e solo se \(k-1\neq0\).
+Base per \(k\neq1\). Per \(k=1\): \(A={{dipendenza.e31_A1}}\), rango \(2\), e \((1,1,2)=(1,0,1)+(0,1,1)\), cioè \(\vv v_1-\vv v_2+\vv v_3=\vv0\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="04.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema finale</div>
+<div class="testo">Per \(k\in\R\) siano \(\vv v_1=(1,0,1,2)\), \(\vv v_2=(0,1,1,1)\), \(\vv v_3=(2,1,k,5)\) in \(\R^4\) e \(W_k=\span\{\vv v_1,\vv v_2,\vv v_3\}\).
+(a) Per quali \(k\) i tre vettori sono linearmente indipendenti?
+(b) Per il valore escluso scrivere una relazione di dipendenza, una base di \(W_k\) e \(\dim W_k\).
+(c) Per \(k=0\) stabilire se \(\vv w=(3,0,0,6)\) e \(\vv w'=(1,0,0,0)\) appartengono a \(W_0\); per quello che appartiene, trovare le coordinate rispetto alla base \(\{\vv v_1,\vv v_2,\vv v_3\}\).</div>
+<div class="auto" data-chiede="(a) valore di k da escludere:" data-val="3|k=3|k≠3"></div>
+<div class="auto" data-chiede="(c) coordinate di w (separate da virgola):" data-val="1,-1,1|(1,-1,1)"></div>
+<div class="hint">Metti i vettori come colonne di \(A=[\vv v_1|\vv v_2|\vv v_3]\): sono indipendenti se e solo se \(\rk(A)=3\). Per (c) riduci \([A\,|\,\vv w]\).</div>
+<div class="sol">(a) \(A={{basi.eF_A}}\). Con \(R_3\to R_3-R_1\), \(R_4\to R_4-2R_1\), poi \(R_3\to R_3-R_2\), \(R_4\to R_4-R_2\) si ottiene \(U={{basi.eF_U}}\).
+\(\rk(A)=3\) se e solo se \(k\neq3\): per \(k\neq3\) i vettori sono indipendenti.
+(b) Per \(k=3\): \(\vv v_3=(2,1,3,5)=2\vv v_1+\vv v_2\), cioè \(2\vv v_1+\vv v_2-\vv v_3=\vv0\). Le colonne pivot sono la 1 e la 2, quindi \(\{\vv v_1,\vv v_2\}\) è una base di \(W_3\) e \(\dim W_3=2\).
+(c) Per \(k=0\) la base è \(\{\vv v_1,\vv v_2,\vv v_3\}\) e \(\dim W_0=3\). Riducendo \([A\,|\,\vv w]\) con le stesse operazioni si trova \(c_3=1\), \(c_2=-1\), \(c_1=1\): \(\vv w=\vv v_1-\vv v_2+\vv v_3\in W_0\), con coordinate \((1,-1,1)\).
+Per \(\vv w'\) le stesse operazioni danno \(\rk([A\,|\,\vv w'])=4\neq3\): \(\vv w'\notin W_0\).</div>
+<p class="fonte">Esercizio nello stile delle Parti B, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="04.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso (tappa 3)</div>
+<div class="testo">\(W=\{\vv x\in\R^3:\ x_1-2x_2+x_3=0\}\) è un sottospazio? Scrivilo come span e stabilisci se \((1,1,1)\in W\).</div>
+<div class="sol">È l'insieme delle soluzioni di un sistema omogeneo, quindi un sottospazio. Libere \(x_2=s\), \(x_3=t\): \(x_1=2s-t\), e
+\(W=\span\{(2,1,0),(-1,0,1)\}\). \(1-2+1=0\): \((1,1,1)\in W\), e infatti \((1,1,1)=(2,1,0)+(-1,0,1)\).</div>
+<p class="sympy">Verificato a mano: sostituzione diretta.</p></div>
+
+<h2>Crocette</h2>
+<div class="mc" data-id="04.c.1" data-ans="C" data-sim><div class="q">Quale insieme è una base di \(\R^2\)?</div>
+<ol><li>\(\{(1,2),(2,4)\}\)</li><li>\(\{(1,0)\}\)</li><li>\(\{(1,2),(2,1)\}\)</li><li>\(\{(1,0),(0,1),(1,1)\}\)</li></ol>
+<div class="spieg">(C): \(1\cdot1-2\cdot2=-3\neq0\). (A) singolare; (B) un solo vettore, \(\dim\R^2=2\); (D) tre vettori, coordinate non uniche.</div></div>
+<div class="mc" data-id="04.c.2" data-ans="D" data-sim><div class="q">Quale dei seguenti sistemi di vettori di \(\R^3\) è linearmente indipendente?</div>
+<ol><li>\((1,2,3),\ (2,4,6)\)</li><li>\((1,0,0),\ (0,0,0),\ (0,1,0)\)</li><li>\((1,0,0),\ (0,1,0),\ (0,0,1),\ (1,1,1)\)</li><li>\((1,1,1),\ (0,1,1),\ (0,0,1)\)</li></ol>
+<div class="spieg">(A) è dipendente (secondo = 2 per il primo); (B) contiene \(\vv0\); (C) sono 4 vettori in \(\R^3\) (Osservazione 2). In (D) la matrice è triangolare con rango \(3\).</div></div>
+<div class="mc" data-id="04.c.3" data-ans="B" data-sim><div class="q">\(A=[\vv v_1|\vv v_2|\vv v_3]\) si riduce a una scala \(U\) con pivot nelle colonne 1 e 3. Una base di \(\span\{\vv v_1,\vv v_2,\vv v_3\}\) è</div>
+<ol><li>le colonne 1 e 3 di \(U\)</li><li>\(\vv v_1,\vv v_3\)</li><li>\(\vv v_1,\vv v_2\)</li><li>\(\vv v_2\) soltanto</li></ol>
+<div class="spieg">Teorema delle colonne pivot: si prendono le colonne di \(A\) corrispondenti ai pivot. Le colonne di \(U\) hanno in generale altro span.</div></div>
+
+<h2>Esempi (Parte C)</h2>
+<div class="esc" data-id="04.e.1"><div class="testo">Si dia un esempio di base di \(P_2\) diversa da \(\{1,x,x^2\}\). Si giustifichi.</div>
+<div class="sol">\(\{1,\,1+x,\,(1+x)^2\}\). Dato \(q=a_0+a_1x+a_2x^2\), \(a+b(1+x)+c(1+x)^2=q\) dà \(c=a_2\), \(b=a_1-2a_2\), \(a=a_0-a_1+a_2\):
+una e una sola soluzione per ogni \(q\), quindi è una base per definizione.</div></div>
+<div class="esc" data-id="04.e.2"><div class="testo">Si dia un esempio di tre vettori di \(\R^3\) linearmente dipendenti tali che due qualsiasi di essi siano indipendenti. Si giustifichi.</div>
+<div class="hint">La Proposizione 1 dice che uno dei tre è combinazione degli altri.</div>
+<div class="sol">\(\vv v_1=(1,0,0)\), \(\vv v_2=(0,1,0)\), \(\vv v_3=(1,1,0)\). Dipendenti: \(\vv v_3=\vv v_1+\vv v_2\) (Proposizione 1). Due a due indipendenti: per il Corollario basta che nessuno sia multiplo dell'altro, e le componenti non sono proporzionali
+(\(\vv v_1,\vv v_2\) hanno zeri in posizioni diverse; \(\vv v_3\) ha due componenti non nulle uguali, \(\vv v_1\) e \(\vv v_2\) ne hanno una sola). Quindi dipendenza di tutto il sistema non implica dipendenza di due suoi vettori.</div></div>
+</section>

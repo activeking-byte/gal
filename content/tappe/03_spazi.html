@@ -1,0 +1,174 @@
+<!--meta {"id": "spazi", "n": 3, "t": "Spazi vettoriali, sottospazi, combinazioni lineari, span", "fonte": "Lezione 3 · ALG §§4.1-4.2", "req": ["matrici"]}-->
+<section data-tappa="capire">
+<p class="apertura">Finora hai lavorato con colonne di numeri e con matrici. Ma le stesse operazioni (sommare, moltiplicare per un numero) hanno senso per cose molto diverse: frecce nel piano, polinomi, funzioni, matrici. Se si scopre quali proprietà delle operazioni servono davvero, ogni teorema dimostrato una volta vale per tutti questi oggetti insieme. Questa tappa dà la lista di quelle proprietà (gli spazi vettoriali) e risponde a due domande. Dentro uno spazio, quali sottoinsiemi sono a loro volta spazi (i sottospazi)? E come si descrive un sottospazio partendo da pochi vettori (lo span)? Sono le fondamenta della tappa 4, dove si conteranno le "direzioni" di uno spazio.</p>
+
+<h2>Vettori in geometria</h2>
+<p>L'esempio da cui tutto parte è geometrico. Un <i>segmento orientato</i> \(\overrightarrow{AB}\) (vettore applicato) è una coppia ordinata di punti: l'idea è una freccia da \(A\) a \(B\). Due frecce che hanno stessa lunghezza, direzione e verso, anche se partono da punti diversi, descrivono lo stesso spostamento, e vengono dette <i>equivalenti</i>. Un <i>vettore libero</i> è la classe di equivalenza di tutte queste frecce, cioè lo spostamento in sé, senza il punto di partenza.</p>
+<p>Su questi vettori si fanno due operazioni: la somma (si mette la seconda freccia con la coda sulla punta della prima, e la somma va dalla coda della prima alla punta della seconda; è la diagonale del parallelogramma costruito sulle due frecce) e il prodotto per un numero reale (si allunga o si accorcia la freccia, e se il numero è negativo si inverte il verso). Per esempio, \(2\vv v\) è la freccia lunga il doppio nello stesso verso, e \(-\vv v\) quella opposta. Le proprietà di queste operazioni sono il modello della definizione che segue.</p>
+
+<h2>Spazi vettoriali</h2>
+<p>Uno spazio vettoriale è un insieme in cui si può sommare e moltiplicare per scalari, con le regole che ci si aspetta dal calcolo con le frecce. La definizione è lunga ma ogni punto è una proprietà ovvia: le prime quattro riguardano la somma (ordine irrilevante, raggruppamento irrilevante, esiste lo zero, esiste l'opposto), le altre quattro come il prodotto per scalari si combina con la somma.</p>
+<div class="def" id="d-spazio-vettoriale" data-req="d-somma-matrici"><span class="nome">Spazio vettoriale su \(\K\)</span>
+Un insieme \(V\neq\emptyset\) con una somma \(V\times V\to V\) e un prodotto per scalari \(\K\times V\to V\) è uno
+<i>spazio vettoriale su \(\K\)</i> se per ogni \(\vv u,\vv v,\vv w\in V\) e \(\lambda,\mu\in\K\):
+(i) \(\vv u+\vv v=\vv v+\vv u\); (ii) \((\vv u+\vv v)+\vv w=\vv u+(\vv v+\vv w)\);
+(iii) esiste \(\vv 0\in V\) con \(\vv v+\vv0=\vv v\); (iv) per ogni \(\vv v\) esiste \(-\vv v\) con \(\vv v+(-\vv v)=\vv0\);
+(v) \(\lambda(\vv u+\vv v)=\lambda\vv u+\lambda\vv v\); (vi) \((\lambda+\mu)\vv v=\lambda\vv v+\mu\vv v\);
+(vii) \((\lambda\mu)\vv v=\lambda(\mu\vv v)\); (viii) \(1\vv v=\vv v\).</div>
+<p>Come leggerla: quello che conta non è cosa siano gli elementi, ma che le operazioni obbediscano a queste otto regole. Per questo gli esempi sono tanti: \(\K^n\); i vettori liberi del piano e dello spazio; \(\M_\K(m,n)\), dove la somma è quella di matrici; le funzioni \(S\to\K\) con le operazioni punto per punto (\((f+g)(x):=f(x)+g(x)\)); le successioni; i polinomi. In ognuno di questi, con le stesse otto regole, valgono tutti i teoremi che dimostreremo.</p>
+<p>Un'altra osservazione: in questo modo la parola "vettore" non vuol più dire "freccia" né "colonna di numeri", ma "elemento di uno spazio vettoriale". Un polinomio, una matrice e una funzione sono vettori, ciascuno nel suo spazio.</p>
+
+<h2>Sottospazi</h2>
+<p>Dentro uno spazio ci sono sottoinsiemi che con le stesse operazioni si comportano da spazi. Pensa a una retta passante per l'origine dentro il piano: se sommi due suoi punti resti sulla retta, e se allunghi un suo punto resti sulla retta. Una retta che non passa per l'origine invece no: la somma di due suoi punti ne esce. Questa idea si formalizza così.</p>
+<div class="def" id="d-sottospazio" data-req="d-spazio-vettoriale"><span class="nome">Sottospazio vettoriale</span>
+Un sottoinsieme \(W\subset V\) è un <i>sottospazio</i> di \(V\) se \(W\neq\emptyset\) ed è chiuso rispetto alle operazioni:
+(i) \(\vv u,\vv v\in W\Rightarrow\vv u+\vv v\in W\); (ii) \(\vv v\in W,\ \lambda\in\K\Rightarrow\lambda\vv v\in W\).</div>
+<p>Le due condizioni si leggono "se resto dentro facendo somme e scalari, ho un sottospazio". Non serve controllare le otto regole: valgono già in \(V\), quindi valgono anche per gli elementi di \(W\); lo zero e gli opposti stanno in \(W\) perché \(\vv0=0\vv v\) e \(-\vv v=(-1)\vv v\), che sono in \(W\) per la (ii). Per esempio \(W=\{(x,y): y=2x\}\) è un sottospazio di \(\R^2\): \((x,2x)+(x',2x')=(x+x',2(x+x'))\) e \(\lambda(x,2x)=(\lambda x,2\lambda x)\) stanno ancora sulla retta.</p>
+<p>Ogni sottospazio contiene \(\vv0\): preso \(\vv v\in W\), per (ii) \(0\vv v=\vv0\in W\). Quindi il primo controllo è sempre "\(\vv0\in W\)?": se no, \(W\) non è un sottospazio. \(\{\vv0\}\) è il <i>sottospazio banale</i>. Vediamo due esempi per capire che la verifica va fatta con cura.</p>
+<div class="qq" data-id="q03-piano"><div class="d">Il piano \(ax+by+cz=d\) di \(\R^3\) è un sottospazio. Per quali \(d\)?</div>
+<div class="r">Solo per \(d=0\). Se \(d\neq0\), \(\vv0\) non soddisfa l'equazione. Se \(d=0\) le soluzioni sono chiuse per somma e
+prodotto per scalari (l'equazione è lineare omogenea).</div></div>
+<div class="qq" data-id="q03-sfera"><div class="d">\(W=\{(x,y,z): x^2+y^2+z^2\le1\}\) contiene \(\vv0\). È un sottospazio di \(\R^3\)?</div>
+<div class="r">No: \(\vv e_1\in W\) ma \(2\vv e_1\notin W\) (non è chiuso per il prodotto per scalari). Contenere \(\vv0\) è necessario,
+non sufficiente.</div></div>
+<p>Il secondo esempio mostra che contenere \(\vv0\) non basta: l'insieme deve essere chiuso rispetto a entrambe le operazioni. Il primo, invece, è la stessa idea della retta di prima, in dimensione tre.</p>
+
+<h2>Combinazioni lineari e span</h2>
+<p>Rimane da capire come si <i>descrive</i> un sottospazio. Il modo più economico è partire da pochi vettori e prendere tutto ciò che si può costruire con le due operazioni. Se hai due vettori \(\vv u,\vv v\), puoi allungarli e sommarli: i vettori ottenuti sono della forma \(a\vv u+b\vv v\).</p>
+<div class="def" id="d-comb-lineare" data-req="d-spazio-vettoriale"><span class="nome">Combinazione lineare</span>
+Dati \(\vv v_1,\dots,\vv v_n\in V\) e \(\alpha_1,\dots,\alpha_n\in\K\), il vettore \(\vv w=\alpha_1\vv v_1+\dots+\alpha_n\vv v_n\)
+si dice <i>combinazione lineare</i> di \(\vv v_1,\dots,\vv v_n\) con coefficienti \(\alpha_1,\dots,\alpha_n\).</div>
+<p>Per esempio \((3,2)=3(1,0)+2(0,1)\) è combinazione lineare di \((1,0)\) e \((0,1)\), con coefficienti \(3\) e \(2\). E \((5,5)=5\cdot(1,1)+0\cdot(1,0)\) è combinazione di \((1,1)\) e \((1,0)\). L'insieme di tutte le combinazioni ha un nome, ed è sempre un sottospazio.</p>
+<p>Nella figura trascina i vettori e muovi i cursori \(a,b\): vedi la combinazione \(a\vv u+b\vv v\) muoversi, e l'insieme di tutte le combinazioni (lo span) disegnato in colore. Con un solo vettore diverso da zero è una retta; con due vettori non allineati è tutto il piano; con due vettori sulla stessa retta torna una retta.</p>
+<div class="viz" data-viz="span"><p class="cap">Trascina \(\vv u\) e \(\vv v\) e muovi i cursori \(a\) e \(b\).</p></div>
+<div class="thm" id="t-span" data-tipo="prop" data-req="d-comb-lineare d-sottospazio"><span class="nome">Lo span è un sottospazio</span>
+<div class="enunciato">Sia \(V\) uno spazio vettoriale su \(\K\) e siano \(\vv v_1,\dots,\vv v_n\in V\). L'insieme
+\(W:=\{\alpha_1\vv v_1+\dots+\alpha_n\vv v_n:\ \alpha_1,\dots,\alpha_n\in\K\}\) è un sottospazio di \(V\), detto
+<i>sottospazio generato</i> (o span lineare) e indicato con \(\span\{\vv v_1,\dots,\vv v_n\}\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>\(W\neq\emptyset\): \(\vv0=0\vv v_1+\dots+0\vv v_n\in W\).
+<span class="why">Si scelgono tutti i coefficienti nulli.</span></li>
+<li>Siano \(\vv u=\sum\alpha_j\vv v_j\) e \(\vv v=\sum\beta_j\vv v_j\) in \(W\). Allora \(\vv u+\vv v=\sum(\alpha_j+\beta_j)\vv v_j\in W\).
+<span class="why">Proprietà commutativa, associativa e distributiva (vi) dello spazio vettoriale.</span></li>
+<li>Per \(\lambda\in\K\): \(\lambda\vv u=\sum(\lambda\alpha_j)\vv v_j\in W\).
+<span class="why">Proprietà (v) e (vii).</span></li>
+</ol></div>
+<p>Questo teorema dice che \(\span\{\vv v_1,\dots,\vv v_n\}\) (si legge "lo span di \(\vv v_1,\dots,\vv v_n\)": l'insieme di tutte le loro combinazioni lineari) è il più piccolo sottospazio che li contiene: è un sottospazio per il teorema, e ogni sottospazio che contiene \(\vv v_1,\dots,\vv v_n\) contiene anche tutte le loro combinazioni lineari, perché è chiuso per somma e prodotto per scalari. Il modo di dimostrarlo è quello atteso: si verificano le due condizioni di chiusura, e per la somma basta sommare i coefficienti posto per posto. Da ora in poi, descrivere un sottospazio significherà in genere scrivere un suo span.</p>
+<p>Un caso importante sono le soluzioni dei sistemi omogenei: nella tappa 2 hai visto che le soluzioni di \(A\vv x=\vv0\) si scrivono come combinazioni di alcuni vettori fissi, cioè formano uno span.</p>
+<div class="qq" data-id="q03-omogeneo"><div class="d">Le soluzioni di \(A\vv x=\vv0\) formano un sottospazio di \(\K^n\). E quelle di \(A\vv x=\vv b\) con \(\vv b\neq\vv0\)? Perché?</div>
+<div class="r">No: \(\vv0\) non è soluzione, perché \(A\vv0=\vv0\neq\vv b\). Per Rouché-Capelli le soluzioni dell'omogeneo sono \(\{\vv0\}\)
+oppure \(\span\{\vv v_1,\dots,\vv v_{n-r}\}\): in entrambi i casi un sottospazio.</div></div>
+<p>Per i vettori di \(\K^m\) c'è un modo meccanico per capire se un vettore sta in uno span. Cercare \(\alpha_1,\dots,\alpha_n\) con \(\sum\alpha_j\vv v_j=\vv w\) significa risolvere \(A\vv\alpha=\vv w\), con \(A=[\vv v_1|\dots|\vv v_n]\): le colonne di \(A\) sono i vettori. Per Rouché-Capelli, \(\vv w\in\span\{\vv v_1,\dots,\vv v_n\}\) se e solo se \(\rk(A)=\rk([A|\vv w])\). Per esempio, \((3,3)\) sta nello span di \((1,1)\) (basta il coefficiente \(3\)), mentre \((3,2)\) no: il sistema \(\alpha\cdot(1,1)=(3,2)\) è impossibile. Nella tappa 4 si userà proprio questo per contare quanti vettori servono per generare uno spazio.</p>
+
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li>Uno <b>spazio vettoriale</b> è un insieme con somma e prodotto per scalari che soddisfano otto regole; \(\K^n\), le matrici, i polinomi e le funzioni ne sono esempi.</li>
+<li>Un <b>sottospazio</b> \(W\) contiene \(\vv0\) ed è chiuso per somma e per prodotto per scalari: basta controllare queste due condizioni.</li>
+<li>Se \(\vv0\notin W\), allora \(W\) non è un sottospazio; ma contenere \(\vv0\) non basta (la palla unitaria contiene \(\vv0\) e non è un sottospazio).</li>
+<li>Una <b>combinazione lineare</b> di \(\vv v_1,\dots,\vv v_n\) è \(\alpha_1\vv v_1+\dots+\alpha_n\vv v_n\); l'insieme di tutte è lo \(\span\) ed è un sottospazio.</li>
+<li>Le soluzioni di \(A\vv x=\vv0\) formano un sottospazio; quelle di \(A\vv x=\vv b\) con \(\vv b\neq\vv0\) no, perché non contengono \(\vv0\).</li>
+<li>In \(\K^m\): \(\vv w\in\span\{\vv v_1,\dots,\vv v_n\}\) se e solo se \(\rk(A)=\rk([A|\vv w])\), con i vettori come colonne di \(A\).</li>
+</ul>
+</section>
+
+<section data-tappa="vedere">
+<h2>Un vettore sta nello span?</h2>
+<p>Siano \(\vv v_1={{spazi.v_v1}}\), \(\vv v_2={{spazi.v_v2}}\). Stabiliamo se \(\vv w={{spazi.v_w}}\) e \(\vv u={{spazi.v_u}}\) stanno in
+\(\span\{\vv v_1,\vv v_2\}\).</p>
+<p><b>Passo 1.</b> \(\vv w\in\span\) se e solo se esistono \(\alpha_1,\alpha_2\) con \(\alpha_1\vv v_1+\alpha_2\vv v_2=\vv w\): un
+sistema con matrice completa \({{spazi.v_Aw}}\).</p>
+<p><b>Passo 2.</b> \(R_3\to R_3-2R_1\), \(R_3\to R_3+R_2\): \({{spazi.v_Uw}}\). Compatibile: \(\alpha_2=1\), \(\alpha_1=2\), quindi
+\(\vv w=2\vv v_1+\vv v_2\).</p>
+<p><b>Passo 3.</b> Le stesse operazioni con \(\vv u\) danno \({{spazi.v_Uu}}\): un pivot nell'ultima colonna, quindi \(\vv u\notin\span\{\vv v_1,\vv v_2\}\).</p>
+<p class="sympy">Verificato con SymPy.</p>
+
+<h2>Tocca a te: un sottospazio scritto come span</h2>
+<p>\(W=\{\vv x\in\R^4: x_1+x_2-x_3=0,\ x_2+2x_4=0\}\) è un sottospazio (soluzioni di un omogeneo). Scriviamolo come span.</p>
+<div class="qq tuo"><div class="d">Passo 1: la matrice è già a scala. Quali variabili sono libere?</div>
+<div class="r">Pivot nelle colonne di \(x_1\) e \(x_2\): libere \(x_3=s\), \(x_4=t\).</div></div>
+<div class="qq tuo"><div class="d">Passo 2: esprimi \(x_1\), \(x_2\) in funzione di \(s,t\) e scrivi \(\vv x\) come \(s\,\vv g_1+t\,\vv g_2\).</div>
+<div class="r">\(x_2=-2t\), \(x_1=-x_2+x_3=s+2t\). Quindi \(\vv x=s{{spazi.v2_g1}}+t{{spazi.v2_g2}}\) e \(W=\span\{\vv g_1,\vv g_2\}\).</div></div>
+<div class="qq tuo"><div class="d">Passo 3: controlla che \(\vv g_2\) soddisfi entrambe le equazioni.</div>
+<div class="r">\(2+(-2)-0=0\) e \(-2+2\cdot1=0\).</div></div>
+<p class="sympy">Verificato con SymPy.</p>
+
+</section>
+
+<section data-tappa="allenarsi">
+<h2>Esercizi</h2>
+
+<div class="ex" data-id="03.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Sottospazio o no</div>
+<div class="testo">Quali di questi sottoinsiemi di \(\R^3\) sono sottospazi? \(W_1=\{z=0\}\), \(W_2=\{x+y+z=1\}\),
+\(W_3=\{y=x^2\}\), \(W_4=\{x=y=z\}\).</div>
+<div class="auto" data-chiede="quanti sono sottospazi?" data-val="2"></div>
+<div class="hint">Prima controlla se contengono \(\vv0\); poi la chiusura.</div>
+<div class="sol">\(W_1\) e \(W_4\) sì (soluzioni di sistemi omogenei). \(W_2\) no: \(\vv0\notin W_2\). \(W_3\) no: \((1,1,0)\in W_3\) ma
+\(2(1,1,0)=(2,2,0)\notin W_3\) perché \(2\neq4\).</div></div>
+
+<div class="ex" data-id="03.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Combinazione lineare</div>
+<div class="testo">Scrivi \(\vv t={{spazi.e11_t}}\) come combinazione lineare di \(\vv a_1={{spazi.e11_a1}}\), \(\vv a_2={{spazi.e11_a2}}\), \(\vv a_3={{spazi.e11_a3}}\).</div>
+<div class="auto" data-chiede="coefficiente di a₃:" data-val="2"></div>
+<div class="hint">Matrice completa \([\vv a_1|\vv a_2|\vv a_3|\vv t]\), poi MEG.</div>
+<div class="sol">Il sistema \(\alpha_1+\alpha_3=3\), \(2\alpha_1+\alpha_2=3\), \(\alpha_2+\alpha_3=3\) ha l'unica soluzione
+\(\alpha=(1,1,2)\): \(\vv t=\vv a_1+\vv a_2+2\vv a_3\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="03.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Matrici simmetriche</div>
+<div class="testo">Dimostra che \(S=\{A\in\M_\R(2,2): A^T=A\}\) è un sottospazio di \(\M_\R(2,2)\) e scrivilo come span di tre matrici.</div>
+<div class="hint">\((A+B)^T=A^T+B^T\) e \((\lambda A)^T=\lambda A^T\).</div>
+<div class="sol">\(0^T=0\), quindi \(0\in S\). Se \(A,B\in S\): \((A+B)^T=A^T+B^T=A+B\) e \((\lambda A)^T=\lambda A^T=\lambda A\).
+Una simmetrica è \(\begin{bmatrix}a&b\\b&c\end{bmatrix}=a\begin{bmatrix}1&0\\0&0\end{bmatrix}+b\begin{bmatrix}0&1\\1&0\end{bmatrix}+c\begin{bmatrix}0&0\\0&1\end{bmatrix}\),
+quindi \(S\) è lo span di queste tre matrici.</div></div>
+
+<div class="ex" data-id="03.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Generatori delle soluzioni</div>
+<div class="testo">Scrivi l'insieme delle soluzioni di \({{spazi.e22_sis}}\) come span di due vettori di \(\R^4\).</div>
+<div class="hint">\(R_2\to R_2-2R_1\) e guarda quali colonne hanno un pivot.</div>
+<div class="sol">Dopo \(R_2\to R_2-2R_1\): \(x_3-x_4=0\). Pivot in \(x_1\), \(x_3\); libere \(x_2=s\), \(x_4=t\); \(x_3=t\),
+\(x_1=s-2t\). Soluzioni: \(\span\left\{{{spazi.e22_h1}},{{spazi.e22_h2}}\right\}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="03.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Span con un parametro</div>
+<div class="testo">Per quali \(k\in\R\) il vettore \(\vv w_k={{spazi.e31_w}}\) sta in \(\span\{{{spazi.e31_b1}},{{spazi.e31_b2}}\}\)? Per quei \(k\) scrivilo come combinazione.</div>
+<div class="auto" data-chiede="k =" data-val="-1"></div>
+<div class="hint">\(R_2\to R_2-R_1\), \(R_3\to R_3+R_2\) sulla matrice completa.</div>
+<div class="sol">\({{spazi.e31_U}}\): compatibile se e solo se \(k+1=0\), cioè \(k=-1\). Allora \(-\alpha_2=-2\Rightarrow\alpha_2=2\),
+\(\alpha_1=1-2\alpha_2=-3\): \(\vv w_{-1}=-3\vv b_1+2\vv b_2\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="03.F.1" data-g="F" data-esame data-pt="7"><div class="titolo"><span class="g">F</span>Problema finale</div>
+<div class="testo">Per \(k\in\R\) sia \(W_k=\{\vv x\in\R^4:\ x_1+x_2-kx_3=k-k^2,\ x_4=2x_2\}\).
+(a) Per quali \(k\) l'insieme \(W_k\) è un sottospazio di \(\R^4\)? Giustificare.
+(b) Per \(k=1\) scrivere \(W_1\) come span di due vettori.
+(c) Stabilire se \(\vv z=(1,2,3,4)\in W_1\) e, se sì, scriverlo come combinazione dei vettori trovati.</div>
+<div class="auto" data-chiede="(a) valori di k (separati da virgola, in ordine crescente):" data-val="0.1|0;1|0 1|0e1|0 e 1"></div>
+<div class="hint">Se \(\vv 0\notin W_k\) non è un sottospazio; se il termine noto è nullo, \(W_k\) è soluzione di un omogeneo.</div>
+<div class="sol">(a) \(\vv 0\in W_k\iff k-k^2=0\iff k\in\{0,1\}\). Per questi \(k\) le equazioni sono omogenee e \(W_k\) è l'insieme
+delle soluzioni di un sistema omogeneo, quindi un sottospazio; per gli altri \(k\) non contiene \(\vv0\).
+(b) \(k=1\): \(x_1+x_2-x_3=0\), \(x_4=2x_2\). Libere \(x_2=s\), \(x_3=t\): \(x_1=t-s\), \(x_4=2s\).
+\(W_1=\span\left\{{{spazi.eF_f1}},{{spazi.eF_f2}}\right\}\).
+(c) \(1+2-3=0\) e \(4=2\cdot2\): \(\vv z\in W_1\). Con \(s=x_2=2\), \(t=x_3=3\): \(\vv z=2\vv f_1+3\vv f_2\).</div>
+<p class="fonte">Esercizio nello stile delle Parti B, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="03.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso (tappa 2)</div>
+<div class="testo">\(A\) di ordine \(3\) soddisfa \(A^2=A+I\). Dimostra che \(A\) è invertibile e trova \(A^{-1}\) in funzione di \(A\).</div>
+<div class="hint">Raccogli \(A\): \(A(A-I)=?\)</div>
+<div class="sol">\(A^2-A=I\), cioè \(A(A-I)=I\). Per le condizioni di invertibilità ((ii)⇒(i)) \(A\) è invertibile e \(A^{-1}=A-I\).</div></div>
+
+<h2>Crocette</h2>
+<div class="mc" data-id="03.c.1" data-ans="C" data-sim><div class="q">Quale di questi è un sottospazio di \(\R^2\)?</div>
+<ol><li>\(\{(x,y): xy=0\}\)</li><li>\(\{(x,y): x\ge0\}\)</li><li>\(\{(x,y): 3x=2y\}\)</li><li>\(\{(x,y): x+y=1\}\)</li></ol>
+<div class="spieg">(A) unione di due assi: \((1,0)+(0,1)\notin\). (B) non chiuso per \(\lambda=-1\). (D) non contiene \(\vv0\).</div></div>
+<div class="mc" data-id="03.c.2" data-ans="A" data-sim><div class="q">\(\vv w\in\span\{\vv v_1,\vv v_2\}\subset\R^3\) se e solo se, posto \(A=[\vv v_1|\vv v_2]\),</div>
+<ol><li>\(\rk(A)=\rk([A|\vv w])\)</li><li>\(\rk(A)=2\)</li><li>\(\rk([A|\vv w])=3\)</li><li>\(\vv w\neq\vv 0\)</li></ol>
+<div class="spieg">È Rouché-Capelli sul sistema \(\alpha_1\vv v_1+\alpha_2\vv v_2=\vv w\).</div></div>
+
+<h2>Esempi (Parte C)</h2>
+<div class="esc" data-id="03.e.1"><div class="testo">Si dia un esempio di sottoinsieme di \(\R^2\) chiuso rispetto alla somma ma non rispetto al prodotto per scalari. Si giustifichi.</div>
+<div class="sol">\(W=\{(x,y): x\ge0,\ y\ge0\}\). Somma: coordinate non negative sommate restano non negative. Prodotto: \((1,0)\in W\) ma
+\(-1\cdot(1,0)=(-1,0)\notin W\). Quindi \(W\) non è un sottospazio.</div></div>
+<div class="esc" data-id="03.e.2"><div class="testo">Si dia un esempio di sottospazio di \(\R^3\) diverso da \(\{\vv0\}\) e da \(\R^3\), descritto come span. Si giustifichi.</div>
+<div class="sol">\(\span\{(1,1,0)\}\), la retta per l'origine di direzione \((1,1,0)\): è un sottospazio per la proposizione sullo span. Non è
+\(\{\vv0\}\) (contiene \((1,1,0)\)) né \(\R^3\) (\((0,0,1)\) non è multiplo di \((1,1,0)\)).</div></div>
+</section>
