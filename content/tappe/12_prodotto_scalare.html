@@ -73,7 +73,7 @@ non negativa e nulla solo per \(\vv0\); raddoppiando un vettore si raddoppia la 
 <div class="def" id="d-ortogonali" data-req="d-prodotto-scalare"><span class="nome">Vettori ortogonali</span>
 In uno spazio euclideo, \(\vv v\) è <i>ortogonale</i> a \(\vv u\), e si scrive \(\vv v\perp\vv u\), se \(\langle\vv v,\vv u\rangle=0\).
 Il vettore nullo è ortogonale a ogni vettore.</div>
-<p>Il vettore nullo è ortogonale a tutti. Vale anche un fatto che riassume il ruolo della definita positività.</p>
+<p>Vale anche il viceversa, nel senso seguente: l'unico vettore ortogonale a sé stesso è \(\vv0\). È un fatto che riassume il ruolo della definita positività.</p>
 <div class="qq" data-id="q12-nullo"><div class="d">Se \(\vv v\perp\vv v\), che cosa si può dire di \(\vv v\)?</div>
 <div class="r">\(\langle\vv v,\vv v\rangle=0\), quindi \(\vv v=\vv0\) per la definita positività. Questo non vale per un prodotto solo semidefinito: è un'altra ragione per cui serve la definita positività.</div></div>
 <p>Ora un teorema che collega norma e ortogonalità, e che è il cuore di tutto ciò che segue. Parte da una domanda: quanto è lunga la somma di due vettori? Non è \(\|\vv u\|+\|\vv v\|\), a meno che i due siano allineati.
@@ -100,7 +100,7 @@ Se i vettori sono ortogonali quel termine sparisce e resta Pitagora.</p>
 </ol>
 <ul class="falsi"><li data-perche="Il termine misto 2⟨u,v⟩ sparisce solo se u e v sono ortogonali; in generale non si può cancellare.">\(\|\vv u+\vv v\|^2=\|\vv u\|^2+\|\vv v\|^2\) per ogni \(\vv u,\vv v\), perché la norma è "additiva sui quadrati".</li></ul></div>
 <p>Il punto (ii) generalizza il teorema di Pitagora classico \(c^2=a^2+b^2\) dei triangoli rettangoli; il punto (i) generalizza il teorema del coseno
-\(c^2=a^2+b^2-2ab\cos\alpha\) (per vettori del piano il prodotto scalare è \(\|\vv u\|\|\vv v\|\cos\alpha\)).</p>
+\(c^2=a^2+b^2-2ab\cos\alpha\) (per vettori del piano il prodotto scalare è \(\|\vv u\|\|\vv v\|\cos\alpha\), con \(\alpha\) l'angolo tra \(\vv u\) e \(\vv v\); nel triangolo di lati \(\vv u\), \(\vv v\), \(\vv u+\vv v\) l'angolo opposto a \(\vv u+\vv v\) è \(\pi-\alpha\), e \(\cos(\pi-\alpha)=-\cos\alpha\): ecco perché i segni sembrano diversi).</p>
 <div class="qq" data-id="q12-carnot"><div class="d">In \(\R^2\), \(\vv u={{prodotto_scalare.c_cu}}\), \(\vv v={{prodotto_scalare.c_cv}}\). Verifica Carnot. Per \(\vv u={{prodotto_scalare.c_pu}}\), \(\vv v={{prodotto_scalare.c_pv}}\) in \(\R^3\) verifica Pitagora.</div>
 <div class="r">\(\vv u+\vv v={{prodotto_scalare.c_cs}}\): \(\|\vv u+\vv v\|^2=10\) e \(\|\vv u\|^2+\|\vv v\|^2+2\langle\vv u,\vv v\rangle=2+4+2\cdot2=10\).
 Per la seconda coppia \(\langle\vv u,\vv v\rangle=2-2+0=0\), \(\vv u+\vv v={{prodotto_scalare.c_ps}}\): \(\|\vv u+\vv v\|^2=19=5+14\).</div></div>
@@ -260,7 +260,7 @@ Se \(\mathcal B\) è ortonormale, \(c_i=\langle\vv v,\vv v_i\rangle\).</div>
 <div class="r">Non serve risolvere un sistema lineare (MEG): ogni coordinata si calcola da sola con due prodotti scalari, \(c_j=\langle\vv v,\vv v_j\rangle/\|\vv v_j\|^2\). Conta molto in dimensione alta, per esempio nelle compressioni di segnali audio.</div></div>
 <p>Perché funziona? Prendere il prodotto scalare con \(\vv v_j\) "isola" la componente di \(\vv v\) lungo \(\vv v_j\): le altre componenti sono ortogonali a \(\vv v_j\) e spariscono.
 Ogni \(c_j\vv v_j\) è proprio la proiezione ortogonale di \(\vv v\) sulla retta \(\span\{\vv v_j\}\): \(c_j\) è il coefficiente di Fourier del teorema sulla proiezione.
-Resta una domanda aperta: esiste sempre una base ortogonale? Sì, e nella tappa successiva si vede come costruirla.</p>
+Resta una domanda aperta: esiste sempre una base ortogonale? Sì, e nella tappa 13 si vede come costruirla (Gram-Schmidt).</p>
 
 <h2>In sintesi</h2>
 <ul class="sintesi">

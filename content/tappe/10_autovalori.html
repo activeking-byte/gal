@@ -6,7 +6,7 @@ la trasformazione si limita a <i>stirare</i> o <i>accorciare</i> i vettori senza
 
 <h2>Il problema della diagonalizzazione</h2>
 <p>Un esempio con numeri piccoli. Sia \(A=\begin{bmatrix}2&1\\1&2\end{bmatrix}\). Calcola \(A\vv v\) per \(\vv v=(1,1)\): si ottiene \((3,3)=3\vv v\). E per \(\vv w=(1,-1)\): si ottiene \((1,-1)=1\cdot\vv w\).
-Quindi su queste due direzioni \(A\) si comporta come una semplice moltiplicazione per un numero: \(3\) su \(\vv v\), \(1\) su \(\vv w\). Se prendi \(\{\vv v,\vv w\}\) come base di \(\R^2\), in quella base la matrice di \(A\) è \(\begin{bmatrix}3&0\\0&1\end{bmatrix}\), diagonale.
+Quindi su queste due direzioni \(A\) si comporta come una semplice moltiplicazione per un numero: \(3\) su \(\vv v\), \(1\) su \(\vv w\). Se prendi \(\{\vv v,\vv w\}\) come base di \(\R^2\), in quella base la matrice dell'applicazione \(L_A:\vv x\mapsto A\vv x\) è \(\begin{bmatrix}3&0\\0&1\end{bmatrix}\), diagonale.
 Nella figura puoi cercare queste direzioni a mano: trascina \(\vv v\) finché \(A\vv v\) resta parallelo a \(\vv v\).</p>
 <div class="viz" data-viz="autovettori"><p class="cap">Cambia la matrice con i cursori, trascina \(\vv v\) e osserva quando \(A\vv v\) è parallelo a \(\vv v\).</p></div>
 <p>Vediamo il problema in generale. Dato un endomorfismo \(L:V\to V\) di uno spazio vettoriale \(V\) su \(\K\) con \(\dim V&lt;\infty\), si cerca una base \(\mathcal B\) di \(V\)
@@ -50,7 +50,7 @@ gli elementi non nulli di \(\ker(L)\).</div>
 <p>(3) E può succedere che non ce ne siano: \(V=C(\R)\), \(L(f)(x):=xf(x)\). Se \(xf(x)=\lambda f(x)\) per ogni \(x\), allora \(f(x)=0\) per \(x\neq\lambda\), e per continuità \(f\equiv0\): \(L\) non ha autovettori.</p>
 
 <h2>Diagonalizzabilità e matrice rappresentativa</h2>
-<p>Il discorso fatto per un endomorfismo si traduce subito in un discorso sulle matrici. La matrice \(A\) di \(L\) in una base qualsiasi \(\mathcal B_0\) non è diagonale, ma ne rappresenta la stessa trasformazione, e le matrici che rappresentano lo stesso
+<p>Il discorso fatto per un endomorfismo si traduce subito in un discorso sulle matrici. La matrice \(A\) di \(L\) in una base qualsiasi \(\mathcal B_0\) non è diagonale, ma rappresenta la stessa trasformazione, e le matrici che rappresentano lo stesso
 endomorfismo sono simili (tappa 9). Diagonalizzare \(A\) vuol dire trovare una matrice invertibile \(S\) tale che \(S^{-1}AS\) sia diagonale. Nell'esempio di prima \(S=\begin{bmatrix}1&1\\1&-1\end{bmatrix}\) ha per colonne gli autovettori e
 \(S^{-1}AS=\diag(3,1)\); si controlla che \(AS=SD\), cioè \(\begin{bmatrix}3&1\\3&-1\end{bmatrix}=\begin{bmatrix}3&1\\3&-1\end{bmatrix}\). Il teorema dice che questi due punti di vista sono equivalenti, e che le colonne di \(S\) sono autovettori.</p>
 <div class="thm" id="t-diag-rappresentativa" data-tipo="teo" data-star data-req="d-autovalore t-cambio-base t-invertibilita t-condizioni-base d-simili t-rappresentazione"><span class="nome">Diagonalizzabilità di un endomorfismo in termini della matrice rappresentativa</span>
@@ -164,7 +164,7 @@ L'autovalore si dice <i>semplice</i> se \(m_a(\lambda_0)=1\), <i>multiplo</i> se
 <p>Ricorda come leggerle: l'algebrica guarda il polinomio, la geometrica guarda il nucleo. Tra le due vale sempre un confronto, e il numero di direzioni indipendenti non supera mai la ripetizione della radice.</p>
 <div class="thm" id="t-mg-ma" data-tipo="prop" data-req="d-molteplicita"><span class="nome">Confronto tra le molteplicità</span>
 <div class="enunciato">Sia \(\lambda_0\) un autovalore di una matrice quadrata \(A\). Allora \[1\le m_g(\lambda_0)\le m_a(\lambda_0).\] In particolare ogni autovalore semplice è regolare.</div>
-<p class="senza">Senza dimostrazione negli appunti. Il caso \(1\le m_g\) è la proposizione precedente (l'autospazio non è banale); l'altra disuguaglianza non si dimostra.</p></div>
+<p class="senza">Senza dimostrazione negli appunti. La disuguaglianza \(1\le m_g\) segue dalla proposizione sugli autospazi (l'autospazio di un autovalore non è banale); l'altra disuguaglianza non si dimostra.</p></div>
 <div class="qq" data-id="q10-semplice"><div class="d">Un autovalore semplice può essere irregolare?</div>
 <div class="r">No: \(1\le m_g\le m_a=1\) forza \(m_g=1=m_a\). L'irregolarità richiede un autovalore multiplo.</div></div>
 <p>Ecco il caso tipico in cui le due molteplicità differiscono. \(A={{autovalori.c_J}}\): \(p(\lambda)=(1-\lambda)^2\), quindi \(\lambda=1\) ha \(m_a=2\). Ma \(A-I={{autovalori.c_JI}}\) ha rango \(1\), quindi \(m_g=2-1=1\),

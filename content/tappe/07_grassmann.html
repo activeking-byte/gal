@@ -7,7 +7,7 @@ Questa tappa dà due operazioni sui sottospazi, l'<b>intersezione</b> e la <b>so
 <p>Lungo la strada incontrerai la <i>somma diretta</i>, cioè il caso in cui due sottospazi non si sovrappongono, e il <i>complemento</i> di un sottospazio, cioè "il pezzo che manca" per arrivare all'intero spazio.</p>
 
 <h2>Intersezione di sottospazi</h2>
-<p>Cominciamo dall'operazione più naturale. Se \(W_1\) e \(W_2\) sono due piani per l'origine in \(\R^3\), i punti che stanno in entrambi formano di solito una retta per l'origine (se i due piani sono diversi).
+<p>Cominciamo dall'operazione più naturale. Se \(W_1\) e \(W_2\) sono due piani per l'origine in \(\R^3\), e sono diversi, i punti che stanno in entrambi formano una retta per l'origine.
 Se invece sono lo stesso piano, l'intersezione è il piano intero. In ogni caso, quello che si ottiene è ancora un sottospazio. Perché? Perché se due vettori stanno in tutti e due, anche le loro combinazioni
 ci stanno (ciascun sottospazio le contiene).</p>
 <div class="thm" id="t-intersezione" data-tipo="prop" data-req="d-sottospazio"><span class="nome">Proposizione 1 (intersezione di sottospazi)</span>
@@ -141,7 +141,7 @@ Sommando \(\dim W_1+\dim W_2\) i vettori dell'intersezione vengono contati due v
 </ol>
 <ul class="falsi"><li data-perche="È vero solo se \(W_1\cap W_2=\{\vv0\}\). Per due piani distinti di \(\R^3\) per l'origine, \(2+2=4&gt;3\).">\(\ker(L)=\{\vv0\}\), quindi \(\dim(W_1+W_2)=\dim W_1+\dim W_2\) sempre.</li>
 <li data-perche="Il nucleo contiene le coppie con somma nulla, cioè \((\vv v,-\vv v)\), non \((\vv v,\vv v)\).">\(\ker(L)=\{(\vv v,\vv v):\vv v\in W_1\cap W_2\}\).</li></ul></div>
-<p>Nella dimostrazione questo si vede bene: l'idea è considerare la mappa \(L(\vv w_1,\vv w_2)=\vv w_1+\vv w_2\) dalla somma esterna a \(V\). La sua immagine è \(W_1+W_2\); il nucleo è fatto dalle coppie \((\vv v,-\vv v)\) con
+<p>Riassumendo l'idea della dimostrazione: si considera la mappa \(L(\vv w_1,\vv w_2)=\vv w_1+\vv w_2\) dalla somma esterna a \(V\). La sua immagine è \(W_1+W_2\); il nucleo è fatto dalle coppie \((\vv v,-\vv v)\) con
 \(\vv v\in W_1\cap W_2\), che vengono tutte mandate in \(\vv0\) e fanno perdere esattamente \(\dim(W_1\cap W_2)\) dimensioni. Poi si applica il teorema di rango più nullità della tappa 5.</p>
 <p>Come si usa: la formula permette di calcolare una delle quattro dimensioni conoscendo le altre tre. Dalla formula segue anche \(\dim(W_1+W_2)\le\dim W_1+\dim W_2\), con uguaglianza se e solo se \(W_1\cap W_2=\{\vv0\}\).
 Questo spiega perché \(\dim(U\oplus V)=\dim U+\dim V\) vale sempre, mentre per la somma interna serve un'ipotesi sull'intersezione.</p>
@@ -178,7 +178,7 @@ perché \((3,2)=3\vv e_1+2\vv e_2\) in un solo modo.</p>
 
 <h2>Complemento di un sottospazio</h2>
 <p>Dato un sottospazio \(W\), ci chiediamo quale sottospazio \(U\) ci manca per "completare" tutto lo spazio senza sovrapposizioni. Esempio: la retta \(W=\span\{\vv e_1\}\) in \(\R^2\);
-ogni altra retta non parallela a \(W\), insieme a \(W\), forma una somma diretta uguale a \(\R^2\).</p>
+ogni retta per l'origine diversa da \(W\), insieme a \(W\), forma una somma diretta uguale a \(\R^2\).</p>
 <div class="def" id="d-complemento" data-req="d-somma-interna"><span class="nome">Complemento</span>
 Dato un sottospazio \(W\) di \(V\), un <i>complemento</i> di \(W\) è un sottospazio \(U\) di \(V\) tale che \(W\oplus U=V\) (somma diretta interna).</div>
 <p>Come si costruisce un complemento? Si prende una base di \(W\) e la si completa a una base di tutto lo spazio; i vettori aggiunti generano un complemento. Resta da vedere come si fa il completamento in pratica.
@@ -196,7 +196,7 @@ quindi sono tutti pivot, e le colonne \(\vv e_j\) vengono aggiunte solo se servo
 (un insieme dipendente non può stare in una base).</div></div>
 <p>Un esempio: in \(\R^3\), \(\vv v_1={{grassmann.c_v1}}\), \(\vv v_2={{grassmann.c_v2}}\) sono indipendenti (nessuno è multiplo dell'altro). La forma ridotta di
 \({{grassmann.c_C}}\) è \({{grassmann.c_Crref}}\), con pivot nelle colonne \(1,2,3\). Una base di \(\R^3\) è dunque \(\{\vv v_1,\vv v_2,\vv e_1\}\).
-La risposta non è unica: anche \(\vv e_2\) o \(\vv e_3\) al posto di \(\vv e_1\) possono andare bene, a seconda dei vettori dati.</p>
+La risposta non è unica: qui anche \(\{\vv v_1,\vv v_2,\vv e_2\}\) e \(\{\vv v_1,\vv v_2,\vv e_3\}\) sono basi di \(\R^3\); la ricetta sceglie \(\vv e_1\) solo perché viene per primo.</p>
 <p>Ora puoi garantire che i complementi esistono, e che ce ne sono molti.</p>
 <div class="thm" id="t-esistenza-complemento" data-tipo="prop" data-req="d-complemento t-completamento-base"><span class="nome">Esistenza del complemento</span>
 <div class="enunciato">Se \(\dim V&lt;\infty\), ogni sottospazio \(W\) di \(V\) ammette almeno un complemento. Se \(W\neq V,\{\vv0\}\), ne ammette infiniti.</div>
@@ -214,7 +214,7 @@ quindi per rango più nullità \(\dim W^\perp=\dim\ker(A)=n-k=\dim\R^n-\dim W\).
 In \(\R^3\), il complemento ortogonale di un piano per l'origine è la retta per l'origine ortogonale al piano. Poiché un'equazione cartesiana \(ax+by+cz=0\) dice che \((x,y,z)\) è ortogonale a \((a,b,c)\),
 i coefficienti dell'equazione di un piano sono le coordinate di un vettore non nullo ortogonale al piano, e questo vettore genera \(W^\perp\).</p>
 <p>Esempio. In \(\R^3\) sia \(W=\span\{{{grassmann.o_w1}},{{grassmann.o_w2}}\}\). La matrice dei coefficienti del sistema \(\langle\vv x,\vv w_i\rangle=0\) è \({{grassmann.o_A}}\), già a scala, di rango \(2\):
-le equazioni sono \(x+2z=0\) e \(y-z=0\), cioè \(x=-2t\), \(y=t\), \(z=t\) con \(t\in\R\). Quindi \(W^\perp=\span\{{{grassmann.o_n}}\}\), e \(\dim W^\perp=3-2=1\).
+le equazioni sono \(x+2z=0\) e \(y-z=0\), cioè \(x=-2t\), \(y=t\), \(z=t\) con \(t\in\R\): le soluzioni sono i multipli di \((-2,1,1)\), o equivalentemente (con \(t=-1\)) di \((2,-1,-1)\). Quindi \(W^\perp=\span\{{{grassmann.o_n}}\}\), e \(\dim W^\perp=3-2=1\).
 Il piano \(W\) ha equazione cartesiana \(2x-y-z=0\), i cui coefficienti sono proprio le coordinate del generatore di \(W^\perp\). Controllo su \(\vv w_1\): \(2\cdot1-0-2=0\).</p>
 <div class="qq" data-id="q08-perp-dim"><div class="d">Se \(W\) è una retta di \(\R^4\), che dimensione ha \(W^\perp\)? Che equazioni lo descrivono?</div>
 <div class="r">\(\dim W^\perp=4-1=3\). Se \(W=\span\{\vv w\}\), \(W^\perp\) è l'iperpiano di equazione \(\langle\vv x,\vv w\rangle=0\): una sola equazione cartesiana, con coefficienti le coordinate di \(\vv w\).</div></div>

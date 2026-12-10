@@ -50,6 +50,8 @@ function formule(root) {
       frag.append(s.slice(last, m.index));
       const span = document.createElement('span');
       const display = m[1] !== undefined;
+      // le formule brevi nel testo non si spezzano a meta' (es. "f(x) =" a fine riga e "x^2" sotto)
+      if (!display && m[2].length <= 45) span.className = 'fm';
       katex.render(display ? m[1] : m[2], span, { displayMode: display, macros: Object.assign({}, MACROS), throwOnError: false, strict: 'ignore' });
       frag.append(span);
       last = m.index + m[0].length;

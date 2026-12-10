@@ -163,7 +163,7 @@ sempre con due vettori \(\vv a,\vv b\) non allineati. Nella figura puoi spostare
 <span class="why">Osservazione 1 ancora. L'assurdo prova che \(\vv v_1,\dots,\vv v_m\) sono dipendenti.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="L'implicazione non si inverte: due vettori in R^3 (n=3, m=2) non sono dipendenti per forza, anzi spesso sono indipendenti.">Se \(m\le n\), allora \(m\) vettori di \(V\) sono sempre indipendenti.</li></ul></div>
-<p>Un solo vettore è indipendente se e solo se non è \(\vv0\). Di conseguenza tre vettori in \(\R^2\), quattro in \(\R^3\) o cinque in \(P_3\) sono sempre
+<p>Di conseguenza tre vettori in \(\R^2\), quattro in \(\R^3\) o cinque in \(P_3\) sono sempre
 dipendenti, senza bisogno di fare conti.</p>
 <div class="qq" data-id="q06-troppi"><div class="d">Esistono quattro vettori indipendenti in \(P_2\) (polinomi di grado \(\le2\))? E tre che non formano una base?</div>
 <div class="r">Quattro no: \(\dim P_2=3&lt;4\), per l'Osservazione 2. Tre indipendenti formano sempre una base (Teorema 2); tre vettori che non sono una base
@@ -209,7 +209,7 @@ con le colonne precedenti.</p>
 <div class="thm" id="t-colonne-pivot" data-tipo="teo" data-req="t-base-span d-rango"><span class="nome">Colonne pivot</span>
 <div class="enunciato">Siano \(\vv v_1,\dots,\vv v_n\in\K^m\), \(A:=[\vv v_1|\dots|\vv v_n]\) e \(U\) una matrice a scala ottenuta da \(A\) con il MEG. I vettori
 \(\vv v_j\) corrispondenti alle colonne di \(A\) che contengono un pivot di \(U\) formano una base di \(\span\{\vv v_1,\dots,\vv v_n\}=\mathrm{Col}(A)\).</div>
-<p class="senza">Senza dimostrazione negli appunti ("è un teorema"). Si prendono le colonne di \(A\), non quelle di \(U\).</p></div>
+<p class="senza">Senza dimostrazione negli appunti ("è un teorema"). \(\mathrm{Col}(A)\) indica lo span delle colonne di \(A\). Si prendono le colonne di \(A\), non quelle di \(U\).</p></div>
 <div class="qq" data-id="q06-pivot"><div class="d">Perché si prendono le colonne pivot di \(A\) e non quelle di \(U\)? Prova con \(A={{dipendenza.c_Ap}}\).</div>
 <div class="r">Le operazioni di riga conservano le relazioni tra le colonne ma non lo span. \(A\) si riduce a \(U={{dipendenza.c_Up}}\) con pivot nelle colonne 1 e 3, quindi una base di \(\mathrm{Col}(A)\) è
 \(\{{{dipendenza.c_p1}},{{dipendenza.c_p3}}\}\). Le colonne pivot di \(U\), \({{dipendenza.c_e1}}\) e \({{dipendenza.c_e2}}\), non stanno in \(\mathrm{Col}(A)\): ad esempio \({{dipendenza.c_e1}}\) non è combinazione di \({{dipendenza.c_p1}}\) e \({{dipendenza.c_p3}}\), perché

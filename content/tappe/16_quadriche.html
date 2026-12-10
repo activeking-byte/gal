@@ -10,12 +10,12 @@ Una <i>(iper)superficie quadrica</i> è un insieme \(S\subset\R^n\) descritto da
 con \(a_{ij}=a_{ji}\) e \(A:=[a_{ij}]\neq[0]\). In forma matriciale, con \(\vv b:=(b_1,\dots,b_n)^T\):
 \[p(\vv x)=\langle\vv x,A\vv x\rangle+2\langle\vv x,\vv b\rangle+c=\vv x^TA\vv x+2\vv x^T\vv b+c.\]
 La parte quadratica è una forma quadratica con matrice simmetrica \(A\); \(2\langle\vv x,\vv b\rangle\) è la parte lineare, \(c\) il termine noto.
-Per \(n=3\) si parla di <i>superficie quadriche</i>; per \(n=2\) di <i>coniche</i>.</div>
+Per \(n=3\) si parla di <i>superfici quadriche</i>; per \(n=2\) di <i>coniche</i>.</div>
 <p>Come leggerla: \(A\) racchiude i termini quadratici, \(\vv b\) quelli lineari e \(c\) è la costante. Un esempio a numeri piccoli: \(x^2+y^2+z^2-4x+2y-4=0\) ha \(A=I_3\), \(\vv b={{quadriche.c_sf_b}}\), \(c=-4\). Completando i quadrati diventa \((x-2)^2+(y+1)^2+z^2=9\): la sfera di centro \({{quadriche.c_sf_x0}}\) e raggio \(3\). Il completamento del quadrato è proprio il cambio di coordinate (una traslazione) che il resto della tappa renderà sistematico.</p>
 <p>Una domanda naturale riguarda il caso in cui \(A\) sia la matrice nulla.</p>
 <div class="qq" data-id="q16-A-nonnulla"><div class="d">Perché si chiede \(A\neq[0]\)?</div>
 <div class="r">Se \(A=[0]\) l'equazione è \(2\langle\vv x,\vv b\rangle+c=0\), di primo grado: un iperpiano (o l'insieme vuoto, o tutto \(\R^n\)), non una quadrica.</div></div>
-<p>Una quadrica non è sempre una figura "piena": può ridursi a un punto (\(x^2+y^2+z^2=0\)) o essere vuota (\(x^2+y^2+z^2+1=0\)). Nel piano le quadriche non vuote sono le sezioni di un cono con un piano: ellisse (o circonferenza, o punto), iperbole (o due rette incidenti), parabola (o due rette parallele). Prova a vedere come cambia la figura nell'esempio seguente.</p>
+<p>Una quadrica non è sempre una figura "piena": può ridursi a un punto (\(x^2+y^2+z^2=0\)) o essere vuota (\(x^2+y^2+z^2+1=0\)). Nel piano le coniche non degeneri sono le sezioni di un cono con un piano: ellisse (o circonferenza), iperbole, parabola. Ci sono poi i casi degeneri: un punto, due rette incidenti, due rette parallele, una sola retta. Prova a vedere come cambia la figura nell'esempio seguente.</p>
 <div class="qq" data-id="q16-vuota"><div class="d">Quando \(x^2+y^2+k=0\) è vuota, un punto, una circonferenza?</div>
 <div class="r">\(x^2+y^2=-k\): vuota se \(k&gt;0\), il punto \(\vv0\) se \(k=0\), circonferenza di raggio \(\sqrt{-k}\) se \(k&lt;0\).</div></div>
 <p>Per vedere i tipi di conica che nascono al variare dei coefficienti usa la figura. Cambia i cursori e osserva dove passi da ellisse a iperbole: succede quando cambia il segno di uno degli autovalori della parte quadratica.</p>
@@ -62,7 +62,7 @@ La parte lineare sparisce, e \(S\) è simmetrica rispetto a \(\vv x_0\): \(\vv x
 <p>Una conseguenza utile: se \(\vv x_0\) è un centro, il termine noto "centrato" \(\tilde c\) è semplicemente il valore di \(p\) nel centro, cioè \(\tilde c=c+\langle\vv b,\vv x_0\rangle=p(\vv x_0)\). Il sistema \(A\vv x=-\vv b\) può avere nessuna, una o infinite soluzioni: vediamo i tre casi.</p>
 <div class="qq" data-id="q16-centro-esempi"><div class="d">Determina i centri di: (1) \(x^2+y^2+2x=0\); (2) \(x^2+y^2-2xy-2y-1=0\); (3) \(x^2+y^2-2xy+2x-2y-3=0\).</div>
 <div class="r">(1) \(A=I\), \(\vv b=(1,0)^T\): \(A\vv x=-\vv b\) ha l'unica soluzione \({{quadriche.c_e1_x0}}\) (la circonferenza \((x+1)^2+y^2=1\)).
-(2) \(A={{quadriche.c_A2}}\), \(\vv b={{quadriche.c_e2_b}}\): il sistema è \(x-y=0\), \(-x+y=1\), senza soluzioni. Nessun centro: è una parabola, \(y=\frac12+\frac12(x-y)^2\).
+(2) \(A={{quadriche.c_A2}}\), \(\vv b={{quadriche.c_e2_b}}\): il sistema è \(x-y=0\), \(-x+y=1\), senza soluzioni. Nessun centro: è una parabola, \(y=-\frac12+\frac12(x-y)^2\).
 (3) \(\vv b={{quadriche.c_e3_b}}\): il sistema si riduce a \(x-y=-1\). Infiniti centri, la retta \(y=x+1\): \((x-y+1)^2-4=0\) sono le due rette parallele \(y=x-1\), \(y=x+3\).</div></div>
 <p>Si capisce allora quando ciascun caso si presenta.</p>
 <div class="qq" data-id="q16-centro-unico"><div class="d">Il sistema \(A\vv x=-\vv b\) può avere nessuna, una o infinite soluzioni. Quando accade ciascun caso? \(A\) singolare esclude il centro?</div>
@@ -100,7 +100,7 @@ La parte lineare sparisce, e \(S\) è simmetrica rispetto a \(\vv x_0\): \(\vv x
 \(x=\frac1{\sqrt2}(z_1+z_2)\), \(y=\frac1{\sqrt2}(z_2-z_1)\) e \(xy=\frac12z_2^2-\frac12z_1^2\). Forma metrica: \(\frac12z_2^2-\frac12z_1^2-4=0\). Con \(w_1=z_2/(2\sqrt2)\), \(w_2=z_1/(2\sqrt2)\): \(w_1^2-w_2^2-1=0\), forma affine dell'iperbole.</div></div>
 <p>Nel caso dell'ellissoide la forma canonica ti dà direttamente le lunghezze dei semiassi.</p>
 <div class="qq" data-id="q16-semiassi"><div class="d">Come si leggono i semiassi di un ellissoide dalla forma canonica metrica?</div>
-<div class="r">Da \(\lambda_1z_1^2+\lambda_2z_2^2+\lambda_3z_3^2+\tilde c=0\) con tutti i \(\lambda_i\) dello stesso segno opposto a \(\tilde c\): i semiassi sono \(\sqrt{|\tilde c/\lambda_i|}\), lungo gli autovettori. Esempio: \(13x^2+13y^2-10xy+16z^2=144\) ha \(A={{quadriche.c_el_A}}\), autovalori \(8,16,18\), semiassi \(\sqrt{144/8}=3\sqrt2\), \(\sqrt{144/16}=3\), \(\sqrt{144/18}=2\sqrt2\).</div></div>
+<div class="r">Da \(\lambda_1z_1^2+\lambda_2z_2^2+\lambda_3z_3^2+\tilde c=0\) con tutti i \(\lambda_i\) dello stesso segno, opposto a quello di \(\tilde c\): i semiassi sono \(\sqrt{|\tilde c/\lambda_i|}\), lungo gli autovettori. Esempio: \(13x^2+13y^2-10xy+16z^2=144\) ha \(A={{quadriche.c_el_A}}\), autovalori \(8,16,18\), semiassi \(\sqrt{144/8}=3\sqrt2\), \(\sqrt{144/16}=3\), \(\sqrt{144/18}=2\sqrt2\).</div></div>
 
 <h2>Classificazione delle coniche</h2>
 <p>Ora mettiamo tutti i casi in ordine nel piano. Per \(n=2\) gli autovalori sono due, \(\lambda_1\) e \(\lambda_2\), e quello che conta è il loro segno (insieme al segno di \(\tilde c\)). Se hanno lo stesso segno la figura è chiusa (ellisse, punto o vuota); se hanno segno opposto è aperta (iperbole o due rette). Se uno è nullo la parte quadratica "sparisce" in una direzione e si hanno parabole o rette.</p>
@@ -129,9 +129,9 @@ La parte lineare sparisce, e \(S\) è simmetrica rispetto a \(\vv x_0\): \(\vv x
 <span class="why">Un quadrato è \(\ge0\), quindi ogni addendo ha il segno comune e non nullo di \(\tilde c\).</span></li>
 <li>Ib: se \(\tilde c=0\) e \(\lambda_1,\lambda_2\) hanno lo stesso segno, \(\lambda_1z_1^2+\lambda_2z_2^2=0\) solo per \(z_1=z_2=0\): \(S\) è l'unico punto, il centro.
 <span class="why">Somma di due termini dello stesso segno è nulla solo se entrambi lo sono.</span></li>
+<li>Ic: se \(\lambda_1,\lambda_2\) hanno lo stesso segno e \(\tilde c\neq0\) è di segno opposto, dividendo per \(-\tilde c\) e ponendo \(w_i=\sqrt{|\lambda_i/\tilde c|}\,z_i\) si ottiene \(w_1^2+w_2^2-1=0\), la circonferenza unitaria nel piano \((w_1,w_2)\). Tornando alle coordinate \(\vv z\), \(S\) è un'ellisse di semiassi \(\sqrt{|\tilde c/\lambda_1|}\), \(\sqrt{|\tilde c/\lambda_2|}\).
 <li>Restano due sottocasi con \(\lambda_1,\lambda_2\) di segno opposto. Senza perdita di generalità \(\lambda_1&gt;0\), \(\lambda_2&lt;0\), \(\tilde c\le0\).
 <span class="why">Se \(\tilde c&gt;0\) si moltiplica l'equazione per \(-1\); se \(\lambda_1&lt;0&lt;\lambda_2\) si scambiano \(z_1\) e \(z_2\).</span></li>
-<li>Ic: se \(\lambda_1,\lambda_2\) hanno lo stesso segno e \(\tilde c\neq0\) è di segno opposto, dividendo per \(-\tilde c\) e ponendo \(w_i=\sqrt{|\lambda_i/\tilde c|}\,z_i\) si ottiene \(w_1^2+w_2^2-1=0\), la circonferenza unitaria nel piano \((w_1,w_2)\). Tornando alle coordinate \(\vv z\), \(S\) è un'ellisse di semiassi \(\sqrt{|\tilde c/\lambda_1|}\), \(\sqrt{|\tilde c/\lambda_2|}\).
 <span class="why">È una dilatazione degli assi: manda la circonferenza unitaria nell'ellisse (circonferenza se \(\lambda_1=\lambda_2\)).</span></li>
 <li>Id: se \(\lambda_1&gt;0&gt;\lambda_2\) e \(\tilde c=0\), l'equazione è \(\lambda_1z_1^2=-\lambda_2z_2^2\), cioè \(|\lambda_1|z_1^2=|\lambda_2|z_2^2\), e quindi \(S\) è l'unione delle rette \(z_2=\pm\sqrt{|\lambda_1/\lambda_2|}\,z_1\) (incidenti nel centro). La conclusione è la stessa se \(\lambda_1&lt;0&lt;\lambda_2\).
 <span class="why">Si estrae la radice da entrambi i membri, che sono quadrati: due scelte di segno, due rette.</span></li>
@@ -152,7 +152,7 @@ La parte lineare sparisce, e \(S\) è simmetrica rispetto a \(\vv x_0\): \(\vv x
 <div class="r">No. Se \(\vv b\perp\ker A\) è a centro (caso IIa: una retta, nessun punto, o due rette parallele). È parabola solo se \(\vv b\not\perp\ker A\).</div></div>
 <p>Nel caso della parabola ha senso parlare di asse e vertice.</p>
 <div class="def" id="d-vertice-asse" data-req="t-forma-canonica"><span class="nome">Asse e vertice di una parabola</span>
-Nel caso IIb, nelle coordinate \(\tilde{\vv z}\) la parabola è \(\tilde z_2=-\frac{\lambda_1}{2b'_2}\tilde z_1^2\). L'<i>asse</i> è la retta \(\tilde z_1=0\): parallela a \(\ker A\), cioè
+Nel caso IIb, nelle coordinate \(\tilde{\vv z}\) (traslando anche \(\tilde z_2\) di \(\tilde c/(2b'_2)\) per eliminare la costante) la parabola è \(\tilde z_2=-\frac{\lambda_1}{2b'_2}\tilde z_1^2\). L'<i>asse</i> è la retta \(\tilde z_1=0\): parallela a \(\ker A\), cioè
 \(\{\vv x:\ \langle\vv u_1,\vv x\rangle+\langle\vv u_1,\vv b\rangle/\lambda_1=0\}\). Il <i>vertice</i> è il punto in cui l'asse incontra la parabola, \(\tilde{\vv z}=\vv0\).</div>
 <p><b>Esempio.</b> \((x-y)^2+4x-2y=0\): \(A={{quadriche.c_par_A}}\), \(\vv b={{quadriche.c_par_b}}\). Autovalore \(2\) con \(\vv u_1=\frac1{\sqrt2}(1,-1)\), nucleo \(\span\{(1,1)\}\); \(\langle\vv b,(1,1)\rangle=1\neq0\): parabola. Asse: \(\frac{x-y}{\sqrt2}+\frac{\langle\vv u_1,\vv b\rangle}{2}=0\), cioè \(y=x+\frac32\). Sostituendo nell'equazione: \(\frac94+4x-2x-3=0\), vertice \({{quadriche.c_par_V}}\).</p>
 <div class="qq" data-id="q16-asse"><div class="d">Perché l'asse è parallelo a \(\ker A\) e non a \(\vv u_1\)?</div>

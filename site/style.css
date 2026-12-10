@@ -253,3 +253,11 @@ ul.sintesi li::before { content: "→"; position: absolute; left: 0; color: var(
 .viz-svg .cerchio { fill: none; stroke: var(--mu); stroke-dasharray: 4 4; }
 .viz-svg .par.neg { fill: var(--ko); }
 .viz-svg .c0 { stroke: var(--mu); }
+
+/* formule: stessa altezza del testo, niente a capo dentro quelle brevi */
+.katex { font-size: 1.07em; }
+.fm { white-space: nowrap; }
+.katex-display { margin: .9rem 0; }
+#tappa-corpo p, #tappa-corpo li { hyphens: manual; text-wrap: pretty; }
+
+@media (max-width:500px){.fm{white-space:normal}}

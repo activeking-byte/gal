@@ -26,7 +26,7 @@ Cambia la matrice e guarda quante rette di autovettori compaiono: due rette dist
 <h2>Autovettori di autovalori distinti</h2>
 <p>Il primo ingrediente risponde a una domanda naturale: se prendo una base di autovettori per ogni autovalore e le metto tutte insieme, ottengo ancora vettori indipendenti?
 Nell'esempio sopra sì, e non per caso. Il lemma dice che, se gli autovalori sono distinti, un autovettore di uno non può "cancellarsi" con quelli degli altri.
-Per il \(W_{\lambda_j}:=\ker(A-\lambda_jI)\) si legge: l'autospazio di \(\lambda_j\), cioè tutti i vettori \(\vv x\) con \(A\vv x=\lambda_j\vv x\).</p>
+Nell'enunciato \(W_{\lambda_j}:=\ker(A-\lambda_jI)\) è l'autospazio di \(\lambda_j\), cioè l'insieme dei vettori \(\vv x\) con \(A\vv x=\lambda_j\vv x\) (compreso \(\vv0\)).</p>
 <div class="thm" id="t-lemma-autovettori" data-tipo="lemma" data-req="d-autovalore t-autospazio d-sottospazio"><span class="nome">Lemma sugli autovettori di autovalori distinti</span>
 <div class="enunciato">Siano \(\lambda_1,\dots,\lambda_k\) autovalori <u>distinti</u> di \(A\) e \(W_{\lambda_j}:=\ker(A-\lambda_jI)\), \(j=1,\dots,k\), i loro autospazi.
 Se \(\vv u_1\in W_{\lambda_1},\ \vv u_2\in W_{\lambda_2},\dots,\ \vv u_k\in W_{\lambda_k}\) e
@@ -104,7 +104,7 @@ sulla diagonale di \(D\) (il polinomio caratteristico di \(D\) coincide con quel
 (II) Se una matrice quadrata di ordine \(n\) a elementi reali ha \(n\) autovalori distinti <u>reali</u>, allora è diagonalizzabile su \(\R\).</div>
 <p class="dim-titolo">Dimostrazione</p>
 <ol class="dim">
-<li>\(p_A\) è un polinomio di grado \(n\), quindi ha al più \(n\) radici distinte, contate con le loro molteplicità algebriche: \(\sum m_a(\lambda_j)=n\).
+<li>\(p_A\) è un polinomio di grado \(n\), quindi ha al più \(n\) radici distinte e, su \(\C\), la somma delle loro molteplicità algebriche è \(n\): \(\sum m_a(\lambda_j)=n\).
 <span class="why">Il grado del polinomio caratteristico è l'ordine della matrice.</span></li>
 <li>Se ci sono \(n\) autovalori distinti, ciascuno ha \(m_a=1\): tutti gli autovalori sono semplici.
 <span class="why">\(n\) radici distinte esauriscono il grado; ognuna conta una volta sola.</span></li>
@@ -141,7 +141,7 @@ di prima: \(AS=\begin{bmatrix}2&3\\0&3\end{bmatrix}=SD\).</p>
 <div class="r">Si scambiano le prime due colonne di \(S\) e i primi due elementi di \(D\): \(D'=\diag(1,2,1)\). \(A\) resta la stessa: \(S'D'S'^{-1}=SDS^{-1}\). Anche moltiplicando una colonna di \(S\) per \(3\) si ottiene una soluzione valida.</div></div>
 
 <h2>A cosa serve: le potenze</h2>
-<p>Il motivo principale per diagonalizzare è calcolare \(A^k\) senza fare \(k\) prodotti di matrici. Se \(A=SDS^{-1}\), nel prodotto \(AA\) il pezzo \(S^{-1}S\) si semplifica e resta \(SD^2S^{-1}\); e elevare una matrice diagonale alla \(k\) è facile.</p>
+<p>Il motivo principale per diagonalizzare è calcolare \(A^k\) senza fare \(k\) prodotti di matrici. Se \(A=SDS^{-1}\), nel prodotto \(AA\) il pezzo \(S^{-1}S\) si semplifica e resta \(SD^2S^{-1}\); ed elevare una matrice diagonale alla \(k\) è facile.</p>
 <div class="thm" id="t-potenze-diag" data-tipo="prop" data-req="t-criterio-diag t-prop-prodotto"><span class="nome">Potenze</span>
 <div class="enunciato">Se \(A=SDS^{-1}\), allora \(A^k=SD^kS^{-1}\) per ogni \(k\ge0\) e, se \(D=\diag(\lambda_1,\dots,\lambda_n)\), \(D^k=\diag(\lambda_1^k,\dots,\lambda_n^k)\).</div>
 <p class="dim-titolo">Dimostrazione</p>
@@ -224,7 +224,7 @@ Attenzione a non "semplificare" \(S^{-1}\) e \(S\) direttamente: in generale \(S
 per ogni \(S\) invertibile (e infatti \(I\) è diagonalizzabile, \(J\) no: \(\rk(J-I)=1\), \(m_g(1)=1&lt;2\)).</li>
 </ol>
 <div class="qq" data-id="q11-viceversa-simili"><div class="d">Due matrici hanno lo stesso polinomio caratteristico. Puoi concludere che sono simili? E se hanno anche lo stesso rango?</div>
-<div class="r">No (Osservazione C). Anche con lo stesso rango non basta in generale; per matrici diagonalizzabili con lo stesso \(p\) invece sì: sono entrambe simili a una stessa \(D\).</div></div>
+<div class="r">No (osservazione 3 qui sopra). Anche con lo stesso rango non basta in generale; per matrici diagonalizzabili con lo stesso \(p\) invece sì: sono entrambe simili a una stessa \(D\).</div></div>
 
 <h2>In sintesi</h2>
 <ul class="sintesi">
