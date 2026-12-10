@@ -27,6 +27,11 @@ Per \(f(x)=x^2\) si ha \(f^{-1}(\{4\})=\{-2,2\}\): due ingressi diversi arrivano
 <i>suriettiva</i> se \(f(X)=Y\); <i>biiettiva</i> se è iniettiva e suriettiva.</div>
 <p>In parole: iniettiva vuol dire "nessuno scontro": due ingressi diversi non finiscono mai nello stesso punto. Suriettiva vuol dire "nessun punto dell'arrivo è lasciato fuori".
 Biiettiva vuol dire entrambe le cose, cioè si può tornare indietro in modo unico.</p>
+<p>Nella figura ogni pallino a sinistra è un ingresso, ogni pallino a destra un possibile risultato, e ogni freccia dice dove va un ingresso. Da ogni pallino di sinistra parte
+esattamente una freccia: è questo che rende la regola un'applicazione. Nel primo schema due frecce rosse arrivano nello stesso punto (uno scontro: non iniettiva) e un punto di arrivo resta vuoto.
+Nel secondo nessuno scontro, ma il pallino vuoto in basso non viene raggiunto (non suriettiva). Nel terzo ogni punto di arrivo riceve esattamente una freccia: puoi invertire tutte le frecce
+e ottieni di nuovo un'applicazione, l'inversa.</p>
+<div class="viz" data-viz="frecce"><p class="cap">Tre applicazioni tra insiemi finiti. Il pallino vuoto è un punto di arrivo che nessuno raggiunge.</p></div>
 <div class="qq" data-id="q03-xquadro"><div class="d">\(f:\R\to\R\), \(f(x)=x^2\). Quanto vale \(f^{-1}([1,4])\)? \(f\) è iniettiva? suriettiva?</div>
 <div class="r">\(f^{-1}([1,4])=[-2,-1]\cup[1,2]\). Non è iniettiva (\(f(-2)=f(2)\)) né suriettiva (\(\im f=[0,+\infty)\)).</div></div>
 <p>Ora restringiamo l'attenzione alle applicazioni che si comportano bene con le operazioni dello spazio.</p>
@@ -42,6 +47,12 @@ Siano \(V\), \(W\) spazi vettoriali su \(\K\). \(L:V\to W\) è <i>lineare</i> se
 Equivalentemente, \(L(\alpha\vv u+\beta\vv v)=\alpha L(\vv u)+\beta L(\vv v)\) per ogni \(\alpha,\beta\in\K\).</div>
 <p>Si legge così: additività vuol dire "la trasformata di una somma è la somma delle trasformate", omogeneità vuol dire "i multipli passano fuori dalla \(L\)". La forma compatta
 \(L(\alpha\vv u+\beta\vv v)=\alpha L(\vv u)+\beta L(\vv v)\) dice che \(L\) rispetta le combinazioni lineari, ed è proprio per questo che l'algebra lineare funziona.</p>
+<p>La figura mostra che cosa vuol dire, in pratica. A sinistra c'è il dominio con due vettori \(\vv u\), \(\vv v\) (trascinali) e la loro somma \(\vv u+\vv v\), che è la diagonale del
+parallelogramma azzurro. A destra c'è l'arrivo: la griglia verde è l'immagine dei quadretti del dominio, e il parallelogramma azzurro è costruito su \(L(\vv u)\) e \(L(\vv v)\), quindi la sua
+diagonale è \(L(\vv u)+L(\vv v)\). La freccia viola è invece \(L(\vv u+\vv v)\), cioè "prima sommo, poi trasformo". Con la mappa lineare \(L(x,y)=(x-y,\ x+y)\) la freccia viola
+cade sempre sulla diagonale, comunque muovi \(\vv u\) e \(\vv v\): l'additività è proprio questo. Ora premi il secondo pulsante: \(f\) ha un termine \(x^2\), la griglia si incurva
+e la freccia viola esce dal parallelogramma. Un'applicazione lineare è quella che trasforma i quadretti in parallelogrammi tutti uguali, senza piegare nulla.</p>
+<div class="viz" data-viz="linearita"><p class="cap">Trascina \(\vv u\) e \(\vv v\) nel pannello di sinistra; confronta una mappa lineare e una che non lo è.</p></div>
 <p>C'è un controllo rapidissimo per escludere la linearità: ogni applicazione lineare manda \(\vv0\) in \(\vv0\), perché \(L(\vv0)=L(0\cdot\vv0)=0\cdot L(\vv0)=\vv0\).
 Per esempio \(f(x)=ax+b\) è lineare solo se \(b=0\): la retta che non passa per l'origine è una funzione "affine", non lineare. Attenzione però: è una condizione necessaria, non sufficiente.</p>
 <div class="qq" data-id="q04-lineare"><div class="d">\(L:\R^2\to\R^2\), \(L(x,y)=(x+y,\,xy)\). È lineare? \(L(\vv 0)=\vv0\) basta?</div>
@@ -50,7 +61,12 @@ Per esempio \(f(x)=ax+b\) è lineare solo se \(b=0\): la retta che non passa per
 righe per colonne distribuisce sulle somme e porta fuori i multipli.</p>
 <div class="def" id="d-LA" data-req="d-lineare d-prodotto"><span class="nome">Mappa rappresentata da una matrice</span>
 Per \(A\in\M_\K(m,n)\), la mappa \(L_A:\K^n\to\K^m\), \(L_A(\vv x):=A\vv x\), è lineare (proprietà distributiva del prodotto).</div>
-<p>Nella figura qui sotto vedi una trasformazione del piano data dalle immagini di \(\vv e_1\) e \(\vv e_2\). Trascina le due frecce: la griglia si deforma, ma resta una griglia
+<p>Fai un conto con \(A=\begin{bmatrix}2&amp;-1\\1&amp;1\end{bmatrix}\) e \(\vv x=(3,2)\). Righe per colonne: \(A\vv x=(2\cdot3-1\cdot2,\ 1\cdot3+1\cdot2)=(4,5)\).
+Ma lo stesso numero si legge anche per colonne: \(A\vv x=3\begin{bmatrix}2\\1\end{bmatrix}+2\begin{bmatrix}-1\\1\end{bmatrix}=\begin{bmatrix}4\\5\end{bmatrix}\).
+Questa seconda lettura è la chiave di tutta la tappa: <b>\(A\vv x\) è la combinazione delle colonne di \(A\) con pesi le componenti di \(\vv x\)</b>. In particolare
+\(A\vv e_1\) è la prima colonna e \(A\vv e_2\) la seconda: le colonne dicono dove vanno i vettori della base canonica, e il resto segue per linearità.</p>
+<p>Nella figura qui sotto vedi una trasformazione del piano data dalle immagini di \(\vv e_1\) e \(\vv e_2\). La casetta azzurra è l'immagine del quadrato unitario con un tetto: il punto
+\((x,y)\) del disegno originale finisce in \(x\,L(\vv e_1)+y\,L(\vv e_2)\). Trascina le due frecce: la griglia si deforma, ma resta una griglia
 di parallelogrammi, e la matrice (le cui colonne sono proprio le due immagini) si aggiorna. Prova a portare le due immagini sulla stessa retta: il numero \(\det A\) che la figura mostra sotto la matrice (il determinante, che studierai nella tappa 9) diventa zero, il piano viene
 schiacciato su una retta e compare anche una retta di vettori che finiscono in \(\vv0\). È il tema della prossima sezione.</p>
 <div class="viz" data-viz="mappa"><p class="cap">Trascina le immagini di \(\vv e_1\) e \(\vv e_2\).</p></div>
@@ -121,6 +137,12 @@ In particolare \(L\) è iniettiva se e solo se \(\ker(L)=\{\vv0\}\).</div>
 <span class="why">Si applica quanto dimostrato nei passi 2-3.</span></li>
 </ol>
 <ul class="falsi"><li data-perche="Questo vale solo per vettori del nucleo; v e v₀ hanno immagine w₀, non 0.">Se \(\vv v\in L^{-1}(\vv w_0)\), allora \(\vv v\in\ker(L)\), perché \(L(\vv v)=\vv0\).</li></ul></div>
+<p>La figura mette insieme le tre cose per \(L(x,y)=(x+y,\ 2x+2y)\). A sinistra, il nucleo è la retta rossa tratteggiata dei vettori \((t,-t)\). Trascina \(\vv v\) dove vuoi:
+la retta viola tratteggiata che passa per \(\vv v\) è parallela al nucleo, ed è fatta dei vettori \(\vv v+t(1,-1)\). Muovi il cursore \(t\): il vettore viola \(\vv v'\) scorre su questa retta,
+ma a destra la sua immagine non si sposta mai. Infatti \(L(\vv v+t(1,-1))=L(\vv v)+t\,L(1,-1)=L(\vv v)+\vv0\). Quella retta viola è quindi tutta la controimmagine di \(L(\vv v)\):
+una copia del nucleo traslata in \(\vv v\). A destra, l'immagine è la retta rossa piena generata da \((1,2)\): qualunque \(\vv v\) scegli, \(L(\vv v)\) cade lì sopra, e i punti fuori da
+quella retta non hanno controimmagine (il sistema corrispondente è impossibile).</p>
+<div class="viz" data-viz="nucleo"><p class="cap">\(L(x,y)=(x+y,\ 2x+2y)\): trascina \(\vv v\) a sinistra e muovi \(t\).</p></div>
 <p>Questo è il teorema di Rouché-Capelli visto dall'alto. Per \(L=L_A\), la controimmagine \(L_A^{-1}(\vv b)\) è l'insieme delle soluzioni di \(A\vv x=\vv b\):
 se \(\vv b\notin\im(L_A)\) non ce ne sono; altrimenti sono "una soluzione particolare \(\vv v_0\) + le soluzioni dell'omogeneo". Un'analogia che conosci dall'analisi:
 le primitive di una funzione sono una primitiva fissata più una costante, e le costanti sono il nucleo della derivata. Nota anche l'ultima frase del teorema: per sapere se \(L\) è iniettiva
@@ -243,7 +265,8 @@ Il <i>rango</i> di \(L:V\to W\) lineare è \(r(L):=\dim\im(L)\). Se \(L=L_A\), \
 <div class="def" id="d-nullita" data-req="d-nucleo t-dimensione"><span class="nome">Nullità</span>
 La <i>nullità</i> di una mappa lineare \(L\) è \(\dim\ker(L)\). In parole vaghe, è il numero di direzioni "cancellate" da \(L\).</div>
 <p>Ora il risultato centrale della tappa. Nell'esempio \(L(x,y)=(x+y,2x+2y)\) il dominio ha dimensione \(2\), il rango è \(1\) (l'immagine è una retta) e il nucleo ha dimensione \(1\): \(1+1=2\).
-Ogni direzione del dominio o viene cancellata, o sopravvive nell'immagine.</p>
+Ogni direzione del dominio o viene cancellata, o sopravvive nell'immagine. Lo hai visto nella figura del nucleo: il piano di partenza si divide in rette viola parallele al nucleo,
+ciascuna viene schiacciata in un solo punto, e i punti ottenuti formano una retta. Due dimensioni in partenza: una sparisce dentro ogni retta viola, l'altra rimane.</p>
 <div class="thm" id="t-rango-nullita" data-tipo="teo" data-req="d-rango-mappa d-nullita t-base-nucleo t-rappresentazione t-im-col"><span class="nome">Teorema 2 (di rango più nullità)</span>
 <div class="enunciato">Sia \(L:V\to W\) lineare con \(\dim V=n&lt;\infty\). Allora \(r(L)+\dim\ker(L)=n=\dim V\).</div>
 <p class="dim-titolo">Dimostrazione (caso \(L:\K^n\to\K^m\))</p>
@@ -268,6 +291,12 @@ Usa il teorema come un bilancio: se conosci due dei tre numeri (dimensione del d
 <p>Un esempio completo di calcolo: \(L(x,y,z)=(x+y,\ x+z,\ y-z)\) ha matrice \(A={{dipendenza.c_Lm}}\); con \(R_2\to R_2-R_1\), \(R_3\to R_3+R_2\) si ottiene \(U={{dipendenza.c_Um}}\), quindi \(\rk(A)=2\).
 Allora \(r(L)=2\) e \(\dim\ker(L)=3-2=1\), con \(\ker(L)=\span\{{{dipendenza.c_kv}}\}\). Per la matrice \(A={{dipendenza.c_Ar3}}\) (di tipo \(3\times4\)) si ha \(U={{dipendenza.c_Ur3}}\),
 \(\rk=3\) e \(\dim\ker(A)=4-3=1\).</p>
+
+<h2>Il procedimento d'esame, in ordine</h2>
+<p>Quasi ogni esercizio su un'applicazione lineare \(L:\K^n\to\K^m\) si risolve con gli stessi passi. Primo: scrivi la matrice \(A\), mettendo in colonna \(L(\vv e_1),\dots,L(\vv e_n)\).
+Secondo: riduci \(A\) a scala e conta i pivot: quel numero è il rango, cioè \(\dim\im(L)\). Terzo: le colonne di \(A\) (quelle originali, non quelle ridotte) nelle posizioni dei pivot
+formano una base dell'immagine. Quarto: dalle variabili libere ricavi una base del nucleo, e controlli che i vettori trovati siano \(n-\rk(A)\), come vuole rango più nullità.
+Infine leggi le risposte: \(L\) è iniettiva se il nucleo è \(\{\vv0\}\) (rango \(=n\)), suriettiva se l'immagine è tutto \(\K^m\) (rango \(=m\)).</p>
 
 <h2>In sintesi</h2>
 <ul class="sintesi">
