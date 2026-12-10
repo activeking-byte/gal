@@ -291,3 +291,104 @@ VIZ.conica = el => {
   for (const [k, n] of [['a', 'a'], ['b', 'b'], ['c', 'c'], ['d', 'd'], ['e', 'e'], ['f', 'f']]) cursore(el, n, -5, 5, .5, S[k], x => { S[k] = x; draw(); });
   draw();
 };
+
+/* ---------- tappa 5: figure a due pannelli (dominio → codominio) ---------- */
+function duePiani(el, t1, t2, R1 = 5, R2 = 5) {
+  const box = document.createElement('div'); box.className = 'viz-due';
+  el.insertBefore(box, el.querySelector('.cap'));
+  const pannello = (t, R) => {
+    const d = document.createElement('div'); d.innerHTML = `<p class="viz-tit">${t}</p>`; box.appendChild(d);
+    const g = piano(d, R); g.out.remove(); return g;
+  };
+  const g1 = pannello(t1, R1), g2 = pannello(t2, R2);
+  const out = document.createElement('p'); out.className = 'viz-out'; el.insertBefore(out, el.querySelector('.cap'));
+  return [g1, g2, out];
+}
+
+/* schemi a frecce: non iniettiva, non suriettiva, biiettiva */
+VIZ.frecce = el => {
+  const caso = (x0, tit, frecce, nx, ny, buco) => {
+    let s = `<text x="${x0 + 90}" y="18" class="ft">${tit}</text>`;
+    s += `<ellipse cx="${x0 + 40}" cy="105" rx="30" ry="70" class="ins"/><ellipse cx="${x0 + 140}" cy="105" rx="30" ry="70" class="ins"/>`;
+    s += `<text x="${x0 + 40}" y="194" class="fl">X</text><text x="${x0 + 140}" y="194" class="fl">Y</text>`;
+    const yx = i => 105 + (i - (nx - 1) / 2) * 40, yy = i => 105 + (i - (ny - 1) / 2) * 40;
+    for (let i = 0; i < nx; i++) s += `<circle cx="${x0 + 40}" cy="${yx(i)}" r="5" class="pd"/>`;
+    for (let j = 0; j < ny; j++) s += `<circle cx="${x0 + 140}" cy="${yy(j)}" r="5" class="pd${j === buco ? ' buco' : ''}"/>`;
+    for (const [i, j, k] of frecce) {
+      const x1 = x0 + 47, y1 = yx(i), x2 = x0 + 131, y2 = yy(j), l = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / l, uy = (y2 - y1) / l;
+      const c = k ? ' ko' : '';
+      s += `<line x1="${x1}" y1="${y1}" x2="${x2 - 6 * ux}" y2="${y2 - 6 * uy}" class="fr${c}"/>`;
+      s += `<polygon points="${x2},${y2} ${x2 - 9 * ux - 4 * uy},${y2 - 9 * uy + 4 * ux} ${x2 - 9 * ux + 4 * uy},${y2 - 9 * uy - 4 * ux}" class="fp${c}"/>`;
+    }
+    return s;
+  };
+  el.insertAdjacentHTML('afterbegin', `<svg class="viz-svg viz-largo" viewBox="0 0 560 205">
+    ${caso(0, 'non iniettiva', [[0, 0], [1, 1, 1], [2, 1, 1]], 3, 3, 2)}
+    ${caso(190, 'non suriettiva', [[0, 0], [1, 1], [2, 2]], 3, 4, 3)}
+    ${caso(380, 'biiettiva', [[0, 1], [1, 0], [2, 2]], 3, 3, -1)}</svg>`);
+};
+
+/* linearità: il parallelogramma di u e v va nel parallelogramma di L(u) e L(v) */
+VIZ.linearita = el => {
+  const u = [2, 0.5], v = [0.5, 2], st = { lin: true };
+  const L = p => [p[0] - p[1], p[0] + p[1]];
+  const F = p => [p[0] - p[1], p[0] + p[1] - 0.3 * p[0] * p[0]];
+  const [g1, g2, out] = duePiani(el, 'dominio: u, v e u + v', 'arrivo: le loro immagini', 5, 6);
+  const draw = () => {
+    const f = st.lin ? L : F;
+    g1.pulisci(); g2.pulisci();
+    /* immagine della griglia: con L resta fatta di rette, con F si piega */
+    for (let i = -5; i <= 5; i++) {
+      for (let k = -5; k < 5; k += 0.5) {
+        g2.linea(f([i, k]), f([i, k + 0.5]), 'gb'); g2.linea(f([k, i]), f([k + 0.5, i]), 'gb');
+      }
+    }
+    const s = piu(u, v);
+    g1.poligono([[0, 0], u, s, v], 'par');
+    g1.linea(u, s, 'tr c0'); g1.linea(v, s, 'tr c0');
+    g1.freccia([0, 0], u, 'c1', 'u'); g1.freccia([0, 0], v, 'c2', 'v'); g1.freccia([0, 0], s, 'cp', 'u+v');
+    const fu = f(u), fv = f(v), fs = f(s), som = piu(fu, fv);
+    g2.poligono([[0, 0], fu, som, fv], 'par');
+    g2.linea(fu, som, 'tr c0'); g2.linea(fv, som, 'tr c0');
+    g2.freccia([0, 0], fu, 'c1', st.lin ? 'L(u)' : 'f(u)'); g2.freccia([0, 0], fv, 'c2', st.lin ? 'L(v)' : 'f(v)');
+    g2.freccia([0, 0], fs, 'cp', st.lin ? 'L(u+v)' : 'f(u+v)');
+    const n = st.lin ? 'L' : 'f', ug = Math.hypot(fs[0] - som[0], fs[1] - som[1]) < 1e-9;
+    out.innerHTML = (st.lin ? 'L(x, y) = (x − y, x + y)' : 'f(x, y) = (x − y, x + y − 0,3x²)') + `<br>${n}(u+v) = <b>${vstr(fs)}</b> &nbsp;·&nbsp; ${n}(u) + ${n}(v) = <b>${vstr(som)}</b><br>` +
+      (ug ? `<b class="si">Coincidono</b>: la freccia viola cade sulla punta del parallelogramma, per qualunque u e v.`
+          : `<b class="no">Diversi</b>: la griglia si piega e la freccia viola esce dal parallelogramma. f non è lineare.`);
+  };
+  g1.maniglia(u, 'c1', draw); g1.maniglia(v, 'c2', draw);
+  const sc = document.createElement('div'); sc.className = 'viz-cur';
+  sc.innerHTML = `<button class="btn sel" data-l="1">L lineare</button> <button class="btn" data-l="0">f non lineare</button>`;
+  el.insertBefore(sc, out);
+  sc.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    st.lin = b.dataset.l === '1'; sc.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b)); draw();
+  });
+  draw();
+};
+
+/* nucleo, immagine, controimmagine per L(x,y) = (x + y, 2x + 2y) */
+VIZ.nucleo = el => {
+  const p = [1.5, 0.5], st = { t: 1.5 }, ker = [1, -1];
+  const L = q => [q[0] + q[1], 2 * (q[0] + q[1])];
+  const [g1, g2, out] = duePiani(el, 'dominio ℝ²', 'arrivo ℝ²', 5, 6);
+  const draw = () => {
+    g1.pulisci(); g2.pulisci();
+    g1.retta(ker, 'ker');
+    g1.retta(ker, 'tr cp', p);
+    const q = piu(p, per(st.t, ker)), w = L(p);
+    g1.freccia([0, 0], p, 'c1', 'v'); g1.freccia([0, 0], q, 'cp', 'v′');
+    g2.retta([1, 2], 'span');
+    g2.punto([0, 0], 'ko', '0');
+    g2.freccia([0, 0], w, 'cp', 'L(v)');
+    out.innerHTML = `Nucleo (rosso tratteggiato): i vettori (t, −t), che vanno tutti in 0. Immagine (rosso pieno): la retta di (1, 2).<br>
+      Muovi t: il vettore viola v′ = v + t(1, −1) scorre sulla retta parallela al nucleo, ma la sua immagine resta <b>${vstr(L(q))}</b>.
+      Quella retta è tutta la controimmagine di L(v): una copia del nucleo spostata in v.<br>
+      Bilancio: 2 direzioni nel dominio = <b>1 cancellata</b> (nullità) + <b>1 che sopravvive</b> (rango).`;
+  };
+  g1.maniglia(p, 'c1', draw);
+  cursore(el, 't', -3, 3, .25, 1.5, x => { st.t = x; draw(); });
+  el.insertBefore(el.querySelector('.viz-cur'), out);
+  draw();
+};

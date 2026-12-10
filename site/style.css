@@ -261,3 +261,13 @@ ul.sintesi li::before { content: "→"; position: absolute; left: 0; color: var(
 #tappa-corpo p, #tappa-corpo li { hyphens: manual; text-wrap: pretty; }
 
 @media (max-width:500px){.fm{white-space:normal}}
+.viz-due { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.viz-due .viz-svg { max-width: 100%; }
+.viz-tit { font: 600 .85rem var(--sans); text-align: center; margin: 0 0 .25rem; color: var(--mu); }
+.viz-largo { max-width: 560px; }
+.viz-svg .ins { fill: #f1ece0; stroke: #9d9584; } .viz-svg .pd { fill: var(--ac); } .viz-svg .pd.buco { fill: #fff; stroke: var(--ko); stroke-width: 2; }
+.viz-svg .fr { stroke: #555; stroke-width: 1.6; } .viz-svg .fr.ko { stroke: var(--ko); } .viz-svg .fp { fill: #555; } .viz-svg .fp.ko { fill: var(--ko); }
+.viz-svg .ft { font: 600 15px system-ui, sans-serif; text-anchor: middle; } .viz-svg .fl { font: italic 15px serif; text-anchor: middle; }
+.viz-svg .ko { fill: var(--ko); }
+.viz-cur .btn { font-size: .85rem; padding: .35rem .7rem; }
+.viz-cur .btn:not(.sel) { background: transparent; color: var(--ac); box-shadow: inset 0 0 0 1px var(--ac); }
