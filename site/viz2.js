@@ -392,3 +392,33 @@ VIZ.nucleo = el => {
   el.insertBefore(el.querySelector('.viz-cur'), out);
   draw();
 };
+
+/* le regole del determinante viste sull'area: parallelogramma prima e dopo l'operazione sulle colonne */
+VIZ.detregole = el => {
+  const u = [2, 0.5], v = [0.5, 2], st = { op: 'scala', t: 2 }, g = piano(el, 6);
+  const draw = () => {
+    g.pulisci();
+    let u2 = u, v2 = v, testo;
+    if (st.op === 'scambio') { u2 = v; v2 = u; testo = 'Scambio delle colonne: (i) il determinante cambia segno.'; }
+    else if (st.op === 'scala') { u2 = per(st.t, u); testo = `Colonna u moltiplicata per λ = ${num(st.t)}: (ii) il determinante si moltiplica per ${num(st.t)}.`; }
+    else { u2 = piu(u, per(st.t, v)); testo = `Colonna u sostituita da u + ${num(st.t)}·v: (iii) il determinante non cambia.`; }
+    g.poligono([[0, 0], u, piu(u, v), v], 'par');
+    g.poligono([[0, 0], u2, piu(u2, v2), v2], 'par2');
+    g.freccia([0, 0], u, 'c1', 'u'); g.freccia([0, 0], v, 'c2', 'v');
+    if (st.op !== 'scambio') g.freccia([0, 0], u2, 'cp', "u′");
+    const d0 = det2(u, v), d1 = det2(u2, v2);
+    g.out.innerHTML = `${testo}<br>det prima = <b>${num(d0)}</b> &nbsp;·&nbsp; det dopo = <b>${num(d1)}</b>`;
+  };
+  g.maniglia(u, 'c1', draw); g.maniglia(v, 'c2', draw);
+  const sc = document.createElement('div'); sc.className = 'viz-cur';
+  sc.innerHTML = '<button class="btn" data-o="scambio">scambio (i)</button> <button class="btn sel" data-o="scala">moltiplica (ii)</button> <button class="btn" data-o="somma">inclina (iii)</button>';
+  el.insertBefore(sc, g.out);
+  sc.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    st.op = b.dataset.o; sc.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b));
+    sl.value = st.t = st.op === 'scala' ? 2 : 1; sl.dispatchEvent(new Event('input')); draw();
+  });
+  const sl = cursore(el, 'λ', -2, 3, .25, 2, x => { st.t = x; draw(); });
+  const bx = sl.closest('.viz-cur'); sc.appendChild(sl.closest('label')); if (bx !== sc) bx.remove();
+  draw();
+};

@@ -10,13 +10,18 @@ mentre \(\begin{bmatrix}1&2\\2&4\end{bmatrix}\) ha \(1\cdot4-2\cdot2=0\): ed è 
 <p>Per ordini maggiori non si impara una formula a memoria: si definisce il determinante dicendo come si comporta rispetto alle operazioni elementari del MEG, che già conosci. In una matrice <i>triangolare alta</i> (tutti gli elementi sotto la diagonale sono zero) il determinante è semplicemente il prodotto degli elementi della diagonale; per le altre si usano le operazioni di riga per arrivarci.</p>
 <div class="def" id="d-determinante" data-req="d-matrice d-operazioni t-meg"><span class="nome">Determinante</span>
 Una matrice quadrata \(A\) si dice <i>triangolare alta</i> se tutti gli elementi sotto la diagonale principale sono nulli.
-Per ogni \(n\in\N\) esiste un'unica mappa \(\det:\M_\K(n,n)\to\K\), il <i>determinante</i> di ordine \(n\), con le quattro proprietà seguenti
-(per ogni \(A\in\M_\K(n,n)\)):
-(i) se \(A'\) si ottiene scambiando due righe di \(A\), allora \(\det(A)=-\det(A')\);
-(ii) se \(A''\) si ottiene moltiplicando <i>una</i> riga di \(A\) per \(\lambda\in\K\), allora \(\det(A'')=\lambda\det(A)\);
-(iii) se \(A'''\) si ottiene sommando a una riga di \(A\) un multiplo di un'altra riga, allora \(\det(A''')=\det(A)\);
-(iv) se \(A\) è triangolare alta, allora \(\det(A)=a_{11}a_{22}\cdots a_{nn}\).
+Per ogni \(n\in\N\) esiste un'unica mappa \(\det:\M_\K(n,n)\to\K\), il <i>determinante</i> di ordine \(n\), con queste quattro proprietà (per ogni \(A\in\M_\K(n,n)\)):
+<ol class="regole">
+<li>(i) se \(A'\) si ottiene scambiando due righe di \(A\), allora \(\det(A)=-\det(A')\);</li>
+<li>(ii) se \(A''\) si ottiene moltiplicando <i>una</i> riga di \(A\) per \(\lambda\in\K\), allora \(\det(A'')=\lambda\det(A)\);</li>
+<li>(iii) se \(A'''\) si ottiene sommando a una riga di \(A\) un multiplo di un'altra riga, allora \(\det(A''')=\det(A)\);</li>
+<li>(iv) se \(A\) è triangolare alta, allora \(\det(A)=a_{11}a_{22}\cdots a_{nn}\).</li>
+</ol>
 Si scrive anche \(\det(A)=\left|\,a_{ij}\,\right|\), con le barre verticali al posto delle parentesi quadre.</div>
+<p>Prima di leggere le quattro regole come formule, guarda che cosa fanno a una cosa che già conosci: l'area. Le colonne di una matrice \(2\times2\) sono due vettori, e il valore assoluto del determinante è l'area del parallelogramma che formano (lo dimostreremo in fondo alla tappa). Nella figura scegli una regola e muovi il cursore: il parallelogramma azzurro è quello di partenza, quello giallo è quello dopo l'operazione, e sotto leggi i due determinanti.
+Lo <b>scambio</b> lascia lo stesso parallelogramma ma cambia il giro da un vettore all'altro, e il segno si inverte (i). Moltiplicare un vettore per \(\lambda\) allunga il parallelogramma di \(\lambda\) volte, e l'area si moltiplica per \(\lambda\) (ii). Sommare a un vettore un multiplo dell'altro lo <b>inclina</b> senza cambiare base né altezza: l'area resta uguale (iii).
+La (iv) è il caso in cui il parallelogramma, dopo l'inclinazione, diventa un rettangolo di lati \(a_{11}\) e \(a_{22}\): area \(a_{11}a_{22}\).</p>
+<div class="viz" data-viz="detregole"><p class="cap">Scegli la regola e muovi il cursore; trascina \(\vv u\) e \(\vv v\) per cambiare il punto di partenza.</p></div>
 <p>Leggila così: scambiare due righe cambia il segno, moltiplicare una riga per \(\lambda\) moltiplica il determinante per \(\lambda\), sommare a una riga un multiplo di un'altra non cambia niente. Sono esattamente le tre operazioni del MEG,
 quindi <b>\(\det(A)\) si calcola con il MEG</b>: si riduce \(A\) a scala (che, essendo quadrata, è triangolare alta) tenendo il conto dei segni e dei fattori, e si moltiplicano gli elementi della diagonale.</p>
 <p><b>Il caso \(2\times2\).</b> Verifichiamo che la regola \(ad-bc\) segue dalla definizione. Sia \(A=\begin{bmatrix}a&b\\c&d\end{bmatrix}\). Se \(a\neq0\), con \(R_2\to R_2-\frac ca R_1\) si ottiene

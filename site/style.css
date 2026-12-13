@@ -271,3 +271,6 @@ ul.sintesi li::before { content: "→"; position: absolute; left: 0; color: var(
 .viz-svg .ko { fill: var(--ko); }
 .viz-cur .btn { font-size: .85rem; padding: .35rem .7rem; }
 .viz-cur .btn:not(.sel) { background: transparent; color: var(--ac); box-shadow: inset 0 0 0 1px var(--ac); }
+.viz-svg .par2 { fill: #e0b020; opacity: .35; stroke: none; }
+ol.regole { list-style: none; margin: .6rem 0; padding: 0; }
+ol.regole li { padding: .35rem .6rem; margin: .25rem 0; border-left: 3px solid var(--ac); background: rgba(31,95,168,.05); }
