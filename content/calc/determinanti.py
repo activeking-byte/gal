@@ -377,6 +377,16 @@ def calc():
     assert 3 ** 3 * 2 == 54 and 3 * 2 == 6 and 3 ** 2 * 2 == 18 and 3 ** 4 * 2 == 162
     # c2: det(A B^{-1}) con det A = 3, det B = -2
     assert sp.Rational(3, 1) / (-2) == sp.Rational(-3, 2) and 3 * (-2) == -6
+
+    # quattro regole su una stessa matrice 2x2 (esempi della definizione)
+    RA = sp.Matrix([[3, 1], [2, 5]])
+    RS = sp.Matrix([[2, 5], [3, 1]])                  # righe scambiate
+    RM = sp.Matrix([[6, 2], [2, 5]])                  # prima riga per 2
+    RH = sp.Matrix([[7, 11], [2, 5]])                 # R1 -> R1 + 2R2
+    RT = sp.Matrix([[3, 1], [0, 5]])                  # triangolare alta
+    assert RA.det() == 13 and RS.det() == -13 and RM.det() == 26 and RH.det() == 13 and RT.det() == 15
+    for k, M in (('A', RA), ('S', RS), ('M', RM), ('H', RH), ('T', RT)):
+        R['c_r' + k], R['c_r' + k + 'd'] = D(M), sp.latex(M.det())
     # c3: cofattore C_12 di una matrice 3x3
     Mc = sp.Matrix([[1, 2, 3], [0, 4, 5], [1, 0, 6]])
     assert cof(Mc, 1, 2) == 5 and minor(Mc, 1, 2).det() == -5 and cof(Mc, 2, 1) == -12 and cof(Mc, 1, 1) == 24
