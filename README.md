@@ -33,11 +33,5 @@ Il risultato è `dist/GAL.html`. Gli altri comandi sono elencati da `make help`.
 
 Ogni risultato numerico mostrato nel sito viene da `content/calc/<argomento>.py`, che lo calcola e lo verifica con SymPy. Nella tappa compare come segnaposto `{{argomento.nome}}`.
 
-Quando si fa push su `main`, il workflow `.github/workflows/pages.yml` ricostruisce il sito, esegue i test e lo pubblica su GitHub Pages.
+Quando si fa push su `main`, il workflow alla radice del repository (`.github/workflows/pages.yml`) ricostruisce il sito, esegue i test e lo pubblica su GitHub Pages.
 Per attivarlo: **Settings → Pages → Source: GitHub Actions**.
-
-
-## Licenze
-
-Il codice è distribuito con licenza MIT ([LICENSE](LICENSE)), i contenuti con licenza CC BY-SA 4.0 ([LICENSE-contenuti](LICENSE-contenuti)).
-I materiali del corso non fanno parte del repository.

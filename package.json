@@ -2,7 +2,7 @@
   "name": "gal-piramide",
   "private": true,
   "description": "Sito di studio per Geometria e Algebra Lineare: build delle formule",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "devDependencies": {
     "katex": "0.16.47"
   }
