@@ -42,6 +42,15 @@ def Lp(expr):
 def calc():
     R = {}
 
+    # esempio d'apertura: direzioni che A non fa girare, e potenze
+    A0 = sp.Matrix([[2, 1], [1, 2]]); v0 = sp.Matrix([1, 1]); w0 = sp.Matrix([1, -1]); u0 = sp.Matrix([1, 0])
+    assert A0 * v0 == 3 * v0 and A0 * w0 == w0 and A0 * u0 == sp.Matrix([2, 1])
+    x0 = sp.Matrix([2, 0]); assert x0 == v0 + w0
+    p10 = A0 ** 10 * x0
+    assert p10 == 3 ** 10 * v0 + w0 and list(p10) == [59050, 59048]
+    R['c_pot10'] = r'(%d,\,%d)' % tuple(p10)
+
+
     # ---- Capire
     # proiezione (x,y,z) -> (x,y,0)
     P = sp.diag(1, 1, 0)
